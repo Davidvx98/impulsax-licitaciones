@@ -15,6 +15,11 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
+**2026-11-30, 00:30.** Petición del usuario: «Súbelo a GitHub con un master, cambia el despliegue a pnpm y súbelo a Cloudflare Pages» (D-020). Hecho:
+- npm → pnpm 10.32.1, con las mismas versiones resueltas. Comprobado con pnpm: build OK, `tsc` + `astro check` 0/0/0 y 253/253 tests.
+- GitHub: <https://github.com/Davidvx98/impulsax-licitaciones>, repositorio privado; rama `master` (por defecto).
+- Cloudflare Pages: proyecto `impulsax-licitaciones`, conectado al repositorio y con build `pnpm run build`. La primera build la dispara el push de este cambio. **Pendiente:** comprobar que termina bien y que <https://impulsax-licitaciones.pages.dev> sirve la web.
+
 **COMPLETADO de nuevo a las 23:52 del 2026-11-29.** Petición del usuario a las 23:30: «Resuelve todos los problemas antes de subir a git» (los 8 abiertos de `QUALITY_REPORT.md` §6). Hecho:
 - Resueltos en código, con tests:
   - S-4 y la contradicción del tipo de contrato de clubs → campo `document_naming` (contrato, analyze con barrera de cita, export y ficha);
@@ -242,6 +247,18 @@ Historial de la sesión 4:
 - D-019 (2026-11-29 23:44) **Datos derivados deterministas:**
   - la zona horaria del cierre se deduce de la sede oficial del órgano en el XML (Canarias → `Atlantic/Canary` pendiente; sede desconocida → pendiente; resto → `Europe/Madrid` verificada y calculada, con la sede en la nota);
   - el IVA (importe y tipo) se calcula de los dos presupuestos verificados, ya fusionados, y sustituye un valor de la IA no verificado.
+- D-020 (2026-11-30 00:10, petición del usuario) **pnpm en lugar de npm, y Cloudflare Pages conectado al repositorio de GitHub:**
+  - `packageManager: pnpm@10.32.1`. El `pnpm-lock.yaml` sale de `pnpm import` sobre el `package-lock.json`, que se borra, así que las versiones resueltas son las mismas. `pnpm-workspace.yaml` solo autoriza el script de instalación de `esbuild` (pnpm 10 lo bloquea por defecto). `.node-version` fija 24.11.1.
+  - Con el `node_modules` estricto de pnpm: build OK, `tsc` + `astro check` 0/0/0 y 253/253 tests, sin dependencias fantasma.
+  - Los textos de ayuda y de error dicen `pnpm run <comando>`, porque `pnpm audit` a secas es la auditoría de dependencias de pnpm. El `--` intermedio sigue valiendo, ya que el parser lo ignora.
+  - El `auditor` de `export.ts` pasa a ser `pipeline (pnpm run export)`. El `tenders.json` publicado no se regenera y sigue diciendo `npm run export`, que es el comando con el que se generó.
+  - Repositorio privado `Davidvx98/impulsax-licitaciones`, con `master` como rama por defecto.
+  - Proyecto de Pages `impulsax-licitaciones`, creado con la API de Cloudflare y conectado a GitHub, en la imagen de build v3:
+    - build `pnpm run build` hacia `dist`;
+    - `PNPM_VERSION=10.32.1`; Node lo toma de `.node-version`;
+    - cada push a `master` despliega en producción.
+  - Se eligió Git y no la subida directa porque los demás proyectos de Pages del usuario usan Git, y Cloudflare no permite cambiar de subida directa a Git más adelante.
+  - Despliegue manual de reserva: `pnpm run deploy` (build más `pnpm dlx wrangler@4.162.0 pages deploy`). wrangler no se añade como dependencia: solo hace falta para desplegar y arrastra el binario de `workerd`.
 
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
@@ -282,3 +299,4 @@ Historial de la sesión 4:
 - 2026-11-29 18:05-18:26 · Sesión 2 (cont.) · Fases 4 y 5 hechas (ver ▶). K6-A…D terminaron sus borradores; K6-E, K7-1, K7-2 y F3 se cortaron sin informe hacia las 18:26.
 - 2026-11-29 19:29 · Sesión 3 (Opus 5.5, VSCode) · Estado reconstruido desde disco: 5 análisis verificados válidos y 10 borradores válidos. Build, `astro check` y `tsc` limpios, 232/232 tests (P-001 resuelto). Lanzados K6-E2 (Haiku) y K7-1R, K7-2…K7-5 (Sonnet) con la propiedad de archivos de ▶.
 - 2026-11-29 19:39-20:18 · Sesión 3 (cont.) · Terminaron K6-E2, K7-1R, K7-2…K7-5 y K7-6; el principal comprobó la validación de cada uno y las citas clave en los pliegos. Corregidos P-006 (`download-documents --keys` perdía expedientes) y P-007 (`analyze` bloqueaba por expedientes sin documentos). El usuario decidió D-011 (criterio estricto). Resultado final: `analyze` 16 válidos; `export` 2 seleccionadas, 5 en revisión y 36 excluidas; `audit` 13/13 en OK; build con los datos reales; `tsc` limpio y 233/233 tests. Checklist actualizado (fases 4-7 y 9 en `[x]`).
+- 2026-11-30 00:10-00:30 · Sesión 5 (Opus 5.5, VSCode) · Paso de npm a pnpm (D-020): `pnpm import`, `packageManager`, `pnpm-workspace.yaml` (esbuild) y `.node-version`; textos de ayuda y error, README y CLAUDE.md. Comprobado con pnpm: build OK, typecheck 0/0/0 y 253/253 tests. `git init -b master`, 517 archivos (34,6 MB), sin secretos; subido a GitHub como repositorio privado. Proyecto de Cloudflare Pages `impulsax-licitaciones` creado con la API, conectado a Git y con build de pnpm.

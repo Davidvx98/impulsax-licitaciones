@@ -129,26 +129,23 @@ La web es un sitio **estático**: no necesita servidor, adaptador ni claves (`as
 
 Antes de desplegar, genera y comprueba los datos en local (`pnpm run pipeline --date=… --max-budget=…`) y deja `data/processed/tenders.json` en el repositorio. Es el único archivo de datos que necesita el build, y el `.gitignore` no lo excluye. No hace falta ninguna clave ni secreto: ni el pipeline ni la web usan APIs de pago.
 
-### Opción A: subida directa con wrangler (la que está en uso)
+### Integración con Git (la que está en uso)
 
-```bash
-pnpm dlx wrangler@4.162.0 login   # solo la primera vez: abre el navegador para autorizar
-pnpm run deploy                   # compila con pnpm y sube dist/
-```
-
-`pnpm run deploy` ejecuta `pnpm run build` y sube `dist/` al proyecto `impulsax-licitaciones` de Cloudflare Pages (rama de producción `master`) con wrangler 4.162.0. Se ejecuta con `pnpm dlx`, así que no se añade como dependencia del proyecto.
-
-### Opción B: integración con Git (despliegue automático en cada push)
-
-Cloudflare no deja convertir un proyecto de subida directa en uno conectado a Git ([documentación](https://developers.cloudflare.com/pages/get-started/direct-upload/)). Para tener despliegues automáticos hay que crear otro proyecto desde el panel (*Workers & Pages → Create → Pages → Connect to Git*) con esta configuración:
+El proyecto `impulsax-licitaciones` de Cloudflare Pages está conectado al repositorio de GitHub. Cada push a `master` compila y publica en producción (<https://impulsax-licitaciones.pages.dev>). Cualquier otra rama genera una vista previa. Configuración:
 
 - Rama de producción: `master`.
-- Comando de build: `pnpm run build`.
-- Directorio de salida: `dist`.
-- Variable de entorno `PNPM_VERSION=10.32.1`. La imagen de build v3 trae pnpm 10.11.1 y no lee la versión del lockfile ([documentación](https://developers.cloudflare.com/pages/configuration/build-image/)).
+- Comando de build: `pnpm run build`. Directorio de salida: `dist`.
+- Variable de entorno `PNPM_VERSION=10.32.1`, en producción y en vista previa. La imagen de build v3 trae pnpm 10.11.1 y no lee la versión del lockfile ([documentación](https://developers.cloudflare.com/pages/configuration/build-image/)).
 - Node: lo toma del archivo `.node-version` (24.11.1). La imagen v3 trae Node 22 por defecto y el proyecto exige Node 24.11 o superior.
 - Opcional: `IMPULSAX_DATA` con otra ruta del dataset, relativa a la raíz del repositorio.
 
-> La opción B no se ha probado; solo la A.
+### Despliegue manual con wrangler (alternativa)
+
+```bash
+pnpm dlx wrangler@4.162.0 login   # solo la primera vez: abre el navegador para autorizar
+pnpm run deploy                   # compila con pnpm en local y sube dist/
+```
+
+`pnpm run deploy` ejecuta `pnpm run build` y sube `dist/` al mismo proyecto, en la rama `master`, con wrangler 4.162.0. Se ejecuta con `pnpm dlx`, así que wrangler no se añade como dependencia. Cloudflare admite despliegues manuales en un proyecto conectado a Git ([documentación](https://developers.cloudflare.com/pages/get-started/direct-upload/)).
 
 Vale cualquier hosting estático equivalente (Netlify, GitHub Pages, un bucket S3…): basta con publicar `dist/`.
