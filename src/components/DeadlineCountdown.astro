@@ -1,0 +1,55 @@
+---
+/**
+ * Placeholder for the "time remaining" text or the "Estado del plazo" pill, filled and
+ * refreshed in the browser by src/scripts/explorer.ts (pure logic in time-core.ts).
+ *
+ * Three cases, never mixed up:
+ * - exact deadline (deadline_iso): countdown in days, hours and minutes;
+ * - closing date known but no exact instant (unknown hour): calendar days only, no countdown
+ *   with an assumed hour; the closing day itself stays undetermined;
+ * - no closing date at all: "Sin fecha de cierre".
+ */
+import { formatDateShort } from '../lib/format.ts';
+
+interface Props {
+  mode: 'remaining' | 'state';
+  deadlineIso: string | null;
+  /** Local calendar date of the deadline (YYYY-MM-DD), known even when the hour is not. */
+  closingDate: string | null;
+  /** IANA zone stated for the deadline, or null. */
+  timezone: string | null;
+  /** Hour stated by the documents (HH:MM), or null. */
+  time: string | null;
+}
+
+const { mode, deadlineIso, closingDate, timezone, time } = Astro.props;
+const unknownHour = time === null ? 'hora de cierre desconocida' : `cierre a las ${time} h, sin instante exacto`;
+const noscriptDay = closingDate !== null ? `Cierra el ${formatDateShort(closingDate)} (${unknownHour})` : '';
+---
+{
+  deadlineIso !== null ? (
+    mode === 'remaining' ? (
+      <span class="remaining" data-deadline={deadlineIso}>
+        <noscript>Activa JavaScript para calcularlo</noscript>
+      </span>
+    ) : (
+      <span class="deadline-state" data-deadline-state={deadlineIso}>
+        <noscript>Activa JavaScript para calcularlo</noscript>
+      </span>
+    )
+  ) : closingDate !== null ? (
+    mode === 'remaining' ? (
+      <span class="remaining" data-closing-date={closingDate} data-timezone={timezone ?? undefined} data-time={time ?? undefined}>
+        <noscript>{noscriptDay}</noscript>
+      </span>
+    ) : (
+      <span class="deadline-state" data-closing-state={closingDate} data-timezone={timezone ?? undefined} data-time={time ?? undefined}>
+        <noscript>{noscriptDay}</noscript>
+      </span>
+    )
+  ) : mode === 'remaining' ? (
+    <span class="muted">Sin fecha de cierre</span>
+  ) : (
+    <span class="muted">No se puede determinar sin fecha de cierre</span>
+  )
+}

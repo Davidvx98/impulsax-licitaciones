@@ -1,0 +1,409 @@
+---
+/**
+ * Tender card (SPEC §11 › Fichas individuales).
+ *
+ * Summary (14 elements): title, file number, contracting body, categories, budget without
+ * and with VAT, duration, deadline date and time, time remaining (computed in the browser),
+ * global difficulty 1-10 with its visual meter, summary of the object, link to the official
+ * file and the button that expands the full record.
+ *
+ * Expanded record: always the same 9 sections in the same order, whatever data is missing,
+ * so that every card can be compared with the others.
+ */
+import { emptyValueText, formatClockTime, formatDateShort, formatDateTime, formatEuros, formatMonths, timezoneLabel } from '../lib/format.ts';
+import { closingDateOf } from '../lib/records.ts';
+import type { Tender } from '../lib/schema.ts';
+import { CATEGORY_LABELS, DIFFICULTY_STATUS_LABELS, REVIEW_FLAG_LABELS, SUBCATEGORY_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
+import AbnormalLow from './AbnormalLow.astro';
+import CriteriaTable from './CriteriaTable.astro';
+import DeadlineCountdown from './DeadlineCountdown.astro';
+import DetailSection from './DetailSection.astro';
+import DifficultyAnalysis from './DifficultyAnalysis.astro';
+import DifficultyScore from './DifficultyScore.astro';
+import DocumentsSection from './DocumentsSection.astro';
+import Fact from './Fact.astro';
+import FormulaBlock from './FormulaBlock.astro';
+import Icon from './Icon.astro';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+import SourcedField from './SourcedField.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  tender: Tender;
+  /** Key shared with the filter record (data-key). */
+  recordKey: string;
+  /** Unique DOM id of the card. */
+  domId: string;
+  /** Card of the "Pendientes de revisión" section (not filtered). */
+  review?: boolean;
+}
+
+const { tender, recordKey, domId, review = false } = Astro.props;
+const { basic, what, money, criteria, deadline, solvency, difficulty, documents } = tender;
+const docs = documents;
+
+const titleId = `${domId}-titulo`;
+const detailId = `${domId}-ficha`;
+const sec = (n: number): string => `${domId}-s${n}`;
+
+// Summary values
+const budget = money.budget_without_tax;
+const budgetTax = money.budget_with_tax;
+const duration = money.duration;
+const durationText =
+  duration.value === null
+    ? emptyValueText(duration.status)
+    : duration.value.months !== undefined
+      ? formatMonths(duration.value.months)
+      : duration.value.text;
+
+// Deadline: an exact instant (deadline_iso) and a closing DATE are different things. A date
+// whose hour is unknown keeps its day everywhere and never gets an assumed hour.
+const deadlineIso = deadline.deadline_iso.value;
+const closingDate = closingDateOf(tender);
+const closingTime = deadline.time.value;
+const closingZone = deadline.timezone.value;
+const deadlineField = deadline.date.value !== null ? deadline.date : deadline.deadline_iso;
+let deadlineText: string;
+if (deadline.date.value !== null) {
+  deadlineText =
+    formatDateShort(deadline.date.value) +
+    (closingTime !== null
+      ? ` · ${formatClockTime(closingTime)} h${closingZone !== null ? ` (${timezoneLabel(closingZone)})` : ''}`
+      : ' · hora de cierre desconocida');
+} else if (deadlineIso !== null) {
+  deadlineText = `${formatDateTime(deadlineIso, closingZone ?? undefined)} h (${timezoneLabel(closingZone ?? 'Europe/Madrid')})`;
+} else {
+  deadlineText = emptyValueText(deadline.deadline_iso.status);
+}
+const countdown = { deadlineIso, closingDate, timezone: closingZone, time: closingTime };
+const countdownNote =
+  deadlineIso !== null
+    ? 'Se calcula en tu navegador a partir del instante de cierre.'
+    : closingDate !== null
+      ? 'Sin instante exacto de cierre: solo se cuentan días naturales, sin suponer ninguna hora.'
+      : undefined;
+
+// Official titles: a short one is the heading itself; a long one (often the whole object of
+// the contract) keeps the shortened heading and is shown complete, clamped, right below it.
+const FULL_TITLE_AS_HEADING_MAX = 220;
+const headingTitle = basic.title_full.length <= FULL_TITLE_AS_HEADING_MAX ? basic.title_full : basic.title_short;
+const showFullTitle = headingTitle !== basic.title_full;
+
+const summary = what.summary;
+const risks = solvency.exclusion_risks;
+const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABELS.provisional : undefined;
+---
+<article
+  class:list={['tender', { 'tender--review': review }]}
+  id={domId}
+  data-key={recordKey}
+  aria-labelledby={titleId}
+>
+  {
+    review && (
+      <div class="tender__flags" role="note">
+        <Icon name="flag" size={16} />
+        <span>
+          <strong>Motivos de revisión:</strong>{' '}
+          {tender.review_flags.length > 0 ? tender.review_flags.map((f) => REVIEW_FLAG_LABELS[f]).join(' · ') : 'Sin motivo registrado'}
+        </span>
+      </div>
+    )
+  }
+
+  <div class="tender__head">
+    <div class="tender__id">
+      <p class="tender__eyebrow">
+        <span class="tender__exp"><span class="muted">Expediente</span> <strong>{basic.expediente}</strong></span>
+        <span class:list={['verif', `verif--${tender.verification.level}`]}>{VERIFICATION_LEVEL_LABELS[tender.verification.level]}</span>
+      </p>
+      <h3 class="tender__title" id={titleId}>{headingTitle}</h3>
+      {
+        showFullTitle && (
+          <p class="tender__fulltitle">
+            <span class="sr-only">Título oficial completo: </span>{basic.title_full}
+          </p>
+        )
+      }
+      <p class="tender__body">
+        <Icon name="building" size={16} />
+        <span><span class="sr-only">Órgano de contratación: </span>{basic.contracting_body.name}</span>
+        {
+          (basic.autonomous_community !== undefined || basic.province !== undefined) && (
+            <span class="tender__place">
+              <Icon name="pin" size={14} />
+              {[basic.province, basic.autonomous_community].filter((x) => x !== undefined).join(', ')}
+            </span>
+          )
+        }
+      </p>
+      <div class="tender__cats">
+        <span class="tender__cats-label" title="Clasificación asignada por el sistema a partir del objeto del contrato; no es un dato oficial">
+          <Icon name="tag" size={14} /> Clasificación propia
+        </span>
+        <ul class="chips" aria-label="Categorías">
+          {basic.categories.length === 0 && <li class="chip chip--empty">Sin categoría</li>}
+          {basic.categories.map((c) => <li class="chip chip--cat">{CATEGORY_LABELS[c]}</li>)}
+          {basic.subcategories.map((s) => <li class="chip chip--sub">{SUBCATEGORY_LABELS[s]}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="tender__score">
+      <DifficultyScore heading="Global" score={difficulty.global.score} label={difficulty.global.label} size="lg" note={globalNote} />
+      <OriginBadge origin="ai_generated" short />
+    </div>
+  </div>
+
+  <div class="tender__summary">
+    <h4 class="sr-only">Resumen del objeto</h4>
+    {summary.value !== null && <p class="tender__summary-text">{summary.value}</p>}
+    <p class="tender__summary-meta">
+      {
+        summary.value !== null ? (
+          <>
+            <StatusBadge status={summary.status} compact />
+            <OriginBadge origin={summary.origin} />
+          </>
+        ) : (
+          <>
+            <span class="muted">Resumen del objeto:</span>
+            <StatusBadge status={summary.status} long />
+          </>
+        )
+      }
+      <SourceList sources={summary.sources} documents={docs} compact />
+    </p>
+  </div>
+
+  <dl class="facts">
+    <Fact label="Presupuesto sin IVA" icon="euro" field={budget} documents={docs} class="fact--strong">
+      {budget.value !== null ? formatEuros(budget.value) : emptyValueText(budget.status)}
+    </Fact>
+    <Fact label="Presupuesto con IVA" icon="euro" field={budgetTax} documents={docs}>
+      {budgetTax.value !== null ? formatEuros(budgetTax.value) : emptyValueText(budgetTax.status)}
+    </Fact>
+    <Fact label="Duración" icon="calendar" field={duration} documents={docs}>
+      {durationText}
+    </Fact>
+    <Fact label="Cierre" icon="clock" field={deadlineField} documents={docs}>
+      {deadlineText}
+    </Fact>
+    <Fact label="Tiempo restante" icon="hourglass" class="fact--remaining">
+      <DeadlineCountdown mode="remaining" {...countdown} />
+    </Fact>
+  </dl>
+
+  {
+    risks.length > 0 && (
+      <details class="risk-flag">
+        <summary>
+          <Icon name="alert" size={16} />
+          <strong>{risks.length === 1 ? '1 posible requisito excluyente' : `${risks.length} posibles requisitos excluyentes`}</strong>
+          <span class="risk-flag__hint">ver lista</span>
+        </summary>
+        <ul class="risk-flag__list">
+          {risks.map((r) => (
+            <li>{r.requirement}</li>
+          ))}
+        </ul>
+        <p class="risk-flag__more">
+          <a href={`#${sec(7)}`} data-open-detail>Detalle y fuentes en «Solvencia y requisitos»</a>
+        </p>
+      </details>
+    )
+  }
+
+  <div class="tender__actions">
+    <a class="btn btn--ghost" href={basic.official_url} target="_blank" rel="noopener noreferrer">
+      <Icon name="external" size={16} /> Expediente oficial<span class="sr-only"> (se abre en una pestaña nueva)</span>
+    </a>
+    <button
+      type="button"
+      class="btn btn--primary js-only"
+      aria-expanded="false"
+      aria-controls={detailId}
+      data-toggle-detail
+      data-label-open="Ocultar ficha completa"
+      data-label-closed="Ver ficha completa"
+    >
+      <span data-toggle-text>Ver ficha completa</span>
+      <Icon name="chevron" size={16} class="chevron" />
+    </button>
+  </div>
+
+  <div class="tender__detail" id={detailId} hidden>
+    <DetailSection n={1} title="Qué piden" icon="list" id={sec(1)}>
+      <dl class="fields">
+        <SourcedField label="Resumen" field={what.summary} kind="text" documents={docs} />
+        <SourcedField label="Trabajos principales" field={what.main_tasks} kind="list" documents={docs} />
+        <SourcedField label="Funcionalidades solicitadas" field={what.functionalities} kind="list" documents={docs} />
+        <SourcedField label="Tecnologías obligatorias" field={what.mandatory_technologies} kind="list" documents={docs} />
+        <SourcedField label="Entregables" field={what.deliverables} kind="list" documents={docs} />
+        <SourcedField label="Integraciones" field={what.integrations} kind="list" documents={docs} />
+        <SourcedField label="Mantenimiento" field={what.maintenance} kind="list" documents={docs} />
+        <SourcedField label="Formación" field={what.training} kind="list" documents={docs} />
+        <SourcedField label="Requisitos de accesibilidad" field={what.accessibility} kind="list" documents={docs} />
+        <SourcedField label="Requisitos de seguridad" field={what.security} kind="list" documents={docs} />
+        <SourcedField label="Recursos humanos exigidos" field={what.staffing} kind="list" documents={docs} />
+      </dl>
+    </DetailSection>
+
+    <DetailSection n={2} title="Cuánto pagan" icon="euro" id={sec(2)}>
+      <p class="hint">Presupuesto base de licitación, valor estimado e importe de adjudicación son conceptos distintos: aquí solo se muestran los dos primeros.</p>
+      <dl class="fields">
+        <SourcedField label="Presupuesto sin IVA" field={money.budget_without_tax} kind="money" documents={docs} />
+        <SourcedField label="Importe del IVA" field={money.vat_amount} kind="money" documents={docs} />
+        <SourcedField label="Tipo de IVA" field={money.vat_rate} kind="percent" documents={docs} />
+        <SourcedField label="Presupuesto con IVA" field={money.budget_with_tax} kind="money" documents={docs} />
+        <SourcedField label="Valor estimado del contrato" field={money.estimated_value} kind="money" documents={docs} />
+        <SourcedField label="Duración" field={money.duration} kind="duration" documents={docs} />
+        <SourcedField label="Plazo de ejecución" field={money.execution_period} kind="period" documents={docs} />
+        <SourcedField label="Prórrogas" field={money.extensions} kind="extensions" documents={docs} />
+        <SourcedField label="Forma de pago" field={money.payment_method} kind="text" documents={docs} />
+        <SourcedField label="Pagos parciales" field={money.partial_payments} kind="partial" documents={docs} />
+        <SourcedField label="Hitos de facturación" field={money.billing_milestones} kind="list" documents={docs} />
+        <SourcedField label="Garantías exigidas" field={money.guarantees} kind="guarantees" documents={docs} />
+      </dl>
+      {
+        basic.lots.length > 0 && (
+          <div class="table-wrap">
+            <table class="table table--lots">
+              <caption>Lotes del expediente (datos del registro oficial)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Lote</th>
+                  <th scope="col" class="num">Sin IVA</th>
+                  <th scope="col" class="num">Con IVA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {basic.lots.map((l) => (
+                  <tr>
+                    <th scope="row" data-label="Lote">
+                      {l.id}
+                      {l.title !== undefined && ` · ${l.title}`}
+                    </th>
+                    <td class="num" data-label="Sin IVA">
+                      {l.budget_without_tax !== undefined ? formatEuros(l.budget_without_tax) : '—'}
+                    </td>
+                    <td class="num" data-label="Con IVA">
+                      {l.budget_with_tax !== undefined ? formatEuros(l.budget_with_tax) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+    </DetailSection>
+
+    <DetailSection n={3} title="Baremo de adjudicación" icon="bars" id={sec(3)}>
+      <CriteriaTable criteria={criteria} documents={docs} idPrefix={domId} />
+    </DetailSection>
+
+    <DetailSection n={4} title="Fórmula económica" icon="sigma" id={sec(4)}>
+      <FormulaBlock formula={criteria.price_formula} documents={docs} />
+    </DetailSection>
+
+    <DetailSection n={5} title="Baja temeraria" icon="shieldAlert" id={sec(5)}>
+      <AbnormalLow field={criteria.abnormal_low} documents={docs} />
+    </DetailSection>
+
+    <DetailSection n={6} title="Cierre y presentación" icon="send" id={sec(6)}>
+      <dl class="fields">
+        <SourcedField label="Fecha límite" field={deadline.date} kind="date" documents={docs} />
+        <SourcedField label="Hora límite" field={deadline.time} kind="time" documents={docs} />
+        <SourcedField label="Zona horaria" field={deadline.timezone} kind="timezone" documents={docs} />
+        <SourcedField label="Instante exacto del cierre" field={deadline.deadline_iso} kind="datetime" documents={docs} />
+        <div class="field">
+          <dt class="field__label">Días y horas restantes</dt>
+          <dd class="field__body">
+            <div class="field__value"><DeadlineCountdown mode="remaining" {...countdown} /></div>
+            {
+              countdownNote !== undefined && (
+                <div class="field__meta">
+                  <OriginBadge origin="computed" /> <span class="field__note">{countdownNote}</span>
+                </div>
+              )
+            }
+          </dd>
+        </div>
+        <div class="field">
+          <dt class="field__label">Estado del plazo</dt>
+          <dd class="field__body">
+            <div class="field__value"><DeadlineCountdown mode="state" {...countdown} /></div>
+          </dd>
+        </div>
+        <SourcedField label="Plataforma de presentación" field={deadline.submission_platform} kind="text" documents={docs} />
+        <SourcedField label="Enlace de presentación" field={deadline.submission_url} kind="url" documents={docs} />
+        <SourcedField label="Procedimiento de presentación" field={deadline.submission_procedure} kind="text" documents={docs} />
+        <SourcedField label="Documentación requerida" field={deadline.required_documentation} kind="list" documents={docs} />
+        <div class="field">
+          <dt class="field__label">Rectificaciones de plazo</dt>
+          <dd class="field__body">
+            {
+              deadline.rectifications.length === 0 ? (
+                <span class="muted">No consta ninguna rectificación.</span>
+              ) : (
+                <ul class="rects">
+                  {deadline.rectifications.map((r) => (
+                    <li>
+                      <strong>{formatDateShort(r.date)}</strong> — {r.description}
+                      <SourceList sources={r.sources} documents={docs} compact />
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </dd>
+        </div>
+      </dl>
+    </DetailSection>
+
+    <DetailSection n={7} title="Solvencia y requisitos" icon="shieldCheck" id={sec(7)}>
+      <div class:list={['risks', { 'risks--none': risks.length === 0 }]}>
+        <h5 class="subhead">
+          <Icon name="alert" size={16} /> Posibles requisitos excluyentes
+        </h5>
+        {
+          risks.length === 0 ? (
+            <p class="muted">No se han identificado requisitos excluyentes en los documentos analizados.</p>
+          ) : (
+            <ul class="risks__list">
+              {risks.map((r) => (
+                <li>
+                  <strong>{r.requirement}</strong>
+                  <span> — {r.why}</span>
+                  <SourceList sources={r.sources} documents={docs} compact />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <dl class="fields">
+        <SourcedField label="Solvencia económica" field={solvency.economic} kind="solvency" documents={docs} />
+        <SourcedField label="Solvencia técnica" field={solvency.technical} kind="solvency" documents={docs} />
+        <SourcedField label="Experiencia previa" field={solvency.prior_experience} kind="solvency" documents={docs} />
+        <SourcedField label="Certificaciones obligatorias" field={solvency.certifications} kind="solvency" documents={docs} />
+        <SourcedField label="Personal mínimo" field={solvency.min_staff} kind="solvency" documents={docs} />
+        <SourcedField label="Titulaciones" field={solvency.qualifications} kind="solvency" documents={docs} />
+        <SourcedField label="Inscripción en registros" field={solvency.registries} kind="solvency" documents={docs} />
+        <SourcedField label="Seguridad y ENS" field={solvency.security_ens} kind="solvency" documents={docs} />
+        <SourcedField label="Garantías" field={solvency.guarantees} kind="solvency" documents={docs} />
+      </dl>
+      <p class="hint">Esta ficha recoge lo que exigen los pliegos; no valora si una empresa concreta cumple estos requisitos.</p>
+    </DetailSection>
+
+    <DetailSection n={8} title="Análisis de dificultad" icon="gauge" id={sec(8)}>
+      <DifficultyAnalysis difficulty={difficulty} documents={docs} exclusionRisks={risks.length} solvencyId={sec(7)} />
+    </DetailSection>
+
+    <DetailSection n={9} title="Documentación oficial" icon="folder" id={sec(9)}>
+      <DocumentsSection tender={tender} />
+    </DetailSection>
+  </div>
+</article>

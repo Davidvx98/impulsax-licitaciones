@@ -1,0 +1,3625 @@
+{
+  "analysis_date": "2026-11-24",
+  "max_budget_eur_ex_vat": 70000,
+  "methodology": {
+    "source": "ZIP mensuales locales de PLACSP, XML Atom/CODICE parseado directamente por este script; no importa ni ejecuta scraper/",
+    "initial_rule": "DOC_CN con IssueDate; inicial_perfil=min(IssueDate) de las publicaciones cuyo PublicationMediaName contiene perfil; si no hay perfil, inicial_cualquier_medio=min(IssueDate) y fuente otro_medio.",
+    "rectification_rule": "DOC_CN de 2026-11-24 con inicial_cualquier_medio anterior a esa fecha; se informan total y subconjunto con CPV 48/72.",
+    "universe_rule": "Expedientes cuya fecha inicial según fallback anterior es 2026-11-24 y con al menos un CPV exacto en cpv.json cuyo tier no sea exclude_hint en proyecto/lote o match positivo de keywords.json en título/nombre de lote normalizados NFD sin diacríticos, minúsculas, no alfanumérico a espacio.",
+    "zero_rule": "TaxExclusiveAmount=0 se conserva, `bajo_umbral` literal resulta true, con importe_ambiguo_cero=true.",
+    "retirement_rule": "Se conservan registros ANUL y se marca retirado solo si un at:deleted-entry con ref coincidente es posterior a updated; no se excluyen automáticamente de la base.",
+    "dedup_rule": "Deduplicación independiente por Atom id, conservando la versión con updated más reciente; fallback ContractFolderID+órgano si no hay id."
+  },
+  "integrity": {
+    "archives": [
+      {
+        "feed": "643",
+        "file": "z643_202611.zip",
+        "bytes": 181930179,
+        "sha256": "616ed01ceb0150ca82d1037971b6a7cd9d664a0938b1cbeaf00c7625326be87d",
+        "atom_pages": 116,
+        "raw_entries": 57459,
+        "distinct_records": 38006,
+        "malformed": 0
+      },
+      {
+        "feed": "1044",
+        "file": "z1044_202611.zip",
+        "bytes": 13382514,
+        "sha256": "681bffc0e3327655a16a23abccc793a8e84923b150fca96c36a46eadbda7ab58",
+        "atom_pages": 50,
+        "raw_entries": 23092,
+        "distinct_records": 14873,
+        "malformed": 0
+      },
+      {
+        "feed": "1143",
+        "file": "z1143_202611.zip",
+        "bytes": 26305302,
+        "sha256": "dbb3feefdcdb013f5b2fed362a5f8c8fca31fe0754039aee9da905fcefab040f",
+        "atom_pages": 94,
+        "raw_entries": 46514,
+        "distinct_records": 46174,
+        "malformed": 0
+      }
+    ],
+    "files_read_only": true,
+    "manifest_note": "No hay manifest sidecar de estos ZIP en la carpeta; SHA-256 y bytes calculados sobre cada archivo local. Conteo .atom por listado ZIP."
+  },
+  "authenticity": {
+    "assessment": "Integridad criptográfica local comprobada; procedencia oficial atribuida a la adquisición S1 documentada en SOURCES.md y docs/research/placsp-feeds.md. No se hizo GET/red para revalidar URL o cadena de custodia; el hash solo no prueba autenticidad."
+  },
+  "coverage": {
+    "snapshot": "2026-11-29 05:00 según SOURCES.md §11 (instantánea mensual de noviembre); la marca local de escritura de ZIP no sustituye fecha de corte.",
+    "known_gap": "No existe instantánea del 25/11 en la cadena histórica del feed (S1); los avisos de ese día se conservan en páginas archivadas posteriores. Universo limitado a feeds 643, 1044, 1143 y a su cobertura mensual.",
+    "limitations": [
+      "Códigos y palabras son señales amplias, no una clasificación semántica ni una verificación del objeto contractual.",
+      "1044 no ofrece CPV ni presupuesto por lote en la cobertura documentada; títulos pueden no contener el lote.",
+      "El ZIP conserva versiones: se usa la más reciente por Atom id; posibles eliminaciones se marcan y no borran candidatos.",
+      "La autenticidad depende de la nota de descarga de S1; ninguna consulta de red independiente.",
+      "TED y agregados externos no integran esta lista de control."
+    ]
+  },
+  "feeds": [
+    {
+      "feed": "643",
+      "counts": {
+        "total_registros_distintos": 38006,
+        "entradas_atom_brutas": 57459,
+        "paginas_atom": 116,
+        "expedientes_con_doc_cn_24": 476,
+        "inicial_perfil_24": 414,
+        "inicial_cualquier_medio_24": 414,
+        "inicial_usada_24": 414,
+        "rectificaciones_24_de_iniciales_anteriores_total": 62,
+        "rectificaciones_24_cpv_48_72": 9,
+        "linea_base_tic": 33,
+        "retirados_tombstone": 53,
+        "estados_anulados": 37,
+        "importe_cero_en_linea_base": 1,
+        "importe_ausente_en_linea_base": 0
+      }
+    },
+    {
+      "feed": "1044",
+      "counts": {
+        "total_registros_distintos": 14873,
+        "entradas_atom_brutas": 23092,
+        "paginas_atom": 50,
+        "expedientes_con_doc_cn_24": 339,
+        "inicial_perfil_24": 161,
+        "inicial_cualquier_medio_24": 161,
+        "inicial_usada_24": 161,
+        "rectificaciones_24_de_iniciales_anteriores_total": 178,
+        "rectificaciones_24_cpv_48_72": 15,
+        "linea_base_tic": 17,
+        "retirados_tombstone": 1,
+        "estados_anulados": 34,
+        "importe_cero_en_linea_base": 0,
+        "importe_ausente_en_linea_base": 0
+      }
+    },
+    {
+      "feed": "1143",
+      "counts": {
+        "total_registros_distintos": 46174,
+        "entradas_atom_brutas": 46514,
+        "paginas_atom": 94,
+        "expedientes_con_doc_cn_24": 18,
+        "inicial_perfil_24": 14,
+        "inicial_cualquier_medio_24": 14,
+        "inicial_usada_24": 14,
+        "rectificaciones_24_de_iniciales_anteriores_total": 4,
+        "rectificaciones_24_cpv_48_72": 1,
+        "linea_base_tic": 2,
+        "retirados_tombstone": 32,
+        "estados_anulados": 0,
+        "importe_cero_en_linea_base": 0,
+        "importe_ausente_en_linea_base": 0
+      }
+    }
+  ],
+  "candidate_comparison": {
+    "643": {
+      "file": "e643.jsonl.cand24.json",
+      "candidate_count": 21,
+      "candidate_unique": 21,
+      "baseline_count": 33,
+      "candidate_only": [],
+      "baseline_only": [
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009444",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009516",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009534",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009677",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009714",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009748",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009758",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009794",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009820",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009829",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009863",
+        "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009879"
+      ]
+    },
+    "1044": {
+      "file": "e1044.jsonl.cand24.json",
+      "candidate_count": 16,
+      "candidate_unique": 16,
+      "baseline_count": 17,
+      "candidate_only": [],
+      "baseline_only": [
+        "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997611"
+      ]
+    }
+  },
+  "universe": [
+    {
+      "feed": "1044",
+      "ContractFolderID": "002_26000121",
+      "organo": "Institut Municipal Barcelona Innovació i Tecnologia",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Evolució i renovació i manteniment i explotació de l’actual plataforma multicanal d’atenció ciutadana (PMAC) de l’Ajuntament de Barcelona, amb mesures de contractació pública sostenible",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 4212936.81,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72267100"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72267100",
+            "tier": "related",
+            "label_es": "Mantenimiento de «software» de tecnología de la información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997715"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "006_26001719",
+      "organo": "Institut de Cultura de Barcelona",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Les prestacions consisteixen en el servei d’oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment dels projectes web impulsats per l’Institut de Cultura de Barcelona (ICUB), així com per aportar capacitat d’anàlisi i suport tècnic en la definició de solucions tecnològiques en l’àmbit digital.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 57953.8,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72220000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72220000",
+            "tier": "related",
+            "label_es": "Servicios de consultoría en sistemas y consultoría técnica."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "web",
+            "lang": "en",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997736"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "2026/CO_SSUM/0046",
+      "organo": "Ayuntamiento de Vitoria-Gasteiz-Concejala Delegada del Departamento de Modernización de la Administración",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Renovación soporte y mantenimiento de 10 licencias perpetuas CA-PLEX",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 44628.09,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48218000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48218000",
+            "tier": "related",
+            "label_es": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997613"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "2611MS04",
+      "organo": "Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Renovar per un any més la subscripció de les llicències de RedHat actuals. * 17 Red Hat Enterprise Linux Server, Standard (Physical or Virtual Nodes) * 1 Red Hat JBoss Enterprise Application Platform, 16-Core Standard",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 22000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48700000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48700000",
+            "tier": "related",
+            "label_es": "Utilidades de paquetes de software."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997733"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "8004330008-2026-0011604",
+      "organo": "Diputació de Tarragona",
+      "nif": null,
+      "dir3": null,
+      "titulo": "L’objecte d’aquest contracte és el subministrament de la plataforma GLPI en modalitat SaaS (Software as a Service), model de distribució on les aplicacions informàtiques s’allotgen al núvol i s’utilitzen a través d’internet, amb la subscripció de les llicències dels productes GLPI i de manteniment i suport per la Diputació de Tarragona i els Consells Comarcals del Camp de Tarragona, Terres de l’Ebre i Baix Penedès.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 57600,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48331000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48331000",
+            "tier": "related",
+            "label_es": "Paquetes de software de gestión de proyectos."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|ons) informat\\w*\\b",
+            "lang": "ca",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "saas",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "software as a service",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bnuvol\\b",
+            "lang": "ca",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997641"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "914787/26",
+      "organo": "Àrea Metropolitana de Barcelona",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Contracte administratiu de subministrament consistent en la subscripció de llicencies del programari BIMcollab",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 32793,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "programari",
+            "lang": "ca",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997661"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "962/2026",
+      "organo": "Parlamento Vasco-Mesa del Parlamento Vasco",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Servicios de mantenimiento de equipos y aplicaciones informáticas",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 45700,
+      "lotes": [
+        {
+          "id": "666837",
+          "nombre": "Lote 1: huawei",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        },
+        {
+          "id": "666838",
+          "nombre": "LOTE 3: Mitel",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        },
+        {
+          "id": "666839",
+          "nombre": "LOTE 4: HPE Simplivity",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        },
+        {
+          "id": "666840",
+          "nombre": "LOTE 2: Librerías de cintas",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "50323000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "666837",
+            "cpv": []
+          },
+          {
+            "lot_id": "666838",
+            "cpv": []
+          },
+          {
+            "lot_id": "666839",
+            "cpv": []
+          },
+          {
+            "lot_id": "666840",
+            "cpv": []
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\baplicaciones? informaticas?\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997611"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "ARC-2027-48",
+      "organo": "Agència de Residus de Catalunya",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Contratación de los servicios de dinamización, mantenimiento informático y servicio de helpdesk de la Plataforma de Simbiosis Industrial de Cataluña.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 125000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72267000",
+          "90713000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label_es": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bhelp ?desk\\b",
+            "lang": "en",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997806"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "CONMIX-0310/2026",
+      "organo": "Ajuntament de Reus",
+      "nif": null,
+      "dir3": null,
+      "titulo": "L’objecte del contracte és el subministrament d’un sistema de digitalització i classificació automàtica de documents de l’arxiu en paper de recursos humans (RRHH) i d’un xatbot per l’espai laboral.\n L’objecte del contracte inclou el següent:\n - Subministrament d’un sistema de digitalització i classificació automatitzat de documents en format paper de l’arxiu de RRHH usant IA i garantir el seu funcionament i suport tècnic al núvol durant 1 any fins que finalitzi el procés de digitalització que farà el personal de RRHH.\n - Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a l’espai laboral de la intranet municipal per realitzar consultes sobre la normativa, instruccions i conveni laboral, explotant de forma intel·ligent la documentació prèviament carregada usant IA Generativa.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 28181.76,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72212220",
+          "48983000",
+          "72420000",
+          "72200000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72212220",
+            "tier": "core",
+            "label_es": "Servicios de desarrollo de software de Internet e intranet."
+          },
+          {
+            "code": "48983000",
+            "tier": "related",
+            "label_es": "Paquetes de software de desarrollo."
+          },
+          {
+            "code": "72420000",
+            "tier": "core",
+            "label_es": "Servicios de desarrollo de Internet."
+          },
+          {
+            "code": "72200000",
+            "tier": "core",
+            "label_es": "Servicios de programación de «software» y de consultoría."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "web",
+            "lang": "en",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "intranet",
+            "lang": "en",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bdigitalitzacio\\b",
+            "lang": "ca",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "ia",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bia generativa\\b|\\binteligencia artificial generativa\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bxatbots?\\b",
+            "lang": "ca",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bassistents? virtuals?\\b",
+            "lang": "ca",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bnuvol\\b",
+            "lang": "ca",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997668"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "CONTR 2026 0000185738",
+      "organo": "Instituto de Estadística y Cartografía de Andalucía",
+      "nif": null,
+      "dir3": "A01034523",
+      "titulo": "sistema integral longitudinal de base empresarial (silbe)",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 809011.33,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72000000",
+            "tier": "related",
+            "label_es": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20734005"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "EJIE-2026-149",
+      "organo": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco-Director General, Presidente, Vicepresidente del Consejo de Administración o Consejo de Administraci",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Servicios de Mantenimiento Evolutivo del Sistema Registro General de Aguas de la Agencia Vasca del Agua para el periodo 2026-2028",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 205811.14,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72212481"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72212481",
+            "tier": "core",
+            "label_es": "Servicios de desarrollo de software de ventas y mercadotecnia."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "mantenimiento evolutivo",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997551"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "EJIE-2026-154",
+      "organo": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco-Director General, Presidente, Vicepresidente del Consejo de Administración o Consejo de Administraci",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Suministro suscripciones para Productos Microsoft 2027.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 133391.4,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48920000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48920000",
+            "tier": "related",
+            "label_es": "Paquetes de software ofimático."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997610"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "EXPT26-00040",
+      "organo": "Sociedad Andaluza para el Desarrollo de las Telecomunicaciones, S.A. (SANDETEL)",
+      "nif": null,
+      "dir3": "A01034439",
+      "titulo": "implantación del erp microsoft dynamics 365 business central",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 739656,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72212451"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72212451",
+            "tier": "core",
+            "label_es": "Servicios de desarrollo de software de planificación de recursos empresariales."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "erp",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "business central",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "dynamics 365",
+            "lang": "en",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20858411"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "PcPG/2026/829642",
+      "organo": "Consellería de Sanidade- SERGAS",
+      "nif": null,
+      "dir3": "A12003000",
+      "titulo": "AB-ASS1-26-071. Servicio de soporte de segundo nivel de las aplicaciones informáticas gestionadas en él Área Sanitario de Santiago de Compostela y Barbanza",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-23",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 644151.11,
+      "lotes": [
+        {
+          "id": "0",
+          "nombre": "L0 - AB-ASS1-26-071. Servicio de soporte de segundo nivel de las aplicaciones informáticas gestionadas en ...",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "72416000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "0",
+            "cpv": []
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72416000",
+            "tier": "related",
+            "label_es": "Proveedores de servicio de aplicaciones."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\baplicaciones? informaticas?\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "\\baplicaciones? informaticas?\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "lote",
+            "lot_id": "0",
+            "lot_name": "L0 - AB-ASS1-26-071. Servicio de soporte de segundo nivel de las aplicaciones informáticas gestionadas en ..."
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "0",
+            "lot_name": "L0 - AB-ASS1-26-071. Servicio de soporte de segundo nivel de las aplicaciones informáticas gestionadas en ..."
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "lote",
+            "lot_id": "0",
+            "lot_name": "L0 - AB-ASS1-26-071. Servicio de soporte de segundo nivel de las aplicaciones informáticas gestionadas en ..."
+          }
+        ]
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997799"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "PcPG/2026/829643",
+      "organo": "Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)",
+      "nif": null,
+      "dir3": "A12019976",
+      "titulo": "AMT-2027-0017: Servicio de evolución, mantenimiento y soporte técnico especializado del sistema de gestión de toponímia.",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-23",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 319730.4,
+      "lotes": [
+        {
+          "id": "0",
+          "nombre": "L0 - AMT-2027-0017: Servicio de evolución, mantenimiento y soporte técnico especializado del sistema de g ...",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "72000000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "0",
+            "cpv": []
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72000000",
+            "tier": "related",
+            "label_es": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bsistemas? de gestion\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997798"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "PcPG/2026/829652",
+      "organo": "Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)",
+      "nif": null,
+      "dir3": "A12019976",
+      "titulo": "AMT-2027-0009: Contratación del suministro de las suscripciones del software comercial para la textualización y el dictado Invox en el Instituto de Medicina Legal de Galicia",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 29040,
+      "lotes": [
+        {
+          "id": "0",
+          "nombre": "L0 - AMT-2027-0009: Contratación del suministro de las suscripciones del software comercial para la textu ...",
+          "presupuesto_sin_iva": null,
+          "cpv": []
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "48000000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "0",
+            "cpv": []
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "location": "lote",
+            "lot_id": "0",
+            "lot_name": "L0 - AMT-2027-0009: Contratación del suministro de las suscripciones del software comercial para la textu ..."
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997632"
+    },
+    {
+      "feed": "1044",
+      "ContractFolderID": "PR-2027-50",
+      "organo": "Departament de la Presidència",
+      "nif": null,
+      "dir3": null,
+      "titulo": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals i/o identificatives de documents (resolucions i comunicacions substitutives en matèria de dret d'accés) que s'han de publicar al Portal de la transparència de la Generalitat de Catalunya",
+      "deeplink": null,
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 14235.8,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72512000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72512000",
+            "tier": "related",
+            "label_es": "Servicios de gestión de documentos."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bgestio documental\\b",
+            "lang": "ca",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997673"
+    },
+    {
+      "feed": "1143",
+      "ContractFolderID": "CM 431-2026",
+      "organo": "Comisión Delegada del Patronato de la Fundación para la Investigación Biomédica del Hospital Gregorio Marañón",
+      "nif": "G83195305",
+      "dir3": null,
+      "titulo": "Equipo informático para el grupo de Oncología de la FIBHGM",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DDZ18lDd1Gp4zIRvjBVCSw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 1340,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "30230000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "RES",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21022257"
+    },
+    {
+      "feed": "1143",
+      "ContractFolderID": "CMENOR/2026/CONSE/024",
+      "organo": "Presidencia del Consell de l'Audiovisual de la Comunitat Valenciana",
+      "nif": "Q1200471I",
+      "dir3": "A10039052",
+      "titulo": "Servicio de comunicación corporativa mediante la web del Consell de l'Audiovisual de la Comunitat Valenciana (CACV) y la red social X",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 8388.43,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "79340000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "web",
+            "lang": "en",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "RES",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21000568"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "0008-26GPSU",
+      "organo": "Gerencia de Servicios Comunitarios de Molina S.A. (SERCOMOSA)",
+      "nif": "A30243976",
+      "dir3": null,
+      "titulo": "Alquiler de plataformas elevadoras en regimen alquiler sin conductor para las actividades de jardineria y limpieza en SERCOMOSA. Expediente numero 0008-26GPSU",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uup6qt%2FAR5Q%2Bk2oCbDosIw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 12100,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "LOTE I. Plataformas elevadoras diferentes modelos",
+          "presupuesto_sin_iva": 10000,
+          "cpv": [
+            "34952000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "LOTE II. Plataforma con ruedas brazo articulo/telescópico eléctrica de 24mts.",
+          "presupuesto_sin_iva": 2100,
+          "cpv": [
+            "34952000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "34952000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "34952000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "34952000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "1",
+            "lot_name": "LOTE I. Plataformas elevadoras diferentes modelos"
+          },
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "2",
+            "lot_name": "LOTE II. Plataforma con ruedas brazo articulo/telescópico eléctrica de 24mts."
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009748"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "1126.1026R",
+      "organo": "Presidencia de la Diputación Provincial de Cáceres",
+      "nif": "P1000000H",
+      "dir3": "L02000010",
+      "titulo": "Suministro e instalación del sistema de megafonía.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1v7l5lkVrYeGCFcHcNGIlQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 25938.99,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48952000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48952000",
+            "tier": "related",
+            "label_es": "Sistemas de megafonía."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009773"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "115909/2026",
+      "organo": "Junta de Gobierno del Ayuntamiento de Castellón de la Plana",
+      "nif": "P1204000B",
+      "dir3": "L01120402",
+      "titulo": "Servicio de estudio y seguimiento de fauna invertebrada en las acciones Tipo B del Proyecto Castellón Naturaleza en Red que cuenta con el apoyo de la Fundación Biodiversidad del Ministerio para la Transición Ecológica y el Reto Demográfico financiado por la Unión Europea mediante la convocatoria de Ayudas FEDER para el impulso de la renaturalización",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=14PF7%2BUAWjfXOjazN1Dw9Q%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 18000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "73110000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "73110000",
+            "tier": "related",
+            "label_es": "Servicios de investigación."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009516"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "1218494D",
+      "organo": "Junta de Gobierno del Ayuntamiento de Cieza (Murcia)",
+      "nif": "P3001900D",
+      "dir3": "L01300196",
+      "titulo": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza: Proyecto \"Cieza florece contigo\".",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 19934.71,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Campañas de reactivación del comercio.",
+          "presupuesto_sin_iva": 9586.78,
+          "cpv": [
+            "79341400",
+            "79822500",
+            "79342200"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Campaña revista.",
+          "presupuesto_sin_iva": 4480.16,
+          "cpv": [
+            "79822500",
+            "79341400",
+            "79342200"
+          ]
+        },
+        {
+          "id": "3",
+          "nombre": "Campañas audiovisuales.",
+          "presupuesto_sin_iva": 5867.77,
+          "cpv": [
+            "79342200",
+            "79341400",
+            "79822500"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "79341400",
+          "79822500",
+          "79342200"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "79341400",
+              "79822500",
+              "79342200"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "79822500",
+              "79341400",
+              "79342200"
+            ]
+          },
+          {
+            "lot_id": "3",
+            "cpv": [
+              "79342200",
+              "79341400",
+              "79822500"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "79822500",
+            "tier": "related",
+            "label_es": "Servicios de diseño gráfico."
+          }
+        ],
+        "cpv_lotes": [
+          {
+            "lot_id": "1",
+            "lot_name": "Campañas de reactivación del comercio.",
+            "signals": [
+              {
+                "code": "79822500",
+                "tier": "related",
+                "label_es": "Servicios de diseño gráfico."
+              }
+            ]
+          },
+          {
+            "lot_id": "2",
+            "lot_name": "Campaña revista.",
+            "signals": [
+              {
+                "code": "79822500",
+                "tier": "related",
+                "label_es": "Servicios de diseño gráfico."
+              }
+            ]
+          },
+          {
+            "lot_id": "3",
+            "lot_name": "Campañas audiovisuales.",
+            "signals": [
+              {
+                "code": "79822500",
+                "tier": "related",
+                "label_es": "Servicios de diseño gráfico."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009758"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "172/2026/148",
+      "organo": "Junta de Gobierno del Ayuntamiento de Paterna",
+      "nif": "P4619200A",
+      "dir3": "L01461901",
+      "titulo": "Renovación del sistema de seguridad perimetral (firewall)",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0YzRPVpj9%2FEIYE3ZiZ%2BxmQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 87920.64,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48730000",
+          "32420000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48730000",
+            "tier": "related",
+            "label_es": "Paquetes de software de seguridad."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20807020"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2025/26",
+      "organo": "Alcaldía del Ayuntamiento de Manacor",
+      "nif": "P0703300D",
+      "dir3": "L01070645",
+      "titulo": "Subministrament d'una aplicació informàtica per a la gestió tributària, recaptació voluntària i inspecció de l'Impost sobre l'Increment de Valor dels Terrenys de Naturalesa Urbana, l'Impost sobre Construccions, Instal·lacions i Obres, sancions de trànsit i taxes i preus públics.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=MKyn16%2BKx3SGCFcHcNGIlQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 447091,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48000000",
+          "72000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          },
+          {
+            "code": "72000000",
+            "tier": "related",
+            "label_es": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\baplicaci(o|ons) informat\\w*\\b",
+            "lang": "ca",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicacio\\b",
+            "lang": "ca",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009589"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026_052",
+      "organo": "Rectorado de la Universidad Miguel Hernández de Elche",
+      "nif": "Q5350015C",
+      "dir3": "U05500001",
+      "titulo": "Servicio de actualización del sistema de control  BMS existente en las instalaciones del edificio Marie Curie en el campus de Sant Joan d'Alacant de la Universidad Miguel Hernández de Elche",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wstPCtoK2nmGCFcHcNGIlQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 78387,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72000000",
+            "tier": "related",
+            "label_es": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008227"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026-04650",
+      "organo": "Dirección General Económico-Financiera de la Entidad Pública Empresarial RENFE-Operadora",
+      "nif": "Q2801659J",
+      "dir3": "EA0003337",
+      "titulo": "Servicio prueba de concepto de la plataforma virtualizacion tarjetas sin contacto (tsc)",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=K%2Bfl0wSQZ0G7JOCXkOhcDg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 235000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72611000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72611000",
+            "tier": "related",
+            "label_es": "Servicios de apoyo informático técnico."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009357"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026-065",
+      "organo": "Gerencia Calviá 2000",
+      "nif": "A07251895",
+      "dir3": null,
+      "titulo": "Contrato mixto de suministro en modalidad SAAS de la aplicación de gestión de recursos humanos y nóminas A3NNUVA y servicio de mantenimiento",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OBl0NRQx0YEmMOlAXxDEjw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 60450,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48450000",
+          "48900000",
+          "48000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48450000",
+            "tier": "related",
+            "label_es": "Paquetes de software de contabilización del tiempo o recursos humanos."
+          },
+          {
+            "code": "48900000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas informáticos diversos."
+          },
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\baplicacion(es)? de gestion\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "saas",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009401"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026/22706/034",
+      "organo": "Dirección de la Agencia Española de Medicamentos y Productos Sanitarios",
+      "nif": "Q2827023I",
+      "dir3": "EA0003165",
+      "titulo": "Servicio informático para la gestión del espacio de datos BIFAP (Base de Datos para la Investigación Farmacoepidemiológica en el Ámbito Público) para la Agencia Española de Medicamentos y Productos Sanitarios.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=creUq%2FL8ylPmnwcj%2BxbdTg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 1302336,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Lote 1: Explotación de la base de datos y soporte informático a la gestión administrativa de BIFAP",
+          "presupuesto_sin_iva": 280225,
+          "cpv": [
+            "72320000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Lote 2: Tareas de ETL y soporte al entorno OMOP",
+          "presupuesto_sin_iva": 1022112,
+          "cpv": [
+            "72320000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "72320000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "72320000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "72320000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72320000",
+            "tier": "core",
+            "label_es": "Servicios relacionados con bases de datos."
+          }
+        ],
+        "cpv_lotes": [
+          {
+            "lot_id": "1",
+            "lot_name": "Lote 1: Explotación de la base de datos y soporte informático a la gestión administrativa de BIFAP",
+            "signals": [
+              {
+                "code": "72320000",
+                "tier": "core",
+                "label_es": "Servicios relacionados con bases de datos."
+              }
+            ]
+          },
+          {
+            "lot_id": "2",
+            "lot_name": "Lote 2: Tareas de ETL y soporte al entorno OMOP",
+            "signals": [
+              {
+                "code": "72320000",
+                "tier": "core",
+                "label_es": "Servicios relacionados con bases de datos."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [
+          {
+            "term": "\\bservicios? informat\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bbases? de datos\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "1",
+            "lot_name": "Lote 1: Explotación de la base de datos y soporte informático a la gestión administrativa de BIFAP"
+          },
+          {
+            "term": "\\bbases? de datos\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "lote",
+            "lot_id": "1",
+            "lot_name": "Lote 1: Explotación de la base de datos y soporte informático a la gestión administrativa de BIFAP"
+          },
+          {
+            "term": "etl",
+            "lang": "en",
+            "weight": 3,
+            "location": "lote",
+            "lot_id": "2",
+            "lot_name": "Lote 2: Tareas de ETL y soporte al entorno OMOP"
+          }
+        ]
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009543"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026/EA15/00002788",
+      "organo": "Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire",
+      "nif": "S2830149G",
+      "dir3": "EA0003046",
+      "titulo": "EA0414 Asistencia técnica de apoyo logístico y distribución de material informático del ejército del aire y del espacio",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aK%2FzedsGRelrSd8H4b2soA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 16800,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "63100000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009820"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "202600000099",
+      "organo": "Comisionado para el Mercado de Tabacos",
+      "nif": "Q2826042J",
+      "dir3": "EA0023053",
+      "titulo": "Servicio de gestión y ordenación documental",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pPE8r72vAf%2FgL1BHd3qjQA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 1937180.53,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "79500000",
+          "72512000",
+          "79995100",
+          "72310000",
+          "72317000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72512000",
+            "tier": "related",
+            "label_es": "Servicios de gestión de documentos."
+          },
+          {
+            "code": "79995100",
+            "tier": "related",
+            "label_es": "Servicios de archivado."
+          },
+          {
+            "code": "72310000",
+            "tier": "related",
+            "label_es": "Servicios de tratamiento de datos."
+          },
+          {
+            "code": "72317000",
+            "tier": "related",
+            "label_es": "Servicios de almacenamiento de datos."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008597"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026000129/SERV/HAC",
+      "organo": "Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos",
+      "nif": "P0906100C",
+      "dir3": "L01090597",
+      "titulo": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 25200,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+          "presupuesto_sin_iva": 11925,
+          "cpv": [
+            "72500000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+          "presupuesto_sin_iva": 13275,
+          "cpv": [
+            "72200000",
+            "72267000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "72500000",
+          "72267000",
+          "72200000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "72500000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "72200000",
+              "72267000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72500000",
+            "tier": "related",
+            "label_es": "Servicios informáticos."
+          },
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label_es": "Servicios de mantenimiento y reparación de software."
+          },
+          {
+            "code": "72200000",
+            "tier": "core",
+            "label_es": "Servicios de programación de «software» y de consultoría."
+          }
+        ],
+        "cpv_lotes": [
+          {
+            "lot_id": "1",
+            "lot_name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+            "signals": [
+              {
+                "code": "72500000",
+                "tier": "related",
+                "label_es": "Servicios informáticos."
+              }
+            ]
+          },
+          {
+            "lot_id": "2",
+            "lot_name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+            "signals": [
+              {
+                "code": "72200000",
+                "tier": "core",
+                "label_es": "Servicios de programación de «software» y de consultoría."
+              },
+              {
+                "code": "72267000",
+                "tier": "related",
+                "label_es": "Servicios de mantenimiento y reparación de software."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [
+          {
+            "term": "\\bfirma electronica\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "\\bfirma electronica\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "1",
+            "lot_name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner"
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "lote",
+            "lot_id": "2",
+            "lot_name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)"
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008927"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "2026CONTRA000112",
+      "organo": "Teniente de Alcalde de Contratación del Ayuntamiento de Antequera",
+      "nif": "P2901500E",
+      "dir3": "L01290154",
+      "titulo": "La  adquisición de tres licencias de Autodesk Architecture, Engineering and Construcction Collection, para el departamento de Urbanismo del Ayuntamiento de Antequera, con una vigencia de tres años, así como el servicio de soporte técnico necesario para su instalación y mantenimiento durante dicho periodo.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qyvu%2BZ7rojcaF6cS8TCh%2FA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 33600,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48321000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48321000",
+            "tier": "related",
+            "label_es": "Paquetes de software de diseño asistido por ordenador (DAO)."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009461"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "26/ANT/59252",
+      "organo": "Rectorado de la Universidad de Sevilla",
+      "nif": "Q4118001I",
+      "dir3": "U01700001",
+      "titulo": "Suministro final de la licencia Signals ChemDraw University Edition Medium 151 a 300 usuarios con cobertura de servicios de mantenimiento y soporte, siendo necesaria para la docencia en la Universidad de Sevilla.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QbMA4HVOSVV9PLkba5eRog%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 21098,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009788"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "26/ANT/61612",
+      "organo": "Rectorado de la Universidad de Sevilla",
+      "nif": "Q4118001I",
+      "dir3": "U01700001",
+      "titulo": "Suministro de Licencia de Usuario Final Campus con cobertura de servicios de mantenimiento y&#xD;\nsoporte del Software Científico MathWorks Campus-Wide Full Suite y MATLAB Academic Online Training Suite.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AvKvqNZf4rbmnwcj%2BxbdTg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 116582,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48000000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009495"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "3.26/20810.0070",
+      "organo": "ADIF Alta Velocidad - Presidencia",
+      "nif": "Q2802152E",
+      "dir3": "EA0008223",
+      "titulo": "Obras de ejecución del proyecto de mejora y acondicionamiento de drenajes longitudinales de plataforma y accesos situados entre los pp.kk. 302+300 y 305+112 de la LAV 040 (Madrid-Valencia)",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jLyjj%2FPKuZTzAq95uGTrDQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 605801.22,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "45240000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009794"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "300/2026/00590",
+      "organo": "Área de Gobierno de Cultura, Turismo y Deporte",
+      "nif": "P2807900B",
+      "dir3": "LA0007396",
+      "titulo": "Contrato de suministro de una plataforma para la gestión de clubs de lectura virtuales y las licencias de ebooks necesarias para su desarrollo",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 28820.96,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "30211300"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009879"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "310/26",
+      "organo": "Junta de Gobierno del Ayuntamiento de Santander",
+      "nif": "P3907500G",
+      "dir3": "L01390759",
+      "titulo": "Suministro de Licencias DocuWare y bolsa de horas para actuaciones técnicas de la plataforma.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 23170,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48218000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48218000",
+            "tier": "related",
+            "label_es": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009809"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "34/2026",
+      "organo": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
+      "nif": "G57113474",
+      "dir3": "A04005600",
+      "titulo": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut&#xD;\nSocioeducatiu s´Estel.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 31405.69,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Material informático",
+          "presupuesto_sin_iva": 16056.89,
+          "cpv": [
+            "30000000",
+            "39700000",
+            "32300000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Material electrónico",
+          "presupuesto_sin_iva": 7138.82,
+          "cpv": [
+            "32300000",
+            "30000000",
+            "39700000"
+          ]
+        },
+        {
+          "id": "3",
+          "nombre": "Material electrodomésticos",
+          "presupuesto_sin_iva": 6216.52,
+          "cpv": [
+            "39710000",
+            "32300000",
+            "30000000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "30000000",
+          "32300000",
+          "39700000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "30000000",
+              "39700000",
+              "32300000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "32300000",
+              "30000000",
+              "39700000"
+            ]
+          },
+          {
+            "lot_id": "3",
+            "cpv": [
+              "39710000",
+              "32300000",
+              "30000000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "1",
+            "lot_name": "Material informático"
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009444"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "43763/2026",
+      "organo": "Alcaldía del Ayuntamiento de Algeciras",
+      "nif": "P1100400I",
+      "dir3": "L01110048",
+      "titulo": "SRA - Contratación de un Sistema EDR y trazabilidad del dato para el Ayto. de Algeciras",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vuadtOGxCpNrhBlEHQFSKA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 256724,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72263000",
+          "72611000",
+          "72265000",
+          "72267000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72263000",
+            "tier": "core",
+            "label_es": "Servicios de implementación de «software»."
+          },
+          {
+            "code": "72611000",
+            "tier": "related",
+            "label_es": "Servicios de apoyo informático técnico."
+          },
+          {
+            "code": "72265000",
+            "tier": "related",
+            "label_es": "Servicios de configuración de «software»."
+          },
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label_es": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009769"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "5100077608 MAD-26-10-29 Serv Soport evalua proveed",
+      "organo": "Comité Central de Compras de Navantia S.A., S.M.E.",
+      "nif": "A84076397",
+      "dir3": "EA0008398",
+      "titulo": "Servicios de Soporte para evaluación de proveedores",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9odLu%2B4noXLyoM4us5k4vw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 336000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72600000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72600000",
+            "tier": "related",
+            "label_es": "Servicios de apoyo informático y de consultoría."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009366"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "5100078959 AM suministro equipos informáticos",
+      "organo": "Comité Central de Compras de Navantia S.A., S.M.E.",
+      "nif": "A84076397",
+      "dir3": "EA0008398",
+      "titulo": "El objeto de la presente contratación, mediante Acuerdo Marco, es el suministro de equipos informáticos portátiles, con el fin de cubrir la necesidades de los alumnos para el adecuado seguimiento de las actividades formativas de los programas de adiestramiento impartidos por Navantia.&#xD;",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pyAMbSg6oWCExvMJXBMHHQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 0,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "30213100",
+          "30213000",
+          "30230000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": true,
+      "estado": "RES",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009829"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "C51260826003",
+      "organo": "Dirección General de Carreteras",
+      "nif": "S2817015G",
+      "dir3": "E00124905",
+      "titulo": "OC-B-26003; 51.848/26 Sustitución de los sistemas de contención existentes para adaptarlos a la O.C. 35/2014 sobre criterios de aplicación de los sistemas de contención de vehículos, en la carretera B-20, entre los PP.KK. 17+051 y 21+342. Provincia de Barcelona. 33-B-50205.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9c1b%2F3Vuj6jua%2Fi14w%2FPLA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 433145.25,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "45233000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009534"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "CMAYOR/2026/24Y01/0019",
+      "organo": "Vicepresidente Tercero y Conseller de Medio Ambiente, Infraestructuras, Territorio y de la Recuperación",
+      "nif": "S4611001A",
+      "dir3": "A10002983",
+      "titulo": "Servicio de difusión de diferentes acciones de comunicación",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=j2T%2B1niXqvNrhBlEHQFSKA%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 2069311.29,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Servicio de difusión de diferentes acciones de comunicación: servicios de difusión de campañas publicitarias",
+          "presupuesto_sin_iva": 1379540.86,
+          "cpv": [
+            "79341000",
+            "79341400"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Servicio de difusión de diferentes acciones de comunicación: servicios de gestión de la creatividad y producción publicitaria",
+          "presupuesto_sin_iva": 689770.43,
+          "cpv": [
+            "79341000",
+            "79822500",
+            "79341400",
+            "79970000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "79341000",
+          "79970000",
+          "79341400",
+          "79822500"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "79341000",
+              "79341400"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "79341000",
+              "79822500",
+              "79341400",
+              "79970000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "79822500",
+            "tier": "related",
+            "label_es": "Servicios de diseño gráfico."
+          }
+        ],
+        "cpv_lotes": [
+          {
+            "lot_id": "2",
+            "lot_name": "Servicio de difusión de diferentes acciones de comunicación: servicios de gestión de la creatividad y producción publicitaria",
+            "signals": [
+              {
+                "code": "79822500",
+                "tier": "related",
+                "label_es": "Servicios de diseño gráfico."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009863"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "LIC_000014/2026",
+      "organo": "Consejería Delegada de Servicios Informáticos Local de Menorca, S.A.",
+      "nif": "A07279227",
+      "dir3": null,
+      "titulo": "Subministrament d´equipament informàtic i llicència d´Autocad LT.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xpSApMdhJMvN3k3tjedSGw%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 15185.56,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Lote 1 - Ordinador portàtil gamma alta.",
+          "presupuesto_sin_iva": 11570.24,
+          "cpv": [
+            "30213100",
+            "72268000",
+            "30200000",
+            "30230000",
+            "30213300",
+            "48000000",
+            "32522000",
+            "30237400",
+            "32420000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Lote 2 - Ordinador gamma mitjana.",
+          "presupuesto_sin_iva": 1630,
+          "cpv": [
+            "30200000",
+            "32420000",
+            "30213300",
+            "32522000",
+            "30230000",
+            "30213100",
+            "72268000",
+            "30237400",
+            "48000000"
+          ]
+        },
+        {
+          "id": "3",
+          "nombre": "Lote 3 - Suministro de monitor.",
+          "presupuesto_sin_iva": 124,
+          "cpv": [
+            "30200000",
+            "32420000",
+            "48000000",
+            "32522000",
+            "72268000",
+            "30237400",
+            "30213300",
+            "30230000",
+            "30213100"
+          ]
+        },
+        {
+          "id": "4",
+          "nombre": "Lote 4 - Llicència de programari AutoCAD LT.",
+          "presupuesto_sin_iva": 1500,
+          "cpv": [
+            "48000000",
+            "30237400",
+            "72268000",
+            "30230000",
+            "30213300",
+            "32522000",
+            "30213100",
+            "30200000",
+            "32420000"
+          ]
+        },
+        {
+          "id": "5",
+          "nombre": "Lote 5 - Dispositiu apuntador sense fil per a presentacions.",
+          "presupuesto_sin_iva": 41.32,
+          "cpv": [
+            "30237400",
+            "48000000",
+            "30213300",
+            "30200000",
+            "32522000",
+            "32420000",
+            "30213100",
+            "72268000",
+            "30230000"
+          ]
+        },
+        {
+          "id": "6",
+          "nombre": "Lote 6 - Motxilles de transport per a equips portàtils corporatius.",
+          "presupuesto_sin_iva": 100,
+          "cpv": [
+            "30200000",
+            "32420000",
+            "30237400",
+            "30230000",
+            "30213300",
+            "48000000",
+            "30213100",
+            "32522000",
+            "72268000"
+          ]
+        },
+        {
+          "id": "7",
+          "nombre": "Lote 7 - Punt d’accés sense fils corporatiu per a l’ampliació de la xarxa inalàmbrica.",
+          "presupuesto_sin_iva": 220,
+          "cpv": [
+            "32420000",
+            "30230000",
+            "48000000",
+            "72268000",
+            "30213300",
+            "30200000",
+            "30213100",
+            "30237400",
+            "32522000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "30200000",
+          "32420000",
+          "30230000",
+          "32522000",
+          "30213300",
+          "30237400",
+          "72268000",
+          "48000000",
+          "30213100"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "30213100",
+              "72268000",
+              "30200000",
+              "30230000",
+              "30213300",
+              "48000000",
+              "32522000",
+              "30237400",
+              "32420000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "30200000",
+              "32420000",
+              "30213300",
+              "32522000",
+              "30230000",
+              "30213100",
+              "72268000",
+              "30237400",
+              "48000000"
+            ]
+          },
+          {
+            "lot_id": "3",
+            "cpv": [
+              "30200000",
+              "32420000",
+              "48000000",
+              "32522000",
+              "72268000",
+              "30237400",
+              "30213300",
+              "30230000",
+              "30213100"
+            ]
+          },
+          {
+            "lot_id": "4",
+            "cpv": [
+              "48000000",
+              "30237400",
+              "72268000",
+              "30230000",
+              "30213300",
+              "32522000",
+              "30213100",
+              "30200000",
+              "32420000"
+            ]
+          },
+          {
+            "lot_id": "5",
+            "cpv": [
+              "30237400",
+              "48000000",
+              "30213300",
+              "30200000",
+              "32522000",
+              "32420000",
+              "30213100",
+              "72268000",
+              "30230000"
+            ]
+          },
+          {
+            "lot_id": "6",
+            "cpv": [
+              "30200000",
+              "32420000",
+              "30237400",
+              "30230000",
+              "30213300",
+              "48000000",
+              "30213100",
+              "32522000",
+              "72268000"
+            ]
+          },
+          {
+            "lot_id": "7",
+            "cpv": [
+              "32420000",
+              "30230000",
+              "48000000",
+              "72268000",
+              "30213300",
+              "30200000",
+              "30213100",
+              "30237400",
+              "32522000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72268000",
+            "tier": "related",
+            "label_es": "Servicios de suministro de «software»."
+          },
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label_es": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "cpv_lotes": [
+          {
+            "lot_id": "1",
+            "lot_name": "Lote 1 - Ordinador portàtil gamma alta.",
+            "signals": [
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              },
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              }
+            ]
+          },
+          {
+            "lot_id": "2",
+            "lot_name": "Lote 2 - Ordinador gamma mitjana.",
+            "signals": [
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              },
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              }
+            ]
+          },
+          {
+            "lot_id": "3",
+            "lot_name": "Lote 3 - Suministro de monitor.",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              }
+            ]
+          },
+          {
+            "lot_id": "4",
+            "lot_name": "Lote 4 - Llicència de programari AutoCAD LT.",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              }
+            ]
+          },
+          {
+            "lot_id": "5",
+            "lot_name": "Lote 5 - Dispositiu apuntador sense fil per a presentacions.",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              }
+            ]
+          },
+          {
+            "lot_id": "6",
+            "lot_name": "Lote 6 - Motxilles de transport per a equips portàtils corporatius.",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              }
+            ]
+          },
+          {
+            "lot_id": "7",
+            "lot_name": "Lote 7 - Punt d’accés sense fils corporatiu per a l’ampliació de la xarxa inalàmbrica.",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72268000",
+                "tier": "related",
+                "label_es": "Servicios de suministro de «software»."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [],
+        "keywords_lotes": [
+          {
+            "term": "programari",
+            "lang": "ca",
+            "weight": 3,
+            "location": "lote",
+            "lot_id": "4",
+            "lot_name": "Lote 4 - Llicència de programari AutoCAD LT."
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009380"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "P4103400J-2026/000463-PCA",
+      "organo": "Alcaldía del Ayuntamiento de Coria del Río",
+      "nif": "P4103400J",
+      "dir3": "L01410346",
+      "titulo": "Suministro, instalación, integración y puesta en servicio de las soluciones de territorio inteligente, proactivo y saludable (TIPS)- PLAN TIPS \"CORIA DEL RIO AVANZA\" PAI EDIL, en cinco lotes, a adjudicar por procedimiento abierto sujeto a regulación armonizada.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=emg7X5g3yjydkQsA7ROvsg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 675000,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Movilidad y Seguridad Vial",
+          "presupuesto_sin_iva": 248036.77,
+          "cpv": [
+            "34992000",
+            "45233294",
+            "34970000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Seguridad Electrónica y Control de Accesos",
+          "presupuesto_sin_iva": 121551.44,
+          "cpv": [
+            "42961000",
+            "45314300",
+            "35125300"
+          ]
+        },
+        {
+          "id": "3",
+          "nombre": "Redes, Comunicaciones e Información ciudadana",
+          "presupuesto_sin_iva": 68471.13,
+          "cpv": [
+            "32420000",
+            "35261000",
+            "32342400"
+          ]
+        },
+        {
+          "id": "4",
+          "nombre": "Alumbrado Solar Autónomo, Riego y Eficiencia de Recursos.",
+          "presupuesto_sin_iva": 140902.09,
+          "cpv": [
+            "34928510",
+            "38550000",
+            "38127000",
+            "43323000",
+            "09331200"
+          ]
+        },
+        {
+          "id": "5",
+          "nombre": "Plataforma Municipal de Gestión Urbana",
+          "presupuesto_sin_iva": 96038.57,
+          "cpv": [
+            "48000000",
+            "72263000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "35125300",
+          "34970000",
+          "45233294"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "34992000",
+              "45233294",
+              "34970000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "42961000",
+              "45314300",
+              "35125300"
+            ]
+          },
+          {
+            "lot_id": "3",
+            "cpv": [
+              "32420000",
+              "35261000",
+              "32342400"
+            ]
+          },
+          {
+            "lot_id": "4",
+            "cpv": [
+              "34928510",
+              "38550000",
+              "38127000",
+              "43323000",
+              "09331200"
+            ]
+          },
+          {
+            "lot_id": "5",
+            "cpv": [
+              "48000000",
+              "72263000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [
+          {
+            "lot_id": "5",
+            "lot_name": "Plataforma Municipal de Gestión Urbana",
+            "signals": [
+              {
+                "code": "48000000",
+                "tier": "related",
+                "label_es": "Paquetes de software y sistemas de información."
+              },
+              {
+                "code": "72263000",
+                "tier": "core",
+                "label_es": "Servicios de implementación de «software»."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [],
+        "keywords_lotes": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "location": "lote",
+            "lot_id": "5",
+            "lot_name": "Plataforma Municipal de Gestión Urbana"
+          }
+        ]
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009612"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "PAS 05 - 2026",
+      "organo": "Secretaría General Eixo Atlántico do Noroeste Peninsular",
+      "nif": "G36798510",
+      "dir3": null,
+      "titulo": "Prestación del servicio de asistencia técnica y asesoramiento en la implantación de medidas en el ámbito de la sostenibilidad urbana en la Diputación de Lugo y municipios de Felgueiras, Gondomar, Macedo de Cavaleiros, Valongo y Vila Real, en el marco del proyecto SIRBEC, cofinanciado por el programa Interreg España-Portugal (POCTEP) 2021-2027.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vp87d%2B1PPE0wYTJJ03sHog%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 60000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "73200000",
+          "79311000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "73200000",
+            "tier": "related",
+            "label_es": "Servicios de consultoría en investigación y desarrollo."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009677"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "PSS/2026/0000104435",
+      "organo": "Consejería de Economía, Empleo y Transformación Digital",
+      "nif": "S0611001I",
+      "dir3": null,
+      "titulo": "Servicio de inteligencia comercial para la búsqueda activa de inversores y captación de proyectos de inversión chinos, a través del establecimiento de una antena de representación en destino, así como la organización de misiones directas e inversas hacia y desde el país.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=F0h0vGDr7A0tm4eBPtV6eQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 117237.45,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "72221000",
+          "79400000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72221000",
+            "tier": "related",
+            "label_es": "Servicios de consultoría en análisis empresarial."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009671"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "S-04790-2026",
+      "organo": "Compras de la Corporación de Radio y Televisión Española S.A.",
+      "nif": "A84818558",
+      "dir3": "EA0008275",
+      "titulo": "Londres - Linea Internet Fibra y Firewall Protección de Red",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 2434.3,
+      "lotes": [
+        {
+          "id": "1",
+          "nombre": "Lote 1",
+          "presupuesto_sin_iva": 797.44,
+          "cpv": [
+            "48732000"
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Lote 2",
+          "presupuesto_sin_iva": 1636.86,
+          "cpv": [
+            "72411000"
+          ]
+        }
+      ],
+      "cpv": {
+        "proyecto": [
+          "72411000"
+        ],
+        "lotes": [
+          {
+            "lot_id": "1",
+            "cpv": [
+              "48732000"
+            ]
+          },
+          {
+            "lot_id": "2",
+            "cpv": [
+              "72411000"
+            ]
+          }
+        ]
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [
+          {
+            "lot_id": "1",
+            "lot_name": "Lote 1",
+            "signals": [
+              {
+                "code": "48732000",
+                "tier": "related",
+                "label_es": "Paquetes de software de seguridad de datos."
+              }
+            ]
+          }
+        ],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": true,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009630"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "Serv.-2026/006",
+      "organo": "Presidencia de la Diputación Provincial de Málaga",
+      "nif": "P2900000G",
+      "dir3": "L02000029",
+      "titulo": "Contrato de servicio de desarrollo y ejecución del programa de gestión de las herramientas de comunicación y difusión para el centro de Innovación Social, La Noria, que abarca las unidades organizativas de Innovación Social: Atención al Despoblamiento, la Oficina de Atención Social y el propio Centro de Innovación Social -La Noria-.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8sHMt4rH9BBeKgd8LfVV9g%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 215356.85,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "79340000",
+          "92400000",
+          "79341200",
+          "79341100",
+          "72413000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "72413000",
+            "tier": "core",
+            "label_es": "Servicios de diseño de sitios web WWW."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009580"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "TEC0007314",
+      "organo": "Tecnologías y Servicios Agrarios S.A.,S.M.E., M.P., (TRAGSATEC)",
+      "nif": "A79365821",
+      "dir3": "EA0008426",
+      "titulo": "Contratación del suministro, instalación, integración, configuración, y puesta en marcha, para pruebas y demostración de funcionamiento, de un sistema de seguimiento y monitorización marítima destinado a la reserva marina y de interés pesquero de las Islas Columbretes (Castellón), financiado con el Fondo Europeo Marítimo, de Pesca y de Acuicultura (FEMPA),",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9Y4gIrm87%2BDmnwcj%2BxbdTg%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 147105,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "48810000"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [
+          {
+            "code": "48810000",
+            "tier": "related",
+            "label_es": "Sistemas de información."
+          }
+        ],
+        "cpv_lotes": [],
+        "keywords_titulo": [],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009579"
+    },
+    {
+      "feed": "643",
+      "ContractFolderID": "UGR/2026/0114",
+      "organo": "Rectorado de la Universidad de Granada",
+      "nif": "Q1818002F",
+      "dir3": "U00800001",
+      "titulo": "Adquisición de un Sistema de Inteligencia Artificial Generativa.",
+      "deeplink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Lkw%2BhGjukMjECtSnloz%2BZQ%3D%3D",
+      "inicial_perfil": "2026-11-24",
+      "inicial_cualquier_medio": "2026-11-24",
+      "fuente_inicial": "perfil",
+      "presupuesto_sin_iva_proyecto": 5000000,
+      "lotes": [],
+      "cpv": {
+        "proyecto": [
+          "30211100",
+          "30233000",
+          "32413100"
+        ],
+        "lotes": []
+      },
+      "senales": {
+        "cpv_proyecto": [],
+        "cpv_lotes": [],
+        "keywords_titulo": [
+          {
+            "term": "inteligencia artificial",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          },
+          {
+            "term": "\\bia generativa\\b|\\binteligencia artificial generativa\\b",
+            "lang": "es",
+            "weight": 3,
+            "location": "titulo"
+          }
+        ],
+        "keywords_lotes": []
+      },
+      "bajo_umbral": false,
+      "importe_ausente": false,
+      "importe_ambiguo_cero": false,
+      "estado": "PUB",
+      "retirado": false,
+      "tombstone": null,
+      "referencia": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009714"
+    }
+  ]
+}

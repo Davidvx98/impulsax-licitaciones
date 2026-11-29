@@ -1,0 +1,69 @@
+---
+/**
+ * Economic formula (SPEC §8 bloque 3, §11): the LITERAL expression of the documents in a
+ * monospaced block (never simplified), the optional normalised version clearly labelled as
+ * not literal, the variables as a list and the rounding rule.
+ */
+import type { PriceFormula, Sourced, TenderDocument } from '../lib/schema.ts';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  formula: Sourced<PriceFormula>;
+  documents: readonly TenderDocument[];
+}
+
+const { formula, documents } = Astro.props;
+const value = formula.value;
+const EMPTY: Record<Sourced<PriceFormula>['status'], string> = {
+  verified: '',
+  not_specified: 'Los documentos analizados no especifican una fórmula económica.',
+  not_available: 'Fórmula económica no disponible.',
+  contradictory: 'Las fuentes dan fórmulas contradictorias.',
+  pending_review: 'Fórmula pendiente de revisión.',
+};
+---
+<div class="formula">
+  <div class="field__meta">
+    <StatusBadge status={formula.status} />
+    <OriginBadge origin={formula.origin} />
+    {formula.note !== undefined && formula.note !== '' && <span class="field__note">{formula.note}</span>}
+  </div>
+  {
+    value === null ? (
+      <p class="muted">{EMPTY[formula.status]}</p>
+    ) : (
+      <>
+        <figure class="formula__block">
+          <figcaption>Expresión original (literal del pliego)</figcaption>
+          <pre><code>{value.formula_original}</code></pre>
+        </figure>
+        {value.formula_normalized !== undefined && (
+          <figure class="formula__block formula__block--normalized">
+            <figcaption>Versión normalizada (no literal; solo para facilitar la lectura)</figcaption>
+            <pre><code>{value.formula_normalized}</code></pre>
+          </figure>
+        )}
+        <h5 class="subhead">Variables</h5>
+        {value.variables.length === 0 ? (
+          <p class="muted">El pliego no define las variables.</p>
+        ) : (
+          <dl class="vars">
+            {value.variables.map((v) => (
+              <div class="vars__row">
+                <dt>
+                  <code>{v.symbol}</code>
+                </dt>
+                <dd>{v.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <h5 class="subhead">Redondeo</h5>
+        <p>{value.rounding ?? <span class="muted">No especificado</span>}</p>
+      </>
+    )
+  }
+  <SourceList sources={formula.sources} documents={documents} emptyText={formula.status === 'not_available' ? undefined : 'Sin fuente registrada'} />
+</div>

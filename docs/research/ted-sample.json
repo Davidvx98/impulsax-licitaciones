@@ -1,0 +1,157 @@
+{
+  "fuente": "TED - API de búsqueda v3 (Tenders Electronic Daily)",
+  "endpoint": "POST https://api.ted.europa.eu/v3/notices/search",
+  "acceso": "Anónimo (sin clave API). Cabeceras: Content-Type y Accept application/json. User-Agent de navegador (Mozilla/5.0 ... Chrome/130.0 Safari/537.36).",
+  "fecha_de_la_consulta": "2026-11-29",
+  "cuerpo_de_peticion_que_funciona": {
+    "query": "organisation-country-buyer=ESP AND publication-date>=20261124 AND publication-date<=20261128 AND classification-cpv=(48* OR 72*)",
+    "fields": [
+      "publication-number",
+      "publication-date",
+      "notice-type",
+      "organisation-name-buyer",
+      "organisation-country-buyer",
+      "notice-title",
+      "estimated-value-proc",
+      "estimated-value-cur-proc",
+      "estimated-value-lot",
+      "classification-cpv",
+      "place-of-performance-country-proc",
+      "deadline-receipt-tender-date-lot",
+      "procedure-type",
+      "contract-nature-main-proc"
+    ],
+    "page": 1,
+    "limit": 25,
+    "scope": "ALL",
+    "paginationMode": "PAGE_NUMBER"
+  },
+  "nota_sobre_campos": "Los nombres de campo se validan contra una lista de 1830 valores admitidos; un nombre inválido devuelve HTTP 400 con esa lista. estimated-value-proc contiene el importe; estimated-value-cur-proc contiene la moneda (EUR), no el importe. estimated-value-glo no devolvió valores para esta muestra. La paginación usa page y limit (25 por página en esta consulta).",
+  "verificacion": {
+    "totalNoticeCount_devuelto": 116,
+    "paginas_recorridas": 5,
+    "anuncios_devueltos_unicos": 116,
+    "publication_date_distribucion": {
+      "2026-11-24": 35,
+      "2026-11-25": 26,
+      "2026-11-26": 32,
+      "2026-11-27": 23
+    },
+    "dia_28_11_sin_anuncios": "2026-11-28 es sábado",
+    "todos_con_cpv_48_o_72": true,
+    "todos_con_comprador_ESP": true
+  },
+  "controles_de_filtro": {
+    "ESP_publicados_24_28_nov_sin_filtro_CPV": 1115,
+    "ESP_CPV_48": 38,
+    "ESP_CPV_72": 92,
+    "ESP_CPV_48_o_72": 116,
+    "todos_los_paises_CPV_48_o_72": 1277,
+    "nota": "38 + 92 - 116 = 14 anuncios con ambos CPV (48 y 72)."
+  },
+  "tipo_de_aviso": {
+    "cn-standard": 47,
+    "can-standard": 53,
+    "can-modif": 9,
+    "veat": 2,
+    "pin-only": 1,
+    "can-social": 1,
+    "pin-buyer": 2,
+    "pin-rtl": 1
+  },
+  "tipo_de_contrato": {
+    "services": 86,
+    "supplies": 30
+  },
+  "importes": {
+    "anuncios_con_estimated-value-proc": 62,
+    "anuncios_sin_importe": 54,
+    "minimo_EUR": 223314.0,
+    "maximo_EUR": 700000000.0,
+    "anuncios_menores_70000_EUR": 0,
+    "anuncios_menores_216000_EUR": 0,
+    "nota": "El campo no indica si el importe es con o sin IVA; no verificado."
+  },
+  "extracto_respuesta_recortado": {
+    "notices": [
+      {
+        "publication-number": "814290-2026",
+        "publication-date": "2026-11-24+01:00",
+        "notice-type": "cn-standard",
+        "organisation-name-buyer": {
+          "spa": [
+            "Agencia para la Modernización Tecnológica de Galicia"
+          ]
+        },
+        "organisation-country-buyer": [
+          "ESP"
+        ],
+        "notice-title": {
+          "hun": "Spanyolország – IT-szolgáltatások: tanácsadás, szoftverfejlesztés, internet és támogatás – AMT-2027-0017: Servicio de evolución, mantenimiento y soporte técnico especializado del sistema de gestión de toponimia"
+        },
+        "estimated-value-proc": "634176",
+        "classification-cpv": [
+          "72000000",
+          "72000000"
+        ],
+        "contract-nature-main-proc": "services",
+        "procedure-type": "open",
+        "deadline-receipt-tender-date-lot": [
+          "2026-12-28+01:00"
+        ]
+      },
+      {
+        "publication-number": "814369-2026",
+        "publication-date": "2026-11-24+01:00",
+        "notice-type": "cn-standard",
+        "organisation-name-buyer": {
+          "spa": [
+            "RADIO TELEVISIÓN MADRID, S.A.U."
+          ]
+        },
+        "organisation-country-buyer": [
+          "ESP"
+        ],
+        "notice-title": {
+          "hun": "Spanyolország – Szoftver-karbantartási és -javítási szolgáltatások – Servicio gestionado de una plataforma integral de producción de contenidos audiovisuales"
+        },
+        "estimated-value-proc": "17203680",
+        "classification-cpv": [
+          "72267000",
+          "72267000"
+        ],
+        "contract-nature-main-proc": "services",
+        "procedure-type": "open",
+        "deadline-receipt-tender-date-lot": [
+          "2026-12-15+01:00"
+        ]
+      },
+      {
+        "publication-number": "814453-2026",
+        "publication-date": "2026-11-24+01:00",
+        "notice-type": "can-standard",
+        "organisation-name-buyer": {
+          "spa": [
+            "Agencia Digital de Andalucía"
+          ]
+        },
+        "organisation-country-buyer": [
+          "ESP"
+        ],
+        "notice-title": {
+          "hun": "Spanyolország – Tranzakció-feldolgozó szoftverek fejlesztésével kapcsolatos szolgáltatások – SERVICIO DE MEDIOS DE PAGO PARA HABILITAR EL PAGO MEDIANTE MEDIOS ELECTRÓNICOS DE LOS INGRESOS A FAVOR JUNTA ANDALUCÍA"
+        },
+        "estimated-value-proc": "1432684.80",
+        "classification-cpv": [
+          "72212217",
+          "30216200",
+          "72212217",
+          "30216200"
+        ],
+        "contract-nature-main-proc": "services",
+        "procedure-type": "open"
+      }
+    ],
+    "nota": "Tres anuncios de 116, campos seleccionados; el título vino en húngaro (campo multilingüe)."
+  }
+}

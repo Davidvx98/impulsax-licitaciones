@@ -1,0 +1,58 @@
+---
+/**
+ * One sourced datum as a row of a <dl class="fields">: label, value (texts kept literally),
+ * status, origin mark (IA / calculado), note and sources. Without a value, the status badge
+ * itself takes the place of the value (one cue, not the same text twice) and no origin mark
+ * is shown: nothing was generated or calculated.
+ */
+import { describeValue, type ValueKind } from '../lib/format.ts';
+import type { Sourced, TenderDocument } from '../lib/schema.ts';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  label: string;
+  field: Sourced<unknown>;
+  kind: ValueKind;
+  documents: readonly TenderDocument[];
+}
+
+const { label, field, kind, documents } = Astro.props;
+const display = describeValue(kind, field.value);
+const showNoSource = field.sources.length === 0 && field.status !== 'not_available' && field.origin !== 'computed';
+---
+<div class:list={['field', `field--${field.status}`]}>
+  <dt class="field__label">{label}</dt>
+  <dd class="field__body">
+    <div class="field__value">
+      {
+        display === null ? (
+          <StatusBadge status={field.status} long />
+        ) : display.type === 'text' ? (
+          <span>{display.text}</span>
+        ) : display.type === 'list' ? (
+          <ul class="field__list">
+            {display.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <a href={display.href} target="_blank" rel="noopener noreferrer" class="break">
+            {display.text}
+          </a>
+        )
+      }
+    </div>
+    {
+      (display !== null || (field.note !== undefined && field.note !== '')) && (
+        <div class="field__meta">
+          {display !== null && <StatusBadge status={field.status} />}
+          {display !== null && <OriginBadge origin={field.origin} />}
+          {field.note !== undefined && field.note !== '' && <span class="field__note">{field.note}</span>}
+        </div>
+      )
+    }
+    <SourceList sources={field.sources} documents={documents} emptyText={showNoSource ? 'Sin fuente registrada' : undefined} />
+  </dd>
+</div>

@@ -1,0 +1,818 @@
+{
+  "key": "placsp-643-21009879",
+  "reviewer": "draft",
+  "model": "claude-haiku-5-5",
+  "reviewed_at": "2026-11-29T19:33:57+01:00",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "saas_integraciones"
+  ],
+  "subcategories": [],
+  "documents_read": [
+    "legal-5e4e059f0a",
+    "technical-09ed5ca28c",
+    "general-b07ceaf036",
+    "general-a827774b21",
+    "general-dcb324deab"
+  ],
+  "what": {
+    "summary": {
+      "value": "Suministro (arrendamiento) de una plataforma para gestionar clubes de lectura virtuales de la Red de Bibliotecas Públicas Municipales de Madrid, con salas de lectura, licencias de libros electrónicos para el préstamo y mantenimiento de la plataforma. Duración de 24 meses, prorrogable hasta 24 meses más (4 años en total). Las prestaciones están hoy en el contrato 300/2022/00183, que finaliza el 13/09/2026. Los criterios suman 35 puntos de precio, 35 de plazos de respuesta y disponibilidad de ebooks, y 30 de contenidos adicionales.",
+      "status": "pending_review",
+      "origin": "ai_generated",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 35, "section": "Anexo I, apartado 1 (objeto)", "quote": "Arrendamiento de una plataforma para la gestión de clubs de lectura virtuales" },
+        { "doc_id": "general-a827774b21", "page": 2, "section": "Memoria justificativa, necesidad", "quote": "Las prestaciones de la presente contratación actualmente están incluidas en el" },
+        { "doc_id": "general-b07ceaf036", "page": 2, "section": "RESUELVO (objeto)", "quote": "El objeto del contrato consiste en el suministro de una plataforma informática que" }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Arrendamiento de una plataforma para la gestión de clubes de lectura virtuales y de las licencias de ebooks",
+        "Salas de lectura con lectura mensual por sala, de octubre a junio (3 títulos al mes en total)",
+        "Préstamo de libros electrónicos con licencias cargadas según inscripciones, con mantenimiento de la plataforma",
+        "Servicio de ayuda o asistencia técnica para incidencias, con plazos según gravedad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "1. Objeto", "quote": "que incluirá tanto las salas de lectura, las licencias de libros electrónicos" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "Se realizará una lectura mensual por cada sala del club de lectura de octubre a" },
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "Asimismo, habilitará un servicio de ayuda o asistencia técnica (telefónica, por correo" }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Acceso por internet 365 días, 24 horas, con usuario y contraseña mediante una URL y compatibilidad con los navegadores actuales y diseño móvil",
+        "Código numérico por participante y alias, para garantizar el anonimato",
+        "Perfiles diferenciados de lector/a y de administrador/a, y sistema de autenticación independiente del sistema de gestión bibliotecario",
+        "Personalizable con la imagen corporativa del Ayuntamiento de Madrid, con ayuda guiada para administradores",
+        "Al menos 3 clubes simultáneos para 500 usuarios concurrentes por club, con buscador de clubes",
+        "Planificación de hitos de inicio y fin de lecturas y actividades, e histórico de lecturas y actividades",
+        "Sala de chat, mensajes privados y foro",
+        "Marketplace de contenidos digitales en modelo de préstamo simultáneo (epub, PDF) en varios idiomas, con gestión de derechos y DRM o streaming",
+        "Lectura en streaming o descarga, con subrayados, notas permanentes y compartición de anotaciones dentro del club"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "2.1 Plataforma de gestión", "quote": "Dispondrá de perfiles diferenciados de lector/a y de administrador/a de la plataforma" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.1 Plataforma de gestión", "quote": "Permitirá el desarrollo de al menos 3 clubes de lectura de forma simultánea para" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.1 Plataforma de gestión", "quote": "Dispondrá de un sistema de autenticación para el acceso al club para" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.1 Plataforma de gestión", "quote": "Ofrecerá una sala de chat, envío de mensajes privados y foro" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "El adjudicatario deberá de contar con un marketplace con contenidos digitales" },
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "La lectura permitirá añadir subrayados y notas permanentes en los textos y" }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Cumplimiento del Esquema Nacional de Seguridad (RD 311/2022), con medidas de categoría MEDIA",
+        "Cumplimiento del RD 1112/2018 sobre accesibilidad de sitios web y aplicaciones móviles del sector público",
+        "Certificado TLS 1.2 o superior y /.well-known/security.txt (RFC 9116) si se crea o modifica un sitio web en Internet sin acuerdo previo con IAM",
+        "Formación virtual a través de Microsoft Teams"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "2.1 Plataforma de gestión", "quote": "Deberá cumplir con los requisitos exigidos en el RD 1112/2018, de 7 de" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Seguridad, medidas y configuración", "quote": "Las medidas de seguridad aplicables serán las correspondientes del Anexo II del" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Identificación y autenticación", "quote": "instalar un certificado de autenticación válido para el dominio (TLS 1.2 o" },
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "La formación virtual se impartirá a través de la herramienta de Microsoft Teams" }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Licencias de libros electrónicos a disposición de los usuarios en un plazo máximo de 24 horas desde la selección",
+        "Copias de seguridad diarias con retención de 7 días",
+        "Informe de cumplimiento de obligaciones sociales antes de la finalización del contrato",
+        "Al finalizar el contrato, información completa de las bases de datos en formato abierto, con metadatos y serie histórica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "El adjudicatario deberá poner a disposición de los usuarios/as las licencias de los" },
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "copias de seguridad diarias con períodos de retención de 7 días" },
+        { "doc_id": "technical-09ed5ca28c", "page": 5, "section": "6. Cláusulas sociales, f)", "quote": "la empresa adjudicataria deberá presentar un informe relativo al cumplimiento de las obligaciones sociales" },
+        { "doc_id": "technical-09ed5ca28c", "page": 10, "section": "9. Cláusula undécima", "quote": "A la finalización del contrato, el contratista proporcionará al" }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Los ebooks del marketplace se integran de forma automática con el club de lectura",
+        "Facturas electrónicas remitidas al Ayuntamiento a través de FACe (si el importe supera 5.000 euros)",
+        "Si procede, identificación con la Plataforma de Identidad Corporativa del Ayuntamiento de Madrid o Cl@ve, para información no pública",
+        "Si procede, licencias en el tenant Microsoft del Ayuntamiento (@madrid.es), gestionadas por el adjudicatario",
+        "API de datos para reutilización cuando sea posible, y descarga masiva"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "se integren de forma automática con el club de lectura" },
+        { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 7 (facturación)", "quote": "expedir facturas electrónicas y remitirlas al Ayuntamiento de Madrid a través de FACe" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Identificación y autenticación", "quote": "Plataforma de Identidad Corporativa del Ayuntamiento de Madrid o el sistema estatal" },
+        { "doc_id": "technical-09ed5ca28c", "page": 14, "section": "10. Licencias y tenant Microsoft", "quote": "será el adjudicatario el encargado de gestionar su inclusión en él" },
+        { "doc_id": "technical-09ed5ca28c", "page": 9, "section": "9. Cláusula novena", "quote": "Además de la descarga masiva, siempre que sea posible, se facilitará la" }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento de la plataforma durante el tiempo contratado, con responsabilidad del contratista",
+        "Mantenimiento, software y licencias a cargo de un único empresario y desarrollador (memoria del pliego)"
+      ],
+      "status": "contradictory",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "El contratista será responsable del mantenimiento de la plataforma durante el tiempo" },
+        { "doc_id": "legal-5e4e059f0a", "page": 38, "section": "Anexo I, apartado 5 (presupuesto)", "quote": "Incluye mantenimiento: NO Cofinanciación: NO Ayuntamiento de Madrid: 100% Otros Entes: 0%" }
+      ],
+      "note": "Contradicción: el PPT (apartados 1 y 3) incluye el mantenimiento en el objeto y en las obligaciones, pero el Anexo I, apartado 5, dice «Incluye mantenimiento: NO». No se resuelve; duda para el supervisor."
+    },
+    "training": {
+      "value": [
+        "Bolsa de 12 horas al año de formación al personal bibliotecario, presencial o virtual, desde el inicio del contrato",
+        "Acción formativa de al menos 3 horas sobre la plataforma para el personal de asistencia, en los tres primeros meses (condición especial de ejecución)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "Habrá una bolsa de 12 horas/año (comenzando a contarse el año a partir de la fecha de inicio del" },
+        { "doc_id": "legal-5e4e059f0a", "page": 45, "section": "Anexo I, apartado 16 (condiciones especiales de ejecución)", "quote": "con una duración mínima de 3 horas, con la" }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Cumplimiento del RD 1112/2018 sobre accesibilidad de sitios web y aplicaciones móviles",
+        "Diseño móvil adaptado y compatibilidad con los navegadores en sus últimas versiones",
+        "Criterios de accesibilidad universal y de diseño universal, según la Ley de Contratos (cláusula 6.b del PPT)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "2.1 Plataforma de gestión", "quote": "Deberá cumplir con los requisitos exigidos en el RD 1112/2018, de 7 de" },
+        { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "2.1 Plataforma de gestión", "quote": "Será compatible con todos los navegadores en sus últimas versiones y diseño" },
+        { "doc_id": "technical-09ed5ca28c", "page": 5, "section": "6. Cláusulas sociales, b)", "quote": "los criterios de accesibilidad universal y de diseño universal o diseño" }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del ENS (RD 311/2022) con medidas de categoría MEDIA del Anexo II, y análisis de riesgos conforme a CCN-STIC 803",
+        "Punto de Contacto (PoC) de seguridad, conforme al artículo 13 del ENS",
+        "Datos no públicos cifrados en tránsito fuera del Ayuntamiento; autenticación con la identidad corporativa o Cl@ve cuando acceda a información no pública",
+        "Registros de actividad durante al menos dos años; EDR activo en cada recurso de computación",
+        "Gestión de ciberincidentes conforme a CCN-STIC-817 y notificación inmediata al responsable del contrato",
+        "Cumplimiento del RGPD y de la LO 3/2018"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 11, "section": "10. Seguridad de la información", "quote": "Asimismo, se designará un Punto de Contacto (PoC) específico para la gestión" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Medidas y configuración de seguridad", "quote": "El adjudicatario deberá realizar un análisis de riesgos conforme a la guía" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Medidas y configuración de seguridad", "quote": "La información no pública deberá cifrarse en tránsito fuera del Ayuntamiento." },
+        { "doc_id": "technical-09ed5ca28c", "page": 13, "section": "10. Registros, actualizaciones y vulnerabilidades", "quote": "Cada recurso de computación deberá contar con un sistema EDR activo y" },
+        { "doc_id": "technical-09ed5ca28c", "page": 13, "section": "10. Incidentes de seguridad", "quote": "El adjudicatario será responsable de la gestión de ciberincidentes en todo su" },
+        { "doc_id": "technical-09ed5ca28c", "page": 6, "section": "8. Confidencialidad y protección de datos", "quote": "Las empresas que resulten adjudicatarias del presente contrato habrán de dar" }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Equipo de trabajo suficiente y debidamente cualificado para mantener la plataforma, atender incidencias, copias de seguridad y seguridad",
+        "Coordinador técnico o responsable del contrato y un sustituto, designados por la empresa",
+        "Formación académica o profesional adecuada; se considera adecuada la formación de grado universitario, FP o titulaciones de informática"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 4, "section": "4. Medios humanos", "quote": "un equipo de trabajo suficiente y debidamente cualificado para atender al cumplimiento" },
+        { "doc_id": "technical-09ed5ca28c", "page": 4, "section": "4. Medios humanos", "quote": "Se considerará adecuada, según corresponda, la formación de grado universitario" },
+        { "doc_id": "technical-09ed5ca28c", "page": 4, "section": "5. Responsable del contrato", "quote": "designará como interlocutor una persona como coordinador técnico o responsable, así como un" }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 28820.96,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 5 (presupuesto base)", "quote": "Presupuesto (IVA excluido): 28.820,96 euros" },
+        { "doc_id": "general-b07ceaf036", "page": 1, "section": "RESUELVO", "quote": "con un presupuesto de 28.820,96 euros, al que corresponde por" }
+      ]
+    },
+    "vat_amount": {
+      "value": 6052.4,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 5 (presupuesto base)", "quote": "Presupuesto (IVA excluido): 28.820,96 euros IVA: 6.052,40 euros [Tipo/s:21%]" }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 5 (presupuesto base)", "quote": "Presupuesto (IVA excluido): 28.820,96 euros IVA: 6.052,40 euros [Tipo/s:21%]" }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 34873.36,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 5 (presupuesto base)", "quote": "Presupuesto base de licitación: 34.873,36 euros, IVA incluido." },
+        { "doc_id": "general-dcb324deab", "page": 1, "section": "PRIMERO", "quote": "totalizándose el presupuesto base de licitación en 34.873,36 euros." }
+      ]
+    },
+    "estimated_value": {
+      "value": 57641.92,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 4 (valor estimado)", "quote": "Valor estimado: 57.641,92 euros, IVA excluido." },
+        { "doc_id": "legal-5e4e059f0a", "page": 37, "section": "Anexo I, apartado 4 (valor estimado)", "quote": "Se incluye en el valor estimado la prórroga del contrato." }
+      ]
+    },
+    "duration": {
+      "value": { "text": "24 meses, computables desde la notificación de la adjudicación", "months": 24 },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 8 (plazo de ejecución)", "quote": "Plazo Total: 24 meses, computables desde la fecha establecida en la notificación" }
+      ]
+    },
+    "execution_period": {
+      "value": { "text": "24 meses desde la notificación de la adjudicación; inicio previsto el 1 de diciembre de 2026" },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 8 (plazo de ejecución)", "quote": "estando previsto su inicio el 1 de diciembre de 2026" }
+      ],
+      "note": "El inicio es una previsión; el cómputo real es desde la notificación de la adjudicación."
+    },
+    "extensions": {
+      "value": {
+        "text": "Podrá prorrogarse hasta 24 meses. La duración máxima del contrato, incluida la prórroga será 4 años",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 8 (prórroga)", "quote": "Podrá prorrogarse hasta 24 meses. La duración máxima del contrato" },
+        { "doc_id": "legal-5e4e059f0a", "page": 7, "section": "Cláusula 10 (prórroga)", "quote": "En ningún caso podrá producirse la prórroga por el consentimiento tácito de las partes." }
+      ]
+    },
+    "payment_method": {
+      "value": "Factura trimestral por importe igual al adjudicado dividido entre 8; pago en 30 días desde la aprobación de la conformidad",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 38, "section": "Anexo I, apartado 7 (régimen de pagos)", "quote": "Se formalizará una factura con periodicidad trimestral. El importe de la factura será el" },
+        { "doc_id": "legal-5e4e059f0a", "page": 21, "section": "Cláusula 25 (pago del precio)", "quote": "La Administración tendrá la obligación de abonar el precio dentro de los treinta días" }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación trimestral (importe adjudicado dividido entre 8). No hay plazos parciales de ejecución ni recepciones parciales",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 38, "section": "Anexo I, apartado 7 (régimen de pagos)", "quote": "Se formalizará una factura con periodicidad trimestral. El importe de la factura será el" },
+        { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 8 (plazo de ejecución)", "quote": "Plazos Parciales: NO Recepciones parciales: NO" }
+      ]
+    },
+    "billing_milestones": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "Los documentos hablan de facturación trimestral, no de hitos de facturación."
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 50, "section": "Anexo I, apartado 24 (plazo de garantía)", "quote": "No se determina por los siguientes motivos" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No consta garantía provisional ni definitiva en los documentos leídos. El plazo de garantía no se determina (Anexo I, apartado 24)."
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 40, "section": "Anexo I, apartado 14 (criterios)", "quote": "1.Oferta económica. Hasta 35 puntos" },
+        { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14 (criterios)", "quote": "2.Criterios cualitativos. Hasta 65 puntos" }
+      ],
+      "note": "El pliego no escribe el total «100». Es la suma de 35 (apartado 14.1) y 65 (apartado 14.2), que coincide con el XML (35 + 15 + 12 + 2 + 30 + 6 = 100)."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 35,
+        "kind": "price",
+        "how_calculated": "Descuento sobre el presupuesto base sin IVA. 35 puntos al mayor descuento y 0 puntos a la oferta sin descuento; el resto se valora con la fórmula Y = M x X/K (price_formula).",
+        "subcriteria": [],
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 40, "section": "Anexo I, apartado 14, criterio 1", "quote": "Se asignarán 35 puntos a la proposición que oferte el mayor porcentaje de descuento" }
+        ]
+      },
+      {
+        "name": "Plazo de resolución de incidencias",
+        "max_points": 20,
+        "kind": "automatic",
+        "how_calculated": "Suma de las puntuaciones de los tres niveles de gravedad (2.1.1 a 2.1.3). Las ofertas que no reduzcan los plazos del PPT obtienen 0 puntos.",
+        "subcriteria": [
+          {
+            "name": "2.1.1 Incidencias de gravedad alta (plazo PPT: 3 horas)",
+            "max_points": 12,
+            "kind": "automatic",
+            "how_calculated": "Menos de 1 hora: 12 puntos. De 1 hora a menos de 2: 10 puntos. De 2 horas a menos de 3: 8 puntos.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14, criterio 2.1.1", "quote": "Respuesta en menos de 1 hora: 12 puntos." }
+            ]
+          },
+          {
+            "name": "2.1.2 Incidencias de gravedad media (plazo PPT: 24 horas)",
+            "max_points": 6,
+            "kind": "automatic",
+            "how_calculated": "Menos de 8 horas: 6 puntos. De 8 a menos de 12 horas: 4 puntos. De 12 a menos de 24 horas: 3 puntos.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14, criterio 2.1.2", "quote": "Respuesta en menos de 8 horas: 6 puntos." }
+            ]
+          },
+          {
+            "name": "2.1.3 Incidencias de gravedad baja (plazo PPT: 72 horas)",
+            "max_points": 2,
+            "kind": "automatic",
+            "how_calculated": "Menos de 24 horas: 2 puntos. De 24 a menos de 72 horas: 1 punto.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 42, "section": "Anexo I, apartado 14, criterio 2.1.3", "quote": "Respuesta en menos de 24 horas: 2 puntos." }
+            ]
+          }
+        ],
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14, criterio 2.1", "quote": "Así, se otorgarán hasta un máximo de 20 puntos a las ofertas presentadas de acuerdo" },
+          { "doc_id": "legal-5e4e059f0a", "page": 42, "section": "Anexo I, apartado 14, criterio 2.1", "quote": "Aquellas ofertas que no reduzcan los tiempos máximos establecidos en el pliego de" }
+        ]
+      },
+      {
+        "name": "Plazo de disponibilidad de libros electrónicos",
+        "max_points": 15,
+        "kind": "automatic",
+        "how_calculated": "Menos de 8 horas: 15 puntos. De 8 a menos de 12: 10 puntos. De 12 a menos de 16: 5 puntos. De 16 a menos de 20: 3 puntos. De 20 a menos de 24: 1 punto. A 24 horas (plazo del PPT): 0 puntos. Plazo contado desde la selección de la obra por el bibliotecario.",
+        "subcriteria": [],
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 42, "section": "Anexo I, apartado 14, criterio 2.2", "quote": "Disponibilidad de la licencia para el usuario en menos de 8 horas: 15 puntos." }
+        ]
+      },
+      {
+        "name": "Contenidos adicionales de la plataforma",
+        "max_points": 30,
+        "kind": "improvements",
+        "how_calculated": "7,5 puntos por cada uno de cuatro contenidos adicionales que la oferta incorpore (Sí/No en el Anexo II). Sin ninguno, 0 puntos.",
+        "subcriteria": [
+          {
+            "name": "A. Alojamiento de contenidos audiovisuales (mp3, mp4, AVI, MOV)",
+            "max_points": 7.5,
+            "kind": "improvements",
+            "how_calculated": "7,5 puntos si la plataforma aloja los ficheros de sonido y vídeo indicados.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 43, "section": "Anexo I, apartado 14, criterio 2.3", "quote": "Alojamiento de contenidos audiovisuales en la plataforma. En particular, el" }
+            ]
+          },
+          {
+            "name": "B. Sala de conexión por videoconferencia",
+            "max_points": 7.5,
+            "kind": "improvements",
+            "how_calculated": "7,5 puntos si se dispone de sala de videoconferencia.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 43, "section": "Anexo I, apartado 14, criterio 2.3", "quote": "Disponibilidad de sala de conexión por videoconferencia: 7,5 puntos." }
+            ]
+          },
+          {
+            "name": "C. Programación de lecturas, actividades, chat y foros en las salas",
+            "max_points": 7.5,
+            "kind": "improvements",
+            "how_calculated": "7,5 puntos si se programan contenidos de lecturas, actividades, chat y foros dentro de las salas.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 43, "section": "Anexo I, apartado 14, criterio 2.3", "quote": "Programación de contenidos de lecturas, actividades, chat y foros dentro de los" }
+            ]
+          },
+          {
+            "name": "D. Foro permanente general, independiente de cada sala",
+            "max_points": 7.5,
+            "kind": "improvements",
+            "how_calculated": "7,5 puntos si se dispone de un foro permanente general, independiente de las salas.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-5e4e059f0a", "page": 43, "section": "Anexo I, apartado 14, criterio 2.3", "quote": "Disponibilidad de un foro permanente general, independiente de cada una de" }
+            ]
+          }
+        ],
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 42, "section": "Anexo I, apartado 14, criterio 2.3", "quote": "Se valorará la incorporación a la plataforma de contenidos adicionales a los mínimos" }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 0,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Y = M x X/K",
+        "variables": [
+          { "symbol": "Y", "meaning": "Puntuación resultante de la oferta a valorar" },
+          { "symbol": "M", "meaning": "Máxima puntuación a otorgar (35 puntos)" },
+          { "symbol": "X", "meaning": "Descuento ofertado sobre el PBL sin IVA" },
+          { "symbol": "K", "meaning": "Mayor descuento ofertado de las ofertas admitidas" }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14, criterio 1 (fórmula en imagen; se lee en la página renderizada, sin cita literal)" },
+        { "doc_id": "legal-5e4e059f0a", "page": 41, "section": "Anexo I, apartado 14, criterio 1 (definición de variables)", "quote": "K: Mayor descuento ofertado de las ofertas admitidas" }
+      ],
+      "note": "La fórmula es una imagen en la página 41; se transcribe tal cual. Las variables se toman del texto de la misma página. El pliego dice que en todos los casos se entiende IVA excluido."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias las ofertas cuyas bajas se encuentren en los siguientes supuestos: - Cuando, concurriendo un solo licitador, la baja total de su oferta sea superior a 25 unidades porcentuales. - Cuando concurran dos licitadores, la oferta cuya baja total supere en 20 unidades porcentuales a la baja total de la otra oferta. - Cuando concurran tres o más licitadores, las ofertas cuyas bajas excedan al menos en 10 unidades porcentuales a la media aritmética de las bajas totales de todas las ofertas admitidas.",
+        "legal_reference": "artículo 149.2 LCSP",
+        "procedure": "La baja total suma la baja del precio y las bajas adicionales de la tabla del apartado 15 del Anexo I (p. 43-44) por el plazo de resolución de incidencias, la disponibilidad de ebooks y los contenidos adicionales. Justificación en un plazo de 5 días hábiles desde el requerimiento (Anexo I, apartado 15; cláusula 21, p. 13)."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 10, "section": "Cláusula 17 (criterios)", "quote": "oferta se considere anormal de conformidad con lo dispuesto en el artículo 149.2 LCSP" },
+        { "doc_id": "legal-5e4e059f0a", "page": 44, "section": "Anexo I, apartado 15 (parámetros objetivos)", "quote": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias" },
+        { "doc_id": "legal-5e4e059f0a", "page": 44, "section": "Anexo I, apartado 15 (un solo licitador)", "quote": "Cuando, concurriendo un solo licitador, la baja total de su oferta sea superior a 25" },
+        { "doc_id": "legal-5e4e059f0a", "page": 13, "section": "Cláusula 21 (justificación de anormalidad)", "quote": "no podrá superar los 5 días hábiles, desde la fecha del envío de la" }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "Los documentos leídos no fijan la fecha ni la hora de presentación. El XML indica 2026-12-11 23:59 sin zona horaria; ese dato lo pone el pipeline y no consta en los pliegos."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ]
+    },
+    "time": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ]
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ]
+    },
+    "submission_platform": {
+      "value": "PLACSP",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 11, "section": "Cláusula 18 (presentación de proposiciones)", "quote": "Si durante la presentación de la oferta en PLACSP, efectuada al pulsar el botón" }
+      ]
+    },
+    "submission_url": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "El Anexo I, apartado 27 (p. 50) da la dirección del perfil de contratante (https://contrataciondelestado.es/wps/portal/perfilContratante), que no es una URL de presentación de ofertas. El XML trae la URL oficial del expediente."
+    },
+    "submission_procedure": {
+      "value": "Único sobre o archivo electrónico con la declaración responsable y la oferta, enviado de una vez o en dos fases: primero el hash y después la oferta en un plazo máximo de 24 horas; si no se envía la oferta, se considera no presentada",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 11, "section": "Cláusula 18 (presentación de proposiciones)", "quote": "El envío por medios electrónicos de las ofertas podrá hacerse de forma completa en un solo" },
+        { "doc_id": "legal-5e4e059f0a", "page": 11, "section": "Cláusula 18 (presentación de proposiciones)", "quote": "de no efectuarse esta segunda remisión en el plazo indicado, se considerará que la oferta no ha" },
+        { "doc_id": "legal-5e4e059f0a", "page": 40, "section": "Anexo I, apartado 13 (forma de las proposiciones)", "quote": "Las proposiciones deberán presentarse en un Único sobre o archivo electrónico" }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Único sobre con la declaración responsable y la oferta de criterios valorables en cifras o porcentajes, según el modelo del Anexo II",
+        "Si concurre en UTE: una única declaración firmada por todas las entidades y el compromiso de constituir la UTE",
+        "Declaración de empresas vinculadas (artículo 42 del Código de Comercio), si procede",
+        "Tras la mejor puntuación, en 7 días hábiles: solicitud de inscripción, capacidad de obrar, bastanteo de poderes, obligaciones tributarias y con la Seguridad Social, y cualquier otra documentación no inscrita en el Registro"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 12, "section": "Cláusula 20 (contenido del sobre)", "quote": "Dentro de este sobre los licitadores deberán incluir:" },
+        { "doc_id": "legal-5e4e059f0a", "page": 40, "section": "Anexo I, apartado 13", "quote": "Las proposiciones deberán presentarse en un Único sobre o archivo electrónico" },
+        { "doc_id": "legal-5e4e059f0a", "page": 16, "section": "Cláusula 23 (documentación de adjudicación)", "quote": "Además, en el plazo de 7 días hábiles, deberá presentar cualquier otra documentación que" }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No se fija solvencia económica (clasificación, volumen de negocio o seguros). Anexo I, apartados 11 (habilitación empresarial) y 12 (pólizas de seguros): «Procede: NO»."
+    },
+    "technical": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No se fija solvencia técnica (relación de trabajos, medios materiales) en los documentos leídos."
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No se exige experiencia previa mínima en los documentos leídos."
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No consta que se exija certificación (ISO, ENS u otra) para presentar la oferta. El ENS aparece como obligación de ejecución (ver security_ens)."
+    },
+    "min_staff": {
+      "value": "Equipo de trabajo suficiente y debidamente cualificado, sin número mínimo de personas",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 4, "section": "4. Medios humanos", "quote": "un equipo de trabajo suficiente y debidamente cualificado para atender al cumplimiento" }
+      ],
+      "note": "El PPT no fija un número mínimo de personas."
+    },
+    "qualifications": {
+      "value": [
+        "Formación académica o profesional y experiencia adecuadas a las funciones desempeñadas",
+        "Se considerará adecuada la formación de grado universitario, FP de grado superior o medio, u otras titulaciones relacionadas con la informática (no es un requisito cerrado)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 4, "section": "4. Medios humanos", "quote": "Se considerará adecuada, según corresponda, la formación de grado universitario" }
+      ]
+    },
+    "registries": {
+      "value": "Registro Oficial de Licitadores: inscripción a la fecha final de presentación de ofertas, salvo que la concurrencia esté limitada; también vale acreditar la solicitud de inscripción",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a", "page": 9, "section": "Cláusula 14 (Registro Oficial de Licitadores)", "quote": "deberán estar inscritos en el correspondiente Registro Oficial de Licitadores" }
+      ]
+    },
+    "security_ens": {
+      "value": "Cumplir el ENS (RD 311/2022) con medidas de categoría MEDIA durante la ejecución, con análisis de riesgos CCN-STIC 803",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-09ed5ca28c", "page": 11, "section": "10. Seguridad de la información", "quote": "El Esquema Nacional de Seguridad (ENS), aprobado por el Real Decreto" },
+        { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Medidas y configuración de seguridad", "quote": "Las medidas de seguridad aplicables serán las correspondientes del Anexo II del" }
+      ],
+      "note": "Es una obligación de ejecución. Los documentos leídos no piden certificado ENS con la oferta."
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-5e4e059f0a" },
+        { "doc_id": "technical-09ed5ca28c" },
+        { "doc_id": "general-b07ceaf036" },
+        { "doc_id": "general-a827774b21" },
+        { "doc_id": "general-dcb324deab" }
+      ],
+      "note": "No consta garantía provisional ni definitiva para licitar."
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Inscripción en el Registro Oficial de Licitadores (o solicitud de inscripción acreditada)",
+        "why": "Se exige a la fecha final de presentación de ofertas, salvo que la concurrencia esté limitada. Si no consta inscrito, hay que aportar la documentación en 7 días hábiles desde el requerimiento.",
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 9, "section": "Cláusula 14 (Registro Oficial de Licitadores)", "quote": "deberán estar inscritos en el correspondiente Registro Oficial de Licitadores" }
+        ]
+      },
+      {
+        "requirement": "Declaración responsable de no estar incurso en prohibición de contratar y de tener la representación",
+        "why": "Se declara en el Anexo II. Sin la declaración, la proposición no se ajusta al modelo y puede ser desechada.",
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 53, "section": "Anexo II (declaración responsable)", "quote": "no está incurso en prohibición de contratar alguna" },
+          { "doc_id": "legal-5e4e059f0a", "page": 12, "section": "Cláusula 20 (modelo de oferta)", "quote": "no aceptándose aquellas que contengan omisiones, errores o tachaduras que impidan conocer" }
+        ]
+      },
+      {
+        "requirement": "Certificaciones positivas de la AEAT y de la Tesorería de la Seguridad Social, y sin deudas tributarias en período ejecutivo con el Ayuntamiento de Madrid",
+        "why": "Se exigen en la fase de adjudicación. Si no se presentan en plazo, se entiende que el licitador retira su oferta y se le exige una penalidad del 3 % del presupuesto base sin IVA.",
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 18, "section": "Cláusula 23 (obligaciones tributarias)", "quote": "Certificación positiva expedida por la Agencia Estatal de la Administración tributaria," },
+          { "doc_id": "legal-5e4e059f0a", "page": 19, "section": "Cláusula 23 (retirada de la oferta)", "quote": "se entenderá que el licitador ha retirado su oferta, procediéndose a exigirle el importe del 3%" }
+        ]
+      },
+      {
+        "requirement": "Declaración de cumplimiento de la reserva del 2 % de trabajadores con discapacidad (empresas de 50 o más) o de medidas alternativas, y del plan de igualdad",
+        "why": "Es una declaración del licitador en el Anexo II. Los documentos no piden acreditación documental; si la empresa no cumple, no puede declararlo.",
+        "sources": [
+          { "doc_id": "legal-5e4e059f0a", "page": 53, "section": "Anexo II (discapacidad)", "quote": "Cumple con la obligación de que entre ellos, al menos, el 2% sean" }
+        ]
+      },
+      {
+        "requirement": "ENS categoría MEDIA (RD 311/2022) y análisis de riesgos CCN-STIC 803",
+        "why": "Es una obligación de ejecución, no un requisito de admisión citado en los documentos. Se incluye como riesgo de capacidad técnica para ejecutar, no como causa de exclusión acreditada.",
+        "sources": [
+          { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Medidas y configuración de seguridad", "quote": "Las medidas de seguridad aplicables serán las correspondientes del Anexo II del" }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "undetermined",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Plataforma multi-club (al menos 3 clubes simultáneos con 500 usuarios concurrentes cada uno), con gestión de derechos y DRM o streaming de ebooks, anotaciones compartidas y control de acceso. Obligaciones ENS categoría MEDIA, análisis de riesgos CCN-STIC 803, EDR y registros de 2 años, y accesibilidad RD 1112/2018.",
+        "references": [
+          { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.1 Plataforma de gestión", "quote": "Permitirá el desarrollo de al menos 3 clubes de lectura de forma simultánea para" },
+          { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "La plataforma gestionará los derechos de los contenidos y permitirá incorporar" },
+          { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Medidas y configuración de seguridad", "quote": "El adjudicatario deberá realizar un análisis de riesgos conforme a la guía" }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 4,
+        "justification": "No hay solvencia económica, técnica ni certificaciones exigidas en los documentos leídos. Sí pesan la inscripción en el Registro de Licitadores, las certificaciones tributarias y de Seguridad Social en adjudicación, y las declaraciones del Anexo II (discapacidad, igualdad, prohibiciones). El personal se exige con formación no cerrada.",
+        "references": [
+          { "doc_id": "legal-5e4e059f0a", "page": 9, "section": "Cláusula 14", "quote": "deberán estar inscritos en el correspondiente Registro Oficial de Licitadores" },
+          { "doc_id": "legal-5e4e059f0a", "page": 18, "section": "Cláusula 23", "quote": "Certificación positiva expedida por la Agencia Estatal de la Administración tributaria," }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Integración automática de ebooks con el club, facturación electrónica a través de FACe y, si procede, identidad corporativa o Cl@ve y licencias en el tenant Microsoft municipal. La API de datos es preferente cuando sea posible, sin concretar el alcance.",
+        "references": [
+          { "doc_id": "technical-09ed5ca28c", "page": 2, "section": "2.2 Los contenidos (ebooks) y su acceso", "quote": "se integren de forma automática con el club de lectura" },
+          { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 7", "quote": "expedir facturas electrónicas y remitirlas al Ayuntamiento de Madrid a través de FACe" },
+          { "doc_id": "technical-09ed5ca28c", "page": 12, "section": "10. Identificación y autenticación", "quote": "Plataforma de Identidad Corporativa del Ayuntamiento de Madrid o el sistema estatal" }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Disponibilidad 24 horas, 365 días; incidencias en 3 horas (gravedad alta), 24 horas (media) y 72 horas (baja); licencias en 24 horas desde la selección; copias diarias con 7 días de retención; 12 horas al año de formación y 3 horas de formación inicial; informe final de obligaciones sociales.",
+        "references": [
+          { "doc_id": "technical-09ed5ca28c", "page": 1, "section": "2.1 Plataforma de gestión", "quote": "Será accesible a través de internet los 365 días del año, los 7 días de la semana" },
+          { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "copias de seguridad diarias con períodos de retención de 7 días" },
+          { "doc_id": "technical-09ed5ca28c", "page": 3, "section": "3. Obligaciones del adjudicatario", "quote": "en un plazo máximo de 24 horas" }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Contrato de 24 meses prorrogable hasta 4 años en total; el pliego no fija plazo de implantación. El inicio previsto (1 de diciembre de 2026) es anterior a la fecha de presentación que indica el XML (11 de diciembre de 2026), lo que deja un margen de preparación muy corto o una incoherencia en el pliego.",
+        "references": [
+          { "doc_id": "legal-5e4e059f0a", "page": 39, "section": "Anexo I, apartado 8 (plazo de ejecución)", "quote": "estando previsto su inicio el 1 de diciembre de 2026" }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Un único sobre con el modelo del Anexo II (porcentajes, plazos por gravedad, plazo de ebooks y cuatro contenidos Sí/No), cálculo de la baja total con la tabla de bajas adicionales del apartado 15, y posible envío en dos fases (hash y oferta en 24 horas). Cualquier omisión o tachadura puede dar lugar al rechazo.",
+        "references": [
+          { "doc_id": "legal-5e4e059f0a", "page": 12, "section": "Cláusula 20", "quote": "no aceptándose aquellas que contengan omisiones, errores o tachaduras que impidan conocer" },
+          { "doc_id": "legal-5e4e059f0a", "page": 11, "section": "Cláusula 18", "quote": "de no efectuarse esta segunda remisión en el plazo indicado, se considerará que la oferta no ha" },
+          { "doc_id": "legal-5e4e059f0a", "page": 44, "section": "Anexo I, apartado 15 (tabla de bajas adicionales)", "quote": "Se considerarán, en principio, anormalmente bajas desproporcionadas o temerarias" }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Documentos leídos: PCAP (legal-5e4e059f0a, 60 págs.), PPT (technical-09ed5ca28c, 14 págs.), acuerdo de iniciación (general-b07ceaf036), memoria justificativa (general-a827774b21) y documento de aprobación (general-dcb324deab). Todos tienen texto extraído y no necesitaron OCR.",
+    "Fórmula de la oferta económica en imagen (Anexo I, apartado 14, p. 41): se renderizó la página a data/processed/2026-11-24/render/placsp-643-21009879-legal-5e4e059f0a-p41.png y se transcribió «Y = M x X/K». La cita de la fórmula va sin quote.",
+    "No descargados (WAF «Request Rejected»): general-06c03e95f4 (informe sobre consultas preliminares) y general-1163e1db40 (estudio económico). No se ha leído su contenido; no se ha deducido ningún dato de sus títulos. Lo que pudieran aportar sobre costes o solvencia queda sin verificar.",
+    "Fecha y hora de presentación: los documentos leídos no las fijan. El XML indica 2026-12-11 23:59 sin zona horaria; no se han copiado a deadline.date ni deadline.time por no constar en los pliegos.",
+    "Inicio previsto (Anexo I, apartado 8, p. 39): 1 de diciembre de 2026, con el plazo contado desde la notificación de la adjudicación. Es anterior a la fecha de presentación del XML (11/12/2026). Incoherencia o error del pliego; duda para el supervisor.",
+    "Mantenimiento: contradicción entre el PPT (apartados 1 y 3) y el Anexo I, apartado 5 («Incluye mantenimiento: NO»). Se marca contradictory y no se resuelve.",
+    "Total del baremo: el pliego no escribe «100». declared_total = 100 es la suma de 35 (apartado 14.1, p. 40) y 65 (apartado 14.2, p. 41), con origen computed. Coincide con el XML.",
+    "Ningún documento leído fija solvencia económica ni técnica, certificaciones, experiencia previa, garantía provisional ni definitiva, ni habilitación empresarial. El plazo de garantía no se determina (Anexo I, apartado 24).",
+    "Clasificación: se confirma fits_confirmed = yes (plataforma SaaS con mantenimiento y soporte). Dudas: el PPT (apartado 2.1) incluye hardware y comunicaciones para el alojamiento, y las licencias de ebooks no son software por sí mismas, pero forman parte de un servicio de plataforma.",
+    "Autenticación: el PPT (apartado 2.1) exige un sistema de autenticación independiente del sistema de gestión bibliotecario, y el PPT (apartado 10) delega la autenticación en la identidad corporativa cuando la información no es pública. No queda claro cuál aplica; se recoge ambos.",
+    "ENS: el PPT (apartado 10) lo exige como obligación de ejecución con categoría MEDIA. No consta que deba acreditarse con certificado en la oferta; se incluye en exclusion_risks solo como riesgo de capacidad.",
+    "Penalidades (Anexo I, apartado 22, p. 46-49): 3 %, 5 % y 10 % del precio por incumplimiento según la gravedad, con límite de 10 % por penalidad y 50 % en total. No se han transcrito todas las conductas; ver la fuente."
+  ]
+}

@@ -1,0 +1,33 @@
+---
+/**
+ * Status of a datum (verified / not specified / not available / contradictory / pending
+ * review). Always icon + text (colour is never the only cue). `compact` hides the text
+ * visually for "verified" only (kept for screen readers and as tooltip). `long` uses the
+ * descriptive text of an empty value ("No especificado en los documentos").
+ */
+import { emptyValueText } from '../lib/format.ts';
+import { FIELD_STATUS_LABELS, type FieldStatus } from '../lib/taxonomy.ts';
+import type { IconName } from '../lib/icons.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  status: FieldStatus;
+  compact?: boolean;
+  long?: boolean;
+}
+
+const { status, compact = false, long = false } = Astro.props;
+const ICON: Record<FieldStatus, IconName> = {
+  verified: 'check',
+  not_specified: 'minus',
+  not_available: 'slash',
+  contradictory: 'diverge',
+  pending_review: 'hourglass',
+};
+const label = long && status !== 'verified' ? emptyValueText(status) : FIELD_STATUS_LABELS[status];
+const hideText = compact && status === 'verified';
+---
+<span class:list={['status', `status--${status}`, { 'status--icon-only': hideText }]} title={hideText ? label : undefined}>
+  <Icon name={ICON[status]} size={14} />
+  <span class:list={{ 'sr-only': hideText }}>{label}</span>
+</span>

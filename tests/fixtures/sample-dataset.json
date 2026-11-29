@@ -1,0 +1,5872 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-11-29T12:00:00+01:00",
+    "analysis_date": "2026-11-24",
+    "max_budget": 70000,
+    "budget_basis": "sin_iva",
+    "timezone": "Europe/Madrid"
+  },
+  "audit": {
+    "sources": [
+      {
+        "name": "PLACSP · sindicación 643 (FICTICIO — solo pruebas)",
+        "url": "https://example.org/ficticio/sindicacion_643.atom",
+        "consulted_at": "2026-11-29T11:00:00+01:00",
+        "records_processed": 120,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas (FICTICIO — solo pruebas)",
+        "url": "https://example.org/ficticio/agregadas.atom",
+        "consulted_at": "2026-11-29T11:05:00+01:00",
+        "records_processed": 40,
+        "status": "partial",
+        "error": "La página 3 del feed no respondió (FICTICIO — solo pruebas)"
+      }
+    ],
+    "unique_records": 151,
+    "duplicates_removed": 9,
+    "discarded_count": 142,
+    "discard_reasons": [
+      {
+        "reason": "Fecha de publicación inicial distinta de la analizada (FICTICIO — solo pruebas)",
+        "count": 100
+      },
+      {
+        "reason": "Objeto fuera del ámbito (CPV y palabras clave) (FICTICIO — solo pruebas)",
+        "count": 30
+      },
+      {
+        "reason": "Presupuesto sin IVA igual o superior al límite (FICTICIO — solo pruebas)",
+        "count": 12
+      }
+    ],
+    "selected_count": 7,
+    "documents_downloaded": 10,
+    "documents_analyzed": 10,
+    "documents_unavailable": 2,
+    "extraction_errors": [
+      {
+        "stage": "download-documents",
+        "id": "ficticio-t5",
+        "message": "Error 500 al descargar el anexo de seguridad (FICTICIO — solo pruebas)"
+      },
+      {
+        "stage": "analyze",
+        "message": "Un PDF sin capa de texto quedó pendiente de OCR (FICTICIO — solo pruebas)"
+      }
+    ],
+    "pending_review_count": 3,
+    "coverage_limitations": [
+      "Dataset de pruebas: no procede de ninguna fuente real (FICTICIO — solo pruebas)",
+      "Una fuente agregada respondió solo parcialmente (FICTICIO — solo pruebas)"
+    ]
+  },
+  "tenders": [
+    {
+      "basic": {
+        "id": "ficticio-t1",
+        "expediente": "FICT-2026/T1",
+        "contracting_body": {
+          "name": "Ayuntamiento de Villaejemplo (FICTICIO — solo pruebas)",
+          "nif": "P0000000X",
+          "profile_url": "https://example.org/ficticio/perfil/villaejemplo"
+        },
+        "location": {
+          "city": "Villaejemplo (FICTICIO)",
+          "postal_code": "28000"
+        },
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72413000"
+          },
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "wordpress",
+          "cms",
+          "accesibilidad"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t1",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Servicio de desarrollo y mantenimiento del portal web municipal accesible (FICTICIO — solo pruebas)",
+        "title_short": "Portal web municipal accesible (FICTICIO — solo pruebas)",
+        "administration_type": "Administración local",
+        "autonomous_community": "Comunidad de Madrid",
+        "province": "Madrid",
+        "publication_datetime_initial": "2026-11-24T09:15:00+01:00"
+      },
+      "what": {
+        "summary": {
+          "value": "Rediseño, desarrollo y mantenimiento durante 12 meses del portal web municipal sobre un CMS de código abierto, con cumplimiento de accesibilidad WCAG 2.1 AA, migración de contenidos y formación al personal (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 3,
+              "section": "2. Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": [
+            "Rediseño del portal (FICTICIO — solo pruebas)",
+            "Migración de contenidos (FICTICIO — solo pruebas)",
+            "Mantenimiento correctivo y evolutivo (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 4,
+              "section": "3. Alcance"
+            }
+          ]
+        },
+        "functionalities": {
+          "value": [
+            "Buscador interno (FICTICIO — solo pruebas)",
+            "Agenda de eventos (FICTICIO — solo pruebas)",
+            "Sede de trámites enlazada (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 6,
+              "section": "4. Funcionalidades"
+            }
+          ]
+        },
+        "mandatory_technologies": {
+          "value": [
+            "CMS de código abierto (WordPress) (FICTICIO — solo pruebas)",
+            "PHP 8 (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 7,
+              "section": "5. Tecnología"
+            }
+          ]
+        },
+        "deliverables": {
+          "value": [
+            "Portal en producción (FICTICIO — solo pruebas)",
+            "Manual de usuario (FICTICIO — solo pruebas)",
+            "Informe de accesibilidad (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 9,
+              "section": "7. Entregables"
+            }
+          ]
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 7,
+              "section": "5. Tecnología"
+            }
+          ]
+        },
+        "maintenance": {
+          "value": [
+            "12 meses de mantenimiento correctivo y evolutivo (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 10,
+              "section": "8. Mantenimiento"
+            }
+          ]
+        },
+        "training": {
+          "value": [
+            "Dos sesiones de formación para editores (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 11,
+              "section": "9. Formación"
+            }
+          ]
+        },
+        "accessibility": {
+          "value": [
+            "WCAG 2.1 nivel AA (FICTICIO — solo pruebas)",
+            "Declaración de accesibilidad (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 8,
+              "section": "6. Accesibilidad"
+            }
+          ]
+        },
+        "security": {
+          "value": [
+            "Copias de seguridad diarias (FICTICIO — solo pruebas)"
+          ],
+          "status": "pending_review",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 12,
+              "section": "10. Seguridad"
+            }
+          ],
+          "note": "Pendiente de contrastar con el anexo de seguridad (FICTICIO — solo pruebas)"
+        },
+        "staffing": {
+          "value": [
+            "Jefe de proyecto (FICTICIO — solo pruebas)",
+            "Desarrollador web (FICTICIO — solo pruebas)",
+            "Especialista en accesibilidad (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 13,
+              "section": "11. Equipo"
+            }
+          ]
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 45000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen, apartado C"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 9450,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen, apartado C"
+            }
+          ]
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen, apartado C"
+            }
+          ]
+        },
+        "budget_with_tax": {
+          "value": 54450,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen, apartado C"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": 54000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen, apartado D"
+            }
+          ],
+          "note": "Incluye una posible modificación del 20 % (FICTICIO — solo pruebas)"
+        },
+        "duration": {
+          "value": {
+            "text": "Doce meses desde la formalización (FICTICIO — solo pruebas)",
+            "months": 12
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen, apartado F"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": {
+            "text": "Doce meses desde la formalización del contrato (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen, apartado F"
+            }
+          ]
+        },
+        "extensions": {
+          "value": {
+            "text": "No se prevén prórrogas (FICTICIO — solo pruebas)",
+            "allowed": false
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen, apartado G"
+            }
+          ]
+        },
+        "payment_method": {
+          "value": "Pago mensual previa presentación de factura electrónica (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 14,
+              "section": "Cláusula 19"
+            }
+          ]
+        },
+        "partial_payments": {
+          "value": {
+            "text": "Pagos mensuales a mes vencido (FICTICIO — solo pruebas)",
+            "allowed": true
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 14,
+              "section": "Cláusula 19"
+            }
+          ]
+        },
+        "billing_milestones": {
+          "value": [
+            "Puesta en producción: 40 % (FICTICIO — solo pruebas)",
+            "Mantenimiento: 60 % en mensualidades (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 14,
+              "section": "Cláusula 19"
+            }
+          ]
+        },
+        "guarantees": {
+          "value": {
+            "text": "Garantía definitiva del 5 % del importe de adjudicación (FICTICIO — solo pruebas)",
+            "definitive": "5 % del precio final ofertado, IVA excluido (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "Cláusula 12"
+            }
+          ]
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 100,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 20,
+              "section": "Anexo II"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Oferta económica (FICTICIO — solo pruebas)",
+            "max_points": 60,
+            "kind": "price",
+            "how_calculated": "Fórmula proporcional inversa descrita en el apartado de fórmula económica (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 20,
+                "section": "Anexo II, criterio 1"
+              }
+            ]
+          },
+          {
+            "name": "Propuesta técnica (FICTICIO — solo pruebas)",
+            "max_points": 30,
+            "kind": "judgment",
+            "how_calculated": "Valoración de la memoria técnica por la mesa de contratación (FICTICIO — solo pruebas)",
+            "subcriteria": [
+              {
+                "name": "Metodología y plan de trabajo (FICTICIO — solo pruebas)",
+                "max_points": 15,
+                "kind": "judgment",
+                "how_calculated": "Claridad, coherencia y realismo del plan (FICTICIO — solo pruebas)",
+                "subcriteria": [],
+                "sources": [
+                  {
+                    "doc_id": "pcap",
+                    "doc_type": "PCAP",
+                    "page": 21,
+                    "section": "Anexo II, 2.a"
+                  }
+                ]
+              },
+              {
+                "name": "Plan de accesibilidad (FICTICIO — solo pruebas)",
+                "max_points": 15,
+                "kind": "judgment",
+                "how_calculated": "Grado de detalle del plan de accesibilidad (FICTICIO — solo pruebas)",
+                "subcriteria": [],
+                "sources": [
+                  {
+                    "doc_id": "pcap",
+                    "doc_type": "PCAP",
+                    "page": 21,
+                    "section": "Anexo II, 2.b"
+                  }
+                ]
+              }
+            ],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 21,
+                "section": "Anexo II, criterio 2"
+              }
+            ],
+            "min_threshold": {
+              "points": 15,
+              "text": "Las ofertas que no alcancen 15 puntos en la propuesta técnica quedarán excluidas (FICTICIO — solo pruebas)"
+            }
+          },
+          {
+            "name": "Horas adicionales de mantenimiento (FICTICIO — solo pruebas)",
+            "max_points": 10,
+            "kind": "improvements",
+            "how_calculated": "1 punto por cada 10 horas adicionales, hasta 10 puntos (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 22,
+                "section": "Anexo II, criterio 3"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 100,
+          "declared_total": 100,
+          "matches": true
+        },
+        "price_formula": {
+          "value": {
+            "formula_original": "P = 60 × (Of_min / Of_i)",
+            "formula_normalized": "P = 60 * (Of_min / Of_i)",
+            "variables": [
+              {
+                "symbol": "P",
+                "meaning": "Puntuación obtenida por la oferta (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Of_min",
+                "meaning": "Importe de la oferta más baja admitida (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Of_i",
+                "meaning": "Importe de la oferta que se valora (FICTICIO — solo pruebas)"
+              }
+            ],
+            "rounding": "Se redondea a dos decimales (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 20,
+              "section": "Anexo II"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": {
+            "pliego_text": "Se considerarán ofertas anormalmente bajas las que se encuentren en los supuestos del artículo 85 del RGLCAP (FICTICIO — solo pruebas)",
+            "legal_reference": "art. 85 RGLCAP",
+            "normative_explanation": {
+              "text": "Texto de ejemplo generado por IA que resumiría la norma citada; no es una interpretación real (FICTICIO — solo pruebas)",
+              "origin": "ai_generated"
+            },
+            "procedure": "Se dará audiencia al licitador para que justifique su oferta antes de excluirla (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 20,
+              "section": "Anexo II"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-15T14:00:00+01:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "date": {
+          "value": "2026-12-15",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "time": {
+          "value": "14:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": "Plataforma de Contratación del Sector Público (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cláusula 8"
+            }
+          ]
+        },
+        "submission_url": {
+          "value": "https://example.org/ficticio/presentacion/t1",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cláusula 8"
+            }
+          ]
+        },
+        "submission_procedure": {
+          "value": "Presentación electrónica en tres sobres (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cláusula 8"
+            }
+          ]
+        },
+        "required_documentation": {
+          "value": [
+            "Sobre 1: DEUC (FICTICIO — solo pruebas)",
+            "Sobre 2: memoria técnica (FICTICIO — solo pruebas)",
+            "Sobre 3: oferta económica (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 6,
+              "section": "Cláusula 9"
+            }
+          ]
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": "Volumen anual de negocios de al menos 45.000 € en uno de los tres últimos años (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10.1"
+            }
+          ]
+        },
+        "technical": {
+          "value": [
+            "Al menos dos trabajos similares en los últimos tres años (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10.2"
+            }
+          ]
+        },
+        "prior_experience": {
+          "value": "Dos portales web públicos desarrollados en los últimos tres años (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10.2"
+            }
+          ]
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10"
+            }
+          ]
+        },
+        "min_staff": {
+          "value": [
+            "Un jefe de proyecto (FICTICIO — solo pruebas)",
+            "Un desarrollador (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 13,
+              "section": "11. Equipo"
+            }
+          ]
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10"
+            }
+          ]
+        },
+        "registries": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "Cláusula 10"
+            }
+          ]
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 12,
+              "section": "10. Seguridad"
+            }
+          ]
+        },
+        "guarantees": {
+          "value": "Garantía definitiva del 5 % (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "Cláusula 12"
+            }
+          ]
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 3.2,
+          "label": "Fácil"
+        },
+        "administrative": {
+          "score": 2.3,
+          "label": "Muy fácil"
+        },
+        "global": {
+          "score": 2.9,
+          "label": "Fácil"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 2,
+            "justification": "Justificación de ejemplo del factor con puntuación 2 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "3. Alcance"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 10"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t1/pcap.pdf",
+          "local_path": "data/documents/ficticio-t1/pcap.pdf",
+          "sha256": "273432a486bb2ae6c438ef4ee7f5d0e82b3c51e25067ac5b50807f33900a08b9",
+          "pages": 42,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        },
+        {
+          "id": "ppt",
+          "type": "PPT",
+          "title": "Pliego de prescripciones técnicas (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t1/ppt.pdf",
+          "local_path": "data/documents/ficticio-t1/ppt.pdf",
+          "sha256": "9a39d67c77b1bc06ed41e87cf564553f858ecc6630ff4bb97b48d12b1a86e0c1",
+          "pages": 18,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        },
+        {
+          "id": "anuncio",
+          "type": "ANUNCIO",
+          "title": "Anuncio de licitación (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t1/anuncio.html",
+          "status": "unavailable",
+          "analyzed": false,
+          "note": "El documento no se pudo descargar (FICTICIO — solo pruebas)"
+        }
+      ],
+      "verification": {
+        "level": "fully_verified",
+        "checks": [
+          {
+            "name": "Importes contrastados con el PCAP (FICTICIO — solo pruebas)",
+            "passed": true,
+            "detail": "Coinciden XML y PCAP (FICTICIO — solo pruebas)"
+          },
+          {
+            "name": "Suma del baremo (FICTICIO — solo pruebas)",
+            "passed": true,
+            "detail": "100 de 100 puntos (FICTICIO — solo pruebas)"
+          },
+          {
+            "name": "Plazo de presentación (FICTICIO — solo pruebas)",
+            "passed": true,
+            "detail": "Sin rectificaciones (FICTICIO — solo pruebas)"
+          }
+        ],
+        "audited_at": "2026-11-29T11:30:00+01:00",
+        "auditor": "Auditoría de ejemplo (FICTICIO — solo pruebas)"
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t2",
+        "expediente": "FICT-2026/T2",
+        "contracting_body": {
+          "name": "Consejería de Ejemplo y Transformación Digital (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [
+          "api",
+          "aplicaciones_web",
+          "bases_datos"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t2",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [
+          {
+            "id": "1",
+            "title": "Lote 1: desarrollo de la plataforma (FICTICIO — solo pruebas)",
+            "budget_without_tax": 47000,
+            "budget_with_tax": 56870
+          },
+          {
+            "id": "2",
+            "title": "Lote 2: integración con la sede (FICTICIO — solo pruebas)",
+            "budget_without_tax": 15000,
+            "budget_with_tax": 18150
+          }
+        ],
+        "title_full": "Plataforma de gestión de expedientes con API REST e integración con la sede electrónica (FICTICIO — solo pruebas)",
+        "title_short": "Gestión de expedientes con API REST (FICTICIO — solo pruebas)",
+        "administration_type": "Comunidad autónoma",
+        "autonomous_community": "Andalucía",
+        "province": "Sevilla"
+      },
+      "what": {
+        "summary": {
+          "value": "Desarrollo de una plataforma web de tramitación de expedientes con API REST documentada e integración con la sede electrónica y el registro (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cláusula 1. Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": [
+            "Java 21 (FICTICIO — solo pruebas)"
+          ],
+          "status": "contradictory",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 30,
+              "section": "Anexo técnico"
+            },
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cláusula 2"
+            }
+          ],
+          "note": "El anexo técnico exige Java 21 y la cláusula 2 menciona .NET (FICTICIO — solo pruebas)"
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": [
+            "Sede electrónica (FICTICIO — solo pruebas)",
+            "Registro electrónico (FICTICIO — solo pruebas)",
+            "Notificaciones (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 30,
+              "section": "Anexo técnico"
+            }
+          ]
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 62000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 13020,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "budget_with_tax": {
+          "value": 75020,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": 93000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ],
+          "note": "Incluye una prórroga de 9 meses (FICTICIO — solo pruebas)"
+        },
+        "duration": {
+          "value": {
+            "text": "Dieciocho meses (FICTICIO — solo pruebas)",
+            "months": 18
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": {
+            "text": "Una prórroga de nueve meses (FICTICIO — solo pruebas)",
+            "allowed": true,
+            "months": 9
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 100,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 40,
+              "section": "Anexo III"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Precio (FICTICIO — solo pruebas)",
+            "max_points": 51,
+            "kind": "price",
+            "how_calculated": "Fórmula con umbral de saciedad (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 40,
+                "section": "Anexo III.1"
+              }
+            ]
+          },
+          {
+            "name": "Memoria técnica (FICTICIO — solo pruebas)",
+            "max_points": 34,
+            "kind": "judgment",
+            "how_calculated": "Juicio de valor sobre arquitectura y plan de pruebas (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "Anexo III.2"
+              }
+            ],
+            "min_threshold": {
+              "points": 17,
+              "text": "Umbral mínimo de 17 puntos en los criterios sujetos a juicio de valor (FICTICIO — solo pruebas)"
+            }
+          },
+          {
+            "name": "Experiencia adicional del equipo (FICTICIO — solo pruebas)",
+            "max_points": 10,
+            "kind": "experience",
+            "how_calculated": "2 puntos por año adicional del jefe de proyecto (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "Anexo III.3"
+              }
+            ]
+          },
+          {
+            "name": "Reducción del plazo de entrega (FICTICIO — solo pruebas)",
+            "max_points": 5,
+            "kind": "automatic",
+            "how_calculated": "1 punto por cada semana de reducción, hasta 5 (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "Anexo III.4"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 100,
+          "declared_total": 100,
+          "matches": true
+        },
+        "price_formula": {
+          "value": {
+            "formula_original": "Pi = 51 × [1 − ((Oi − Omin) / (PBL − Omin))^0,5]   si Oi > Omin\nPi = 51   si Oi = Omin",
+            "variables": [
+              {
+                "symbol": "Pi",
+                "meaning": "Puntos de la oferta i (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Oi",
+                "meaning": "Importe de la oferta i, IVA excluido (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Omin",
+                "meaning": "Oferta más baja (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "PBL",
+                "meaning": "Presupuesto base de licitación sin IVA (FICTICIO — solo pruebas)"
+              }
+            ],
+            "rounding": "Dos decimales con redondeo aritmético (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 40,
+              "section": "Anexo III"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": {
+            "pliego_text": "Se considerará anormal la oferta inferior en más de 15 puntos porcentuales a la media de las ofertas (FICTICIO — solo pruebas)",
+            "procedure": "Requerimiento de justificación con plazo de cinco días hábiles (FICTICIO — solo pruebas)"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 40,
+              "section": "Anexo III"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-10T23:59:00+01:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "date": {
+          "value": "2026-12-10",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "time": {
+          "value": "23:59",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": [
+          {
+            "date": "2026-11-27",
+            "description": "Corrección de errata en el anexo III (FICTICIO — solo pruebas)",
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "Rectificación"
+              }
+            ]
+          }
+        ]
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": [
+            "ISO/IEC 27001 vigente (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 8,
+              "section": "Cláusula 11"
+            }
+          ]
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": [
+          {
+            "requirement": "Certificación ISO/IEC 27001 vigente (FICTICIO — solo pruebas)",
+            "why": "Su ausencia impide acreditar la solvencia técnica (FICTICIO — solo pruebas)",
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "Cláusula 11"
+              }
+            ]
+          }
+        ]
+      },
+      "difficulty": {
+        "status": "provisional",
+        "technical": {
+          "score": 6.2,
+          "label": "Dificultad media"
+        },
+        "administrative": {
+          "score": 5,
+          "label": "Dificultad media"
+        },
+        "global": {
+          "score": 5.8,
+          "label": "Dificultad media"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 6,
+            "justification": "Justificación de ejemplo del factor con puntuación 6 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo técnico"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo técnico"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 7,
+            "justification": "Justificación de ejemplo del factor con puntuación 7 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo técnico"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 6,
+            "justification": "Justificación de ejemplo del factor con puntuación 6 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo técnico"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "Sin información suficiente en los documentos para puntuar este factor (FICTICIO — solo pruebas)",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo técnico"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t2/pcap.pdf",
+          "local_path": "data/documents/ficticio-t2/pcap.pdf",
+          "sha256": "0e662e51e17ec3cfbd012842afeb7a646a4615ea80e37315ce771e3c1730ac3a",
+          "pages": 58,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        }
+      ],
+      "verification": {
+        "level": "partially_verified",
+        "checks": [
+          {
+            "name": "Importes contrastados con el PCAP (FICTICIO — solo pruebas)",
+            "passed": true,
+            "detail": "Coinciden (FICTICIO — solo pruebas)"
+          },
+          {
+            "name": "Tecnologías obligatorias (FICTICIO — solo pruebas)",
+            "passed": false,
+            "detail": "Contradicción entre cláusulas (FICTICIO — solo pruebas)"
+          }
+        ]
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t4",
+        "expediente": "FICT-2026/T4",
+        "contracting_body": {
+          "name": "Diputación Provincial de Ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "inteligencia_artificial",
+          "automatizacion"
+        ],
+        "subcategories": [
+          "chatbots",
+          "llm",
+          "rag"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t4",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Asistente conversacional de atención ciudadana basado en modelos de lenguaje (FICTICIO — solo pruebas)",
+        "title_short": "Chatbot de atención ciudadana con LLM (FICTICIO — solo pruebas)",
+        "administration_type": "Administración local",
+        "autonomous_community": "Galicia",
+        "province": "A Coruña"
+      },
+      "what": {
+        "summary": {
+          "value": "Implantación de un asistente conversacional para responder consultas frecuentes de la ciudadanía a partir de la información publicada en la web, con derivación a personal humano (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 2,
+              "section": "1. Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": [
+            "Configuración del asistente (FICTICIO — solo pruebas)",
+            "Carga de la base de conocimiento (FICTICIO — solo pruebas)",
+            "Soporte durante seis meses (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 3,
+              "section": "2. Alcance"
+            }
+          ]
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 38000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "budget_with_tax": {
+          "value": 45980,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "Seis meses (FICTICIO — solo pruebas)",
+            "months": 6
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 100,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 18,
+              "section": "Anexo I"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Precio (FICTICIO — solo pruebas)",
+            "max_points": 70,
+            "kind": "price",
+            "how_calculated": "Proporcional a la baja (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "Anexo I.1"
+              }
+            ]
+          },
+          {
+            "name": "Calidad de la propuesta (FICTICIO — solo pruebas)",
+            "max_points": 25,
+            "kind": "judgment",
+            "how_calculated": "Juicio de valor (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "Anexo I.2"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 95,
+          "declared_total": 100,
+          "matches": false
+        },
+        "price_formula": {
+          "value": {
+            "formula_original": "Puntuación = 70 · (Baja_oferta / Baja_máxima)",
+            "variables": [
+              {
+                "symbol": "Baja_oferta",
+                "meaning": "Porcentaje de baja de la oferta valorada (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Baja_máxima",
+                "meaning": "Mayor porcentaje de baja admitido (FICTICIO — solo pruebas)"
+              }
+            ]
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 18,
+              "section": "Anexo I"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 18,
+              "section": "Anexo I"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-02T14:00:00+01:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "date": {
+          "value": "2026-12-02",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "time": {
+          "value": "14:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 3.6,
+          "label": "Fácil"
+        },
+        "administrative": {
+          "score": 2,
+          "label": "Muy fácil"
+        },
+        "global": {
+          "score": 3.1,
+          "label": "Fácil"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 2,
+            "justification": "Justificación de ejemplo del factor con puntuación 2 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 2,
+            "justification": "Justificación de ejemplo del factor con puntuación 2 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "2. Alcance"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t4/pcap.pdf",
+          "local_path": "data/documents/ficticio-t4/pcap.pdf",
+          "sha256": "5064507b7149a1310acea64172f1ba4a0dfa4027ab50092c07978d4832c15ec8",
+          "pages": 35,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        },
+        {
+          "id": "ppt",
+          "type": "PPT",
+          "title": "Pliego de prescripciones técnicas (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t4/ppt.pdf",
+          "local_path": "data/documents/ficticio-t4/ppt.pdf",
+          "sha256": "60ccaad9a7833c8182f092e213677b16a0bb0590bc64d737dd046f82f1ddbed6",
+          "pages": 22,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        }
+      ],
+      "verification": {
+        "level": "partially_verified",
+        "checks": [
+          {
+            "name": "Suma del baremo (FICTICIO — solo pruebas)",
+            "passed": false,
+            "detail": "95 de 100 puntos (FICTICIO — solo pruebas)"
+          }
+        ]
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t5",
+        "expediente": "FICT-2026/T5",
+        "contracting_body": {
+          "name": "Cabildo Insular de Ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72316000"
+          }
+        ],
+        "categories": [
+          "datos",
+          "software"
+        ],
+        "subcategories": [
+          "etl",
+          "bases_datos",
+          "machine_learning"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t5",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Sistema de integración y análisis de datos con procesos ETL para el cabildo (FICTICIO — solo pruebas)",
+        "title_short": "Plataforma ETL y análisis de datos (FICTICIO — solo pruebas)",
+        "administration_type": "Administración local",
+        "autonomous_community": "Canarias",
+        "province": "Santa Cruz de Tenerife"
+      },
+      "what": {
+        "summary": {
+          "value": "Diseño e implantación de procesos ETL que integren varias fuentes de datos insulares en un almacén analítico con cuadros de mando y modelos predictivos (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 2,
+              "section": "1. Objeto",
+              "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 69000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 4830,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_rate": {
+          "value": 7,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ],
+          "note": "IGIC (Canarias), no IVA (FICTICIO — solo pruebas)"
+        },
+        "budget_with_tax": {
+          "value": 73830,
+          "status": "contradictory",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ],
+          "note": "El XML indica 83.490 € (con IVA) y el PCAP 73.830 € (con IGIC) (FICTICIO — solo pruebas)"
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "Veinticuatro meses (FICTICIO — solo pruebas)",
+            "months": 24
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 60,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 30,
+              "section": "Anexo IV"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Precio (FICTICIO — solo pruebas)",
+            "max_points": 35,
+            "kind": "price",
+            "how_calculated": "Fórmula lineal (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 30,
+                "section": "Anexo IV.1"
+              }
+            ]
+          },
+          {
+            "name": "Solución técnica (FICTICIO — solo pruebas)",
+            "max_points": 25,
+            "kind": "judgment",
+            "how_calculated": "Juicio de valor (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 31,
+                "section": "Anexo IV.2"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 60,
+          "declared_total": 60,
+          "matches": true
+        },
+        "price_formula": {
+          "value": {
+            "formula_original": "P_i = 35 − 35 × (O_i − O_min) / O_min",
+            "variables": [
+              {
+                "symbol": "P_i",
+                "meaning": "Puntos de la oferta i (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "O_i",
+                "meaning": "Oferta i (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "O_min",
+                "meaning": "Oferta mínima (FICTICIO — solo pruebas)"
+              }
+            ]
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 30,
+              "section": "Anexo IV"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": {
+            "pliego_text": "Se aplicarán los parámetros objetivos del artículo 149 de la LCSP fijados en el anexo V (FICTICIO — solo pruebas)",
+            "legal_reference": "art. 149 LCSP"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 30,
+              "section": "Anexo IV"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2027-01-12T13:00:00+00:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "date": {
+          "value": "2027-01-12",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "time": {
+          "value": "13:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Atlantic/Canary",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": "Tres proyectos de integración de datos en los últimos cinco años (FICTICIO — solo pruebas)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "Cláusula 11"
+            }
+          ]
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": [
+            "Certificación ENS categoría MEDIA (FICTICIO — solo pruebas)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "Cláusula 11"
+            }
+          ]
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": [
+          {
+            "requirement": "Certificación ENS categoría MEDIA (FICTICIO — solo pruebas)",
+            "why": "Requisito de solvencia técnica obligatorio (FICTICIO — solo pruebas)",
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "requirement": "Tres proyectos similares en cinco años (FICTICIO — solo pruebas)",
+            "why": "Experiencia mínima exigida (FICTICIO — solo pruebas)",
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          }
+        ]
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 7.6,
+          "label": "Difícil"
+        },
+        "administrative": {
+          "score": 8.7,
+          "label": "Muy difícil"
+        },
+        "global": {
+          "score": 8,
+          "label": "Difícil"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 8,
+            "justification": "Justificación de ejemplo del factor con puntuación 8 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 9,
+            "justification": "Justificación de ejemplo del factor con puntuación 9 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 8,
+            "justification": "Justificación de ejemplo del factor con puntuación 8 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 7,
+            "justification": "Justificación de ejemplo del factor con puntuación 7 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 7,
+            "justification": "Justificación de ejemplo del factor con puntuación 7 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 8,
+            "justification": "Justificación de ejemplo del factor con puntuación 8 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. Requisitos",
+                "quote": "Texto literal de ejemplo (FICTICIO — solo pruebas)"
+              },
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 11"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t5/pcap.pdf",
+          "local_path": "data/documents/ficticio-t5/pcap.pdf",
+          "sha256": "186c0416fa1bdfeff8b3060cddfe8709fa5f1b9ccfab43a4822ff1372ab6bd67",
+          "pages": 64,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        },
+        {
+          "id": "ppt",
+          "type": "PPT",
+          "title": "Pliego de prescripciones técnicas (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t5/ppt.pdf",
+          "local_path": "data/documents/ficticio-t5/ppt.pdf",
+          "sha256": "233bb9062e1ea13a2485ff1790ffb2fc7393f27c5caaa40c0243c0cd67cec5a5",
+          "pages": 40,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        },
+        {
+          "id": "anexo",
+          "type": "ANEXO",
+          "title": "Anexo de seguridad (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t5/anexo.pdf",
+          "status": "error",
+          "analyzed": false,
+          "note": "Error 500 al descargar (FICTICIO — solo pruebas)"
+        }
+      ],
+      "verification": {
+        "level": "partially_verified",
+        "checks": [
+          {
+            "name": "Importe con impuestos (FICTICIO — solo pruebas)",
+            "passed": false,
+            "detail": "XML y PCAP no coinciden (FICTICIO — solo pruebas)"
+          }
+        ]
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t6",
+        "expediente": "FICT-2026/T6",
+        "contracting_body": {
+          "name": "Universidad de Ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "EV",
+          "label": "Pendiente de adjudicación"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "automatizacion"
+        ],
+        "subcategories": [
+          "rpa",
+          "digitalizacion"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t6",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Automatización robótica de procesos administrativos de gestión de facturas (FICTICIO — solo pruebas)",
+        "title_short": "Automatización RPA de facturas (FICTICIO — solo pruebas)",
+        "administration_type": "Universidad pública",
+        "autonomous_community": "Cataluña",
+        "province": "Barcelona"
+      },
+      "what": {
+        "summary": {
+          "value": "Automatización mediante robots de software de la recepción, validación y registro de facturas electrónicas (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 15000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 3150,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [],
+          "note": "Calculado: 21 % de 15.000 € (FICTICIO — solo pruebas)"
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "Tres meses (FICTICIO — solo pruebas)",
+            "months": 3
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "Cláusula 14"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Precio (FICTICIO — solo pruebas)",
+            "max_points": null,
+            "kind": "price",
+            "how_calculated": "El pliego no indica los puntos (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 12,
+                "section": "Cláusula 14"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "Cláusula 14"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "Cláusula 14"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-11-27T14:00:00+01:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "date": {
+          "value": "2026-11-27",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "time": {
+          "value": "14:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 5.1,
+          "label": "Dificultad media"
+        },
+        "administrative": {
+          "score": 4,
+          "label": "Fácil"
+        },
+        "global": {
+          "score": 4.8,
+          "label": "Dificultad media"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 6,
+            "justification": "Justificación de ejemplo del factor con puntuación 6 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Objeto"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t6/pcap.pdf",
+          "local_path": "data/documents/ficticio-t6/pcap.pdf",
+          "sha256": "0ddb547558800affc27e89e99263cc14b931bc8786f040fc64ee09b29c370a9c",
+          "pages": 25,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t7",
+        "expediente": "FICT-2026/T7",
+        "contracting_body": {
+          "name": "Instituto de Estadística de Ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "software",
+          "datos"
+        ],
+        "subcategories": [
+          "api",
+          "bases_datos"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t7",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Migración de base de datos y publicación de una API de datos abiertos (FICTICIO — solo pruebas)",
+        "title_short": "Migración de base de datos y API abierta (FICTICIO — solo pruebas)",
+        "autonomous_community": "Andalucía",
+        "province": "Málaga"
+      },
+      "what": {
+        "summary": {
+          "value": "Migración de una base de datos estadística a un gestor de código abierto y publicación de sus datos mediante una API REST (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 2,
+              "section": "Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 52000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 1,
+              "section": "Presupuesto"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "Nueve meses (FICTICIO — solo pruebas)",
+            "months": 9
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "ppt",
+              "doc_type": "PPT",
+              "page": 1,
+              "section": "Plazo"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-15T14:00:00+01:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ]
+        },
+        "date": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "time": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "timezone": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": 6.1,
+          "label": "Dificultad media"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 7,
+            "justification": "Justificación de ejemplo del factor con puntuación 7 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "Requisitos"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "Sin información suficiente en los documentos para puntuar este factor (FICTICIO — solo pruebas)",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 6,
+            "justification": "Justificación de ejemplo del factor con puntuación 6 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "Requisitos"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "Requisitos"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "ppt",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "Requisitos"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "Sin información suficiente en los documentos para puntuar este factor (FICTICIO — solo pruebas)",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "ppt",
+          "type": "PPT",
+          "title": "Pliego de prescripciones técnicas (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t7/ppt.pdf",
+          "local_path": "data/documents/ficticio-t7/ppt.pdf",
+          "sha256": "b86a2ab066883ff881c7da3e972f60634ddda48acb9919a79e792b4ab38d2f6e",
+          "pages": 16,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": []
+    },
+    {
+      "basic": {
+        "id": "ficticio-t8",
+        "expediente": "FICT-2026/T8",
+        "contracting_body": {
+          "name": "Ayuntamiento de Ejemplo del Norte (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "automatizacion"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t8",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Servicio de digitalización y gestión documental del archivo municipal (FICTICIO — solo pruebas)",
+        "title_short": "Digitalización del archivo municipal (FICTICIO — solo pruebas)",
+        "administration_type": "Administración local",
+        "autonomous_community": "Castilla y León",
+        "province": "León"
+      },
+      "what": {
+        "summary": {
+          "value": "Digitalización de los fondos del archivo municipal con indexación de metadatos y carga en el gestor documental existente (FICTICIO — solo pruebas)",
+          "status": "pending_review",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cláusula 1. Objeto"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 33000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "budget_with_tax": {
+          "value": 39930,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 2,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "Diez meses (FICTICIO — solo pruebas)",
+            "months": 10
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "Cuadro resumen"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 100,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 15,
+              "section": "Anexo II"
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Precio (FICTICIO — solo pruebas)",
+            "max_points": 55,
+            "kind": "price",
+            "how_calculated": "Fórmula proporcional (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 15,
+                "section": "Anexo II.1"
+              }
+            ]
+          },
+          {
+            "name": "Plan de trabajo (FICTICIO — solo pruebas)",
+            "max_points": 30,
+            "kind": "judgment",
+            "how_calculated": "Juicio de valor (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 15,
+                "section": "Anexo II.2"
+              }
+            ]
+          },
+          {
+            "name": "Reducción del plazo (FICTICIO — solo pruebas)",
+            "max_points": 15,
+            "kind": "improvements",
+            "how_calculated": "5 puntos por cada mes de reducción (FICTICIO — solo pruebas)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "Anexo II.3"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 100,
+          "declared_total": 100,
+          "matches": true
+        },
+        "price_formula": {
+          "value": {
+            "formula_original": "P = 55 × (Omin / Oi)",
+            "variables": [
+              {
+                "symbol": "Omin",
+                "meaning": "Oferta más baja (FICTICIO — solo pruebas)"
+              },
+              {
+                "symbol": "Oi",
+                "meaning": "Oferta valorada (FICTICIO — solo pruebas)"
+              }
+            ]
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 15,
+              "section": "Anexo II"
+            }
+          ]
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 15,
+              "section": "Anexo II"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ],
+          "note": "Sin hora no se puede fijar el instante exacto del cierre (FICTICIO — solo pruebas)"
+        },
+        "date": {
+          "value": "2026-12-18",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "time": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ],
+          "note": "El pliego fija el día de cierre pero no la hora (FICTICIO — solo pruebas)"
+        },
+        "timezone": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "pcap",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "Cuadro resumen, apartado K"
+            }
+          ]
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 4.2,
+          "label": "Fácil"
+        },
+        "administrative": {
+          "score": 3,
+          "label": "Fácil"
+        },
+        "global": {
+          "score": 3.9,
+          "label": "Fácil"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 5,
+            "justification": "Justificación de ejemplo del factor con puntuación 5 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 4,
+            "justification": "Justificación de ejemplo del factor con puntuación 4 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 3,
+            "justification": "Justificación de ejemplo del factor con puntuación 3 (FICTICIO — solo pruebas)",
+            "references": [
+              {
+                "doc_id": "pcap",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "Cláusula 1. Objeto"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t8/pcap.pdf",
+          "local_path": "data/documents/ficticio-t8/pcap.pdf",
+          "sha256": "2e0d5dacd664c97774a435bf928d4f6315736d107abdb233cee24c1885caac89",
+          "pages": 30,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": []
+    }
+  ],
+  "review": [
+    {
+      "basic": {
+        "id": "ficticio-t3",
+        "expediente": "FICT-2026/T3",
+        "contracting_body": {
+          "name": "Entidad pública empresarial de ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/t3",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Servicio de mantenimiento evolutivo de aplicaciones corporativas (FICTICIO — solo pruebas)",
+        "title_short": "Mantenimiento evolutivo de aplicaciones (FICTICIO — solo pruebas)"
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 20000,
+          "status": "pending_review",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ],
+          "note": "Importe tomado del XML, sin contrastar con el pliego (FICTICIO — solo pruebas)"
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "date": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "time": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "timezone": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "pcap",
+          "type": "PCAP",
+          "title": "Pliego de cláusulas administrativas particulares (FICTICIO — solo pruebas)",
+          "url_official": "https://example.org/ficticio/t3/pcap.pdf",
+          "status": "pending",
+          "analyzed": false
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": [
+        "ambiguous_amount"
+      ]
+    },
+    {
+      "basic": {
+        "id": "ficticio-r1",
+        "expediente": "FICT-2026/R1",
+        "contracting_body": {
+          "name": "Órgano de contratación de ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "official_url": "https://example.org/ficticio/expediente/r1",
+        "platform": "PLACSP_MENORES",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Suministro de licencias de software ofimático (contrato menor) (FICTICIO — solo pruebas)",
+        "title_short": "Licencias de software ofimático (FICTICIO — solo pruebas)"
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 12000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/menores.atom"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "date": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "time": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "timezone": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": [
+        "minor_contract"
+      ]
+    },
+    {
+      "basic": {
+        "id": "ficticio-r2",
+        "expediente": "FICT-2026/R2",
+        "contracting_body": {
+          "name": "Órgano de contratación de ejemplo (FICTICIO — solo pruebas)"
+        },
+        "location": {},
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72212000"
+          }
+        ],
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": [
+          "aplicaciones_moviles"
+        ],
+        "official_url": "https://example.org/ficticio/expediente/r2",
+        "platform": "PLACSP",
+        "source_feed": "https://example.org/ficticio/sindicacion_643.atom",
+        "lots": [],
+        "title_full": "Desarrollo de una aplicación móvil turística con importe por lotes ambiguo (FICTICIO — solo pruebas)",
+        "title_short": "Aplicación móvil turística (FICTICIO — solo pruebas)",
+        "autonomous_community": "Comunitat Valenciana"
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": null,
+          "status": "contradictory",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://example.org/ficticio/sindicacion_643.atom"
+            }
+          ],
+          "note": "El XML da dos importes distintos para el mismo lote (FICTICIO — solo pruebas)"
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "date": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "time": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "timezone": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": []
+      },
+      "review_flags": [
+        "ambiguous_amount",
+        "unverifiable"
+      ]
+    }
+  ],
+  "discarded_log_path": "tests/fixtures/FICTICIO-sin-registro-de-descartados.json"
+}

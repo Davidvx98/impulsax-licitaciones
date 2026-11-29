@@ -1,0 +1,72 @@
+---
+/**
+ * Abnormally low offers (baja temeraria). Separates what the documents say (literal text,
+ * exact legal reference, procedure) from the additional normative explanation, which is
+ * always AI-generated and shown apart with a visible mark (SPEC §8 bloque 3).
+ */
+import type { AbnormalLow, Sourced, TenderDocument } from '../lib/schema.ts';
+import Icon from './Icon.astro';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  field: Sourced<AbnormalLow>;
+  documents: readonly TenderDocument[];
+}
+
+const { field, documents } = Astro.props;
+const value = field.value;
+const EMPTY: Record<Sourced<AbnormalLow>['status'], string> = {
+  verified: '',
+  not_specified: 'Los documentos analizados no especifican el criterio de anormalidad.',
+  not_available: 'Información no disponible.',
+  contradictory: 'Las fuentes son contradictorias.',
+  pending_review: 'Pendiente de revisión.',
+};
+// The AI panel is only shown when there is an explanation: an empty panel would take half the width.
+const hasExplanation = value?.normative_explanation !== undefined;
+---
+<div class:list={['abnormal', { 'abnormal--single': !hasExplanation }]}>
+  <div class="abnormal__col abnormal__col--pliego">
+    <h5 class="subhead"><Icon name="file" size={16} /> Lo que dice el pliego</h5>
+    <div class="field__meta">
+      <StatusBadge status={field.status} />
+      <OriginBadge origin={field.origin} />
+      {field.note !== undefined && field.note !== '' && <span class="field__note">{field.note}</span>}
+    </div>
+    {
+      value === null ? (
+        <p class="muted">{EMPTY[field.status]}</p>
+      ) : (
+        <>
+          <blockquote class="quote">{value.pliego_text}</blockquote>
+          <dl class="fields fields--compact">
+            <div class="field">
+              <dt class="field__label">Referencia normativa citada</dt>
+              <dd class="field__body">{value.legal_reference ?? <span class="muted">El pliego no cita una norma concreta</span>}</dd>
+            </div>
+            <div class="field">
+              <dt class="field__label">Procedimiento para ofertas anormalmente bajas</dt>
+              <dd class="field__body">{value.procedure ?? <span class="muted">No especificado</span>}</dd>
+            </div>
+          </dl>
+        </>
+      )
+    }
+    <SourceList sources={field.sources} documents={documents} emptyText={field.status === 'not_available' ? undefined : 'Sin fuente registrada'} />
+  </div>
+  {
+    value?.normative_explanation !== undefined && (
+      <div class="abnormal__col abnormal__col--ai">
+        <h5 class="subhead"><Icon name="sparkles" size={16} /> Explicación normativa (IA)</h5>
+        <OriginBadge origin="ai_generated" />
+        <p>{value.normative_explanation.text}</p>
+        <p class="hint">
+          Texto generado automáticamente para ayudar a interpretar la norma citada. No forma parte del pliego ni es asesoramiento
+          jurídico.
+        </p>
+      </div>
+    )
+  }
+</div>

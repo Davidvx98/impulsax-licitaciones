@@ -1,0 +1,37 @@
+---
+/**
+ * "Pendientes de revisión" (dataset.review): doubtful records kept apart from the selected
+ * ones (rectifications, minor contracts, lots, ambiguous or unverifiable amounts). Same card
+ * structure; they are not affected by the filters and do not count in the statistics.
+ */
+import type { Tender } from '../lib/schema.ts';
+import Icon from './Icon.astro';
+import TenderCard from './TenderCard.astro';
+
+interface Props {
+  review: readonly Tender[];
+}
+
+const { review } = Astro.props;
+---
+<section class="review" id="pendientes" aria-labelledby="pendientes-titulo">
+  <div class="section-head">
+    <h2 id="pendientes-titulo"><Icon name="flag" size={20} /> Pendientes de revisión <span class="count">{review.length}</span></h2>
+    <p class="hint">
+      Expedientes que no cumplen con seguridad las reglas de selección: rectificaciones publicadas en la fecha analizada, contratos
+      menores, importes ambiguos o datos no verificables. Cada ficha indica su motivo. Se muestran aparte y no entran en los filtros ni
+      en las estadísticas de la cabecera.
+    </p>
+  </div>
+  {
+    review.length === 0 ? (
+      <p class="panel muted">No hay expedientes pendientes de revisión.</p>
+    ) : (
+      <div class="tender-list">
+        {review.map((t, i) => (
+          <TenderCard tender={t} recordKey={`r${i}`} domId={`revision-${i}`} review />
+        ))}
+      </div>
+    )
+  }
+</section>

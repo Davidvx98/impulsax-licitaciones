@@ -1,0 +1,169 @@
+---
+/**
+ * Award criteria (SPEC §8 bloque 3, §11): horizontal bars with the points distribution
+ * (price / technical proposal / improvements / others) and a readable table
+ * Criterio | Puntos máximos | Cómo se calcula | Fuente, with subcriteria and thresholds.
+ * The points check compares the sum of top-level criteria with the total of the documents.
+ */
+import { POINT_GROUP_KINDS, pointsDistribution } from '../lib/criteria.ts';
+import { formatNumber, formatPoints } from '../lib/format.ts';
+import type { Criteria, Criterion, TenderDocument } from '../lib/schema.ts';
+import { CRITERION_KIND_LABELS } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+import SourceList from './SourceList.astro';
+import SourcedField from './SourcedField.astro';
+
+interface Props {
+  criteria: Criteria;
+  documents: readonly TenderDocument[];
+  /** Unique prefix for ids. */
+  idPrefix: string;
+}
+
+const { criteria, documents, idPrefix } = Astro.props;
+
+interface Row {
+  c: Criterion;
+  depth: number;
+  ref: string;
+}
+
+function flatten(items: readonly Criterion[], depth: number, prefix: string): Row[] {
+  return items.flatMap((c, i) => {
+    const ref = depth === 0 ? `${i + 1}` : `${prefix}.${i + 1}`;
+    return [{ c, depth, ref }, ...flatten(c.subcriteria, depth + 1, ref)];
+  });
+}
+
+const rows = flatten(criteria.items, 0, '');
+// The documents often number their own criteria ("2.1.1 Incidencias…", "A. Alojamiento…"):
+// then our generated reference would only duplicate it.
+const OWN_NUMBERING = /^\s*(?:\d+(?:\.\d+)*\.?|[A-Za-z][.)])\s/;
+const dist = pointsDistribution(criteria.items);
+const check = criteria.points_check;
+const legendOthers = POINT_GROUP_KINDS.otros.map((k) => CRITERION_KIND_LABELS[k].toLowerCase()).join(', ');
+const captionId = `${idPrefix}-criteria-caption`;
+---
+<div class="criteria">
+  <dl class="fields fields--inline">
+    <SourcedField label="Puntuación total según el pliego" field={criteria.declared_total} kind="number" documents={documents} />
+  </dl>
+
+  <figure class="points">
+    <figcaption class="points__title">Reparto de puntos de los criterios principales</figcaption>
+    {
+      dist.knownTotal > 0 ? (
+        <ul class="points__rows">
+          {dist.shares.map((s) => (
+            <li class:list={['points__row', `points__row--${s.group}`]}>
+              <span class="points__label">{s.label}</span>
+              <span class="points__track" aria-hidden="true">
+                <span class="points__fill" style={`--w:${s.percent}%`} />
+              </span>
+              <span class="points__value">
+                {formatPoints(s.points)} · {formatNumber(s.percent)} %
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">No hay puntos conocidos: no se puede representar el reparto.</p>
+      )
+    }
+    <p class="points__legend">
+      Porcentajes sobre {formatPoints(dist.knownTotal)} con puntuación conocida. «Otros criterios» agrupa: {legendOthers}.
+      {
+        dist.unknownCount > 0 && (
+          <strong>
+            {' '}
+            {dist.unknownCount === 1
+              ? '1 criterio sin puntuación indicada en el pliego no se incluye.'
+              : `${dist.unknownCount} criterios sin puntuación indicada en el pliego no se incluyen.`}
+          </strong>
+        )
+      }
+    </p>
+  </figure>
+
+  {
+    rows.length === 0 ? (
+      <p class="muted">No se han extraído criterios de adjudicación.</p>
+    ) : (
+      <div class="table-wrap">
+        <table class="table table--criteria" aria-describedby={captionId}>
+          <caption id={captionId} class="sr-only">
+            Criterios de adjudicación con sus puntos máximos, cómo se calculan y su fuente
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col" class="num">Puntos máximos</th>
+              <th scope="col">Cómo se calcula</th>
+              <th scope="col">Fuente</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ c, depth, ref }) => (
+              <tr class:list={[`depth-${Math.min(depth, 3)}`, `kind-${c.kind}`]}>
+                <th scope="row" data-label="Criterio">
+                  {!OWN_NUMBERING.test(c.name) && <span class="crit__ref">{ref}</span>}
+                  <span class="crit__name">{c.name}</span>
+                  <span class:list={['kind', `kind--${c.kind}`]}>{CRITERION_KIND_LABELS[c.kind]}</span>
+                  {c.min_threshold !== undefined && (
+                    <span class="crit__threshold">
+                      <Icon name="alert" size={14} />
+                      Umbral mínimo
+                      {c.min_threshold.points !== null && `: ${formatPoints(c.min_threshold.points)}`} — {c.min_threshold.text}
+                    </span>
+                  )}
+                </th>
+                <td class="num" data-label="Puntos máximos">
+                  {c.max_points === null ? <span class="muted">No indicado</span> : <strong>{formatNumber(c.max_points)}</strong>}
+                </td>
+                <td data-label="Cómo se calcula">{c.how_calculated !== '' ? c.how_calculated : <span class="muted">No indicado</span>}</td>
+                <td data-label="Fuente">
+                  <SourceList sources={c.sources} documents={documents} compact emptyText="Sin fuente" />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Suma de criterios principales</th>
+              <td class="num">
+                <strong>{formatNumber(check.computed_sum)}</strong>
+              </td>
+              <td colspan="2">
+                {check.matches === true && criteria.declared_total.status === 'verified' && (
+                  <span class="check check--ok">
+                    <Icon name="check" size={14} /> Coincide con el total del pliego ({formatNumber(check.declared_total ?? 0)} puntos)
+                  </span>
+                )}
+                {check.matches === true && criteria.declared_total.status !== 'verified' && (
+                  <span class="check check--unknown">
+                    <Icon name="help" size={14} /> Coincide con el total indicado ({formatNumber(check.declared_total ?? 0)} puntos), pero ese total no está
+                    verificado en el pliego (ver «Puntuación total según el pliego»)
+                  </span>
+                )}
+                {check.matches === false && (
+                  <span class="check check--bad">
+                    <Icon name="alert" size={14} /> No coincide con el total del pliego ({formatNumber(check.declared_total ?? 0)} puntos;
+                    diferencia de {formatNumber(Math.abs((check.declared_total ?? 0) - check.computed_sum))})
+                  </span>
+                )}
+                {check.matches === null && (
+                  <span class="check check--unknown">
+                    <Icon name="help" size={14} />
+                    {check.declared_total === null
+                      ? 'No se puede comprobar: el pliego no indica el total de puntos'
+                      : 'No se puede comprobar: hay criterios sin puntuación indicada'}
+                  </span>
+                )}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    )
+  }
+</div>

@@ -1,0 +1,121 @@
+---
+/**
+ * Section 8 · difficulty analysis (SPEC §10): technical, administrative and global scores,
+ * status (final / provisional / undetermined) with the reason, the six weighted factors with
+ * justification and references, and the reminder that exclusion risks are not averaged out.
+ */
+import { formatPercent, formatScore } from '../lib/format.ts';
+import {
+  CRITICAL_DIFFICULTY_FACTORS,
+  DIFFICULTY_FACTOR_KEYS,
+  DIFFICULTY_FACTOR_LABELS,
+  DIFFICULTY_WEIGHTS,
+  MIN_DIFFICULTY_WEIGHT_COVERAGE,
+  computeGlobalDifficulty,
+  type Difficulty,
+  type TenderDocument,
+} from '../lib/schema.ts';
+import { DIFFICULTY_STATUS_LABELS } from '../lib/taxonomy.ts';
+import DifficultyScore from './DifficultyScore.astro';
+import Icon from './Icon.astro';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+
+interface Props {
+  difficulty: Difficulty;
+  documents: readonly TenderDocument[];
+  exclusionRisks: number;
+  /** id of section 7, to link the exclusion risks. */
+  solvencyId: string;
+}
+
+const { difficulty, documents, exclusionRisks, solvencyId } = Astro.props;
+const computed = computeGlobalDifficulty(difficulty.factors);
+const byKey = new Map(difficulty.factors.map((f) => [f.key, f]));
+const missingLabels = computed.missing.map((k) => DIFFICULTY_FACTOR_LABELS[k]);
+const criticalMissing = CRITICAL_DIFFICULTY_FACTORS.filter((k) => computed.missing.includes(k)).map((k) => DIFFICULTY_FACTOR_LABELS[k]);
+const coveredPct = Math.round(computed.covered_weight * 100);
+
+let explanation: string;
+if (difficulty.status === 'final') {
+  explanation = 'Los seis factores están puntuados.';
+} else if (difficulty.status === 'provisional') {
+  explanation = `Valoración provisional: falta ${missingLabels.join(', ')}. Se calcula con el ${coveredPct} % del peso total, renormalizado.`;
+} else if (criticalMissing.length > 0) {
+  explanation = `Indeterminada: falta un factor imprescindible (${criticalMissing.join(', ')}).`;
+} else {
+  explanation = `Indeterminada: los factores puntuados cubren el ${coveredPct} % del peso, por debajo del mínimo del ${Math.round(MIN_DIFFICULTY_WEIGHT_COVERAGE * 100)} %.`;
+}
+const statusNote = difficulty.status === 'final' ? undefined : DIFFICULTY_STATUS_LABELS[difficulty.status];
+---
+<div class="dana">
+  <div class="dana__scores">
+    <DifficultyScore heading="Técnica" score={difficulty.technical.score} label={difficulty.technical.label} />
+    <DifficultyScore heading="Administrativa" score={difficulty.administrative.score} label={difficulty.administrative.label} />
+    <DifficultyScore heading="Global" score={difficulty.global.score} label={difficulty.global.label} note={statusNote} />
+  </div>
+  <p class="dana__status">
+    <span class:list={['pill', `pill--${difficulty.status}`]}>{DIFFICULTY_STATUS_LABELS[difficulty.status]}</span>
+    {explanation}
+  </p>
+  <ul class="dana__notes">
+    <li>Técnica: dificultad de ejecutar el proyecto. Administrativa: dificultad para presentarse (solvencia, requisitos, oferta). Global: media ponderada de los seis factores.</li>
+    {
+      exclusionRisks > 0 && (
+        <li class="dana__risk">
+          <Icon name="alert" size={16} />
+          {exclusionRisks === 1 ? 'Hay 1 posible requisito excluyente' : `Hay ${exclusionRisks} posibles requisitos excluyentes`} (ver{' '}
+          <a href={`#${solvencyId}`}>Solvencia y requisitos</a>): una puntuación media favorable no los compensa.
+        </li>
+      )
+    }
+  </ul>
+
+  <div class="table-wrap">
+    <table class="table table--factors">
+      <caption class="sr-only">Factores de la dificultad global con su peso, puntuación, justificación y referencias</caption>
+      <thead>
+        <tr>
+          <th scope="col">Factor</th>
+          <th scope="col" class="num">Peso</th>
+          <th scope="col" class="num">Puntuación</th>
+          <th scope="col">Justificación</th>
+          <th scope="col">Referencias</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          DIFFICULTY_FACTOR_KEYS.map((key) => {
+            const f = byKey.get(key);
+            const score = f?.score ?? null;
+            return (
+              <tr>
+                <th scope="row" data-label="Factor">
+                  {DIFFICULTY_FACTOR_LABELS[key]}
+                </th>
+                <td class="num" data-label="Peso">
+                  {formatPercent(DIFFICULTY_WEIGHTS[key] * 100)}
+                </td>
+                <td class="num" data-label="Puntuación">
+                  {score === null ? (
+                    <span class="muted">Sin puntuar</span>
+                  ) : (
+                    <span class:list={['score-chip', `diff-step-${Math.round(score)}`]}>{formatScore(score)}</span>
+                  )}
+                </td>
+                <td data-label="Justificación">{f !== undefined && f.justification !== '' ? f.justification : <span class="muted">—</span>}</td>
+                <td data-label="Referencias">
+                  <SourceList sources={f?.references ?? []} documents={documents} compact emptyText="—" />
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="dana__disclaimer">
+    <OriginBadge origin={difficulty.origin} />
+    {difficulty.disclaimer}
+  </p>
+</div>

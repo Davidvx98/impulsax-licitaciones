@@ -1,0 +1,732 @@
+{
+  "key": "placsp-643-21009612",
+  "reviewer": "draft",
+  "model": "claude-haiku-5-5",
+  "reviewed_at": "2026-11-29T18:25:00+01:00",
+  "fits_confirmed": "uncertain",
+  "exclusion_reason": null,
+  "categories": [
+    "software"
+  ],
+  "subcategories": [],
+  "documents_read": [
+    "legal-834899d593",
+    "technical-6d568a209b",
+    "general-ffc233f310",
+    "general-969d95d196"
+  ],
+  "what": {
+    "summary": {
+      "value": "Suministro, instalación, integración y puesta en servicio de las soluciones TIPS de Coria del Río (PAI EDIL «Coria del Río Avanza»), en cinco lotes: 675.000 € sin IVA (816.750 € con IVA). Los lotes A a D son equipamiento e instalaciones (señalización y radares, control de accesos, redes y tótems, alumbrado solar y riego). El lote E (96.038,57 € sin IVA) es la plataforma municipal de gestión urbana, solo software, que integra los demás sistemas y sustituye a la plataforma actual con migración. Ejecución de tres meses.",
+      "status": "pending_review",
+      "origin": "ai_generated",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 1, "section": "Cuadro de características" },
+        { "doc_id": "technical-6d568a209b", "page": 4, "section": "Tabla de lotes" }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro e instalación de doce sistemas en cinco lotes (A a D: equipamiento; E: plataforma)",
+        "Lote E: desarrollo e implantación de software de plataforma, capa común de integración de los demás lotes",
+        "Migración íntegra de la plataforma municipal en servicio (histórico, dispositivos e integraciones)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 1, "section": "Cuadro de características (objeto)", "quote": "articulada en doce sistemas e integrada en una Plataforma Municipal de Gestión" },
+        { "doc_id": "technical-6d568a209b", "page": 36, "section": "5.5 Lote E", "quote": "Este lote constituye la capa común de integración del conjunto del contrato" },
+        { "doc_id": "technical-6d568a209b", "page": 39, "section": "5.5.6 Migración de la plataforma municipal sustituida", "quote": "La migración de la plataforma actualmente en servicio constituye obligación esencial" }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Procesos de extracción, transformación y carga de la información de sensórica y de servicios web, normalizada y almacenada en un modelo común",
+        "Configuración de reglas de alarma, aviso e incidencia por vertical, mapas operativos georreferenciados y cuadros de mando",
+        "Cuadro de mando web, aplicación móvil ciudadana y tótems interactivos de calle (capa de presentación)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 36, "section": "5.5.2 Funcionalidades mínimas", "quote": "Procesos de extracción, transformación y carga que reciban la información de sensórica" },
+        { "doc_id": "technical-6d568a209b", "page": 38, "section": "5.5.5 Configuración inicial", "quote": "configuración de reglas de alarma, aviso e incidencia por vertical" }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Gestor de contexto con especificación NGSI v2 como mínimo; el soporte de NGSI-LD se valora",
+        "Interoperabilidad según la norma UNE 178104 y el Esquema Nacional de Interoperabilidad",
+        "Sistemas conformes con el Esquema Nacional de Seguridad (RD 311/2022), categoría media como mínimo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 37, "section": "Tabla de requisitos del lote E", "quote": "Se exigirá como mínimo la especificación NGSI v2, siendo objeto de valoración el soporte de NGSI-LD" },
+        { "doc_id": "technical-6d568a209b", "page": 37, "section": "Tabla de requisitos del lote E", "quote": "Conformidad con los requisitos de interoperabilidad de la norma UNE 178104" },
+        { "doc_id": "technical-6d568a209b", "page": 12, "section": "Requisitos de instalación", "quote": "Los sistemas suministrados deberán ser conformes con el Esquema Nacional de Seguridad (RD 311/2022)" }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Configuración inicial validada por los Servicios Técnicos Municipales antes de la recepción",
+        "Manual de administración, manual de usuario, relación de usuarios y de dispositivos, esquema de integración y copia de la configuración",
+        "Informe semestral de disponibilidad con incidencias, tiempos de respuesta y actualizaciones"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 38, "section": "5.5.5 Configuración inicial y entregables", "quote": "Con la puesta en servicio se entregarán: manual de administración; manual de usuario" },
+        { "doc_id": "technical-6d568a209b", "page": 16, "section": "5.x Disponibilidad", "quote": "Entrega de informe semestral de disponibilidad con relación de incidencias registradas" }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración efectiva de todos los dispositivos de los lotes A a D en la Plataforma Municipal de Gestión Urbana",
+        "Integración con sistemas municipales en servicio que no estén entre los doce de la actuación (criterio C.2, hasta dos sistemas)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 46, "section": "Integración", "quote": "Integración efectiva de todos los dispositivos en la Plataforma Municipal de Gestión Urbana" },
+        { "doc_id": "legal-834899d593", "page": 125, "section": "Anexo I, lote E, apartado 19 (criterio C.2)", "quote": "Integración en la Plataforma de sistemas municipales en servicio no comprendidos en los doce de la actuación" }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Disponibilidad mínima anual comprometida del 97 % por lote (PPT)",
+        "Informe semestral de disponibilidad (PPT)",
+        "Garantía de tres años desde el acta de recepción (cuadro de características)"
+      ],
+      "status": "contradictory",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 1, "section": "Cuadro de características (plazo de garantía)", "quote": "El contrato no comprende mantenimiento, soporte, suscripciones ni servicios recurrentes" },
+        { "doc_id": "technical-6d568a209b", "page": 16, "section": "Disponibilidad", "quote": "Disponibilidad mínima anual comprometida del 97 % por lote" }
+      ],
+      "note": "El cuadro dice que el contrato no comprende mantenimiento ni soporte, pero el PPT exige disponibilidad del 97 % anual, informes semestrales y formación. Duda para el supervisor."
+    },
+    "training": {
+      "value": [
+        "Formación al personal municipal: mínimo ocho horas presenciales por lote, con material formativo y grabación de las sesiones"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 16, "section": "Formación", "quote": "Formación al personal municipal: mínimo ocho (8) horas presenciales por lote" }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593" },
+        { "doc_id": "technical-6d568a209b" }
+      ]
+    },
+    "security": {
+      "value": [
+        "Conformidad con el ENS en categoría media como mínimo",
+        "Titularidad municipal exclusiva de los datos y exportación íntegra del histórico sin coste ni limitación",
+        "Conformidad con el Esquema Nacional de Seguridad en el plan de interoperabilidad y ciberseguridad del lote E"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-6d568a209b", "page": 26, "section": "Tabla de requisitos del lote E", "quote": "Conformidad con el ENS en categoría MEDIA como mínimo" },
+        { "doc_id": "technical-6d568a209b", "page": 38, "section": "5.5.4 Licenciamiento y continuidad", "quote": "titularidad municipal exclusiva de los datos" },
+        { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19 (plan de interoperabilidad)", "quote": "medidas de ciberseguridad y protección de datos" }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Compromiso de adscripción de un técnico con formación acreditada en ciberseguridad o en implantación del ENS",
+        "No se exige indicar nombres ni cualificación del personal responsable (apartado 12.b del lote E)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 12", "quote": "Técnico con formación acreditada en ciberseguridad o en implantación del Esquema Nacional de Seguridad (ENS)" },
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 12.b", "quote": "Los licitadores deberán incluir los nombres y cualificación profesional del personal" }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 675000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 52, "section": "Anexo I, apartado 5 (presupuesto)", "quote": "Presupuesto (IVA excluido): 675.000,00 €" }
+      ],
+      "note": "Suma de los cinco lotes (248.036,77 + 121.551,44 + 68.471,13 + 140.902,09 + 96.038,57). Ver notas sobre el lote E."
+    },
+    "vat_amount": {
+      "value": 141750,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 52, "section": "Anexo I, apartado 5 (presupuesto)", "quote": "IVA: 141.750,00€ [Tipo/s: 21%]" }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 52, "section": "Anexo I, apartado 5 (presupuesto)", "quote": "IVA: 141.750,00€ [Tipo/s: 21%]" }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 816750,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 52, "section": "Anexo I, apartado 5 (presupuesto)", "quote": "Presupuesto base de licitación: 816.750,00€, IVA incluido" }
+      ]
+    },
+    "estimated_value": {
+      "value": 675000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 52, "section": "Anexo I, apartado 4 (valor estimado)", "quote": "Valor estimado: 675.000,00 € €, IVA excluido" }
+      ],
+      "note": "Sin prórrogas ni modificaciones previstas (cuadro de características)."
+    },
+    "duration": {
+      "value": { "text": "Tres (3) meses desde el inicio del plazo (cuadro de características); lote E: plazo total de tres meses desde el día siguiente a la formalización", "months": 3 },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 1, "section": "Cuadro de características (plazo de ejecución)", "quote": "Tres (3) meses desde el inicio del plazo" },
+        { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 8", "quote": "Plazo Total: Se fija un plazo máximo de ejecución de TRES (3) MESES desde el día" }
+      ]
+    },
+    "execution_period": {
+      "value": { "text": "Tres meses desde el día siguiente a la formalización (lote E); el cuadro general habla de «inicio del plazo»" },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 8", "quote": "Plazo Total: Se fija un plazo máximo de ejecución de TRES (3) MESES desde el día" }
+      ],
+      "note": "El plazo del cuadro (inicio del plazo) y el del lote E (día siguiente a la formalización) se expresan distinto. Sin fecha de inicio ni de fin en los documentos."
+    },
+    "extensions": {
+      "value": { "text": "No hay prórroga (Anexo I, apartado 1.4)", "allowed": false },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 51, "section": "Anexo I, apartado 1.4", "quote": "Posibilidad de prorroga: NO" }
+      ]
+    },
+    "payment_method": {
+      "value": "Pagos parciales: sí, facturación mensual según la ejecución del suministro, verificada de conformidad; pago total: no (lote E, apartado 7)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 7", "quote": "Pagos parciales: SI, facturación mensual según la ejecución del suministro y verificada" }
+      ]
+    },
+    "partial_payments": {
+      "value": { "text": "Pagos parciales mensuales según la ejecución verificada (lote E)", "allowed": true },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 7", "quote": "Pagos parciales: SI, facturación mensual según la ejecución del suministro y verificada" }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Factura mensual por el suministro ejecutado y verificado de conformidad",
+        "Facturación separada por Acción del PAI (1.4 zonas vulnerables y 2.5 resto del municipio)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 7", "quote": "facturación mensual según la ejecución del suministro y verificada de conformidad" },
+        { "doc_id": "legal-834899d593", "page": 51, "section": "Anexo I, apartado 1.4 (imputación PAI)", "quote": "El adjudicatario emitirá facturación separada por Acción del PAI" }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva del 5 % del precio final ofertado sin IVA; garantía complementaria del 1 % si la oferta es anormal; sin garantía provisional (lote E)",
+        "provisional": "No procede (apartado 14 del Anexo I, lote E)",
+        "definitive": "5 % del precio final ofertado, excluido el IVA",
+        "complementary": "1 % del precio final ofertado, excluido el IVA, si la oferta está incursa en presunción de anormalidad"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 15", "quote": "Será del 5% del precio final ofertado, excluido el IVA" },
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 16", "quote": "Será del 1% del precio final ofertado por el licitador, excluido el Impuesto sobre el Valor Añadido" }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "pending_review",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19", "quote": "Criterios valorables en cifras o porcentajes: Hasta 80 puntos" },
+        { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 19", "quote": "Criterios valorables mediante juicio de valor: Hasta 20 puntos" }
+      ],
+      "note": "El documento no escribe un total de 100 puntos. Se deduce de 20 (juicio de valor) + 80 (cifras o porcentajes). El XML también suma 100 por lote."
+    },
+    "items": [
+      {
+        "name": "Criterios valorables mediante juicio de valor (sobre 2)",
+        "max_points": 20,
+        "kind": "judgment",
+        "how_calculated": "Memoria técnica de hasta 20 páginas, valorada en tres apartados: adecuación técnica (10), plan de implantación y coordinación (5) y plan de interoperabilidad, gobierno del dato y transferencia (5).",
+        "min_threshold": {
+          "points": 10,
+          "text": "Umbral mínimo de puntuación en los criterios valorables mediante un juicio de valor necesarios para continuar en el proceso selectivo: 10 PUNTOS"
+        },
+        "subcriteria": [
+          {
+            "name": "Adecuación técnica de la solución propuesta",
+            "max_points": 10,
+            "kind": "judgment",
+            "how_calculated": "Justificación razonada del cumplimiento de cada prescripción del lote, coherencia entre componentes y justificación de equivalencias.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.1", "quote": "Adecuación técnica de la solución propuesta: justificación razonada del cumplimiento de" }
+            ]
+          },
+          {
+            "name": "Plan de implantación y de coordinación",
+            "max_points": 5,
+            "kind": "judgment",
+            "how_calculated": "Metodología de replanteo, planificación con camino crítico, autorizaciones sectoriales, minimización de afección y plan de contingencias.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.1", "quote": "Plan de implantación y de coordinación: metodología de replanteo, planificación temporal" }
+            ]
+          },
+          {
+            "name": "Plan de interoperabilidad, gobierno del dato y transferencia de conocimiento",
+            "max_points": 5,
+            "kind": "judgment",
+            "how_calculated": "Modelo de datos, interfaces, integración con la Plataforma Municipal existente, ciberseguridad y protección de datos, y plan de formación.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.1", "quote": "Plan de interoperabilidad, gobierno del dato y transferencia de conocimiento" }
+            ]
+          }
+        ],
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 19.1", "quote": "Criterios valorables mediante juicio de valor: Hasta 20 puntos" }
+        ]
+      },
+      {
+        "name": "Proposición económica",
+        "max_points": 45,
+        "kind": "price",
+        "how_calculated": "Puntuación = 45 x (1 - (Pof - Pb) / Pb), con Pb = oferta más baja no incursa en anormalidad (fórmula leída en la imagen de la página 123).",
+        "subcriteria": [],
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.2 A (fórmula en imagen)" }
+        ]
+      },
+      {
+        "name": "Criterios técnicos evaluables automáticamente",
+        "max_points": 23,
+        "kind": "automatic",
+        "how_calculated": "Cinco subcriterios con puntuación por tramos según la mejora ofertada (B.1 a B.5).",
+        "subcriteria": [
+          {
+            "name": "B.1 Ampliación del plazo de garantía sobre los tres años mínimos",
+            "max_points": 8,
+            "kind": "automatic",
+            "how_calculated": "1 año = 2 puntos; 2 años = 4; 3 años = 6; 4 años = 8 (máximo computable: 4 años).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.1", "quote": "Ampliación del plazo de garantía sobre los tres (3) años mínimos del PPT, para la totalidad de los elementos del lote" }
+            ]
+          },
+          {
+            "name": "B.2.a Reducción a la mitad de los tiempos de incidencias críticas",
+            "max_points": 2.5,
+            "kind": "automatic",
+            "how_calculated": "Sí = 2,5; No = 0.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.2.a", "quote": "Reducción a la mitad de los tiempos máximos de respuesta y de resolución de las incidencias CRÍTICAS" }
+            ]
+          },
+          {
+            "name": "B.2.b Reducción a la mitad de los tiempos de incidencias graves",
+            "max_points": 2.5,
+            "kind": "automatic",
+            "how_calculated": "Sí = 2,5; No = 0.",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.2.b", "quote": "Reducción a la mitad de los tiempos máximos de respuesta y de resolución de las incidencias GRAVES" }
+            ]
+          },
+          {
+            "name": "B.3 Reducción del plazo de ejecución",
+            "max_points": 4,
+            "kind": "automatic",
+            "how_calculated": "1 semana = 2 puntos; 2 semanas = 4 puntos (máximo computable: 2 semanas).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.3", "quote": "Reducción del plazo de ejecución sobre el máximo de tres (3) meses" }
+            ]
+          },
+          {
+            "name": "B.4 Ampliación de la disponibilidad anual de la plataforma sobre el 97 %",
+            "max_points": 3,
+            "kind": "automatic",
+            "how_calculated": "1 % adicional = 1 punto; 2 % = 2; 3 % = 3 (máximo computable: 98,5 %).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.4", "quote": "Ampliación de la disponibilidad anual comprometida de la Plataforma sobre el 97 %" }
+            ]
+          },
+          {
+            "name": "B.5 Horas adicionales de asistencia técnica y de formación",
+            "max_points": 3,
+            "kind": "automatic",
+            "how_calculated": "10 horas = 1 punto; 20 horas = 2; 30 horas = 3 (máximo computable: 30 horas).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B.5", "quote": "Horas adicionales de asistencia técnica a la integración y de formación al personal municipal" }
+            ]
+          }
+        ],
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 124, "section": "Anexo I, lote E, apartado 19.2 B", "quote": "Criterios técnicos evaluables automáticamente (hasta 23 puntos)" }
+        ]
+      },
+      {
+        "name": "Ampliación del alcance del suministro",
+        "max_points": 12,
+        "kind": "other",
+        "how_calculated": "Asignación automática por unidades adicionales ofertadas sin incremento de precio: C.1 soporte NGSI-LD (4), C.2 integración de sistemas municipales adicionales (4) y C.3 despliegue en infraestructura municipal (4).",
+        "subcriteria": [],
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 125, "section": "Anexo I, lote E, apartado 19.2 C", "quote": "Ampliación del alcance del suministro (hasta 12 puntos)" }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Puntuación = 45 x ( 1- (Pof − Pb) / Pb )",
+        "variables": [
+          { "symbol": "Puntuación", "meaning": "Puntuación a asignar a cada oferta" },
+          { "symbol": "Pof", "meaning": "Oferta del licitador" },
+          { "symbol": "Pb", "meaning": "Oferta más baja no incursa en anormalidad" }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.2 A (fórmula en imagen, render/placsp-643-21009612-legal-834899d593-p123.png)" }
+      ],
+      "note": "La fórmula está en imagen; se leyó en la página renderizada. La justificación del propio pliego: función lineal decreciente. Las fórmulas de los lotes A a D siguen la misma estructura de 45 puntos."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se consideran incursas en baja anormal ó desproporcionada todas aquellas ofertas económicas que sean inferiores en 20 puntos porcentuales a la media",
+        "legal_reference": "artículo 149 LCSP (procedimiento de la mesa, cláusula 26 del PCAP)",
+        "procedure": "Justificación de la anormalidad en 7 días hábiles. Con un único licitador: baja anormal si la oferta es inferior al 75 % del importe de licitación. Si hay empresas de un mismo grupo, se toma solo la oferta más baja."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 125, "section": "Anexo I, lote E, apartado 20", "quote": "Se consideran incursas en baja anormal ó desproporcionada todas aquellas ofertas económicas que sean inferiores en 20 puntos porcentuales a la media" },
+        { "doc_id": "legal-834899d593", "page": 126, "section": "Anexo I, lote E, apartado 20", "quote": "incurso en baja anormal si su oferta económica es inferior al" },
+        { "doc_id": "legal-834899d593", "page": 126, "section": "Anexo I, lote E, apartado 20", "quote": "Plazo para la justificación de la anormalidad de la oferta: 7 días hábiles" },
+        { "doc_id": "legal-834899d593", "page": 24, "section": "Cláusula 26", "quote": "anormalidad, la mesa seguirá el procedimiento previsto en el artículo 149" }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 17, "section": "Cláusula 24 (presentación)" }
+      ],
+      "note": "La forma, el plazo y el lugar los fija el anuncio de licitación (cláusula 24), que no está en el expediente. El XML indica 2026-12-28 23:59 (hora de España sin zona). El PPT fija un mínimo de 35 días naturales desde el envío del anuncio al DOUE."
+    },
+    "date": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 17, "section": "Cláusula 24 (presentación)" }
+      ],
+      "note": "Ver deadline_iso."
+    },
+    "time": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 17, "section": "Cláusula 24 (presentación)" }
+      ],
+      "note": "Ver deadline_iso."
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 17, "section": "Cláusula 24 (presentación)" }
+      ],
+      "note": "Ver deadline_iso."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público (PLACE)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 17, "section": "Cláusula 24 (presentación)", "quote": "proposiciones a través de la Plataforma de Contratación del Sector Público" }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es/wps/poc",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 55, "section": "Anexo I, apartado 9 (perfil de contratante)", "quote": "https://contrataciondelestado.es/wps/poc" }
+      ],
+      "note": "Es el perfil de contratante del Ayuntamiento (apartado 9 del Anexo I), no una URL de presentación específica."
+    },
+    "submission_procedure": {
+      "value": "Tres sobres o archivos electrónicos en la PLACE: sobre 1 (requisitos previos), sobre 2 (criterios no valorables en cifras) y sobre 3 (criterios valorables en cifras)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 18", "quote": "Las proposiciones deberán presentarse en TRES SOBRES O ARCHIVOS ELECTRÓNICOS" }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre 1: documentación acreditativa del cumplimiento de requisitos previos (declaraciones, solvencia, póliza de responsabilidad civil)",
+        "Sobre 2: memoria técnica de hasta 20 páginas (criterios de juicio de valor)",
+        "Sobre 3: Anexo II del PCAP debidamente cumplimentado (criterios valorables en cifras)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 19.1", "quote": "La documentación técnica tendrá una extensión máxima de veinte (20) páginas" },
+        { "doc_id": "legal-834899d593", "page": 123, "section": "Anexo I, lote E, apartado 19.2", "quote": "el Anexo II del PCAP debidamente cumplimentado, se incluirá en el" }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Volumen anual de negocios igual o superior a 144.057,86 € IVA excluido (año de mayor volumen de los tres últimos concluidos)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 119, "section": "Anexo I, lote E, apartado 11", "quote": "negocio de los tres últimos concluidos por importe igual o superior a 144.057,86€ IVA" }
+      ]
+    },
+    "technical": {
+      "value": "Relación de servicios o trabajos de igual o similar naturaleza en los últimos tres años, con suma anual acumulada de al menos 67.226,99 € IVA excluido",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 120, "section": "Anexo I, lote E, apartado 11", "quote": "ejecución deberá ser igual o superior a 67.226,99€, IVA excluido" }
+      ]
+    },
+    "prior_experience": {
+      "value": "Servicios de igual o similar naturaleza en los últimos tres años (mismo subgrupo de clasificación o mismos tres primeros dígitos del CPV), con importe anual acumulado de al menos 67.226,99 € IVA excluido",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 120, "section": "Anexo I, lote E, apartado 11", "quote": "Relación de los servicios o trabajos de igual o similar naturaleza al objeto del presente" }
+      ]
+    },
+    "certifications": {
+      "value": "Alternativa para quien no tenga referencias: certificado vigente de sistema de aseguramiento de la calidad ISO 9001 o equivalente. Conformidad con el ENS o compromiso expreso de adecuación previo a la recepción",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 120, "section": "Anexo I, lote E, apartado 11", "quote": "disponiendo de la certificación vigente en la norma ISO 9001 o equivalente" },
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 13", "quote": "Acreditación conformidad con el Esquema Nacional de Seguridad (ENS), o compromiso expreso" }
+      ]
+    },
+    "min_staff": {
+      "value": "Técnico con formación acreditada en ciberseguridad o en implantación del ENS, adscrito a la ejecución (compromiso de adscripción)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 12.a", "quote": "Técnico con formación acreditada en ciberseguridad o en implantación del Esquema Nacional de Seguridad (ENS)" }
+      ]
+    },
+    "qualifications": {
+      "value": "Formación en ciberseguridad o en implantación del ENS del técnico adscrito (apartado 12.a). No se exige nombrar al personal (apartado 12.b)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 12", "quote": "Los licitadores deberán incluir los nombres y cualificación profesional del personal" }
+      ]
+    },
+    "registries": {
+      "value": "Cláusula 17: inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas exigida a los licitadores del procedimiento simplificado, en la fecha final de presentación. Este procedimiento es abierto sujeto a regulación armonizada: aplicabilidad dudosa",
+      "status": "pending_review",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 11, "section": "Cláusula 17. Registro Oficial de Licitadores", "quote": "deberán estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público" }
+      ],
+      "note": "La cláusula 17 habla del «procedimiento simplificado» y el cuadro indica procedimiento abierto sujeto a regulación armonizada. Duda para el supervisor."
+    },
+    "security_ens": {
+      "value": "Conformidad con el ENS categoría media como mínimo, con acreditación o compromiso expreso de adecuación previo a la recepción",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 13", "quote": "Acreditación conformidad con el Esquema Nacional de Seguridad (ENS), o compromiso expreso" },
+        { "doc_id": "technical-6d568a209b", "page": 26, "section": "Tabla de requisitos del lote E", "quote": "Conformidad con el ENS en categoría MEDIA como mínimo" }
+      ]
+    },
+    "guarantees": {
+      "value": "Garantía definitiva del 5 % del precio final ofertado sin IVA. Sin garantía provisional. Póliza de responsabilidad civil de 150.000 € antes de la adjudicación",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 15", "quote": "Será del 5% del precio final ofertado, excluido el IVA" },
+        { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 17", "quote": "Deberá acreditar la contratación y vigencia de una póliza de responsabilidad Civil por importe de" }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Volumen anual de negocios de al menos 144.057,86 € IVA excluido",
+        "why": "Requisito de solvencia económica del lote E. Un licitador sin ese volumen no puede acreditar la solvencia exigida.",
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 119, "section": "Anexo I, lote E, apartado 11", "quote": "negocio de los tres últimos concluidos por importe igual o superior a 144.057,86€ IVA" }
+        ]
+      },
+      {
+        "requirement": "Experiencia en servicios de igual o similar naturaleza por al menos 67.226,99 € IVA excluido de importe anual acumulado en los últimos tres años (o ISO 9001)",
+        "why": "Requisito de solvencia técnica del lote E.",
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 120, "section": "Anexo I, lote E, apartado 11", "quote": "ejecución deberá ser igual o superior a 67.226,99€, IVA excluido" }
+        ]
+      },
+      {
+        "requirement": "Conformidad con el ENS categoría media, o compromiso expreso de adecuación previo a la recepción",
+        "why": "Requisito de habilitación empresarial (apartado 13 del lote E) y criterio del PPT para los sistemas suministrados.",
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 13", "quote": "Acreditación conformidad con el Esquema Nacional de Seguridad (ENS), o compromiso expreso" }
+        ]
+      },
+      {
+        "requirement": "Técnico con formación acreditada en ciberseguridad o en implantación del ENS adscrito al contrato",
+        "why": "Compromiso de adscripción obligatorio (apartado 12.a del lote E).",
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 12.a", "quote": "Técnico con formación acreditada en ciberseguridad o en implantación del Esquema Nacional de Seguridad (ENS)" }
+        ]
+      },
+      {
+        "requirement": "Póliza de responsabilidad civil de 150.000 € vigente, previa a la adjudicación",
+        "why": "Apartado 17 del lote E. Debe presentarse antes de adjudicar.",
+        "sources": [
+          { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 17", "quote": "Deberá acreditar la contratación y vigencia de una póliza de responsabilidad Civil por importe de" }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "provisional",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 8,
+        "justification": "Migración de la plataforma en servicio (obligación esencial), capa de integración de los demás lotes, interoperabilidad (NGSI, UNE 178104, ENI) y ENS categoría media. La valoración se basa en el lote E, único software del expediente.",
+        "references": [
+          { "doc_id": "technical-6d568a209b", "page": 39, "section": "5.5.6 Migración de la plataforma municipal sustituida", "quote": "La migración de la plataforma actualmente en servicio constituye obligación esencial" }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 7,
+        "justification": "Solvencia del lote E: volumen de negocios de 144.057,86 €, experiencia de 67.226,99 € anuales, ENS categoría media, técnico con formación en ENS y póliza de responsabilidad civil de 150.000 €.",
+        "references": [
+          { "doc_id": "legal-834899d593", "page": 121, "section": "Anexo I, lote E, apartado 13", "quote": "Acreditación conformidad con el Esquema Nacional de Seguridad (ENS), o compromiso expreso" }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 8,
+        "justification": "El lote E debe integrar los dispositivos de los lotes A a D y los sistemas municipales (DGT, padrón, etc.), y debe mantener la integración como obligación esencial.",
+        "references": [
+          { "doc_id": "technical-6d568a209b", "page": 46, "section": "Integración", "quote": "Integración efectiva de todos los dispositivos en la Plataforma Municipal de Gestión Urbana" }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 7,
+        "justification": "Software de plataforma con configuración inicial, migración, formación de 8 horas por lote, disponibilidad del 97 % y informes semestrales.",
+        "references": [
+          { "doc_id": "technical-6d568a209b", "page": 16, "section": "Disponibilidad", "quote": "Disponibilidad mínima anual comprometida del 97 % por lote" }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 8,
+        "justification": "Tres meses de ejecución total para el suministro, la migración y la integración con los demás lotes, con hitos previos y una migración con plazo propio.",
+        "references": [
+          { "doc_id": "legal-834899d593", "page": 118, "section": "Anexo I, lote E, apartado 8", "quote": "Plazo Total: Se fija un plazo máximo de ejecución de TRES (3) MESES desde el día" }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 6,
+        "justification": "Tres sobres electrónicos con memoria técnica de 20 páginas, fórmulas de puntuación y Anexo II. Hay que ofertar los detalles de licenciamiento y los hitos de la migración.",
+        "references": [
+          { "doc_id": "legal-834899d593", "page": 122, "section": "Anexo I, lote E, apartado 19.1", "quote": "La documentación técnica tendrá una extensión máxima de veinte (20) páginas" }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Documentos leídos: PCAP (legal-834899d593, 156 págs.), PPT (technical-6d568a209b, 68 págs.), resolución de aprobación del expediente nº 3986/2026 de 20/11/2026 (general-ffc233f310) y memoria-providencia de inicio (general-969d95d196, 34 págs.). El cuadro de características está dentro del PCAP (Anexo I).",
+    "Lotes de software: solo el lote E («Plataforma Municipal de Gestión Urbana», CPV 48000000-8 y 72263000-6) es software: 96.038,57 € sin IVA (XML lots[5], id 5). Los lotes A (248.036,77 €, señalización y radares), B (121.551,44 €, control de accesos y videovigilancia), C (68.471,13 €, redes, comunicaciones y tótems; incluye equipo de red y red inalámbrica) y D (140.902,09 €, farolas solares, riego y estaciones) son equipamiento. El lote C tiene componente de telecomunicaciones.",
+    "Fits: se deja uncertain. El expediente es un suministro en el que el 85,8 % del importe (578.961,43 € sin IVA) corresponde a equipamiento. Solo el lote E encaja, y el PCAP permite adjudicar lotes por separado (sin límite de lotes por licitador).",
+    "Valor estimado del lote E: el anexo del lote E (página 117) dice «Valor estimado: 96.068,57€» y «Presupuesto (IVA excluido): 96.068,57 €». Con ese importe, 96.068,57 + 20.168,10 IVA = 116.236,67 €, que no coincide con el total de 116.206,67 € que el mismo anexo fija. El XML, la tabla de lotes y el PPT dan 96.038,57 €. Discrepancia interna del PCAP: se toma 96.038,57 € por cuadre.",
+    "Contradicción de mantenimiento y soporte: el cuadro (página 1) dice que el contrato no comprende mantenimiento, soporte ni servicios recurrentes, pero el PPT exige disponibilidad del 97 % por lote, informes semestrales de disponibilidad y formación de 8 horas. Duda para el supervisor.",
+    "Solvencia: los umbrales se fijan por lote en el apartado 11 del anexo de cada lote. Son: A, 372.055,15 € (negocio) y 173.625,73 € (técnica); B, 182.327,16 € y 85.086,00 €; C, 102.706,70 € y 47.929,79 €; D, 211.353,13 € y 98.631,46 €; E, 144.057,86 € y 67.226,99 €. El apartado 11 del anexo general no fija importes.",
+    "Baremo general: en el lote E, el juicio de valor vale 20 puntos (umbral de 10) y las cifras o porcentajes 80: proposición económica 45 (con la fórmula de price_formula), criterios técnicos automáticos 23 y ampliación del alcance del suministro 12. Los apartados 19 de los lotes A a D tienen la misma estructura de 20 + 80 según la búsqueda de texto. El XML reparte 100 puntos por lote con 45 de precio, 20 de memoria, 23 automáticos y 12 de ampliación, y coincide con el lote E.",
+    "Plazo de presentación: el PCAP remite al anuncio de licitación (cláusula 24), que no está en el expediente. El XML indica 2026-12-28 23:59. El PPT dice que el plazo mínimo es de 35 días naturales desde el envío del anuncio al DOUE (art. 156.2 LCSP). No se puede contrastar la fecha.",
+    "Prórroga: no (anexo general, apartado 1.4; y lote E, apartado 8). Garantía de funcionamiento de tres años desde el acta de recepción (cuadro). La duración de la ejecución son tres meses (cuadro y lote E).",
+    "Tramitación anticipada: la adjudicación queda sometida a la condición suspensiva de crédito en el ejercicio 2027 (anexo general, apartado 5; anualidad 2027 por 816.750 € con IVA).",
+    "Financiación: el cuadro da FEDER 85 % (573.750 €) y Ayuntamiento 15 % (101.250 €), sobre la base sin IVA. El anexo general da 85 % (694.237,50 €) y 15 % (122.512,50 €) con IVA. Son los mismos porcentajes sobre distinta base; no hay contradicción.",
+    "Subrogación: no (anexo general, apartado 1.5). Lotes reservados: no. Variantes: no se admiten (cuadro y lote E, apartado 21). Revisión de precios: no procede.",
+    "Cláusula 17 del PCAP (Registro Oficial de Licitadores) habla de procedimiento simplificado, pero el procedimiento es abierto sujeto a regulación armonizada. Duda para el supervisor."
+  ]
+}

@@ -1,0 +1,284 @@
+# PROGRESS — Impulsax · Explorador de Licitaciones Públicas
+
+<!-- Las líneas ESTADO_GLOBAL y FASE_ACTUAL las lee scripts/resume/resume-claude.ps1. No cambies su formato. -->
+ESTADO_GLOBAL: COMPLETADO
+FASE_ACTUAL: 11
+
+> **Instrucciones para cualquier conversación nueva (humana o automática):**
+> 1. Lee `CLAUDE.md` (reglas) y este archivo entero. Los requisitos completos están en `SPEC.md` (punto = sección del enunciado).
+> 2. Continúa por **▶ SIGUIENTE PASO**. No repitas tareas marcadas `[x]` salvo que el registro de problemas diga que hay que rehacerlas.
+> 3. Al terminar cada tarea: márcala, añade una línea al **Registro de sesiones** y actualiza **▶ SIGUIENTE PASO**. Hazlo a menudo: la cuota se puede agotar en cualquier momento.
+> 4. Leyenda: `[ ]` pendiente · `[~]` en curso o parcial · `[x]` hecho **y comprobado** · `[!]` bloqueado (ver problemas).
+> 5. Cuando todo esté `[x]` y el informe de calidad exista, cambia `ESTADO_GLOBAL: EN_CURSO` por `ESTADO_GLOBAL: COMPLETADO`. Eso detiene la tarea automática de reanudación.
+
+---
+
+## ▶ SIGUIENTE PASO
+
+**COMPLETADO de nuevo a las 23:52 del 2026-11-29.** Petición del usuario a las 23:30: «Resuelve todos los problemas antes de subir a git» (los 8 abiertos de `QUALITY_REPORT.md` §6). Hecho:
+- Resueltos en código, con tests:
+  - S-4 y la contradicción del tipo de contrato de clubs → campo `document_naming` (contrato, analyze con barrera de cita, export y ficha);
+  - R-2 → tipo de documento `MEMORIA` en `docTypeOf` y preferencia del tipo registrado en `resolveSource`;
+  - zona horaria → `deadlineTimezone`: se deduce de la sede oficial del órgano y queda pendiente si la sede no se conoce;
+  - IVA → calculado de los dos presupuestos verificados (del XML o del pliego);
+  - temporal `.tmp-text-jobs.json` → se borra tras cada extracción; `.gitignore` ignora `.tmp-*` y `*.tmp`.
+- R-6 investigado: no son duplicados. CM 83/2026 se declaró desierto el 18/11 y CM 100/2026 es el expediente nuevo.
+- P-005: vuelto a intentar a las 23:40 en los dos dominios oficiales; sigue con HTTP 500 en origen.
+- La carpeta `C:\c\`: ya no existe.
+- F12-S (Sonnet) añadió `document_naming` al análisis de clubs y cambió las 4 citas de 21021735 por fragmentos del texto corrido; el validador busca ahora el texto y las tablas por separado. F11-S actualizó `QUALITY_REPORT.md` y `README.md`.
+- Final: analyze 147 (16 válidos), export 148, audit 149 con 13/13 y 16/16 enlaces; build OK, astro check 0/0/0, tsc OK, 253/253 tests. Unos 515 archivos para git, sin secretos ni temporales.
+- Siguen abiertos (no son fallos del pipeline): P-005 (HTTP 500 en origen), la zona horaria deducida de la sede y la contradicción interna del pliego de clubs. Ver `QUALITY_REPORT.md` §6.
+- Opcional para el usuario: crear el repositorio git, subirlo y desplegar en Cloudflare Pages según el README.
+
+
+**COMPLETADO a las 23:25 del 2026-11-29 (sesión 4).** Todas las tareas del checklist están en `[x]` y existe `QUALITY_REPORT.md`. La tarea automática de reanudación ya no se lanzará. Problemas abiertos de baja gravedad y recomendaciones: `QUALITY_REPORT.md` §6. Opcional para el usuario:
+1. Desplegar en Cloudflare Pages: crear el repositorio git, subirlo y configurarlo según el README.
+2. Para otra fecha: `npm run pipeline -- --date=AAAA-MM-DD --max-budget=N` (la revisión semántica y el análisis los hacen agentes Haiku y Sonnet, D-009).
+
+Historial de la sesión 4:
+
+**Estado a las 23:08 del 2026-11-29 (sesión 4, Opus 5.5 en VSCode).** El frontend está revisado con datos reales y la auditoría documental independiente F10 está hecha. Instrucción del usuario: **el código lo escribe el agente principal; Sonnet high orquesta a los Haiku high** para lo repetitivo y la documentación.
+
+- **Frontend** (informe en `docs/agent-reports/F3R-frontend-principal.md`):
+  - Comprobado en Chrome headless real (`scratchpad/cdp.mjs` contra `astro preview` en `127.0.0.1:4329`): 0 mensajes en la consola; las 8 ordenaciones, los 13 filtros y la búsqueda dan lo esperado; sin desplazamiento horizontal de 320 a 1440 px con todo desplegado; 14 elementos en la ficha resumida, 9 secciones en la desplegada y los 14 indicadores de la metodología.
+  - 12 correcciones de presentación, entre ellas solo tema claro (D-012), citas plegadas, móvil y hora sin segundos.
+- **Auditoría F10** (Sonnet con H1…H5; `docs/agent-reports/F10-audit.md`):
+  - En las dos seleccionadas coinciden con los documentos importes, puntos, fórmula, baja temeraria y cierre. 339 de 343 citas son literales; las 4 que fallan son de 21021735, en revisión.
+  - Sus hallazgos de datos ya están corregidos en `scraper/export.ts`, con tests: check de encaje, check de hash solo si hay algo que comparar, PPT idéntico al PCAP, cierre anterior a la publicación, check de datos clave y contrato mixto.
+- **P-004 resuelto:** con un solo lote sin importe se toma el importe del expediente, y los dos de Galicia pasan a `presupuesto_superior`. Se aplicó con el nuevo `npm run scrape -- … --offline` (D-013), que repite la extracción desde la caché sin peticiones. Solo cambian esos 2 expedientes.
+- **Estado de los datos** (scrape 128, classify 129, analyze 130, export 131, audit 132):
+  - 2 seleccionadas:
+    - **Reus**, CONMIX-0310/2026: 28.181,76 € sin IVA; cierre el 09/12 a las 23:59; dificultad 6,2; `fully_verified`; «Suministros (contrato mixto)».
+    - **Clubs de lectura**, 300/2026/00590: 28.820,96 € sin IVA; cierre el 11/12 a las 23:59; dificultad 5,1; `partially_verified`, porque el total de 100 puntos se deduce de 35 + 65 y no está escrito literalmente en el pliego.
+  - 3 en revisión: IHOBE, 21000568 y 21021735.
+  - 36 excluidas, 790 descartes del filtro y 55 de 61 documentos analizados.
+  - Audit: 13 de 13 en OK, con 16 de 16 enlaces.
+- **Calidad:** build de 1 página; `astro check` con 0 errores, 0 avisos y 0 sugerencias; `tsc` limpio; 243 de 243 tests.
+
+**Pendiente, en este orden:**
+1. ~~Decisión del usuario sobre los dos posibles falsos negativos~~ → **D-015: siguen excluidos** (el dataset no cambia). Para el informe de calidad:
+   - `placsp-1044-20972005`: Galdakao, infraestructura IT;
+   - `placsp-1044-20997736`: ICUB, oficina técnica de proyectos web.
+
+   Hay que decidir si cuentan como «desarrollo web / software / IA» con el criterio estricto (D-011). Si alguno pasa a `yes` hace falta un análisis Haiku + Sonnet y volver a ejecutar export y audit.
+2. **En curso desde las 23:14: F11-S** (Sonnet high, con Haiku H1 y H2), que escribe `QUALITY_REPORT.md` y actualiza `README.md` (puntos 2 y 3); informes en `docs/agent-reports/F11-*.md`. A las 23:08, con el texto de «Pendientes de revisión» corregido: build OK, astro check 0/0/0, tsc OK y 243/243 tests. dist/index.html pesa 896 KB (87 KB con gzip). **Fase 10:** `QUALITY_REPORT.md` con resultados reales, escrito por Sonnet. Fuentes: `F3R-frontend-principal.md`, `F10-audit.md`, `F10-H*.md`, `quality-checks.json` (audit 132) y las cifras de arriba.
+3. **Fase 11:** README (cómo ejecutar el pipeline, `--offline`, `dev` / `build` y despliegue en Cloudflare Pages), escrito por Sonnet, y build final.
+4. **Limpieza manual:** el H3 de F10 creó por error `C:\c\Users\lPent\AppData\Local\Temp\claude\…`, con 144 copias `.atom` de feeds públicos. Está fuera del proyecto y la comprobación de seguridad no permitió borrarla al agente. La borra el usuario.
+
+**Propiedad de archivos:**
+- El agente principal escribe todo el código (`scraper/**`, `analyzer/**`, `src/**`, `tests/**`) y `PROGRESS.md`.
+- Los agentes de documentación escriben solo su archivo: `QUALITY_REPORT.md`, `README.md` y `docs/agent-reports/<ID>.md`.
+
+**Si se corta:** `npm run analyze`, `export` y `audit` con `--date=2026-11-24` reproducen el estado en segundos; solo `audit` usa la red, para comprobar enlaces. Para repetir la extracción sin red: `npm run scrape -- --date=2026-11-24 --max-budget=70000 --offline` y después `classify`.
+
+---
+
+## Política de agentes y modelos (petición expresa del usuario)
+
+| Rol | Modelo | Esfuerzo | Para qué |
+|---|---|---|---|
+| Ejecutor | Haiku 5.5 (`haiku`) | high | Tareas repetitivas: comprobar URL, descargar feeds y pliegos, extraer texto, rellenar borradores por expediente, comprobar enlaces, recuentos. |
+| Supervisor | Sonnet 5.5 (`sonnet`) | high | Supervisa y verifica lo que hacen los Haiku, contrasta con la fuente original, sintetiza documentos (SOURCES.md, informes), audita datos. |
+| Programador y revisor final | Opus 5.5 (`opus`) | xhigh | Solo código (scraper, analyzer, frontend, tests) y el repaso final de todo el código. |
+
+---
+
+## Checklist por punto del enunciado
+
+### Punto 1 · Contexto y objetivo
+- [x] T-01 Objetivo entendido: licitaciones publicadas el 24/11/2026 en España, desarrollo web / software / IA, importe < 70.000 € sin IVA, con datos básicos y los 4 bloques sacados de los pliegos PCAP/PPT. Se marca `[x]` cuando la web publique datos reales verificados.
+
+### Punto 2 · Instrucciones generales
+- [x] T-02.1 Inspeccionar el directorio de trabajo (vacío al empezar; Node v24.11.1, npm 11.11.0, Python 3.14.0, git 2.51.2, Windows 11).
+- [x] T-02.2 Investigar fuentes oficiales y formatos reales → ver Punto 4 y `SOURCES.md` (S1).
+- [x] T-02.3 Plan por fases (este archivo).
+- [x] T-02.4 Repartir el trabajo entre agentes especializados (tabla de arriba + Workflows).
+- [x] T-02.5 CLAUDE.md con las reglas permanentes.
+- [x] T-02.6 PROGRESS.md (este archivo).
+- [x] T-02.7 Empezar la implementación.
+
+### Punto 3 · Stack
+- [x] T-03.1 Proyecto Astro + TypeScript + CSS nativo (sin React/Vue/Tailwind), salida estática compatible con Cloudflare Pages.
+- [x] T-03.2 Zod para validar el contrato de datos (`src/lib/schema.ts`, compartido por pipeline y web).
+- [x] T-03.3 SQLite para caché y auditoría (preferir `node:sqlite`, incluido en Node 24, para no compilar dependencias nativas en Windows).
+- [x] T-03.4 Python + PyMuPDF para el texto de los PDF; OCR solo si el PDF no trae texto.
+- [x] T-03.5 Ninguna credencial en el repo; `.env.example` sin valores reales.
+
+### Punto 4 · Investigación de fuentes oficiales (Fase 1)
+- [x] T-04.1 Feeds de sindicación de PLACSP verificados (ATOM paginado con `rel="next"`, CODICE `cac-place-ext:ContractFolderStatus`).
+- [x] T-04.2 ZIP mensuales e históricos (¿existe ya el de 202611?).
+- [x] T-04.3 Plataformas agregadas (sindicacion_1044) y contratos menores (sindicacion_1143).
+- [x] T-04.4 Plataformas autonómicas propias (Cataluña, Madrid, Euskadi, Galicia, Andalucía, Navarra, La Rioja…): qué cobertura tienen y si están agregadas en PLACSP.
+- [x] T-04.5 TED (API de búsqueda) para contrastar.
+- [x] T-04.6 BOE / boletines, solo como apoyo.
+- [x] T-04.7 Especificaciones CODICE y listas de códigos (estados, tipos de documento, procedimientos).
+- [x] T-04.8 Enlaces directos a expedientes y documentos (deeplinks, URIs de pliegos).
+- [x] T-04.9 Frecuencia de actualización; diferencia entre expediente, anuncio y actualización; lotes. Documentado en SOURCES.md §3, §12 y §12.4, y en H-001. La frecuencia de TED y del BOE no está verificada: son solo fuentes de apoyo.
+- [x] T-04.10 `SOURCES.md` con fuentes, formatos, URL verificadas, cobertura y limitaciones.
+
+### Punto 5 · Estrategia de extracción (Fase 2)
+- [x] T-05.1 Prioridad: datos abiertos → API → ATOM/XML/ZIP → HTTP → HTML → navegador (solo si hace falta de verdad).
+- [x] T-05.2 Lotes, concurrencia controlada, caché local, reintentos con espera progresiva, límite de peticiones.
+- [x] T-05.3 Recuperar ejecuciones interrumpidas (checkpoint en SQLite).
+- [x] T-05.4 Duplicados, registro de errores, validación de descargas, verificación de enlaces.
+- [x] T-05.5 Detectar documentos modificados (hash) y guardar los originales (`data/raw`).
+- [x] T-05.6 Extractor reutilizable para cualquier fecha y presupuesto (`--date`, `--max-budget`).
+
+### Punto 6 · Búsqueda y filtrado (Fases 3-4)
+- [x] T-06.1 Fecha = publicación inicial del anuncio (no la última actualización).
+- [x] T-06.2 Presupuesto sin IVA < 70.000 € (guardar también con IVA y valor estimado).
+- [x] T-06.3 Apartados separados: rectificaciones del día, menores con ofertas, lotes < 70k de expedientes mayores, importes ambiguos, no verificables.
+- [x] T-06.4 Lista CPV oficial ampliada (familias 48*, 72* y otras afines) con fuente oficial → `data/reference/cpv.json`.
+- [x] T-06.5 Palabras clave en es/ca/val/gl/eu, positivas y negativas → `data/reference/keywords.json`.
+- [x] T-06.6 Filtro amplio primero y luego revisión semántica con IA; exclusiones con su motivo.
+- [x] T-06.7 Extracción real del 24/11/2026 (Fase 3).
+
+### Punto 7 · Descarga y análisis de documentos (Fases 5-6)
+- [x] T-07.1 Encontrar y descargar PCAP, PPT, anuncio, anexos, cuadro de características, rectificaciones (contando con nombres alternativos).
+- [x] T-07.2 Extraer texto, tablas y fórmulas (PyMuPDF; OCR solo si hace falta).
+- [x] T-07.3 Estados de cada dato: verificado / no especificado / no disponible / contradictorio / pendiente.
+- [x] T-07.4 Cada dato con su referencia (documento, página, cláusula) y enlace `#page=N`. Comprobado en la web: etiquetas «PCAP p. N» con enlace a la página del PDF y citas en «Ver citas» (F3R-frontend-principal.md); 339 de 343 citas literales en su página (F10).
+- [x] T-07.5 Guardar originales con su URL oficial.
+
+### Punto 8 · Estructura de datos por expediente
+- [x] T-08.1 Datos básicos (los 16 campos).
+- [x] T-08.2 Bloque 1 · Qué piden.
+- [x] T-08.3 Bloque 2 · Cuánto pagan (sin confundir presupuesto base, valor estimado y adjudicación).
+- [x] T-08.4 Bloque 3 · Baremo (criterios, fórmula literal, variables, redondeo, anormalidad, suma de puntos).
+- [x] T-08.5 Bloque 4 · Cierre (fecha, hora, zona horaria, rectificaciones de plazo, dónde se presenta).
+- [x] T-08.6 Bloque adicional · Solvencia y requisitos (excluyentes señalados).
+
+### Punto 9 · Clasificación
+- [x] T-09.1 Categorías y subcategorías (varias por expediente), según el objeto real del contrato.
+
+### Punto 10 · Dificultad (Fase 7)
+- [x] T-10.1 Seis factores con sus pesos (30/20/15/15/10/10), cada uno con puntuación, justificación y referencias.
+- [x] T-10.2 Tres dificultades por separado: técnica, administrativa y global; escala de 1 a 10 con etiquetas y colores de verde a rojo.
+- [x] T-10.3 Requisitos excluyentes explícitos; valoración provisional o indeterminada si faltan documentos.
+
+### Punto 11 · Web (Fase 8)
+- [x] T-11.1 One page Astro con el título y el subtítulo exactos.
+- [x] T-11.2 Cabecera con estadísticas reales.
+- [x] T-11.3 Búsqueda y todos los filtros (13) al instante, sin recargar.
+- [x] T-11.4 Las 8 ordenaciones; por defecto, dificultad global ascendente, luego cierre más próximo, y las indeterminadas al final.
+- [x] T-11.5 Ficha resumida (14 elementos) y ficha desplegada (9 secciones en el mismo orden).
+- [x] T-11.6 Tabla de baremo legible + barras horizontales (precio / técnica / mejoras) + fórmulas literales.
+- [x] T-11.7 Estética pedida y responsive (móvil / tablet / escritorio), accesible.
+- [x] T-11.8 Sin datos ficticios en la versión final.
+
+### Punto 12 · Auditoría y transparencia
+- [x] T-12.1 Desplegable «Metodología y cobertura de datos» con los 14 indicadores.
+- [x] T-12.2 Distinguir dato oficial de valoración generada por IA.
+- [x] T-12.3 Registro de descartados para revisar falsos negativos.
+
+### Punto 13 · Agentes
+- [x] T-13.1 Roles definidos (7 agentes + principal) con el reparto Haiku / Sonnet / Opus.
+- [x] T-13.2 Que dos agentes no escriban nunca en el mismo archivo a la vez (propiedad de archivos por agente en cada Workflow).
+
+### Punto 14 · Estructura del repositorio
+- [x] T-14.1 Estructura creada (adaptada si conviene; justificar los cambios aquí).
+
+### Punto 15 · Comandos npm
+- [x] T-15.1 `scrape`, `classify`, `download-documents`, `analyze`, `audit`, `export`, `dev`, `build`, `test`, `pipeline`, todos con `--date` y `--max-budget` donde aplique.
+- [x] T-15.2 Idempotentes: no repetir descargas ni análisis si los datos no han cambiado. Comprobado el 29/11: `scrape --offline` reproduce los mismos 23.225 registros y `analyze`, `export` y `audit` dan el mismo resultado al repetirlos. `pipeline` da a cada paso solo sus flags (`scraper/lib/flags.ts`).
+
+### Punto 16 · Exportación
+- [x] T-16.1 JSON (listo para SaaS/API), CSV y Excel (si es viable), con referencias documentales y auditoría.
+
+### Punto 17 · Control de calidad (Fase 10)
+- [x] T-17.1 IDs únicos · fechas de publicación · importes · sin duplicados · relevancia.
+- [x] T-17.2 Contraste con los documentos oficiales · fórmulas · anormalidad · suma de puntos · cierres · enlaces.
+- [x] T-17.3 Revisión de los descartados (falsos negativos).
+- [x] T-17.4 Probar filtros, ordenaciones y responsive · build · TypeScript · consola del navegador · sin credenciales. Hecho en Chrome headless el 29/11: 0 mensajes en la consola, 8 ordenaciones y 13 filtros correctos, sin desbordamiento de 320 a 1440 px; build, astro check y tsc limpios; 243 de 243 tests; audit «credenciales» en OK.
+- [x] T-17.5 Auditoría independiente + `QUALITY_REPORT.md` con resultados reales. Auditoría F10 (Sonnet con 5 Haiku) e informe de F11-S, con audit run 138 y 248/248 tests a las 23:25.
+
+### Punto 18 · Fases
+- [x] Fase 1 · Investigación de fuentes
+- [x] Fase 2 · Extractor
+- [x] Fase 3 · Extracción real del 24/11/2026
+- [x] Fase 4 · Clasificación, filtrado y deduplicación
+- [x] Fase 5 · Descarga de pliegos
+- [x] Fase 6 · Análisis documental
+- [x] Fase 7 · Dificultad
+- [x] Fase 8 · Interfaz web (revisada con datos reales el 29/11 a las 23:05)
+- [x] Fase 9 · Integración de datos reales
+- [x] Fase 10 · Auditoría, pruebas y correcciones (F10, F3R y `QUALITY_REPORT.md`)
+- [x] Fase 11 · Build y preparación del despliegue: build estático en `dist/` (23:25) y README con los pasos para Cloudflare Pages. El despliegue real necesita un repositorio git y la cuenta del usuario.
+
+### Punto 19 · Entregables
+- [x] T-19.1 Web funcional · fichas completas · clasificación · dificultad · filtros · enlaces oficiales · documentos originales · referencias · extractor · analizador · auditoría · código documentado · README con cómo ejecutar y desplegar.
+
+---
+
+## Decisiones (ADR breves)
+- D-001 (2026-11-29) La tarea de reanudación es una **tarea programada de Windows** (`Impulsax-Reanudar`) que lanza `claude -p` en esta carpeta. Las tareas `CronCreate` solo viven mientras dura la sesión, y las tareas en la nube no tienen acceso a esta carpeta local, que no es un repo remoto.
+- D-002 (2026-11-29) La política de modelos Haiku / Sonnet / Opus es la indicada por el usuario (ver tabla).
+- D-003 (2026-11-29) El WAF de contrataciondelestado.es rechaza el User-Agent por defecto de curl («Request Rejected»). Todas las peticiones deben ir con un User-Agent de navegador declarado en un único sitio de configuración y con un ritmo de peticiones moderado.
+
+- D-004 (2026-11-29) Regla única de selección (`selectionIssues`/`isSelectable` en `src/lib/schema.ts`, la usa el validador del Dataset y la usará el pipeline): en `tenders` solo entra un expediente con publicación inicial = fecha analizada y presupuesto sin IVA **`verified`**, no nulo y estrictamente menor que `max_budget`. `contradictory`, `pending_review` y el resto van a `review`. No se exige `origin: official` (un importe calculado verificado vale). Además, cada `Provenance` debe identificar su fuente con `doc_id` o `url` (hallazgos 2 y 3 de Codex).
+- D-005 (2026-11-29) Extractor: un único algoritmo para cualquier fecha. Se recorre la cadena `rel="next"` desde la página viva (HTTP) hasta la primera página cuya entrada más antigua es anterior a las 00:00 (Madrid) del día D. Los ZIP mensuales (solo si D es anterior a hoy − 2 días, o con `--source=zip`) actúan como **almacén de páginas**: si una página de la cadena está en el ZIP con el mismo nombre se lee de ahí y no se pide. Así se combina la instantánea del ZIP con las páginas posteriores sin construir URL. El ZIP del mes en curso se guarda por día de descarga (`<base>_<AAAAMM>@<AAAAMMDD>.zip`) porque PLACSP lo regenera a diario.
+- D-006 (2026-11-29) Apartados del filtro amplio (`scraper/filters/select.ts`): **candidato** (inicial = D, señal TIC, importe sin IVA del XML > 0 y < límite, sin flags); **revisión** (rectificación del día, contrato menor, lote < límite en expediente mayor, importe 0/ausente/no numérico o suma de lotes ≥ límite, expediente mayor con lotes sin importe → `unverifiable`); **descartado** con motivo (`sin_senal_tic`, `solo_cpv_exclusion`, `presupuesto_superior`, `anulada`). Las palabras negativas nunca descartan por sí solas: se anotan. Señal TIC = CPV `core`/`related` o palabra clave positiva en título, objeto o nombre de lote (no en el órgano ni en el resumen).
+- D-007 (2026-11-29) Dependencias (C1): `astro 7.4.13`, `zod 4.6.7` (contrato), `fast-xml-parser 5.12.1` (XML de PLACSP, sin binarios nativos), `yauzl 3.4.0` (lectura de los ZIP mensuales en streaming), `typescript 6.0.3` (no la 7.0.2: `@astrojs/check 0.9.12` pide `^5 || ^6`), `tsx`, `@types/node 24`, `@types/yauzl`. Tabla extra `http_requests` para registrar cada petición. `data/raw/samples/` se versiona (son fixtures de los tests). No hay carpeta `agents/`: los informes van en `docs/agent-reports/`. Códigos de salida: 64 uso incorrecto, 2 no implementado. Dificultad global: críticos = técnica y solvencia, cobertura mínima del 70 % del peso, pesos renormalizados.
+
+- D-008 (2026-11-29) Orden del pipeline: scrape → classify → download-documents → analyze → **export → audit** (C1 lo tenía al revés). `audit` comprueba el dataset final contra el contrato y contra las fuentes originales guardadas en disco: relectura independiente del XML, enlaces con GET de los primeros bytes, credenciales y falsos negativos frente a la línea base de Luna.
+- D-009 (2026-11-29) Análisis con IA sin API (SPEC §13): los agentes de Claude Code escriben un archivo por expediente (`ai/classification[-draft]/<key>.json` y `ai/analysis[-draft]/<key>.json`), y `classify`/`analyze` los validan y fusionan de forma determinista. Barreras contra invenciones: cada cita debe aparecer literalmente en el registro oficial (clasificación) o en la página indicada del texto extraído (análisis). Los campos calculados (suma de puntos, dificultad global, técnica y administrativa) los recalcula el pipeline. Política de modelos: borrador con Haiku y verificación con Sonnet, que es el que escribe la versión final.
+- D-011 (2026-11-29 19:55, decisión del usuario: «criterio estricto porque es una prueba de trabajo») Encaje: si el objeto principal es la licencia o suscripción de un producto, o el pliego exige ser fabricante o partner autorizado, el expediente es `no` / `licencias_sin_servicios`, aunque incluya mantenimiento u horas de soporte. Se aplica a todos por igual:
+  - siguen en `no`: Evalos/VIDsigner (21008927), A3INNUVA (21009401) y DocuWare (21009809);
+  - pasan a `no`: GLPI (20997641, Silver Partner) y EUROCOP (20867653, F.6 fabricante o partner);
+  - siguen en `yes`: Reus (20997668) y clubs de lectura (21009879), que no exige ser fabricante ni partner.
+  El usuario recalca la prioridad: datos básicos más los 4 bloques del enunciado (Qué piden, Cuánto pagan, Baremo con fórmula y baja temeraria, Cierre).
+- D-012 (2026-11-29 22:40) **Solo tema claro.** SPEC §11 fija la estética (fondo gris muy claro, fichas blancas y azul oscuro corporativo), así que la web ya no cambia a tema oscuro con la preferencia del sistema (`tokens.css` y `BaseLayout.astro`).
+- D-013 (2026-11-29 23:00) **`scrape --offline`.** Repite la extracción desde la caché local, con la página de cabecera incluida sea cual sea su antigüedad, sin ninguna petición (`RequestOptions.offline` en `scraper/lib/http.ts`; falla con `kind: offline` si falta una copia). Sirve para aplicar cambios de lógica (como P-004) sobre exactamente la misma entrada. La fecha de consulta de cada feed pasa a ser la de la copia en caché, y en las limitaciones se anota que se usó este modo.
+- D-014 (2026-11-29 23:00) **Verificación honesta (auditoría F10).** Cada check debe haber comparado algo para darse por superado:
+  - el de hash solo se incluye si el XML publica hashes;
+  - un PPT idéntico al PCAP no cuenta;
+  - `fully_verified` exige además que ningún dato clave de los 4 bloques esté `pending_review` o `contradictory`.
+
+  Por eso clubs de lectura queda como `partially_verified` (su total de 100 puntos no está escrito en el pliego).
+- D-015 (2026-11-29 23:12, decisión del usuario) Los dos posibles falsos negativos de F10-H4 **siguen excluidos**: `placsp-1044-20972005` (Galdakao, operación de CPD y soporte IT: infraestructura, sin desarrollo) y `placsp-1044-20997736` (ICUB, oficina técnica que coordina proyectos web; el PPT excluye los desarrollos). Criterio: con D-011, la infraestructura IT y la gestión o consultoría de proyectos sin desarrollo no son «desarrollo web / software / IA».
+- D-016 (2026-11-29 23:45) **`review_flags` son solo las dudas de selección de SPEC §6:** rectificación del día, contrato menor, lote bajo el límite en un expediente mayor, importe ambiguo y no verificable. Un campo `pending_review` que no decide la selección (p. ej. el total de 100 puntos de clubs) no lleva la ficha a revisión. Se refleja en el estado del propio campo y en el nivel de verificación (D-014). Así se cierra el problema 6 de `QUALITY_REPORT.md`.
+- D-017 (2026-11-29 23:40) **Tipo de documento `MEMORIA`** (memoria justificativa o informe de necesidad). `docTypeOf` lo asigna por el nombre del archivo, aunque el XML lo enlace en el hueco del PCAP o del PPT (F10 R-2). En las fuentes, el tipo del documento registrado prevalece sobre el `doc_type` que escribe la IA (`resolveSource`). Cambio de contrato: `DOC_TYPES`, etiquetas, `docTypeShort` y tests a la vez.
+- D-018 (2026-11-29 23:40) **`basic.document_naming`:** cómo nombran los pliegos el procedimiento o el tipo de contrato cuando difieren del registro oficial (F10 S-4). Lo escribe el análisis (Sonnet); `analyze` exige que `in_documents` esté dentro de una de sus citas, y cada cita en su página. La ficha muestra el dato oficial y debajo «En los pliegos aparece «…»», con su fuente.
+- D-019 (2026-11-29 23:44) **Datos derivados deterministas:**
+  - la zona horaria del cierre se deduce de la sede oficial del órgano en el XML (Canarias → `Atlantic/Canary` pendiente; sede desconocida → pendiente; resto → `Europe/Madrid` verificada y calculada, con la sede en la nota);
+  - el IVA (importe y tipo) se calcula de los dos presupuestos verificados, ya fusionados, y sustituye un valor de la IA no verificado.
+
+- D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
+
+## Hallazgos técnicos verificados
+- H-001 `https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom` → 200, application/atom+xml, unos 2,3 MB y 81 entradas por página. Paginado con `<link rel="next" href="..._YYYYMMDD_HHMMSS.atom">` hacia atrás en el tiempo. Cada entrada trae `cac-place-ext:ContractFolderStatus` (CODICE), con `cbc:ContractFolderID`, `ContractFolderStatusCode` (PRE, PUB, EV, ADJ, RES, ANUL…), `LocatedContractingParty` (DIR3, NIF, nombre, dirección) y `<link>` al deeplink `wps/poc?uri=deeplink:detalle_licitacion&idEvl=...`. El `<updated>` de la entrada es la fecha de la **última actualización**, no la de publicación inicial: hay que sacar esta del histórico de anuncios (ValidNoticeInfo / AdditionalPublicationStatus).
+- H-002 `sindicacion_1044/PlataformasAgregadasSinMenores.atom` → 200 (unos 850 KB). `sindicacion_1143/contratosMenoresPerfilesContratantes.atom` → 200 (unos 1,15 MB).
+- H-003 Los ZIP mensuales existen: `…/licitacionesPerfilesContratanteCompleto3_202610.zip` → 200 application/zip, unos 194 MB. Las peticiones HEAD cortan la conexión, así que hay que usar GET con `Range`. Falta comprobar si ya está publicado el de 202611.
+
+## Problemas / bloqueos
+- P-001 (resuelto el 2026-11-29 a las 19:34; falta la revisión del frontend frente a SPEC §11 y el informe de F3) `npm run build` termina sin errores (1 página), `astro check` da 0 errores y 0 avisos en 82 archivos, `tsc --noEmit` sale limpio y hay 232/232 tests en verde. Antes: El build falla: C3 no llegó a escribir `src/styles/tokens.css`, `base.css` ni `components.css` (importados por `src/layouts/BaseLayout.astro`). `astro check` da 0 errores; el fallo es solo de módulos CSS ausentes. Hay que escribir las hojas de estilo (SPEC §11 › Estética) y revisar el frontend completo (V2/F2 nunca se ejecutaron).
+- P-002 (resuelto) `src/lib/records.ts` llevaba U+2028/U+2029 literales en las regex (TS1161). Corregido con escapes y test de ida y vuelta (`tests/lib/records.test.ts`).
+- P-004 (resuelto el 29/11 a las 23:03 con `scrape --offline`; los dos expedientes pasan a `presupuesto_superior` con la nota «Único lote sin importe propio…», con test en `tests/scraper/filters.test.ts`). Antes: `placsp-1044-20997798` (toponimia, 319.730,40 € sin IVA) y `-20997799` (soporte sanitario, 644.151,11 €) llevan la marca `unverifiable` solo porque su único lote, «L0», no trae importe en el XML. Ese lote es el expediente entero, así que por importe nunca entrarían. Propuesta: en `scraper/filters/select.ts`, un expediente con **un solo lote** sin importe toma el importe del expediente (→ `presupuesto_superior`). Exige volver a ejecutar scrape y classify (sin red). No se hace mientras haya supervisores K7 trabajando. Sus pliegos solo están en contratosdegalicia.gal (`licitacion?N=829643` / `N=829642`).
+- P-005 (no resoluble por nuestra parte; reintentado el 29/11 a las 23:40 en los dos dominios oficiales, `contrataciondelestado.es` y `contrataciondelsectorpublico.gob.es`: sigue con HTTP 500 en origen) `download-documents`: los 2 errores de WAF de la sesión 2 se resolvieron al reintentar (`error: 0`). Siguen con HTTP 500 del servidor tres documentos: el informe de necesidad de `placsp-1143-21000568` (su único documento) y dos anexos de `placsp-643-21009879` («Informe sobre consulta preliminares» y «Estudio Económico»). Reintentados a las 19:41 (run 75): siguen con HTTP 500, así que se dan por `not_available`.
+- P-006 (resuelto a las 19:41) `download-documents --keys=...` reescribía `documents.json` solo con las claves pedidas y se perdían los demás expedientes, que leen `analyze` y `export`. Ahora `mergeDocumentItems` (`scraper/documents.ts`) conserva el resultado anterior de los demás expedientes que siguen en la cola. Hay test en `tests/scraper/pipeline.test.ts` y `tsc` sale limpio. Comprobado en real: tras el reintento siguen los 19 expedientes y los 64 documentos.
+- P-007 (resuelto a las 19:52) `analyze` salía con código 1 por los expedientes sin ningún documento descargado, que nunca podrán tener análisis, y eso rompía `pipeline`. Nuevo estado `no_documents` en `AnalysisCheck` (`analyzer/analysis/analyze.ts`), que no bloquea. `export` añade a las limitaciones los expedientes cuyos documentos enlazados no se pudieron descargar. `tsc` sale limpio.
+- P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
+
+## Registro de sesiones
+- 2026-11-29 23:30-23:50 · Sesión 4 (petición «resuelve todos los problemas antes de subir a git») · Resueltos los problemas abiertos de `QUALITY_REPORT.md` §6:
+  - S-4 y la contradicción del tipo de contrato → `document_naming` (D-018);
+  - R-2 → tipo `MEMORIA` (D-017);
+  - R-3 → las citas eran literales en la tabla extraída; F12-S las cambió por fragmentos del texto corrido y el validador busca ahora el texto y las tablas por separado;
+  - R-6 → no son duplicados (CM 83/2026 desierto el 18/11);
+  - zona horaria e IVA → derivados con fuente (D-019);
+  - `review_flags` → D-016;
+  - temporal del extractor y `.gitignore` corregidos; `C:\c\` ya no existe;
+  - P-005 sigue con HTTP 500 en origen.
+
+  Revisados los ~513 archivos que subiría git: sin secretos ni datos personales. analyze 147 (16 válidos), export 148, audit 149 con 13/13 y 16/16 enlaces; build OK, astro check 0/0/0, tsc OK, 253/253 tests.
+- 2026-11-29 23:25 · Sesión 4 (cierre) · F11-S actualizó `QUALITY_REPORT.md` y `README.md` con las correcciones. El principal quitó de `.env.example` la `ANTHROPIC_API_KEY`, que no usa nada (D-009), y corrigió dos líneas del README. Audit 138: 13/13 en OK y 16/16 enlaces. Build, astro check 0/0/0, tsc y 248/248 tests en verde. ESTADO_GLOBAL → COMPLETADO.
+- 2026-11-29 23:14-23:24 · Sesión 4 (cont.) · F11-S (Sonnet, con H1 y H2 Haiku) escribió `QUALITY_REPORT.md` y actualizó `README.md`. Se corrigieron dos incoherencias que señaló: `fully_verified` tampoco admite datos clave `not_available` (IHOBE pasa a `partially_verified`) y `pipeline` reparte los flags por paso con la lista única `scraper/lib/flags.ts`. Export 133 y audit 136: 13/13 en OK, 16/16 enlaces. Build OK, astro check 0/0/0, tsc limpio, 248/248 tests. F11-S está actualizando los dos documentos con estas cifras.
+- 2026-11-29 22:35-23:08 · Sesión 4 (Opus 5.5, VSCode) · F3-R se había cortado sin informe y el principal revisó el frontend con Chrome headless (CDP): 12 correcciones de presentación y pruebas reales de filtros, ordenaciones, responsive y consola (`docs/agent-reports/F3R-frontend-principal.md`). F10-S (Sonnet, con H1…H5 Haiku) hizo la auditoría documental independiente (`F10-audit.md`) y sus hallazgos de datos se corrigieron en `export.ts` con tests (D-014). Además: P-004 resuelto con el nuevo `scrape --offline` (D-013), `documents_analyzed` con el mismo ámbito que los descargados (55/61) y contrato mixto leído del XML. Resultado: 2 seleccionadas y 3 en revisión; audit 132 con 13/13 en OK; build, astro check y tsc limpios; 243/243 tests.
+- 2026-11-29 20:46 · Codex · Corregida la comprobación de la página citada en `analyze`. Solo las citas que cruzan físicamente el salto se atribuyen a ambas páginas. Revalidados en memoria los 16 análisis definitivos contra sus textos locales: 16 válidos. Suite: 236/236. TypeScript y Astro sin diagnósticos.
+- 2026-11-29 20:44 · Codex · Revisados el cruce independiente y las pruebas del despachador. El audit exige identidad y destino trazables; 52 expedientes contrastados, 13/13 comprobaciones y 18/18 enlaces correctos en el run 125. Se retiró del test la ejecución involuntaria del pipeline real. Suite posterior: 236/236 correctos. Relevo y alcance por archivo en `docs/agent-reports/CODEX-RELEVO-2026-11-29.md`.
+- 2026-11-29 · Sesión 1 (Opus 5.5, VSCode) · Inspección del entorno, SPEC.md, PROGRESS.md, CLAUDE.md, tarea de reanudación y lanzamiento de la Workflow de las Fases 1-2.
+- 2026-11-29 ~13:40 · Workflows `impulsax-fase1-3` e `impulsax-coord-codex` cortadas por la cuota. Terminaron R1-R4, S1, S2 y C1 (informes en `docs/agent-reports/`). Codex, Terra y Luna dejaron informes de supervisión (`CODEX-*.md`).
+- 2026-11-29 17:40-18:00 · Sesión 2 (Opus 5.5, VSCode) · Corregidos `records.ts` (TS1161) y el contrato (D-004) con tests; fixture de C3 regenerado (t3 a `review`). **Extractor C2 escrito** (`scraper/types.ts`, `parsers/{xml,codice}.ts`, `filters/{publication,relevance,select}.ts`, `sources/{feeds,pages}.ts`, `scrape.ts`) con 40 tests nuevos (`tests/scraper/`). Extracción real del 24/11: recuentos idénticos a SOURCES.md §11 (643: 414/476/62; 1044: 161/339/176; 1143: 14/18/4). 24 candidatos, 19 en revisión, 788 descartados. Cruce con la línea base independiente de Luna: sus 52 expedientes TIC aparecen todos (24 candidatos idénticos, 0 falsos negativos). Segunda ejecución sin red y con salidas idénticas. `tsc` limpio, 162/162 tests.
+- 2026-11-29 18:05-18:26 · Sesión 2 (cont.) · Fases 4 y 5 hechas (ver ▶). K6-A…D terminaron sus borradores; K6-E, K7-1, K7-2 y F3 se cortaron sin informe hacia las 18:26.
+- 2026-11-29 19:29 · Sesión 3 (Opus 5.5, VSCode) · Estado reconstruido desde disco: 5 análisis verificados válidos y 10 borradores válidos. Build, `astro check` y `tsc` limpios, 232/232 tests (P-001 resuelto). Lanzados K6-E2 (Haiku) y K7-1R, K7-2…K7-5 (Sonnet) con la propiedad de archivos de ▶.
+- 2026-11-29 19:39-20:18 · Sesión 3 (cont.) · Terminaron K6-E2, K7-1R, K7-2…K7-5 y K7-6; el principal comprobó la validación de cada uno y las citas clave en los pliegos. Corregidos P-006 (`download-documents --keys` perdía expedientes) y P-007 (`analyze` bloqueaba por expedientes sin documentos). El usuario decidió D-011 (criterio estricto). Resultado final: `analyze` 16 válidos; `export` 2 seleccionadas, 5 en revisión y 36 excluidas; `audit` 13/13 en OK; build con los datos reales; `tsc` limpio y 233/233 tests. Checklist actualizado (fases 4-7 y 9 en `[x]`).

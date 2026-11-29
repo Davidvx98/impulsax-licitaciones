@@ -1,0 +1,668 @@
+{
+  "key": "placsp-1044-20997641",
+  "reviewer": "draft",
+  "model": "claude-haiku-5-5",
+  "reviewed_at": "2026-11-29T18:13:23+01:00",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "saas_integraciones",
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "api",
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-8f0dda37ec",
+    "technical-04f7559ed1"
+  ],
+  "what": {
+    "summary": {
+      "value": "Suministro de la plataforma GLPI en modalidad SaaS (aplicación alojada en la nube): licencias para hasta 50 usuarios técnicos, hosting en cloud privado, mantenimiento avanzado e integraciones durante 4 años desde el 1 de enero de 2027 (o desde la formalización si es posterior). La puntuación se reparte entre precio (20 puntos) y mejoras (80 puntos). Expediente 8004330008-2026-0011604 de la Diputació de Tarragona.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 1, "section": "Quadro resum, apartado B", "quote": "L’objecte d’aquest contracte és el subministrament de la plataforma GLPI en modalitat SaaS" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 3, "section": "1. Objecte del contracte", "quote": "L’ús previst de la plataforma és per a un màxim de 50 usuaris tècnics" }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro de licencias de uso de GLPI para un máximo de 50 usuarios técnicos",
+        "Aprovisionamiento de la infraestructura de hosting en cloud privado del adjudicatario",
+        "Mantenimiento avanzado de GLPI, incluidas las integraciones y los plugins propios"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 3, "section": "1.1 Llicències d’ús", "quote": "L’ús previst de la plataforma és per a un màxim de 50 usuaris tècnics" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 5, "section": "1.2 Hosting", "quote": "l’aprovisionament per part de l’empresa de la infraestructura necessària per la seva implantació" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.3 Llicències de manteniment avançat", "quote": "propis proveïts i oferts per l’empresa adjudicatària, així com les integracions" }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión de tiques (helpdesk), inventario de activos y base de conocimiento, activos desde el primer día"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "2.1 Core del sistema", "quote": "gestió de tiquets, inventari d'actius i base de coneixement actives des del primer dia" }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "GLPI Network Standard, versión on-premise aprovisionada en un cloud privado del adjudicatario",
+        "Alojamiento de los productos cloud en un centro de datos del Espacio Económico Europeo (EEE)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 5, "section": "1.1 Llicències d’ús (conclusió)", "quote": "Network Standard, disponible amb la versió on-premise que es demana, que permet donar" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.2.1 Localització", "quote": "Tots els productes amb llicenciament Cloud hauran d’estar allotjats en un centre de" }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Plataforma completamente operativa en la nube, configurada con los parámetros corporativos y con las funcionalidades activas desde el primer día",
+        "Bolcado completo de la base de datos sin coste añadido al finalizar el contrato"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "2.1 Core del sistema", "quote": "configurada amb els paràmetres corporatius i amb les funcionalitats de catàleg de serveis" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "2.4 Transició del subministrament", "quote": "El proveïdor lliurarà un bolcat complet de la base de dades sense" }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Obligatorio: acceso directo a la base de datos (réplica de lectura con diccionario de datos) o API REST con su documentación técnica (al menos uno de los dos)",
+        "Valorado en el Anexo XII (no obligatorio): integración con SITMUN y con las herramientas de la Diputació; notificaciones push a móviles"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "2.3 Sobirania de la informació", "quote": "el licitador haurà d’oferir obligatòriament en la seva solució com a mínim un" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, criteri 2.4", "quote": "Es valorarà l’aportació d’una API o mecanisme d’integració per tal que el SITMUN" }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento base: resolución de incidencias de lunes a viernes de 8.30 a 15.00 h",
+        "Disponibilidad mensual mínima del 99,00 % calculada en horario laboral",
+        "Ventanas de mantenimiento programado entre las 15.00 y las 6.00 h o en fines de semana y festivos",
+        "Copias de seguridad como mínimo cada 24 h, con retención mínima de 7 días naturales"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.3.1 Manteniment base", "quote": "L’adjudicatari haurà d’oferir una resolució d’incidències en la plataforma com a mínim" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.2.2 Disponibilitat mínima obligatòria", "quote": "mensual mínima del 99,00%, calculada en horari laboral" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "1.3.2 Finestres de manteniment programat", "quote": "horari de tarda/nit (de 15.00h a 6.00h) o durant caps de setmana i festius a Tarragona" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "1.3.3 Política bàsica de còpies de seguretat", "quote": "El sistema realitzarà, com a mínim, una còpia de seguretat completa de la base de" }
+      ]
+    },
+    "training": {
+      "value": [
+        "Sesiones informativas con las novedades de cada actualización o parche, dirigidas a técnicos de la Diputació y de los Consells Comarcals",
+        "Formación para el uso de los bienes, solo si así lo establece el PPT (sin coste para el órgano de contratación)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "1.3.4 Sessions informatives", "quote": "tècnics de Diputació de Tarragona i els Consells Comarcals, exposant les novetats" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 27, "section": "4.4 Condicions d’instal·lació i prestacions complementàries", "quote": "Si així s’estableix al Plec de Prescripcions Tècniques, l’adjudicatari portarà a terme els cursos de" }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 1 },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 1 }
+      ],
+      "note": "Revisados PCAP y PPT: no se menciona accesibilidad."
+    },
+    "security": {
+      "value": [
+        "Datos alojados en un centro de datos del Espacio Económico Europeo",
+        "La Diputació es la propietaria única de la información generada por el sistema y exige acceso integrado a los datos",
+        "Si hay tratamiento de datos personales, el adjudicatario es encargado del tratamiento y debe comunicar cualquier cambio en la ubicación de los servidores",
+        "Nivel de seguridad ENS: contradictorio entre documentos (ver solvency.security_ens)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.2.1 Localització", "quote": "Tots els productes amb llicenciament Cloud hauran d’estar allotjats en un centre de" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 7, "section": "2.3 Sobirania de la informació", "quote": "La Diputació de Tarragona és el propietari únic i exclusiu de tota la informació generada pel" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 25, "section": "3.2.7 Protecció de dades personals", "quote": "Al llarg de la vida del contracte, l’adjudicatari s’obliga a comunicar qualsevol canvi que es" }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "No hay adscripción obligatoria de medios (apartado T del quadro resumen: NO)",
+        "El personal que atiende al público debe tener conocimiento suficiente de catalán"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado T", "quote": "SI, veure Annex VII ( x ) NO" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 25, "section": "3.2 Obligacions del contractista (llengua)", "quote": "un coneixement suficient de la llengua catalana per desenvolupar les tasques d’atenció, informació" }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 57600,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 3, "section": "Quadre resum, apartado E", "quote": "57.600,00 € 12.096,00 € 69.696,00 €" }
+      ]
+    },
+    "vat_amount": {
+      "value": 12096,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 3, "section": "Quadre resum, apartado E", "quote": "57.600,00 € 12.096,00 € 69.696,00 €" }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 3, "section": "Quadre resum, apartado E", "quote": "Tipus d’IVA aplicable: ( 21 % ) Import IVA" }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 69696,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 3, "section": "Quadre resum, apartado E", "quote": "57.600,00 € 12.096,00 € 69.696,00 €" }
+      ]
+    },
+    "estimated_value": {
+      "value": 59904,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 3, "section": "Quadre resum, apartado F", "quote": "VALOR ESTIMAT DEL CONTRACTE 59.904,00 €" }
+      ],
+      "note": "Coincide con 57.600 € + 2.304 € de modificaciones previstas (4 %), según el mismo apartado F."
+    },
+    "duration": {
+      "value": { "text": "4 años (4 anys)", "months": 48 },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "3. Durada del contracte", "quote": "suport serà de 4 anys" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 4, "section": "Quadre resum, apartado L (término de ejecución)" }
+      ]
+    },
+    "execution_period": {
+      "value": { "text": "4 años desde el 1 de enero de 2027, o desde la formalización si es posterior" },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 4, "section": "Quadre resum, apartado K", "quote": "La data prevista d'inici és l’1 de gener de 2027. En el cas de que la data de formalització sigui posterior" },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "3. Durada del contracte", "quote": "Les llicències han d’entrar en vigor a l’acabament de l’actual: 1 de gener de 2027 (o en la data" }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "No hay prórroga (apartado L del quadro resumen: NO). Modificaciones contractuales previstas hasta el 4 % (apartado W, Anexo XVI). La cláusula general del PCAP menciona la prórroga solo si el apartado L la prevé.",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 4, "section": "Quadre resum, apartado L (Pròrroga: NO)" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 12, "section": "Cláusula general de plazo y prórroga", "quote": "El contracte podrà ser prorrogat per l'òrgan de contractació, sent la pròrroga obligatòria per al" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado W", "quote": "SI, veure Annex XVI (  ) NO" }
+      ],
+      "note": "Dato a revisar por el supervisor: la cláusula general de prórroga es genérica y el apartado L marca NO."
+    },
+    "payment_method": {
+      "value": "Pagos anuales al inicio de cada subscripción (2027, 2028, 2029 y 2030), una vez activadas y comprobadas por los técnicos de la Diputació. Facturas electrónicas en formato Facturae.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado X", "quote": "Pagaments anuals a l’inici de la subscripció de la llicència, 2027," },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 6, "section": "Quadre resum, apartado X (facturación)", "quote": "Les factures hauran de ser emeses electrònicament en format Facturae" }
+      ]
+    },
+    "partial_payments": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5 },
+        { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8 }
+      ],
+      "note": "Los documentos solo fijan pagos anuales; no regulan pagos parciales."
+    },
+    "billing_milestones": {
+      "value": [
+        "Pago anual al inicio de cada anualidad de la subscripción (2027, 2028, 2029 y 2030)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado X", "quote": "Pagaments anuals a l’inici de la subscripció de la llicència, 2027," }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía definitiva ni complementaria (apartado R: NO). Plazo de garantía de 6 meses (apartado M del quadro resumen).",
+        "definitive": "No (apartado R)",
+        "complementary": "No (apartado R)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado R", "quote": "COMPLEMENTÀRIA ( ) SI .... % ( X ) NO" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 4, "section": "Quadre resum, apartado M (6 mesos)" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 28, "section": "5.2 Termini de garantia", "quote": "El termini de garantia serà l'establert en l'apartat M del quadre-resum" }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41 }
+      ],
+      "note": "El pliego no fija un total de puntos. La suma de los criterios de primer nivel es 100 (20 + 80)."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 20,
+        "kind": "price",
+        "how_calculated": "Fórmula en imagen (ver price_formula). Las ofertas por encima del presupuesto de licitación quedan excluidas; la oferta con la mayor baja obtiene la puntuación máxima.",
+        "subcriteria": [],
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 1", "quote": "Les ofertes econòmiques superiors a l’import base de licitació estaran excloses." },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 1", "quote": "L’oferta amb una baixa major sobre el l’import base de licitació tindrà la puntuació màxima (20 punts)" }
+        ]
+      },
+      {
+        "name": "Millores",
+        "max_points": 80,
+        "kind": "improvements",
+        "how_calculated": "Suma de los subcriterios 2.1 a 2.5: 10 + 15 + 30 + 15 + 10 = 80 puntos.",
+        "subcriteria": [
+          {
+            "name": "2.1 Millora de la disponibilitat de la plataforma",
+            "max_points": 10,
+            "kind": "automatic",
+            "how_calculated": "Automático según el documento oficial del proveedor de nube: nivel Alto 2 puntos (99,01 %-99,49 %), Avanzado 5 (99,50 %-99,74 %), Excelente 10 (igual o superior al 99,75 %).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 2.1", "quote": "Nivell Alt (2 punts): S’aporta un document oficial del proveïdor de núvol on es demostra i" }
+            ]
+          },
+          {
+            "name": "2.2 Millores de manteniment",
+            "max_points": 15,
+            "kind": "automatic",
+            "how_calculated": "Automático según la declaración del licitador: tres apartados de máximo 5 puntos cada uno (I. horario de mantenimiento base; II. minimización de las paradas; III. copias de seguridad). En cada apartado se elige una sola opción (2, 3,5 o 5 puntos).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 2.2", "quote": "Es valoraran les millores que superin les prestacions mínimes del PPT fins a un màxim de 15 punts, a" }
+            ]
+          },
+          {
+            "name": "2.3 Plugins addicionals subministrats",
+            "max_points": 30,
+            "kind": "improvements",
+            "how_calculated": "Suma de: I. conexión remota integrada en GLPI (10); II.a automatización del helpdesk con IA (10); II.b asistente virtual con IA generativa (5); II.c mantenimiento predictivo de activos y análisis de riesgos (5).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 42, "section": "Annex XII, criterio 2.3", "quote": "La inclusió de mòduls addicionals i capacitats d'Intel·ligència Artificial" }
+            ]
+          },
+          {
+            "name": "2.4 Explotació de dades i integració amb eines de Diputació",
+            "max_points": 15,
+            "kind": "improvements",
+            "how_calculated": "Suma de: I. mejora de la explotación de datos y analítica integrada (10); II. integración con SITMUN (5).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, criterio 2.4", "quote": "Es valorarà l’aportació d’una API o mecanisme d’integració per tal que el SITMUN" }
+            ]
+          },
+          {
+            "name": "2.5 Integració avançada i accessibilitat en dispositius mòbils",
+            "max_points": 10,
+            "kind": "improvements",
+            "how_calculated": "Suma de: notificaciones en tiempo real en terminales móviles (7); gestión documental integrada en movilidad (3).",
+            "subcriteria": [],
+            "sources": [
+              { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, criterio 2.5", "quote": "Sistema de notificacions en temps real: 7 punts" }
+            ]
+          }
+        ],
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 2", "quote": "CRITERI: Millores, fins a 80 punts" }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P",
+        "variables": [
+          { "symbol": "Pv", "meaning": "Puntuación de la oferta; el pliego no define el símbolo por escrito" },
+          { "symbol": "Ov", "meaning": "No definido en el pliego (la imagen no lo aclara)" },
+          { "symbol": "Om", "meaning": "No definido en el pliego (la imagen no lo aclara)" },
+          { "symbol": "IL", "meaning": "Importe de licitación sin IVA: 57.600,00 € (texto del pliego, p. 41)" },
+          { "symbol": "VP", "meaning": "Valor 1 (texto del pliego, p. 41)" },
+          { "symbol": "P", "meaning": "No definido en el pliego (la imagen no lo aclara)" }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterio 1 (fórmula en imagen)" }
+      ],
+      "note": "Fórmula leída de la imagen de la página 41. Los símbolos Ov, Om y P no aparecen definidos en el texto."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Que l’oferta econòmica sigui un 25% més baixa que el pressupost de licitació. / Que la puntuació que li correspongui en la resta de criteris d’adjudicació diferents del preu sigui superior al 80% de la puntuació total.",
+        "procedure": "Se da audiencia al licitador cuya oferta se considere anormal. El órgano de contratación rechaza las ofertas si comprueba que son anormalmente bajas porque vulneran la normativa de subcontratación o no cumplen las obligaciones aplicables."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, parámetros de oferta anormal (un solo licitador)", "quote": "Que l’oferta econòmica sigui un 25% més baixa que el pressupost de licitació." },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 44, "section": "Annex XII, parámetros de oferta anormal (un solo licitador)", "quote": "Que la puntuació que li correspongui en la resta de criteris d’adjudicació diferents del" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 17, "section": "2.2.9 Ofertes amb valors anormalment baixos", "quote": "Quan s’identifiqui una proposició que pugui ser considerada anormal es donarà audiència al licitador" }
+      ],
+      "note": "Con dos o más licitadores el pliego fija otros criterios (p. 44); no se han transcrito aquí."
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "El PCAP remite a la fecha y hora fijadas en el anuncio de licitación, que no está entre los documentos descargados. El XML indica 2026-12-02 14:00 (sin zona), sin contrastar con los documentos."
+    },
+    "date": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "Ver deadline_iso."
+    },
+    "time": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "Ver deadline_iso."
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "Los documentos no indican la zona horaria."
+    },
+    "submission_platform": {
+      "value": "Plataforma de contratación electrónica de la Diputació de Tarragona (sobre electrónico)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 13, "section": "Cláusula de presentación de proposiciones", "quote": "Les ofertes electròniques s'hauran de presentar mitjançant el sobre electrònic que estarà" }
+      ]
+    },
+    "submission_url": {
+      "value": "https://pdc.diputaciodetarragona.cat/",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 13, "section": "Cláusula de presentación de proposiciones", "quote": "https://pdc.diputaciodetarragona.cat/" }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Sobre electrónico ÚNICO con la documentación indicada en el PCAP (declaración responsable, documentación de solvencia y criterios, y proposición económica). Admite catalán o castellano.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 15, "section": "Contenido de las proposiciones", "quote": "Les proposicions constaran d'un sobre ÚNIC amb la següent documentació:" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 15, "section": "Idioma", "quote": "La documentació pot presentar-se en qualssevol de les llengües oficials a Catalunya: català o castellà." }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración responsable según el Anexo III (Anexo IV si es UTE)",
+        "Proposición económica según el Anexo IX",
+        "Documento acreditativo del proveedor de nube con el porcentaje de disponibilidad y declaraciones responsables de cada ítem valorable (Anexo XII)",
+        "Documentación de las condiciones especiales de ejecución del Anexo XIII: certificado Silver Partner de GLPI y certificación ENS (ver contradicción en solvency)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 15, "section": "Contenido de las proposiciones (puntos 1 y 3)", "quote": "L‘OFERTA ECONÒMICA serà formulada conforme al model que s'adjunta com a Annex IX" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, documentación a presentar", "quote": "Document acreditatiu del proveïdor del núvol on hi figuri el valor de percentatge de disponibilitat" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII, condiciones especiales", "quote": "És requisit imprescindible que l’adjudicatari sigui com a mínim Silver Partner de GLPI" }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Volumen anual de negocios de al menos 21.600,00 € en el año de mayor volumen de los tres últimos ejercicios cerrados, acreditado con cuentas anuales depositadas",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, solvencia económica (art. 87 LCSP, letra a)", "quote": "haurà de poder acreditar almenys el següent import de volum anual de negocis" }
+      ]
+    },
+    "technical": {
+      "value": "Relación de suministros principales de la misma naturaleza o similar en los tres últimos años (art. 89 LCSP, letra a)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, solvencia técnica (art. 89 LCSP)", "quote": "Relació dels subministraments principals efectuats de la mateixa naturalesa o similar" }
+      ]
+    },
+    "prior_experience": {
+      "value": "Importe anual acumulado de suministros similares de al menos 10.080,00 € en el año de mayor ejecución de los últimos tres años",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, solvencia técnica (art. 89 LCSP)", "quote": "haurà de ser igual o superior a 10.080,00 €" }
+      ]
+    },
+    "certifications": {
+      "value": "No se exige certificación de gestión medioambiental ni de calidad (Annex VI: NO). Sí se exigen como condición especial de ejecución (Annex XIII): Silver Partner de GLPI y certificación de conformidad ENS.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, apartado 1 (normas de gestión)", "quote": "Acreditació del compliment de normes de gestió mediambiental" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII, condiciones especiales", "quote": "És requisit imprescindible que l’adjudicatari sigui com a mínim Silver Partner de GLPI" }
+      ]
+    },
+    "min_staff": {
+      "value": "No hay adscripción obligatoria de medios (apartado T del quadro resumen: NO)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado T", "quote": "SI, veure Annex VII ( x ) NO" }
+      ]
+    },
+    "qualifications": {
+      "value": "Personal con conocimiento suficiente de catalán para atender al público (cláusula sobre lengua catalana)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 25, "section": "3.2 Obligacions del contractista (llengua)", "quote": "un coneixement suficient de la llengua catalana per desenvolupar les tasques d’atenció, informació" }
+      ]
+    },
+    "registries": {
+      "value": "Si la empresa figura en el ROLECSP o en el RELI, debe presentar el certificado de inscripción y una declaración de vigencia (Anexo V)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 19, "section": "Documentación de acreditación (registros oficiales)", "quote": "Les empreses inscrites en qualsevol dels dos registres oficials hauran de presentar la documentació" }
+      ]
+    },
+    "security_ens": {
+      "value": "Nivel ENS MIG en el quadro resumen (tratamiento de datos personales) frente a nivel ALTO con certificación de conformidad en el Anexo XIII",
+      "status": "contradictory",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 2, "section": "Quadre resum, apartado B", "quote": "Nivell de seguretat de l’ENS: MIG" },
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII, condiciones especiales", "quote": "aportant la seva certificació de conformitat de Nivell ALT" }
+      ],
+      "note": "Contradicción entre PCAP quadro resumen (MIG) y Annex XIII (ALT). No se resuelve con los documentos; hay que aclararlo con el órgano de contratación."
+    },
+    "guarantees": {
+      "value": "No se exige garantía definitiva ni complementaria (apartado R: NO)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 5, "section": "Quadre resum, apartado R", "quote": "COMPLEMENTÀRIA ( ) SI .... % ( X ) NO" }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificado Silver Partner de GLPI (mínimo)",
+        "why": "Requisito imprescindible según el Anexo XIII; su incumplimiento es causa de resolución del contrato. Quien no lo tenga no puede cumplir esta condición especial.",
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII", "quote": "És requisit imprescindible que l’adjudicatari sigui com a mínim Silver Partner de GLPI" }
+        ]
+      },
+      {
+        "requirement": "Certificación de conformidad ENS de nivel ALTO",
+        "why": "Exigida en el Anexo XIII, pero el quadro resumen indica nivel MIG. Hay que aclarar el nivel antes de presentar la oferta.",
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII", "quote": "aportant la seva certificació de conformitat de Nivell ALT" },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 2, "section": "Quadre resum, apartado B", "quote": "Nivell de seguretat de l’ENS: MIG" }
+        ]
+      },
+      {
+        "requirement": "Volumen anual de negocios de al menos 21.600,00 €",
+        "why": "Umbral de solvencia económica del Anexo VI, letra a).",
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, solvencia económica", "quote": "haurà de poder acreditar almenys el següent import de volum anual de negocis" }
+        ]
+      },
+      {
+        "requirement": "Suministros similares de al menos 10.080,00 € en el año de mayor ejecución de los últimos tres años",
+        "why": "Umbral de solvencia técnica del Anexo VI (art. 89 LCSP, letra a).",
+        "sources": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI, solvencia técnica", "quote": "haurà de ser igual o superior a 10.080,00 €" }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "undetermined",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 5,
+        "justification": "Despliegue de GLPI en un cloud privado del adjudicatario con hosting, copias y disponibilidad del 99 %, y mantenimiento avanzado con plugins propios. Complejidad media; no hay desarrollo a medida explícito como requisito obligatorio.",
+        "references": [
+          { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 5, "section": "1.2 Hosting", "quote": "l’aprovisionament per part de l’empresa de la infraestructura necessària per la seva implantació" },
+          { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 6, "section": "1.3 Llicències de manteniment avançat", "quote": "propis proveïts i oferts per l’empresa adjudicatària, així com les integracions" }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 6,
+        "justification": "Condición de Silver Partner de GLPI y certificación ENS de nivel ALTO (con contradicción en la documentación), más umbrales de solvencia de 21.600 € y 10.080 €.",
+        "references": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 46, "section": "Annex XIII", "quote": "És requisit imprescindible que l’adjudicatari sigui com a mínim Silver Partner de GLPI" },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 39, "section": "Annex VI", "quote": "haurà de ser igual o superior a 10.080,00 €" }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Acceso obligatorio a BD o API REST; integraciones valoradas con SITMUN, herramientas de la Diputació, notificaciones push y chat corporativo.",
+        "references": [
+          { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "2.3 Sobirania de la informació", "quote": "el licitador haurà d’oferir obligatòriament en la seva solució com a mínim un" },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 43, "section": "Annex XII, criterio 2.4", "quote": "Es valorarà l’aportació d’una API o mecanisme d’integració per tal que el SITMUN" }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Cuatro años de licencias, mantenimiento y soporte para hasta 50 usuarios técnicos, con copias diarias y ventanas de mantenimiento. Carga sostenida, sin volumen de desarrollo grande.",
+        "references": [
+          { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 3, "section": "1.1 Llicències d’ús", "quote": "L’ús previst de la plataforma és per a un màxim de 50 usuaris tècnics" },
+          { "doc_id": "technical-04f7559ed1", "doc_type": "PPT", "page": 8, "section": "3. Durada del contracte", "quote": "suport serà de 4 anys" }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Inicio el 1 de enero de 2027 o en la formalización. La fecha de presentación no consta en los documentos descargados, así que el plazo para preparar la oferta no se puede valorar.",
+        "references": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 4, "section": "Quadre resum, apartado K", "quote": "La data prevista d'inici és l’1 de gener de 2027. En el cas de que la data de formalització sigui posterior" },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 13, "section": "Presentación de proposiciones", "quote": "concretarà la data i hora en l’anunci de licitació publicat en el perfil de contractant" }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Oferta con dos criterios automáticos y muchas opciones (precio con fórmula en imagen, 80 puntos de mejoras), un sobre único con varios anexos, y certificaciones que hay que aclarar antes de presentarse.",
+        "references": [
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 41, "section": "Annex XII, criterios", "quote": "Les ofertes econòmiques superiors a l’import base de licitació estaran excloses." },
+          { "doc_id": "legal-8f0dda37ec", "doc_type": "PCAP", "page": 15, "section": "Contenido de las proposiciones", "quote": "Les proposicions constaran d'un sobre ÚNIC amb la següent documentació:" }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Presentación: el PCAP remite a la fecha y hora del anuncio de licitación, que no está entre los documentos descargados. El XML indica 2026-12-02 14:00 sin zona horaria; no se ha dado por verificado.",
+    "ENS contradictorio: el quadro resumen (apartado B, p. 2) indica nivel MIG y el Anexo XIII (p. 46) exige certificación de conformidad de nivel ALTO. Queda como contradictory para aclarar.",
+    "Silver Partner de GLPI: el Anexo XIII lo marca como requisito imprescindible y causa de resolución. No es un requisito de solvencia del Anexo VI, pero se incluye como riesgo de exclusión.",
+    "Fórmula de precio (p. 41): leída de la imagen. Los símbolos Ov, Om y P no están definidos en el texto del pliego. Se guardan sin interpretar.",
+    "Total de puntos: el pliego no lo declara. Los criterios de primer nivel suman 100 (20 + 80), pero declared_total queda no especificado.",
+    "Prórroga: el apartado L del quadro resumen marca NO, pero la cláusula general del PCAP (p. 12) describe una prórroga condicionada a lo que indique el apartado L. Se toma NO; el supervisor debe confirmarlo.",
+    "Solvencia: el PCAP indica que no es exigible la acreditación documental de la solvencia en este procedimiento (art. 159.6 LCSP, Annex VI, p. 39). Los umbrales se citan igualmente.",
+    "Valor estimado: 59.904 € = 57.600 € + 2.304 € de modificaciones previstas (4 %). Coincide con el XML.",
+    "PPT: varias líneas del texto están superpuestas por el sello de custodia; las citas se han tomado de líneas legibles.",
+    "Sin accesibilidad, certificaciones ISO ni adscripción de medios obligatoria en los documentos."
+  ]
+}

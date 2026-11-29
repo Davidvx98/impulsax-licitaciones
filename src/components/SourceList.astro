@@ -1,0 +1,100 @@
+---
+/**
+ * Provenance of a datum: links to the document (with #page=N when the page is known), the
+ * clause/section and the literal quote.
+ *
+ * - `compact`: small inline chips only (document type + page), each one a link to the PDF page.
+ * - default: the same chips, always visible, plus a collapsible "Ver citas" list with the full
+ *   document name, page, clause and literal quote of every source. It is a native <details>
+ *   (works without JavaScript): the quotes stay in the page but no longer take up most of the
+ *   height of the expanded card (SPEC §11: information density).
+ */
+import { resolveSource, type ResolvedSource } from '../lib/format.ts';
+import type { Provenance, TenderDocument } from '../lib/schema.ts';
+import { DOC_TYPE_LABELS } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  sources: readonly Provenance[];
+  documents: readonly TenderDocument[];
+  compact?: boolean;
+  /** Text when there is no source (omit to render nothing). */
+  emptyText?: string | undefined;
+}
+
+const { sources, documents, compact = false, emptyText } = Astro.props;
+const resolved = sources.map((p) => resolveSource(p, documents, DOC_TYPE_LABELS));
+const describe = (r: ResolvedSource): string =>
+  [r.label, r.page !== undefined ? `página ${r.page}` : undefined, r.section].filter((x) => x !== undefined).join(' · ');
+const chipText = (r: ResolvedSource): string => (r.page !== undefined ? `${r.tag} p. ${r.page}` : r.tag);
+const quoteCount = resolved.filter((r) => r.quote !== undefined).length;
+---
+{
+  resolved.length === 0 ? (
+    emptyText !== undefined && <span class="sources sources--empty">{emptyText}</span>
+  ) : compact ? (
+    <span class="sources sources--compact">
+      <span class="sr-only">Fuente:</span>
+      {resolved.map((r) =>
+        r.href !== null ? (
+          <a class="src-chip" href={r.href} target="_blank" rel="noopener noreferrer" title={describe(r)}>
+            {chipText(r)}
+            <span class="sr-only"> ({describe(r)}; se abre en una pestaña nueva)</span>
+          </a>
+        ) : (
+          <span class="src-chip src-chip--nolink" title={describe(r)}>
+            {chipText(r)}
+          </span>
+        ),
+      )}
+    </span>
+  ) : (
+    <div class="sources-block">
+      <span class="sources sources--compact">
+        <span class="sr-only">Fuente:</span>
+        {resolved.map((r) =>
+          r.href !== null ? (
+            <a class="src-chip" href={r.href} target="_blank" rel="noopener noreferrer" title={describe(r)}>
+              {chipText(r)}
+              <span class="sr-only"> ({describe(r)}; se abre en una pestaña nueva)</span>
+            </a>
+          ) : (
+            <span class="src-chip src-chip--nolink" title={describe(r)}>
+              {chipText(r)}
+            </span>
+          ),
+        )}
+      </span>
+      <details class="quotes">
+        <summary>
+          <Icon name="file" size={13} />
+          {quoteCount > 0
+            ? `Ver ${quoteCount === 1 ? 'la cita literal' : `las ${quoteCount} citas literales`} y su ubicación`
+            : resolved.length === 1
+              ? 'Ver la ubicación en el documento'
+              : `Ver la ubicación en los ${resolved.length} documentos`}
+        </summary>
+        <ul class="sources">
+          {resolved.map((r) => (
+            <li class="source">
+              <Icon name="file" size={14} />
+              <span class="source__body">
+                {r.href !== null ? (
+                  <a href={r.href} target="_blank" rel="noopener noreferrer">
+                    {r.label}
+                    <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                ) : (
+                  <span>{r.label}</span>
+                )}
+                {r.page !== undefined && <span class="source__meta"> · pág. {r.page}</span>}
+                {r.section !== undefined && <span class="source__meta"> · {r.section}</span>}
+                {r.quote !== undefined && <q class="source__quote">{r.quote}</q>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  )
+}

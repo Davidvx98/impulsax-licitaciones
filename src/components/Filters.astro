@@ -1,0 +1,185 @@
+---
+/**
+ * Search, filters and sorting (SPEC §11 › Barra de búsqueda y filtros). The controls work
+ * instantly in the browser (src/scripts/explorer.ts + src/scripts/filter-core.ts); the
+ * field names are shared through FIELD_NAMES. Without JavaScript the panel is hidden and
+ * every card is shown in the default order.
+ */
+import type { FilterOption, FilterOptions } from '../lib/filter-options.ts';
+import { formatEuros } from '../lib/format.ts';
+import {
+  DEADLINE_STATES,
+  DEADLINE_STATE_LABELS,
+  DEFAULT_SORT,
+  FIELD_NAMES,
+  SEARCH_SCOPES,
+  SEARCH_SCOPE_LABELS,
+  SORT_KEYS,
+  SORT_LABELS,
+} from '../scripts/filter-core.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  options: FilterOptions;
+  total: number;
+}
+
+const { options, total } = Astro.props;
+const N = FIELD_NAMES;
+const id = (name: string): string => `f-${name}`;
+const optionText = (o: FilterOption): string => `${o.label} (${o.count})`;
+const budgetHint =
+  options.budgetRange !== null
+    ? `Entre ${formatEuros(options.budgetRange.min)} y ${formatEuros(options.budgetRange.max)} en los datos`
+    : 'Sin importes en los datos';
+const difficultySelects = [
+  { name: N.global, label: 'Dificultad global', options: options.global },
+  { name: N.technical, label: 'Dificultad técnica', options: options.technical },
+  { name: N.administrative, label: 'Dificultad administrativa', options: options.administrative },
+];
+---
+<section class="panel filters js-only" aria-labelledby="filtros-titulo">
+  <h2 id="filtros-titulo" class="sr-only">Buscar, filtrar y ordenar</h2>
+  <form id="filtros" class="filters__form" role="search" aria-label="Buscar y filtrar licitaciones" novalidate>
+    <div class="filters__top">
+      <div class="control control--search">
+        <label for={id(N.query)}>Buscar</label>
+        <div class="input-icon">
+          <Icon name="search" size={18} />
+          <input
+            id={id(N.query)}
+            name={N.query}
+            type="search"
+            placeholder="Título, nº de expediente u órgano de contratación"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="200"
+          />
+        </div>
+      </div>
+      <div class="control">
+        <label for={id(N.scope)}>Buscar en</label>
+        <select id={id(N.scope)} name={N.scope}>
+          {SEARCH_SCOPES.map((s) => <option value={s}>{SEARCH_SCOPE_LABELS[s]}</option>)}
+        </select>
+      </div>
+      <div class="control">
+        <label for={id(N.sort)}>Ordenar por</label>
+        <select id={id(N.sort)} name={N.sort}>
+          {SORT_KEYS.map((k) => <option value={k} selected={k === DEFAULT_SORT}>{SORT_LABELS[k]}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <details class="filters__more" id="filtros-avanzados" open>
+      <summary>
+        <Icon name="sliders" size={18} />
+        <span>Filtros</span>
+        <span class="filters__badge" data-active-count hidden></span>
+        <Icon name="chevron" size={16} class="chevron" />
+      </summary>
+      <div class="filters__grid">
+        <fieldset class="fgroup">
+          <legend>Clasificación</legend>
+          <div class="control">
+            <label for={id(N.category)}>Categoría</label>
+            <select id={id(N.category)} name={N.category}>
+              <option value="">Todas</option>
+              {options.categories.map((o) => <option value={o.value}>{optionText(o)}</option>)}
+            </select>
+          </div>
+          <div class="control">
+            <label for={id(N.subcategory)}>Subcategoría</label>
+            <select id={id(N.subcategory)} name={N.subcategory}>
+              <option value="">Todas</option>
+              {options.subcategories.map((o) => <option value={o.value}>{optionText(o)}</option>)}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup">
+          <legend>Dificultad <span class="legend-note">(estimación IA)</span></legend>
+          {
+            difficultySelects.map((d) => (
+              <div class="control">
+                <label for={id(d.name)}>{d.label}</label>
+                <select id={id(d.name)} name={d.name}>
+                  <option value="">Cualquiera</option>
+                  {d.options.map((o) => (
+                    <option value={o.value}>{optionText(o)}</option>
+                  ))}
+                </select>
+              </div>
+            ))
+          }
+        </fieldset>
+
+        <fieldset class="fgroup">
+          <legend>Presupuesto sin IVA</legend>
+          <div class="control">
+            <label for={id(N.budgetMin)}>Mínimo (€)</label>
+            <input id={id(N.budgetMin)} name={N.budgetMin} type="number" inputmode="decimal" min="0" step="any" placeholder="Sin mínimo" aria-describedby="presupuesto-ayuda" />
+          </div>
+          <div class="control">
+            <label for={id(N.budgetMax)}>Máximo (€)</label>
+            <input id={id(N.budgetMax)} name={N.budgetMax} type="number" inputmode="decimal" min="0" step="any" placeholder="Sin máximo" aria-describedby="presupuesto-ayuda" />
+          </div>
+          <p class="fgroup__hint" id="presupuesto-ayuda">{budgetHint}. Límites incluidos.</p>
+        </fieldset>
+
+        <fieldset class="fgroup">
+          <legend>Ámbito y contrato</legend>
+          <div class="control">
+            <label for={id(N.community)}>Comunidad autónoma</label>
+            <select id={id(N.community)} name={N.community}>
+              <option value="">Todas</option>
+              {options.communities.map((o) => <option value={o.value}>{optionText(o)}</option>)}
+            </select>
+          </div>
+          <div class="control">
+            <label for={id(N.duration)}>Duración</label>
+            <select id={id(N.duration)} name={N.duration}>
+              <option value="">Cualquiera</option>
+              {options.durations.map((o) => <option value={o.value}>{optionText(o)}</option>)}
+            </select>
+          </div>
+          <div class="control">
+            <label for={id(N.status)}>Estado del expediente</label>
+            <select id={id(N.status)} name={N.status}>
+              <option value="">Todos</option>
+              {options.statuses.map((o) => <option value={o.value}>{optionText(o)}</option>)}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="fgroup">
+          <legend>Fecha de cierre</legend>
+          <div class="control">
+            <label for={id(N.closingFrom)}>Desde</label>
+            <input id={id(N.closingFrom)} name={N.closingFrom} type="date" min={options.closingRange?.min} max={options.closingRange?.max} />
+          </div>
+          <div class="control">
+            <label for={id(N.closingTo)}>Hasta</label>
+            <input id={id(N.closingTo)} name={N.closingTo} type="date" min={options.closingRange?.min} max={options.closingRange?.max} />
+          </div>
+          <div class="control">
+            <label for={id(N.deadlineState)}>Plazo de presentación</label>
+            <select id={id(N.deadlineState)} name={N.deadlineState}>
+              <option value="">Todos</option>
+              {DEADLINE_STATES.map((s) => <option value={s}>{DEADLINE_STATE_LABELS[s]}</option>)}
+            </select>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+
+    <div class="filters__status">
+      <p class="results-count" id="contador-resultados" role="status" aria-live="polite" aria-atomic="true">
+        {total === 1 ? '1 licitación' : `${total} licitaciones`}
+      </p>
+      <button type="button" class="btn btn--ghost" data-clear-filters>
+        <Icon name="x" size={16} /> Limpiar filtros
+      </button>
+    </div>
+  </form>
+</section>

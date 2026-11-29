@@ -1,0 +1,1402 @@
+{
+  "schema": "impulsax-classify/1",
+  "analysis_date": "2026-11-24",
+  "max_budget": 70000,
+  "generated_at": "2026-11-29T22:03:35.117Z",
+  "run_id": 129,
+  "accept_drafts": false,
+  "counts": {
+    "selected": 3,
+    "excluded": 24,
+    "uncertain": 14,
+    "pending": 0,
+    "invalid": 0
+  },
+  "duplicates_removed": [],
+  "items": [
+    {
+      "key": "placsp-1044-20635740",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20635740",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es el diseño, maquetación e impresión de una revista municipal y de materiales de comunicación: servicio gráfico y editorial, sin trabajo de software ni desarrollo web.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de servicios de diseño, maquetación e impresión"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20635740.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20820026",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20820026",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Alquiler de equipos de iluminación, sonido, pantallas y telones para actividades en la vía pública: suministro de material audiovisual, no de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro en régimen de alquiler de equipos de iluminación y sonido, pantallas, telones"
+          },
+          {
+            "field": "cpv:32342410",
+            "quote": "Equipo de sonido"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20820026.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20825462",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20825462",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suscripción anual de productos de software Autodesk: compra de licencias sin trabajos de desarrollo, implantación o integración.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "suscripción anual de los productos software AUTODESK"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20825462.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20825532",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20825532",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "erp",
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento, desarrollos evolutivos y soporte de Microsoft Dynamics 365 Business Central, un ERP: trabajo real de software sobre la aplicación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento, desarrollos evolutivos, actualizaciones y soporte"
+          },
+          {
+            "field": "title",
+            "quote": "Microsoft Dynamics 365 Business Central"
+          },
+          {
+            "field": "cpv:72000000",
+            "quote": "Servicios TI: consultoría, desarrollo de software"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20825532.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20881484",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20881484",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suministro de una licencia de software de copias de seguridad: el objeto es la licencia, sin trabajos de desarrollo o integración indicados.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20881484.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20891246",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20891246",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Soporte y mantenimiento del fabricante (Forticare) y suscripciones para equipos de comunicaciones y seguridad Fortinet: mezcla de hardware de red, posible telecomunicación y software. Comprobar en el pliego si hay trabajo de software o solo soporte de equipos de red.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios de soporte y mantenimiento Forticare premium"
+          },
+          {
+            "field": "title",
+            "quote": "equipos de comunicaciones y seguridad Fortinet"
+          },
+          {
+            "field": "cpv:72500000",
+            "quote": "Servicios informáticos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20891246.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20972005",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20972005",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Asistencia técnica genérica al departamento de informática: el título no indica si son desarrollos o mantenimiento de software, o soporte a usuarios e infraestructura. Comprobar en el pliego las tareas concretas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de asistencia técnica al departamento de informática"
+          },
+          {
+            "field": "cpv:72590000",
+            "quote": "Servicios profesionales relacionados con la informática"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20972005.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997611",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20997611",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento de equipos y de aplicaciones informáticas, pero los lotes nombrados (Huawei, Mitel, librerías de cintas, HPE Simplivity) son sobre todo infraestructura y hardware. Comprobar en el pliego si hay lotes de aplicaciones de software y su peso.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios de mantenimiento de equipos y aplicaciones informáticas"
+          },
+          {
+            "field": "lot:666837",
+            "quote": "Lote 1: huawei"
+          },
+          {
+            "field": "cpv:50323000",
+            "quote": "Mantenimiento y reparación de periféricos informáticos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997611.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997613",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997613",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Renovación del soporte y mantenimiento del fabricante de 10 licencias perpetuas: licencias sin trabajos de desarrollo, implantación o integración.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovación soporte y mantenimiento de 10 licencias perpetuas CA-PLEX"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997613.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997632",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997632",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suscripciones de software comercial de textualización y dictado: compra de licencias sin trabajo de desarrollo o integración.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "suscripciones del software comercial para la textualización y el dictado Invox"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997632.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997641",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20997641",
+        "fits": "uncertain",
+        "categories": [
+          "saas_integraciones",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Suministro en modalidad SaaS de la plataforma GLPI con suscripción de licencias y mantenimiento y soporte: es software en la nube, pero el objeto se centra en la suscripción y no se menciona implantación ni integración. Comprobar en el pliego si hay trabajos de implantación (si no, sería licencias_sin_servicios).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "subministrament de la plataforma GLPI en modalitat SaaS"
+          },
+          {
+            "field": "cpv:48331000",
+            "quote": "Paquetes de software de gestión de proyectos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997641.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997661",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997661",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suscripción de licencias del programa BIMcollab: licencias sin trabajos de desarrollo o implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "subscripció de llicencies del programari BIMcollab"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997661.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997668",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20997668",
+        "fits": "yes",
+        "categories": [
+          "inteligencia_artificial",
+          "software",
+          "datos"
+        ],
+        "subcategories": [
+          "chatbots",
+          "llm",
+          "digitalizacion"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Sistema de digitalización y clasificación automática de documentos de RRHH con IA, más un chatbot de IA generativa integrado en la intranet: desarrollo de software con inteligencia artificial.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a l’espai laboral"
+          },
+          {
+            "field": "title",
+            "quote": "usant IA Generativa"
+          },
+          {
+            "field": "cpv:72212220",
+            "quote": "Servicios de desarrollo de software de Internet e intranet"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997668.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997673",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20997673",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Trabajos técnicos de gestión documental para anonimizar datos personales en documentos de transparencia: el título no dice si se usa o se desarrolla software. Comprobar en el pliego si hay herramienta informática (si no, sería no_tic).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals"
+          },
+          {
+            "field": "cpv:72512000",
+            "quote": "Servicios de gestión de documentos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997673.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997733",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997733",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Renovación por un año de la suscripción de licencias Red Hat (sistema operativo y middleware): licencias sin desarrollo ni implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovar per un any més la subscripció de les llicències de RedHat actuals"
+          },
+          {
+            "field": "cpv:48700000",
+            "quote": "Utilidades de paquetes de software"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997733.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997736",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20997736",
+        "fits": "uncertain",
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Oficina técnica para planificar, coordinar y seguir proyectos web del ICUB y dar soporte en soluciones digitales: es sobre todo consultoría; no consta desarrollo ni mantenimiento de software. Comprobar en el pliego si incluye desarrollo, mantenimiento o evolución de webs.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "servei d’oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment dels projectes web"
+          },
+          {
+            "field": "cpv:72220000",
+            "quote": "Servicios de consultoría en sistemas y consultoría técnica"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997736.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21000568",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21000568",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Servicio de comunicación corporativa a través de la web del CACV y de la red social X: es comunicación, pero la web podría incluir mantenimiento o desarrollo técnico. Comprobar en el pliego si hay trabajos técnicos sobre la web (si no, sería no_tic).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de comunicación corporativa mediante la web"
+          },
+          {
+            "field": "cpv:79340000",
+            "quote": "79340000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21000568.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21021735",
+      "section": "review",
+      "review_flags": [
+        "minor_contract",
+        "rectification_on_date"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21021735",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Implantación del sistema interno de información (canal de denuncias): podría ser una plataforma SaaS con implantación o solo asesoramiento jurídico. Comprobar en el pliego si hay plataforma informática e integración. El presupuesto de 225 EUR parece anómalo y conviene verificarlo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "implantación del sistema interno de información (canal de denuncias)"
+          },
+          {
+            "field": "cpv:72263000",
+            "quote": "Servicios de implementación de"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21021735.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21022257",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21022257",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Compra de equipo informático para un grupo de investigación: suministro de hardware.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Equipo informático para el grupo de Oncología de la FIBHGM"
+          },
+          {
+            "field": "cpv:30230000",
+            "quote": "Equipo relacionado con la informática"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21022257.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20787996",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-20787996",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Publicación de ofertas de trabajo y búsqueda en base de datos de candidatos a través de un portal de empleo: parece un servicio de reclutamiento sobre plataformas de terceros, no desarrollo. Comprobar en el pliego si incluye una plataforma propia, integración o desarrollo web (si no, sería no_tic).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de publicación de ofertas de trabajo y búsqueda en base de datos de candidatos a través de portal de empleo"
+          },
+          {
+            "field": "cpv:72400000",
+            "quote": "Servicios de Internet"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-20787996.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20867653",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-20867653",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento, actualización y soporte de los sistemas EUROCOP de la policía local: servicio de mantenimiento y soporte de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios mantenimiento, actualización y soporte de los sistemas EUROCOP"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-20867653.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20906179",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20906179",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Renovación de 15 licencias de la herramienta Toad for Oracle: licencias sin trabajos de desarrollo o implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovación de 15 Licencias Toad For Oracle Xpert Edition"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-20906179.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20906315",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20906315",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Suministro de una plataforma de escenario desmontable: material físico de evento, objeto no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de plataforma de escenario desmontable"
+          },
+          {
+            "field": "cpv:44210000",
+            "quote": "44210000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-20906315.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20934686",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20934686",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Acuerdo marco de contadores de agua y elementos de telelectura: el objeto principal es el suministro de contadores (hardware), con lotes de conectividad NB-IoT y telecomunicaciones; no hay software a desarrollar.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo Marco de suministro de contadores de agua y otros elementos asociados a la telelectura"
+          },
+          {
+            "field": "cpv:64200000",
+            "quote": "Servicios de telecomunicaciones"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-20934686.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008927",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21008927",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento de dos sistemas de software: el lote 1 es el sistema de firma electrónica biométrica VIDsigner y el lote 2 la aplicación de control de presencia Evalos 8 (CPV 72267000, mantenimiento de software). El título añade las tabletas de firma, que serían hardware. Comprobar en el pliego si el mantenimiento incluye corrección y actualización de la aplicación o solo soporte del fabricante, y el peso de las tabletas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica"
+          },
+          {
+            "field": "lot:2",
+            "quote": "Mantenimiento de la aplicación de control de presencia Evalos 8"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Rationale corregido: el borrador hablaba de mezcla de software y hardware, pero los dos lotes oficiales son mantenimiento de sistemas de software (lote 1 VIDsigner, lote 2 Evalos 8); solo el título menciona las tabletas. Añadida evidencia del lote 1. Sigue uncertain: no consta si es mantenimiento correctivo/evolutivo o solo soporte del fabricante."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21008927.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009380",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009380",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro de equipos informáticos (portátiles, sobremesa, monitor, periféricos y red) con una licencia de AutoCAD LT en un lote: el objeto es mayoritariamente hardware.",
+        "evidence": [
+          {
+            "field": "lot:1",
+            "quote": "Ordinador portàtil gamma alta"
+          },
+          {
+            "field": "lot:4",
+            "quote": "Llicència de programari AutoCAD LT"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009380.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009401",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21009401",
+        "fits": "uncertain",
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Suministro en modalidad SaaS de la aplicación de nóminas y RRHH A3NNUVA con servicio de mantenimiento. Si solo es suscripción y soporte del fabricante, sería licencias_sin_servicios; si el mantenimiento incluye parametrización, evolución o integración, encaja. Los criterios del XML hablan de diagnóstico y resolución de incidencias y organización del soporte. Comprobar en el pliego técnico el alcance del mantenimiento y si hay implantación o integración.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "modalidad SAAS de la aplicación de gestión de recursos humanos y nóminas A3NNUVA"
+          },
+          {
+            "field": "cpv:48450000",
+            "quote": "Paquetes de software de contabilización del tiempo o recursos humanos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Borrador: yes (software, saas_integraciones, subcategoría erp). Cambiado a uncertain por coherencia con GLPI SaaS (placsp-1044-20997641): ambos son suscripción SaaS más mantenimiento sin implantación explícita. Quitada la subcategoría erp, que ningún dato oficial respalda (es una aplicación de RRHH y nóminas)."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009401.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009444",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009444",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro de material informático, equipamiento electrónico y electrodomésticos para centros: hardware y electrodomésticos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de material informático, equipamiento electrónico y electrodomésticos"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Material informático"
+          },
+          {
+            "field": "cpv:32300000",
+            "quote": "Receptores de televisión y radio"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009444.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009461",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009461",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Adquisición de tres licencias Autodesk AEC Collection con soporte para instalación y mantenimiento: el objeto son las licencias; el soporte de instalación no es desarrollo ni implantación relevante.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "tres licencias de Autodesk Architecture, Engineering and Construcction Collection"
+          },
+          {
+            "field": "cpv:48321000",
+            "quote": "Paquetes de software de diseño asistido por ordenador"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009461.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009516",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009516",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Estudio y seguimiento de fauna invertebrada en un proyecto de renaturalización: servicio científico y ambiental, no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de estudio y seguimiento de fauna invertebrada"
+          },
+          {
+            "field": "cpv:73110000",
+            "quote": "Servicios de investigación"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009516.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009612",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21009612",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Suministro, instalación e integración de soluciones de territorio inteligente en cinco lotes: el lote 5 es una plataforma municipal de gestión urbana (software), y los lotes 1 a 4 son hardware, dispositivos y alumbrado. Comprobar en el pliego el peso del lote 5 y si se adjudica por separado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro, instalación, integración y puesta en servicio de las soluciones de territorio inteligente"
+          },
+          {
+            "field": "lot:5",
+            "quote": "Plataforma Municipal de Gestión Urbana"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009612.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009630",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009630",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "telecom",
+        "rationale": "Contratación de línea de Internet por fibra y firewall de protección de red: conectividad y seguridad de red.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Linea Internet Fibra y Firewall Protección de Red"
+          },
+          {
+            "field": "cpv:72411000",
+            "quote": "Proveedor de servicios de Internet"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009630.json",
+      "exclusion_label": "Telecomunicaciones, conectividad o redes",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009677",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009677",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Asistencia técnica y asesoramiento para medidas de sostenibilidad urbana en el proyecto SIRBEC: consultoría territorial, sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "asistencia técnica y asesoramiento en la implantación de medidas en el ámbito de la sostenibilidad urbana"
+          },
+          {
+            "field": "cpv:73200000",
+            "quote": "Servicios de consultoría en investigación y desarrollo"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009677.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009748",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009748",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Alquiler de plataformas elevadoras sin conductor para jardinería y limpieza: maquinaria, no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Alquiler de plataformas elevadoras"
+          },
+          {
+            "field": "cpv:34952000",
+            "quote": "34952000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009748.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009758",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009758",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Campañas de promoción y reactivación del comercio de Cieza (campañas, revista y audiovisuales): servicio de marketing, no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009758.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009773",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009773",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro e instalación de un sistema de megafonía: equipamiento de audio, hardware.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro e instalación del sistema de megafonía"
+          },
+          {
+            "field": "cpv:48952000",
+            "quote": "Sistemas de megafonía"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009773.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009788",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009788",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suministro de licencia ChemDraw University Edition con mantenimiento y soporte del fabricante: licencia sin trabajos de desarrollo o implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro final de la licencia Signals ChemDraw University Edition"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009788.json",
+      "exclusion_label": "Licencias o suscripciones sin trabajos relevantes de software",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009809",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21009809",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Suministro de licencias DocuWare junto con una bolsa de horas para actuaciones técnicas de la plataforma: licencias más horas técnicas. Comprobar en el pliego el alcance de la bolsa (desarrollo, configuración o implantación) y su importe frente a las licencias.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de Licencias DocuWare y bolsa de horas para actuaciones técnicas de la plataforma"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009809.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009820",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009820",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Asistencia técnica de apoyo logístico y distribución de material informático: logística de material informático, no software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Asistencia técnica de apoyo logístico y distribución de material informático"
+          },
+          {
+            "field": "cpv:63100000",
+            "quote": "63100000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009820.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009829",
+      "section": "review",
+      "review_flags": [
+        "ambiguous_amount"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009829",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Acuerdo marco para el suministro de equipos informáticos portátiles para alumnos: hardware.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "suministro de equipos informáticos portátiles"
+          },
+          {
+            "field": "cpv:30213100",
+            "quote": "Ordenadores portátiles"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009829.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009879",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21009879",
+        "fits": "uncertain",
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Suministro de una plataforma para la gestión de clubs de lectura virtuales junto con licencias de ebooks: la plataforma puede ser software o SaaS, pero el título no dice si hay implantación o integración, y las licencias de contenido no son software. Comprobar en el pliego.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de suministro de una plataforma para la gestión de clubs de lectura virtuales"
+          },
+          {
+            "field": "cpv:30211300",
+            "quote": "Plataformas informáticas"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009879.json",
+      "exclusion_label": null,
+      "problems": []
+    }
+  ]
+}

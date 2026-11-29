@@ -1,0 +1,286 @@
+---
+/**
+ * "Metodología y cobertura de datos" (SPEC §12): collapsible section at the end of the page
+ * with the 14 indicators, taken literally from dataset.audit, plus the selection rules, the
+ * difficulty method and the difference between official data and AI assessments. It never
+ * claims full coverage when a source failed or limitations are recorded.
+ *
+ * Without a dataset (audit = null) it is still rendered, with no figures: it says that no
+ * source has been consulted yet and keeps the method and the official/AI distinction.
+ */
+import { formatDateLong, formatDateTime, formatEuros, formatPercent } from '../lib/format.ts';
+import {
+  CRITICAL_DIFFICULTY_FACTORS,
+  DIFFICULTY_FACTOR_KEYS,
+  DIFFICULTY_FACTOR_LABELS,
+  DIFFICULTY_WEIGHTS,
+  MIN_DIFFICULTY_WEIGHT_COVERAGE,
+  type Audit,
+  type Meta,
+} from '../lib/schema.ts';
+import { SOURCE_STATUS_LABELS } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+import Legend from './Legend.astro';
+
+interface Props {
+  /** null when there is no dataset yet (empty state). */
+  audit: Audit | null;
+  meta: Meta | null;
+  discardedLogPath: string | null;
+}
+
+const { audit, meta, discardedLogPath } = Astro.props;
+const failingSources = audit?.sources.filter((s) => s.status !== 'ok') ?? [];
+const incomplete = audit !== null && (failingSources.length > 0 || audit.coverage_limitations.length > 0 || audit.sources.length === 0);
+const discardSum = audit?.discard_reasons.reduce((s, r) => s + r.count, 0) ?? 0;
+const counters: { label: string; value: number }[] =
+  audit === null
+    ? []
+    : [
+        { label: 'Expedientes únicos', value: audit.unique_records },
+        { label: 'Duplicados eliminados', value: audit.duplicates_removed },
+        { label: 'Expedientes descartados', value: audit.discarded_count },
+        { label: 'Expedientes seleccionados', value: audit.selected_count },
+        { label: 'Documentos descargados', value: audit.documents_downloaded },
+        { label: 'Documentos analizados', value: audit.documents_analyzed },
+        { label: 'Documentos no disponibles', value: audit.documents_unavailable },
+        { label: 'Errores de extracción', value: audit.extraction_errors.length },
+        { label: 'Licitaciones pendientes de revisión', value: audit.pending_review_count },
+      ];
+const criticalLabels = CRITICAL_DIFFICULTY_FACTORS.map((k) => DIFFICULTY_FACTOR_LABELS[k].toLowerCase()).join(' y ');
+---
+<section class="panel methodology" id="metodologia" aria-labelledby="metodologia-titulo">
+  <details class="methodology__details">
+    <summary>
+      <Icon name="database" size={20} />
+      <h2 id="metodologia-titulo">Metodología y cobertura de datos</h2>
+      <Icon name="chevron" size={18} class="chevron" />
+    </summary>
+
+    <div class="methodology__body">
+      {
+        audit === null && (
+          <p class="notice notice--warn">
+            <Icon name="alert" size={18} />
+            <span>
+              <strong>Sin datos.</strong> Todavía no se ha generado ningún conjunto de datos: no se ha consultado ninguna fuente y no hay
+              recuentos, descartes ni errores que mostrar. No se afirma ninguna cobertura.
+            </span>
+          </p>
+        )
+      }
+      {audit !== null && (<>
+      {
+        incomplete ? (
+          <p class="notice notice--warn">
+            <Icon name="alert" size={18} />
+            <span>
+              <strong>Cobertura incompleta.</strong> No se puede afirmar que se hayan encontrado todas las licitaciones publicadas: hay
+              {failingSources.length > 0 && ` ${failingSources.length === 1 ? 'una fuente' : `${failingSources.length} fuentes`} con incidencias`}
+              {failingSources.length > 0 && audit.coverage_limitations.length > 0 && ' y'}
+              {audit.coverage_limitations.length > 0 && ' limitaciones de cobertura registradas'}
+              {audit.sources.length === 0 && ' ninguna fuente registrada'}.
+            </span>
+          </p>
+        ) : (
+          <p class="notice notice--info">
+            <Icon name="info" size={18} />
+            <span>Todas las fuentes registradas respondieron correctamente y no hay limitaciones de cobertura anotadas.</span>
+          </p>
+        )
+      }
+
+      <h3 class="mhead">Fuentes consultadas</h3>
+      <p class="hint">Indicadores 1 a 3: fuentes consultadas, fecha de consulta y registros procesados por fuente.</p>
+      {
+        audit.sources.length === 0 ? (
+          <p class="muted">No hay fuentes registradas.</p>
+        ) : (
+          <div class="table-wrap">
+            <table class="table table--sources">
+              <caption class="sr-only">Fuentes consultadas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Fuente</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Fecha de consulta</th>
+                  <th scope="col" class="num">Registros procesados</th>
+                </tr>
+              </thead>
+              <tbody>
+                {audit.sources.map((s) => (
+                  <tr>
+                    <th scope="row" data-label="Fuente">
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.name}
+                        <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                      </a>
+                    </th>
+                    <td data-label="Estado">
+                      <span class:list={['srcstatus', `srcstatus--${s.status}`]}>{SOURCE_STATUS_LABELS[s.status]}</span>
+                      {s.error !== undefined && <span class="field__note">{s.error}</span>}
+                    </td>
+                    <td data-label="Fecha de consulta">{formatDateTime(s.consulted_at)} (hora peninsular)</td>
+                    <td class="num" data-label="Registros procesados">
+                      {s.records_processed}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+
+      <h3 class="mhead">Recuento del proceso</h3>
+      <dl class="counters">
+        {
+          counters.map((c) => (
+            <div class="counter">
+              <dt>{c.label}</dt>
+              <dd>{c.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="methodology__cols">
+        <div>
+          <h3 class="mhead">Motivos de descarte</h3>
+          {
+            audit.discard_reasons.length === 0 ? (
+              <p class="muted">No hay motivos de descarte registrados.</p>
+            ) : (
+              <ul class="reasons">
+                {audit.discard_reasons.map((r) => (
+                  <li>
+                    <span>{r.reason}</span>
+                    <strong>{r.count}</strong>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          {
+            discardSum !== audit.discarded_count && audit.discard_reasons.length > 0 && (
+              <p class="hint">
+                La suma de los motivos ({discardSum}) no coincide con el total de descartados ({audit.discarded_count}): un expediente puede
+                tener varios motivos o alguno no tener motivo registrado.
+              </p>
+            )
+          }
+          {discardedLogPath !== null && (
+            <p class="hint">
+              Registro de expedientes descartados (para revisar posibles falsos negativos): <code class="break">{discardedLogPath}</code>
+            </p>
+          )}
+        </div>
+        <div>
+          <h3 class="mhead">Errores de extracción</h3>
+          {
+            audit.extraction_errors.length === 0 ? (
+              <p class="muted">No se han registrado errores de extracción.</p>
+            ) : (
+              <ul class="errors">
+                {audit.extraction_errors.map((e) => (
+                  <li>
+                    <code>{e.stage}</code>
+                    {e.id !== undefined && <span class="muted"> · {e.id}</span>} — {e.message}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </div>
+
+      <h3 class="mhead">Limitaciones de cobertura</h3>
+      {
+        audit.coverage_limitations.length === 0 ? (
+          <p class="muted">No hay limitaciones de cobertura anotadas.</p>
+        ) : (
+          <ul class="limits">
+            {audit.coverage_limitations.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      </>)}
+
+      <h3 class="mhead">Criterios de selección</h3>
+      <ul class="limits">
+        {
+          meta !== null ? (
+            <li>
+              Fecha analizada: {formatDateLong(meta.analysis_date)}. Cuenta la fecha de publicación inicial del anuncio de licitación (zona{' '}
+              {meta.timezone}), no la última actualización del registro.
+            </li>
+          ) : (
+            <li>Fecha analizada (<code>--date</code>): cuenta la fecha de publicación inicial del anuncio de licitación, no la última actualización del registro.</li>
+          )
+        }
+        {
+          meta !== null ? (
+            <li>
+              Importe: presupuesto base de licitación sin IVA estrictamente inferior a {formatEuros(meta.max_budget)}. Se guardan también el
+              importe con IVA y el valor estimado.
+            </li>
+          ) : (
+            <li>Importe (<code>--max-budget</code>): presupuesto base de licitación sin IVA estrictamente inferior al límite. Se guardan también el importe con IVA y el valor estimado.</li>
+          )
+        }
+        <li>Los expedientes dudosos (rectificaciones, contratos menores, lotes, importes ambiguos o no verificables) no se mezclan con los seleccionados: van al apartado «Pendientes de revisión».</li>
+      </ul>
+
+      <h3 class="mhead">Cómo se valora la dificultad</h3>
+      <div class="table-wrap">
+        <table class="table table--weights">
+          <caption class="sr-only">Factores de la dificultad global y su peso</caption>
+          <thead>
+            <tr>
+              <th scope="col">Factor</th>
+              <th scope="col" class="num">Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              DIFFICULTY_FACTOR_KEYS.map((k) => (
+                <tr>
+                  <th scope="row">{DIFFICULTY_FACTOR_LABELS[k]}</th>
+                  <td class="num">{formatPercent(DIFFICULTY_WEIGHTS[k] * 100)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="limits">
+        <li>Cada factor se puntúa de 1 a 10 con justificación y referencias a los pliegos. La global es la media ponderada de los factores puntuados.</li>
+        <li>
+          Si falta {criticalLabels}, o los factores puntuados cubren menos del {Math.round(MIN_DIFFICULTY_WEIGHT_COVERAGE * 100)} % del peso, la
+          dificultad es indeterminada; si falta algún otro factor, es provisional.
+        </li>
+        <li>Escala: 1-2 muy fácil · 3-4 fácil · 5-6 dificultad media · 7-8 difícil · 9-10 muy difícil. Las indeterminadas se ordenan al final.</li>
+        <li>Son estimaciones propias del sistema, no datos oficiales. Un presupuesto alto o el uso de IA no hacen difícil una licitación por sí solos.</li>
+      </ul>
+
+      <h3 class="mhead">Datos oficiales y valoraciones de IA</h3>
+      <p>
+        Los datos sin marca proceden de los documentos oficiales y llevan su fuente (documento, página y cláusula). Los resúmenes, la
+        clasificación y la dificultad son valoraciones generadas por el sistema: se marcan como «Generado por IA» y nunca se presentan como
+        dato oficial.
+      </p>
+      <Legend />
+
+      {
+        meta !== null && (
+          <p class="hint methodology__version">
+            Esquema de datos {meta.schema_version} · Datos generados el {formatDateTime(meta.generated_at)} (hora peninsular).
+          </p>
+        )
+      }
+    </div>
+  </details>
+</section>

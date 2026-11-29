@@ -1,0 +1,21 @@
+---
+/** Honest empty state: shown when there is no dataset (loadDataset() returned null). */
+import Icon from './Icon.astro';
+
+interface Props {
+  datasetPath: string;
+}
+
+const { datasetPath } = Astro.props;
+---
+<section class="panel empty" aria-labelledby="sin-datos-titulo">
+  <Icon name="database" size={32} class="empty__icon" />
+  <h2 id="sin-datos-titulo">Sin datos: ejecuta pnpm run pipeline…</h2>
+  <p>
+    Todavía no hay un conjunto de datos generado, así que no se muestra ninguna licitación ni estadística. Para crearlo, ejecuta
+  </p>
+  <pre class="empty__cmd"><code>pnpm run pipeline --date=AAAA-MM-DD --max-budget=N</code></pre>
+  <p>
+    El proceso escribe <code>{datasetPath}</code>; después vuelve a compilar la web con <code>pnpm run build</code>.
+  </p>
+</section>

@@ -1,0 +1,41 @@
+---
+/**
+ * Difficulty score 1-10 with its label and a 10-segment meter coloured from green (1) to
+ * red (10). Undetermined scores are grey. Always an estimate of the system, never official.
+ */
+import { formatScore } from '../lib/format.ts';
+import { difficultyStep } from '../scripts/filter-core.ts';
+
+interface Props {
+  /** "Global", "Técnica", "Administrativa". */
+  heading: string;
+  score: number | null;
+  label: string;
+  size?: 'lg' | 'md';
+  /** Extra text after the label (e.g. "Provisional"). */
+  note?: string | undefined;
+}
+
+const { heading, score, label, size = 'md', note } = Astro.props;
+const step = difficultyStep(score);
+const segments = Array.from({ length: 10 }, (_, i) => i + 1);
+const spoken =
+  score === null
+    ? `Dificultad ${heading.toLowerCase()}: indeterminada`
+    : `Dificultad ${heading.toLowerCase()}: ${formatScore(score)} sobre 10, ${label}`;
+---
+<div class:list={['diff', `diff--${size}`, step === null ? 'diff-step-none' : `diff-step-${step}`]}>
+  <span class="sr-only">{spoken}{note !== undefined ? ` (${note})` : ''}</span>
+  <div class="diff__top" aria-hidden="true">
+    <span class="diff__heading">{heading}</span>
+    <span class="diff__score">
+      <span class="diff__value">{score === null ? '—' : formatScore(score)}</span><span class="diff__max">/10</span>
+    </span>
+  </div>
+  <div class="diff__meter" aria-hidden="true">
+    {segments.map((n) => <span class:list={['diff__seg', { 'is-on': step !== null && n <= step }]} />)}
+  </div>
+  <div class="diff__label" aria-hidden="true">
+    {label}{note !== undefined && <span class="diff__note"> · {note}</span>}
+  </div>
+</div>

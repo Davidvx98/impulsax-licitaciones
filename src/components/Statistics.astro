@@ -1,0 +1,85 @@
+---
+/**
+ * Header statistics (SPEC §11 › Cabecera), computed from the real dataset by
+ * src/lib/stats.ts. Without a dataset the page does not render this component.
+ */
+import { formatDateLong, formatDateShort, formatDateTime, formatEuros, formatWeekday } from '../lib/format.ts';
+import type { IconName } from '../lib/icons.ts';
+import type { HeaderStats } from '../lib/stats.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  stats: HeaderStats;
+  maxBudget: number;
+}
+
+const { stats, maxBudget } = Astro.props;
+
+interface Tile {
+  icon: IconName;
+  label: string;
+  value: string;
+  sub: string;
+}
+
+const tiles: Tile[] = [
+  {
+    icon: 'calendar',
+    label: 'Fecha analizada',
+    value: formatDateShort(stats.analysisDate),
+    sub: `${formatWeekday(stats.analysisDate)}, ${formatDateLong(stats.analysisDate)} · publicación inicial del anuncio`,
+  },
+  {
+    icon: 'refresh',
+    label: 'Actualización de los datos',
+    value: formatDateTime(stats.generatedAt),
+    sub: 'Hora peninsular · generación del conjunto de datos',
+  },
+  {
+    icon: 'layers',
+    label: 'Licitaciones encontradas',
+    value: String(stats.tenderCount),
+    sub:
+      `Presupuesto sin IVA inferior a ${formatEuros(maxBudget)}` +
+      (stats.reviewCount > 0 ? ` · ${stats.reviewCount} más pendientes de revisión` : ''),
+  },
+  {
+    icon: 'euro',
+    label: 'Presupuesto acumulado sin IVA',
+    value: formatEuros(stats.budgetTotal),
+    sub:
+      stats.budgetCounted === stats.tenderCount
+        ? `${stats.budgetVerified} de ${stats.budgetCounted} importes verificados`
+        : `${stats.budgetCounted} de ${stats.tenderCount} con importe · ${stats.budgetVerified} verificados`,
+  },
+  {
+    icon: 'gauge',
+    label: 'Dificultad baja',
+    value: String(stats.lowDifficulty),
+    sub:
+      'Dificultad global de 1 a 4 (estimación IA)' +
+      (stats.undeterminedDifficulty > 0 ? ` · ${stats.undeterminedDifficulty} indeterminadas` : ''),
+  },
+  {
+    icon: 'badge',
+    label: 'Completamente verificados',
+    value: String(stats.fullyVerified),
+    sub: `de ${stats.tenderCount} expedientes, con todas las comprobaciones superadas`,
+  },
+];
+---
+<section class="stats" aria-label="Resumen de los datos">
+  <dl class="stats__grid">
+    {
+      tiles.map((t) => (
+        <div class="stat">
+          <dt class="stat__label">
+            <Icon name={t.icon} size={16} /> {t.label}
+          </dt>
+          <dd class="stat__value">{t.value}</dd>
+          <dd class="stat__sub">{t.sub}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

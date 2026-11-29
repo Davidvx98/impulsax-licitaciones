@@ -1,0 +1,4 @@
+# Single-package repo: this file only holds pnpm settings.
+# esbuild (used by Astro/Vite and tsx) needs its install script to verify its native binary.
+onlyBuiltDependencies:
+  - esbuild

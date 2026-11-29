@@ -1,0 +1,39 @@
+---
+/**
+ * Key fact of the summary card (budget, duration, deadline…): label with icon, value (slot)
+ * and, when the fact comes from a sourced datum, its status, origin and source chips. A
+ * sourced datum without value shows its status badge instead of the slot (no duplicate text).
+ */
+import type { IconName } from '../lib/icons.ts';
+import type { Sourced, TenderDocument } from '../lib/schema.ts';
+import Icon from './Icon.astro';
+import OriginBadge from './OriginBadge.astro';
+import SourceList from './SourceList.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  label: string;
+  icon: IconName;
+  field?: Sourced<unknown> | undefined;
+  documents?: readonly TenderDocument[];
+  class?: string;
+}
+
+const { label, icon, field, documents = [], class: className } = Astro.props;
+const empty = field !== undefined && field.value === null;
+---
+<div class:list={['fact', className]}>
+  <dt class="fact__label"><Icon name={icon} size={15} /> {label}</dt>
+  <dd class="fact__value">
+    <span class="fact__main">{empty && field !== undefined ? <StatusBadge status={field.status} long /> : <slot />}</span>
+    {
+      field !== undefined && (!empty || field.sources.length > 0) && (
+        <span class="fact__meta">
+          {!empty && <StatusBadge status={field.status} compact />}
+          {!empty && <OriginBadge origin={field.origin} short />}
+          <SourceList sources={field.sources} documents={documents} compact />
+        </span>
+      )
+    }
+  </dd>
+</div>

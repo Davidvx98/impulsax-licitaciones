@@ -1,0 +1,39 @@
+---
+/**
+ * Visible mark for values that are NOT official data: "Generado por IA" (ai_generated) or
+ * "Calculado" (computed). Official data carry no mark (explained in the legend).
+ */
+import { ORIGIN_LABELS, type Origin } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  origin: Origin;
+  /** Shorter visible text ("IA") for dense places; the full label stays for screen readers. */
+  short?: boolean;
+}
+
+const { origin, short = false } = Astro.props;
+---
+{
+  origin === 'ai_generated' && (
+    <span class="origin origin--ai" title="Generado por IA: valoración propia, no es un dato oficial">
+      <Icon name="sparkles" size={14} />
+      {short ? (
+        <>
+          <span aria-hidden="true">IA</span>
+          <span class="sr-only">{ORIGIN_LABELS.ai_generated}</span>
+        </>
+      ) : (
+        <span>{ORIGIN_LABELS.ai_generated}</span>
+      )}
+    </span>
+  )
+}
+{
+  origin === 'computed' && (
+    <span class="origin origin--computed" title="Calculado por el sistema a partir de otros datos">
+      <Icon name="calculator" size={14} />
+      <span>{ORIGIN_LABELS.computed}</span>
+    </span>
+  )
+}

@@ -1,0 +1,207 @@
+---
+/**
+ * Section 9 · official documentation: link to the official file, the documents (PCAP, PPT,
+ * notices…) with their download/analysis status, the basic official data of the record and
+ * the verification checks.
+ */
+import { formatDateShort, formatDateTime, formatEuros } from '../lib/format.ts';
+import type { Tender } from '../lib/schema.ts';
+import { DOC_TYPE_LABELS, DOCUMENT_STATUS_LABELS, PLATFORM_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+import SourceList from './SourceList.astro';
+
+interface Props {
+  tender: Tender;
+}
+
+const { tender } = Astro.props;
+const { basic, documents, verification } = tender;
+const location = [basic.location.city, basic.location.postal_code, basic.location.nuts !== undefined ? `NUTS ${basic.location.nuts}` : undefined]
+  .filter((x): x is string => x !== undefined)
+  .join(' · ');
+const isUrl = /^https?:\/\//.test(basic.source_feed);
+---
+<div class="docs">
+  <p class="docs__official">
+    <a class="btn btn--ghost" href={basic.official_url} target="_blank" rel="noopener noreferrer">
+      <Icon name="external" size={16} /> Expediente en {PLATFORM_LABELS[basic.platform]}
+      <span class="sr-only"> (se abre en una pestaña nueva)</span>
+    </a>
+  </p>
+
+  <h5 class="subhead">Documentos</h5>
+  {
+    documents.length === 0 ? (
+      <p class="muted">No se ha registrado ningún documento para este expediente.</p>
+    ) : (
+      <div class="table-wrap">
+        <table class="table table--docs">
+          <caption class="sr-only">Documentos oficiales del expediente</caption>
+          <thead>
+            <tr>
+              <th scope="col">Documento</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="num">Páginas</th>
+              <th scope="col">Análisis</th>
+            </tr>
+          </thead>
+          <tbody>
+            {documents.map((d) => (
+              <tr>
+                <th scope="row" data-label="Documento">
+                  <a href={d.url_official} target="_blank" rel="noopener noreferrer">
+                    {d.title}
+                    <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                  <span class="docs__type">{DOC_TYPE_LABELS[d.type]}</span>
+                  {d.sha256 !== undefined && (
+                    <span class="docs__hash" title={`sha256 ${d.sha256}`}>
+                      sha256 {d.sha256.slice(0, 12)}…
+                    </span>
+                  )}
+                </th>
+                <td data-label="Estado">
+                  <span class:list={['docstatus', `docstatus--${d.status}`]}>{DOCUMENT_STATUS_LABELS[d.status]}</span>
+                  {d.note !== undefined && d.note !== '' && <span class="field__note">{d.note}</span>}
+                </td>
+                <td class="num" data-label="Páginas">
+                  {d.pages ?? '—'}
+                </td>
+                <td data-label="Análisis">
+                  {d.analyzed ? 'Analizado' : 'No analizado'}
+                  {d.ocr === true && ' · con OCR'}
+                  {d.has_text === false && ' · sin capa de texto'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  <h5 class="subhead">Datos oficiales del expediente</h5>
+  <dl class="fields fields--compact fields--grid">
+    <div class="field"><dt class="field__label">Expediente</dt><dd class="field__body">{basic.expediente}</dd></div>
+    <div class="field"><dt class="field__label">Título oficial completo</dt><dd class="field__body">{basic.title_full}</dd></div>
+    <div class="field"><dt class="field__label">Estado del expediente</dt><dd class="field__body">{basic.status.label} ({basic.status.code})</dd></div>
+    <div class="field">
+      <dt class="field__label">Publicación inicial</dt>
+      <dd class="field__body">
+        {formatDateShort(basic.publication_date_initial)}
+        {basic.publication_datetime_initial !== undefined && ` · ${formatDateTime(basic.publication_datetime_initial)} (hora peninsular)`}
+      </dd>
+    </div>
+    {
+      (
+        [
+          ['procedure', 'Procedimiento', basic.procedure],
+          ['contract_type', 'Tipo de contrato', basic.contract_type],
+        ] as const
+      ).map(([field, label, official]) => {
+        const naming = (basic.document_naming ?? []).filter((n) => n.field === field);
+        return (
+          <div class="field">
+            <dt class="field__label">{label}</dt>
+            <dd class="field__body">
+              <span>{official.label ?? official.code ?? <span class="muted">No disponible</span>}</span>
+              {naming.length > 0 && <span class="field__note">Según el registro oficial (XML de PLACSP).</span>}
+              {naming.map((n) => (
+                <span class="naming">
+                  En los pliegos aparece «{n.in_documents}» <SourceList sources={n.sources} documents={documents} compact />
+                </span>
+              ))}
+            </dd>
+          </div>
+        );
+      })
+    }
+    <div class="field">
+      <dt class="field__label">Órgano de contratación</dt>
+      <dd class="field__body">
+        {basic.contracting_body.profile_url !== undefined ? (
+          <a href={basic.contracting_body.profile_url} target="_blank" rel="noopener noreferrer">{basic.contracting_body.name}</a>
+        ) : (
+          basic.contracting_body.name
+        )}
+        {basic.contracting_body.nif !== undefined && ` · NIF ${basic.contracting_body.nif}`}
+        {basic.contracting_body.dir3 !== undefined && ` · DIR3 ${basic.contracting_body.dir3}`}
+      </dd>
+    </div>
+    <div class="field"><dt class="field__label">Administración contratante</dt><dd class="field__body">{basic.administration_type ?? <span class="muted">No disponible</span>}</dd></div>
+    <div class="field"><dt class="field__label">Comunidad autónoma</dt><dd class="field__body">{basic.autonomous_community ?? <span class="muted">No disponible</span>}</dd></div>
+    <div class="field"><dt class="field__label">Provincia</dt><dd class="field__body">{basic.province ?? <span class="muted">No disponible</span>}</dd></div>
+    <div class="field"><dt class="field__label">Localización</dt><dd class="field__body">{location !== '' ? location : <span class="muted">No disponible</span>}</dd></div>
+    <div class="field">
+      <dt class="field__label">Códigos CPV</dt>
+      <dd class="field__body">
+        {basic.cpv.length === 0 ? (
+          <span class="muted">No disponible</span>
+        ) : (
+          <ul class="field__list">
+            {basic.cpv.map((c) => (
+              <li>
+                <code>{c.code}</code>
+                {c.label !== undefined && ` · ${c.label}`}
+              </li>
+            ))}
+          </ul>
+        )}
+      </dd>
+    </div>
+    <div class="field"><dt class="field__label">Plataforma de procedencia</dt><dd class="field__body">{PLATFORM_LABELS[basic.platform]}</dd></div>
+    <div class="field">
+      <dt class="field__label">Registro de origen</dt>
+      <dd class="field__body">
+        {isUrl ? (
+          <a href={basic.source_feed} target="_blank" rel="noopener noreferrer" class="break">{basic.source_feed}</a>
+        ) : (
+          <span class="break">{basic.source_feed}</span>
+        )}
+      </dd>
+    </div>
+    {
+      basic.lots.length > 0 && (
+        <div class="field">
+          <dt class="field__label">Lotes</dt>
+          <dd class="field__body">
+            <ul class="field__list">
+              {basic.lots.map((l) => (
+                <li>
+                  Lote {l.id}
+                  {l.title !== undefined && `: ${l.title}`}
+                  {l.budget_without_tax !== undefined && ` · ${formatEuros(l.budget_without_tax)} sin IVA`}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+
+  <h5 class="subhead">Verificación del registro</h5>
+  <p>
+    <span class:list={['verif', `verif--${verification.level}`]}>{VERIFICATION_LEVEL_LABELS[verification.level]}</span>
+    {verification.audited_at !== undefined && <span class="muted"> · Auditado el {formatDateTime(verification.audited_at)}</span>}
+    {verification.auditor !== undefined && <span class="muted"> · {verification.auditor}</span>}
+  </p>
+  {
+    verification.checks.length === 0 ? (
+      <p class="muted">No se han registrado comprobaciones.</p>
+    ) : (
+      <ul class="checks">
+        {verification.checks.map((c) => (
+          <li class:list={['checks__item', c.passed ? 'is-ok' : 'is-bad']}>
+            <Icon name={c.passed ? 'check' : 'alert'} size={16} />
+            <span>
+              <span class="sr-only">{c.passed ? 'Superada: ' : 'No superada: '}</span>
+              <strong>{c.name}</strong>
+              {c.detail !== '' && ` — ${c.detail}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>

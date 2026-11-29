@@ -1,0 +1,1545 @@
+{
+  "key": "placsp-643-20867653",
+  "reviewer": "verified",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-11-29T20:15:01+01:00",
+  "fits_confirmed": "no",
+  "exclusion_reason": "licencias_sin_servicios",
+  "categories": [],
+  "subcategories": [],
+  "documents_read": [
+    "legal-e6986ba1bc",
+    "technical-634392e66e",
+    "additional-33a1ce4596",
+    "general-8aaf725d38",
+    "general-b3ef57289d",
+    "general-c6e3daf906",
+    "general-ce822ad274"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios de mantenimiento correctivo, preventivo, adaptativo y evolutivo, actualización y soporte técnico de los sistemas de gestión policial EuroCop (Cube, Mobile y Mobile ANPR) de la Policía Local de Eivissa, durante 4 años. Incluye mantener e integrar el sistema con DGT, padrón, GESTIONA, AS400, 112 y el radar Tradesegur, además de formación y devolución de los datos. El PPT pide el software como servicio fuera del CPD municipal (apartado 4.7), aunque el apartado 4.3 habla de servidores municipales. Presupuesto base de 39.669,42 € sin IVA (48.000,00 € con IVA). Procedimiento abierto abreviado simplificado; criterios: oferta económica (60 puntos) y criterios por fórmula (40 puntos).",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "prestación del servicio de mantenimiento, actualización, soporte técnico e integración de los sistemas de gestión policial"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 4,
+          "section": "A.1 Precio a un tanto alzado",
+          "quote": "Importe IVA excluido: 39.669,42 €"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 2,
+          "section": "Objeto del contrato (CPV)",
+          "quote": "72267000-9: Servicios de soporte de software."
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Mantenimiento correctivo, adaptativo y evolutivo",
+        "Actualizaciones de versiones y módulos, incluidos sistemas de multas por radar",
+        "Soporte técnico telefónico, remoto y por correo electrónico",
+        "Migración de datos e integración con DGT, padrón municipal, gestor de expedientes AS400 y GESTIONA y otros sistemas municipales",
+        "Sincronización y mantenimiento de dispositivos móviles y APP policial",
+        "Mantenimiento de integraciones ANPR y volcados AS400",
+        "Migración de plantillas ya creadas en el anterior programa, de todos los módulos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Mantenimiento correctivo, adaptativo y evolutivo."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Soporte técnico telefónico, remoto y por correo electrónico."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Migración de datos e integración con DGT, padrón municipal, gestor de expedientes"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Mantenimiento de integraciones ANPR y volcados AS400."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Migración de plantillas ya creadas en el anterior programa, de todos los módulos."
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Módulos EuroCop: atestados, denuncias, vehículos abandonados, censos, inspecciones, objetos perdidos, almacén, órdenes de servicio, citaciones e informes",
+        "EuroCop Mobile: denuncias en vía pública, firmas digitales, OCR de DNI y matrículas, consultas a DGT y padrón, trabajo online y offline, gestión de cuadrantes",
+        "Boletines de denuncia con impresoras térmicas portátiles (apartado 2.11 del PPT)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "incluyendo gestión de atestados, denuncias, vehículos abandonados, censos,"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "2. Necesidades a satisfacer",
+          "quote": "denuncias en vía pública, firmas digitales, OCR de DNI y matrículas"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 4,
+          "section": "2.11",
+          "quote": "Configuración de boletines de denuncia para impresoras portátiles con las"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Instalación en servidores municipales físicos o virtuales (apartado 4.3 del PPT)",
+        "Software ofrecido como servicio fuera del CPD del Ayuntamiento, con servidores externos y acceso de usuarios mediante entorno web (apartado 4.7 del PPT)",
+        "Licencia de Windows Server 2019 aportada por el adjudicatario (apartado 4.3 del PPT)",
+        "LibreOffice u OpenOffice si el software requiere herramientas ofimáticas (apartados 4.3 y 4.7 del PPT)",
+        "Licencias ilimitadas, incluidas las del sistema gestor de base de datos, sin coste adicional (apartados 4.7 y 4.8 del PPT)",
+        "Aplicación móvil policial compatible con Android (apartado 2.10 del PPT)"
+      ],
+      "status": "contradictory",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.3 Entorno tecnológico",
+          "quote": "La instalación se realizará en servidores municipales físicos o virtuales."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 7,
+          "section": "4.7 Entorno tecnológico",
+          "quote": "El software se ofrecerá como servicio fuera del CPD del Ayuntamiento."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.7 Entorno tecnológico (acceso de usuarios)",
+          "quote": "Uso mediante entorno Web."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.3 Entorno tecnológico",
+          "quote": "El adjudicatario aportará la licencia de Windows Server 2019."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.3 Entorno tecnológico",
+          "quote": "Si el software requiere herramientas ofimáticas, se utilizará LibreOffice u OpenOffice."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 7,
+          "section": "4.7 Entorno tecnológico",
+          "quote": "Las licencias del sistema gestor de base de datos estarán incluidas en el"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 4,
+          "section": "2.10 Sistema de movilidad policial",
+          "quote": "compatible con Android"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 14,
+          "section": "R. Lugar de entrega o prestación",
+          "quote": "sistemas propios del contratista"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 15,
+          "section": "S. Penalidades, 1.1.2",
+          "quote": "Interrupción prolongada de los sistemas alojados fuera del CPD municipal"
+        }
+      ],
+      "note": "El apartado 4.3 del PPT pide instalar en servidores municipales y el 4.7 dice que el software se ofrece como servicio fuera del CPD municipal. Los pliegos no aclaran cuál aplica. El CCC (letra R: la prestación se hace «desde los servidores y sistemas propios del contratista»; letra S, falta 1.1.2: «sistemas alojados fuera del CPD municipal») apunta al modelo de servicio externo del 4.7, pero el 4.3 sigue sin derogarse. Sigue abierta: el pliego no resuelve la contradicción."
+    },
+    "deliverables": {
+      "value": [
+        "Migración histórica de 240.000 expedientes desde el sistema anterior (2007), según el apartado 2.10 del PPT",
+        "Migración de plantillas ya creadas en el anterior programa, de todos los módulos (objeto del contrato, PPT)",
+        "Devolución de todos los datos al finalizar el contrato, en formato electrónico seguro y estructurado para su explotación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 4,
+          "section": "2.10 Sistema de movilidad policial",
+          "quote": "Migración histórica: transferencia de 240.000 expedientes desde el sistema anterior"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 1,
+          "section": "1. Objeto del contrato",
+          "quote": "Migración de plantillas ya creadas en el anterior programa, de todos los módulos."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 7,
+          "section": "4.5 Seguridad y protección de datos",
+          "quote": "Todos los datos que estén en poder del contratista deberán ser devueltos en"
+        }
+      ],
+      "note": "El CCC (letra M.7) menciona el cumplimiento del «Plan de implantación previsto o ofrecido, en su caso», pero ningún pliego exige ni define ese plan; por eso no se lista como entregable."
+    },
+    "integrations": {
+      "value": [
+        "DGT: consulta de vehículos, titulares, seguros e ITV",
+        "Padrón municipal",
+        "Gestor de expedientes municipal GESTIONA",
+        "Emergencias 112 Illes Balears",
+        "AS400 para tramitación de sanciones",
+        "Radar Tradesegur y sistemas ANPR instalados",
+        "Google Maps y ARENA (integraciones directas del sistema de movilidad, apartado 2.10 del PPT)",
+        "La empresa adjudicataria asume los costes de desarrollo e integración de todos los módulos con GESTIONA y otras aplicaciones, mediante servicios web u otros métodos (apartado 4.6 del PPT)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 5,
+          "section": "4.2 Integraciones obligatorias",
+          "quote": "DGT: consulta de vehículos, titulares, seguros e ITV."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.2 Integraciones obligatorias",
+          "quote": "Gestor de expedientes municipal (GESTIONA)."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.2 Integraciones obligatorias",
+          "quote": "Emergencias 112 Illes Balears."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.2 Integraciones obligatorias",
+          "quote": "AS400 para tramitación de sanciones."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.2 Integraciones obligatorias",
+          "quote": "Radar Tradesegur y sistemas ANPR instalados."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 4,
+          "section": "2.10 Sistema de movilidad policial",
+          "quote": "Integraciones directas: Google Maps, DGT, ARENA, 112, AS400, padrón de"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 7,
+          "section": "4.6 Servicios requeridos para la implantación e integraciones externas",
+          "quote": "La empresa adjudicataria asumirá los costes de desarrollo e integración de todos"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Soporte técnico telefónico y telemático de 08:00 a 19:00 h en días laborables",
+        "Resolución de incidencias graves en un tiempo máximo de 4 horas",
+        "Guardia de soporte 24x7x365 para fallos graves (sin coste adicional)",
+        "Mantenimiento correctivo, preventivo, adaptativo y evolutivo",
+        "Soporte por correo electrónico continuo, también fines de semana y festivos (apartado 4.10 del PPT)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 5,
+          "section": "4.1 Servicio de mantenimiento",
+          "quote": "Prestar soporte técnico telefónico y telemático de 08:00 a 19:00 h en días laborables."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 5,
+          "section": "4.1 Servicio de mantenimiento",
+          "quote": "Resolver incidencias graves en un tiempo máximo de 4 horas."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 9,
+          "section": "4.10 Servicio de actualización, mantenimiento, asistencia y soporte técnico",
+          "quote": "Fallos graves: Servicio de Soporte Técnico de Guardia"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 5,
+          "section": "4.1 Servicio de mantenimiento",
+          "quote": "Realizar mantenimiento correctivo, preventivo, adaptativo y evolutivo."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 9,
+          "section": "4.10 Horarios de soporte",
+          "quote": "E-mail: continuo, incluidos fines de semana y festivos."
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Escenario 1: formación completa de 100 horas cuando haya modificaciones sustanciales (30 % presencial y 70 % en línea)",
+        "Escenario 2: formación de reciclaje de 50 horas si no hay modificaciones sustanciales"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.4 Formación",
+          "quote": "Escenario 1: Formación completa (100 horas)"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.4 Formación",
+          "quote": "Escenario 2: Formación de reciclaje (50 horas)"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e"
+        },
+        {
+          "doc_id": "additional-33a1ce4596"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del ENS (categoría media) y del RGPD",
+        "Autenticación con varios factores para el acceso de usuarios",
+        "Cifrado de comunicaciones entre módulos y con los sistemas municipales",
+        "Registro de trazabilidad de operaciones y bloqueo ante intentos de acceso fallidos",
+        "La empresa adjudicataria debe contar con certificado de conformidad con el Esquema Nacional de Seguridad (apartado 4.8 del PPT)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.3 Entorno tecnológico",
+          "quote": "El sistema deberá cumplir plenamente ENS (categoría media) y RGPD."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.7 y 4.8 Seguridad",
+          "quote": "cumplimiento del ENS, en especial implementación de sistemas de varios"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.8 Normativa y seguridad",
+          "quote": "Registro de trazabilidad de operaciones, consultable o exportable."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.8 Normativa y seguridad",
+          "quote": "Cifrado de comunicaciones entre módulos y con sistemas del Ayuntamiento."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.8 Normativa y seguridad (protección de datos sensibles)",
+          "quote": "La empresa adjudicataria debe contar con certificado de conformidad con ek"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Un responsable del contrato con formación técnica suficiente y experiencia en sistemas EuroCop o plataformas policiales similares",
+        "Personal técnico especializado en integraciones, mantenimiento y soporte",
+        "Personal con cualificación técnica en programación y mantenimiento de sistemas policiales, integración de bases de datos externas y gestión de servidores virtualizados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "5. Adscripción de medios personales",
+          "quote": "Un responsable del contrato, con formación técnica suficiente y experiencia en"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "5. Adscripción de medios personales",
+          "quote": "Personal técnico especializado en integraciones, mantenimiento y soporte."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "7. Habilitación profesional previa",
+          "quote": "El personal asignado debe contar con cualificación técnica suficiente en"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 39669.42,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 4,
+          "section": "A.1 Precio a un tanto alzado",
+          "quote": "Importe IVA excluido: 39.669,42 €"
+        }
+      ],
+      "note": "Coincide con el XML (xml.budget.without_tax = 39669.42). El desglose de costes del CCC (A.4) suma 39.669,43 € por redondeo (el beneficio industrial se escribe «3.966,943 €»); el importe oficial es 39.669,42 € y 39.669,42 + 8.330,58 = 48.000,00."
+    },
+    "vat_amount": {
+      "value": 8330.58,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "A.4 Detalle de costes",
+          "quote": "+ IVA 21%: 8.330,58 €"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 4,
+          "section": "A.1 Precio a un tanto alzado",
+          "quote": "IVA: 8.330,58 €"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "A.4 Detalle de costes",
+          "quote": "+ IVA 21%: 8.330,58 €"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 48000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "A.4 Detalle de costes",
+          "quote": "TOTAL MÁXIMO DEL CONTRATO: 48.000,00 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 39669.42,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 5,
+          "section": "3.2 Valor estimado del contrato",
+          "quote": "El valor estimado del contrato, sin IVA y sin considerar modificaciones, es de 39.669,42 €"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "A.5 Valor estimado del contrato",
+          "quote": "A.5 Valor estimat del contracte (art.101 Llei 9/2017) 39.669,42 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "4 años (48 meses) según el CCC; el PPT coincide en la duración",
+        "months": 48
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "C. Duración del contrato",
+          "quote": "Duración del contrato: 4 AÑOS"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "9. Duración del contrato",
+          "quote": "La duración será de 4 AÑOS, contados desde la formalización del contrato"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Duración de 4 años. El inicio no coincide entre documentos: el CCC (letra C) dice «desde recepción de decreto de adjudicación» y el PPT (apartado 9) cuenta los 4 años desde la formalización del contrato. El plazo de ejecución total del CCC está en blanco."
+      },
+      "status": "contradictory",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "9. Duración del contrato",
+          "quote": "La duración será de 4 AÑOS, contados desde la formalización del contrato."
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "C. Duración del contrato",
+          "quote": "Fecha de inicio del servicio: desde recepción de decreto de adjudicación."
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 20,
+          "section": "19. Formalización del contrato",
+          "quote": "en aquest procediment no és necessària la formalització del contracte en document administratiu independent"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 4,
+          "section": "3. Régimen jurídico (prelación entre documentos)",
+          "quote": "En cas de discordança entre aquest Plec i el Plec de prescripcions tècniques o qualsevol altre"
+        }
+      ],
+      "note": "Contradicción literal entre el PPT (formalización) y el CCC (decreto de adjudicación). El PCAP (cláusula 19) dice que en este procedimiento no hace falta formalizar el contrato en documento aparte (se perfecciona al aceptar la adjudicación) y su cláusula 3 da prevalencia al PCAP, de cuyo cuadro forma parte el CCC, sobre el PPT: apuntan a que el inicio es la adjudicación. No se marca como verificado porque ningún pliego lo declara expresamente. El anexo B.1 del CCC reparte el gasto en 2026-2030 (6.000 / 12.000 / 12.000 / 12.000 / 6.000 € con IVA)."
+    },
+    "extensions": {
+      "value": {
+        "text": "No se admite la prórroga del contrato (CCC, letra D = NO). El apartado 9 del PPT menciona un preaviso de 2 meses «para prórrogas o no renovación», pero no establece ninguna prórroga.",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "D. Admisión de prórroga del contrato (casilla: NO)"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 7,
+          "section": "8. Duración del contrato",
+          "quote": "L'admissibilitat de la pròrroga s'indica en la lletra D del Quadre de"
+        },
+        {
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GSVdLbvLasidkQsA7ROvsg%3D%3D",
+          "section": "Datos oficiales de PLACSP (XML): «No se permite, de acuerdo con la letra D del CCC»"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "9. Duración del contrato",
+          "quote": "Preaviso mínimo de 2 meses para prórrogas o no renovación, conforme al art. 29 LCSP."
+        }
+      ],
+      "note": "Resuelta: el CCC (letra D) y el XML coinciden en que no hay prórroga. La frase del PPT es una referencia genérica al art. 29 LCSP y, en caso de discordancia, prevalece el PCAP (cláusula 3, con su cuadro)."
+    },
+    "payment_method": {
+      "value": "Factura con periodicidad semestral, conformada por el Responsable del contrato con el visto bueno del concejal delegado; el pago se hace una vez ejecutada y recibida de conformidad la prestación, dentro del plazo máximo del artículo 198 de la Ley 9/2017",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 13,
+          "section": "P. Pago del precio",
+          "quote": "El pago se efectuará dentro del plazo máximo establecido en el artículo 198 de la Ley 9/2017"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 13,
+          "section": "P. Pago del precio (periodicidad)",
+          "quote": "2. Periodicidad de la facturación: ◦ SEMESTRAL"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 23,
+          "section": "23. Pagament del preu",
+          "quote": "El pagament del preu es realitzarà una vegada executada i rebuda de conformitat la prestació"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación semestral (CCC, letra P.2). Ningún pliego usa la expresión «pagos parciales» ni fija hitos de entrega ligados al pago."
+      },
+      "status": "pending_review",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 13,
+          "section": "P. Pago del precio",
+          "quote": "2. Periodicidad de la facturación: ◦ SEMESTRAL"
+        }
+      ],
+      "note": "Sigue abierta por semántica: la facturación semestral implica pagos periódicos durante los 4 años, pero el pliego no los califica como «pagos parciales». No se rellena `allowed`."
+    },
+    "billing_milestones": {
+      "value": [
+        "Factura semestral, presentada en FACe o en el Registro General del Ayuntamiento",
+        "Factura conformada por el Responsable del contrato, con el visto bueno del concejal delegado"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 13,
+          "section": "P. Pago del precio",
+          "quote": "Una vez presentada la factura, deberá ser conformada por el"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se constituye garantía definitiva ni provisional (procedimiento abierto simplificado abreviado, art. 159.6 LCSP)",
+        "provisional": "No procede",
+        "definitive": "No se constituye"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 8,
+          "section": "11. Garantía provisional",
+          "quote": "Garantia provisional : No procedeix en el procediment abreujat simplificat"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "E. Plazo de garantía",
+          "quote": "No procede la devolución de la garantía, art. 111.5 LCSP, ya que en el procedimiento"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "H. Garantías",
+          "quote": "No se aplica en el procedimiento abierto simplificado abreviado (art 159.6 f LCSP)."
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 20,
+          "section": "17. Constitución de la garantía definitiva",
+          "quote": "No cal al procediment abreujat simplificat."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 22,
+          "section": "Cuadro de criterios, A. Criterios de adjudicación",
+          "quote": "Oferta económica: 60%"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 22,
+          "section": "Cuadro de criterios, A. Criterios de adjudicación",
+          "quote": "Criterios evaluables por fórmula matemática 40%"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 22,
+          "section": "Cuadro de criterios, B.1",
+          "quote": "OFERTA ECONÓMICA: máximo de 60 puntos."
+        }
+      ],
+      "note": "Ningún pliego escribe un total de 100 puntos: fija 60 puntos de oferta económica, un máximo de 40 de criterios por fórmula y ponderaciones del 60 % y el 40 %. El total 100 es una suma deducida (origin computed). Coincide con criteria_xml (60 + 40)."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 60,
+        "kind": "price",
+        "how_calculated": "La oferta más baja obtiene 60 puntos; el resto se puntúa con la fórmula P = 60 X (OB/O) (ver price_formula).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 22,
+            "section": "B.1 Oferta económica",
+            "quote": "OB = Corresponde a la oferta más baja"
+          },
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 22,
+            "section": "B.1 Oferta económica",
+            "quote": "El valor máximo (60 puntos) corresponderá a la oferta económica más baja"
+          }
+        ]
+      },
+      {
+        "name": "Criterios evaluables mediante fórmula matemática",
+        "max_points": 40,
+        "kind": "automatic",
+        "how_calculated": "Cuatro subcriterios de 10 puntos cada uno, con puntuación por tramos según mejora ofertada.",
+        "subcriteria": [
+          {
+            "name": "Ampliación del horario de soporte",
+            "max_points": 10,
+            "kind": "automatic",
+            "how_calculated": "Horario mínimo exigido, 0 puntos; hasta las 20:00, 3 puntos; hasta las 21:00, 6 puntos; hasta las 22:00, 10 puntos.",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 22,
+                "section": "B.2 Criterios por fórmula, 1",
+                "quote": "1. Ampliación del horario de soporte — 10 puntos"
+              },
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 22,
+                "section": "B.2 Criterios por fórmula, 1",
+                "quote": "Hasta las 22:00 → 10 puntos"
+              }
+            ]
+          },
+          {
+            "name": "Formación adicional de forma anual",
+            "max_points": 10,
+            "kind": "automatic",
+            "how_calculated": "Formación mínima del PPT, 0 puntos; +5 horas, 2 puntos; +10 horas, 4; +15 horas, 6; +20 horas, 8; +25 horas, 10.",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 22,
+                "section": "B.2 Criterios por fórmula, 2",
+                "quote": "Formación adicional de forma anual , (tanto en el escenario 1 como en el"
+              },
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 23,
+                "section": "B.2 Criterios por fórmula, 2",
+                "quote": "+25 horas → 10 puntos"
+              }
+            ]
+          },
+          {
+            "name": "Reducción del tiempo máximo de respuesta ante fallos graves",
+            "max_points": 10,
+            "kind": "automatic",
+            "how_calculated": "4 horas, 0 puntos; 3 horas, 3; 2 horas, 6; 1 hora, 9; 30 minutos, 10. Hay que presentar una memoria de viabilidad en el sobre.",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 23,
+                "section": "B.2 Criterios por fórmula, 3",
+                "quote": "Reducción del tiempo máximo de respuesta ante fallos graves: hasta 10"
+              },
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 23,
+                "section": "B.2 Criterios por fórmula, 3",
+                "quote": "30 min → 10 puntos"
+              }
+            ]
+          },
+          {
+            "name": "Bolsa adicional de horas de mantenimiento evolutivo",
+            "max_points": 10,
+            "kind": "automatic",
+            "how_calculated": "Horas mínimas del PPT, 0 puntos; +25 horas/año, 2; +50 horas/año, 4; +75 horas/año, 6; +100 horas/año, 8; +125 horas/año o más, 10.",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 23,
+                "section": "B.2 Criterios por fórmula, 4",
+                "quote": "Bolsa adicional de horas de mantenimiento evolutivo — 10 puntos"
+              },
+              {
+                "doc_id": "additional-33a1ce4596",
+                "page": 23,
+                "section": "B.2 Criterios por fórmula, 4",
+                "quote": "+125 horas/año o más: 10 puntos."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 22,
+            "section": "B.2 Criterios por fórmula matemática",
+            "quote": "Máximo 40 puntos"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "P = 60 X (OB/O)",
+        "variables": [
+          {
+            "symbol": "P",
+            "meaning": "Puntuación de cada oferta"
+          },
+          {
+            "symbol": "OB",
+            "meaning": "Oferta más baja"
+          },
+          {
+            "symbol": "O",
+            "meaning": "Oferta a puntuar"
+          },
+          {
+            "symbol": "60",
+            "meaning": "Puntuación máxima otorgada a la oferta económica"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 22,
+          "section": "B.1 Oferta económica",
+          "quote": "P = 60 X (OB/O)"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se aplicará a este procedimiento lo dispuesto en los artículos 149 y 159.4 Ley 9/2017. Se otorgará audiencia de 5 días hábiles, a contar desde la fecha de envío de la comunicación electrónica, al/los licitador/es que presente/n oferta considerada presuntamente incursa en baja desproporcionada. Parámetros objetivos: precio y sobre los demás criterios evaluables por fórmula matemática: 1. Si concurre un solicitador, se considerará anormalmente baja cuando cumpla, de forma simultánea los siguientes criterios: a) Que su oferta económica sea inferior al presupuesto base de licitación en más de 25 unidades porcentuales. b) Que la puntuación que le corresponde en el resto de criterios de adjudicación evaluables por fórmula matemática sea superior al 30% de la puntuación del total establecida por éstos en el pliego. 2. Si concurren dos empresas licitadoras, se considerará anormalmente baja la oferta que cumpla los siguientes criterios, simultáneamente: a) Que la oferta económica sea inferior en más de un 20% a la de la otra oferta. b) Que la puntuación que le corresponda en el resto de criterios de adjudicación evaluables por fórmula matemática y distintos del precio sea superior en más de un 20% a la puntuación más baja. 3. Si concurren tres o más empresas licitadoras, se considerará anormalmente baja la oferta que cumpla con los siguientes criterios simultáneamente: a) Que la oferta económica sea inferior en más de un 10% a la media aritmética de todas las ofertas económicas presentadas. No obstante, se excluirá para el cómputo de esa media la oferta de cuantía más elevada cuando sea superior en más de 10 unidades porcentuales a esa media. b) Que la puntuación que le corresponda al resto de criterios de adjudicación evaluables por fórmula matemática y distintos del precio sea superior a la suma de la media aritmética de las puntuaciones de todas las ofertas ya la desviación media de estas puntuaciones. Para calcular la desviación media de las puntuaciones se obtendrá para cada oferta el valor absoluto de la diferencia entre su puntuación y la media aritmética de las puntuaciones de todas las ofertas. La desviación media de las puntuaciones es igual a la media aritmética de estos valores absolutos. En todo caso se rechazarán ofertas que son anormalmente bajas por vulnerar convenios colectivos sectoriales vigentes, o normas de subcontratación, o incumplimiento de obligaciones medioambientales, sociales, laborales según lo previsto en los artículos 149.4 y 201 de Ley 9/2017.",
+        "legal_reference": "Arts. 149 y 159.4 LCSP (Ley 9/2017), según la letra K del CCC; arts. 149.4 y 201 LCSP para el rechazo por incumplir convenios u obligaciones medioambientales, sociales o laborales",
+        "procedure": "Los parámetros dependen del número de licitadores (uno, dos, tres o más) y combinan siempre el precio y la puntuación del resto de criterios por fórmula. La audiencia es de 5 días hábiles: el CCC (letra K) la da al licitador o licitadores con oferta presuntamente anormal y el PCAP (cláusula 15) solo al licitador propuesto como adjudicatario."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 9,
+          "section": "K. Parámetros objetivos para apreciar valores anormales",
+          "quote": "Se aplicará a este procedimiento lo dispuesto en los artículos 149 y 159.4"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 10,
+          "section": "K. Parámetros objetivos (1 licitador)",
+          "quote": "inferior al presupuesto base de licitación en más de 25 unidades porcentuales"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 10,
+          "section": "K. Parámetros objetivos (2 licitadores)",
+          "quote": "Que la oferta económica sea inferior en más de un 20% a la de la otra oferta."
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 10,
+          "section": "K. Parámetros objetivos (3 o más licitadores)",
+          "quote": "Que la oferta económica sea inferior en más de un 10% a la media aritmética de"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 15,
+          "section": "15. Criterios de adjudicación",
+          "quote": "audiència únicament a ell amb un termini màxim de cinc"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-ce822ad274",
+          "page": 1,
+          "section": "Decreto de ampliación del plazo"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "I. Presentación de proposiciones"
+        }
+      ],
+      "note": "El plazo es relativo (diez días hábiles desde la publicación del anuncio y, después, dos días hábiles desde la publicación del decreto de ampliación). La fecha absoluta no figura en los documentos. El XML indica 2026-11-26 23:59 (ver notas)."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-ce822ad274",
+          "page": 1,
+          "section": "Decreto de ampliación del plazo",
+          "quote": "Ampliar el termini de presentació d’ofertes en dos (2) dies hàbils des de la"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "I. Presentación de proposiciones",
+          "quote": "En el plazo de DIEZ (10) DÍAS HÁBILES a partir del siguiente a la fecha de"
+        }
+      ],
+      "note": "Plazo relativo: diez días hábiles desde la publicación del anuncio (CCC, letra I) y, tras el decreto de 24/11/2026, dos días hábiles más desde la publicación del decreto en la PLACE. La fecha absoluta no figura en los documentos. El XML indica 2026-11-26 23:59 (hora de España sin zona); coincide con dos días hábiles desde el 24/11/2026, pero la fecha de publicación del decreto en la PLACE no consta, así que no se puede contrastar. Se toma la del XML como oficial."
+    },
+    "time": {
+      "value": "23:59",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 9,
+          "section": "I. Presentación de proposiciones",
+          "quote": "Hora límite: 23:59 horas"
+        }
+      ]
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 9
+        }
+      ],
+      "note": "Los documentos no indican la zona horaria. El XML indica hora de España sin zona."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público (PLACE)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "I. Presentación de proposiciones",
+          "quote": "Presentació Electrònica a la PLATAFORMA DE CONTRATACIÓN DEL ESTADO"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es/",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "I. Presentación de proposiciones",
+          "quote": "(PLACE): https://contrataciondelestado.es/"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Sobre electrónico único en la PLACE (PDF firmado electrónicamente) con la documentación general y la oferta económica y técnica evaluable por fórmulas. Si hay problemas de envío, régimen de dos fases con huella electrónica y 24 horas para completar la oferta (cláusula 12.2 del PCAP). Antes de valorar, demostración remota de las funcionalidades ofertadas (apartado 12 del PPT)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 12,
+          "section": "14. Contenido de las proposiciones",
+          "quote": "A la present licitació hi es presentarà UN SOBRE ELECTRÒNIC ÚNIC"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 9,
+          "section": "I. Presentación de proposiciones",
+          "quote": "se estará a lo previsto en la cláusula 12.2 del PCAP"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 13,
+          "section": "12. Demostración remota de las funcionalidades ofertadas",
+          "quote": "los licitadores deberán realizar una demostración remota («DEMO») de la aplicación y/o de"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre electrónico único con el Anexo I del PCAP (declaración responsable) y el resto de la documentación de la cláusula 14 del PCAP: compromiso de adscripción de medios personales y materiales, declaración de las partes a subcontratar, plan de igualdad si la empresa tiene más de 50 personas trabajadoras y compromiso de UTE si procede",
+        "Oferta económica y técnica evaluable por fórmulas, en el modelo del Anexo II del PCAP, con la opción elegida en los cuatro criterios por fórmula",
+        "Memoria firmada que desglose los precios unitarios y los componentes del precio (costes salariales, cuotas de Seguridad Social, beneficio industrial, etc.) y, por separado, el coste de las mejoras ofrecidas a coste 0",
+        "Memoria justificativa de viabilidad de la reducción del tiempo de respuesta, si se ofrece ese criterio",
+        "Ficha técnica de módulo de croquización (aparece en el cuadro de documentación del CCC sin más detalle)",
+        "Demostración remota («DEMO») de las funcionalidades ofertadas antes de la valoración, en la fecha y hora que fije el Ayuntamiento con aviso previo de «[3/5]» días hábiles (el PPT deja el plazo entre corchetes)",
+        "Tras la propuesta de adjudicación, al licitador con la mejor puntuación (7 días hábiles desde la comunicación): capacidad de obrar y poder, habilitación del apartado F.6, justificación de los medios adscritos, certificados de la AEAT y de la Seguridad Social (o autorización), anexo III (prevención de riesgos) y anexo IV (certificado de la aseguradora de la póliza de responsabilidad civil)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 22,
+          "section": "Z. DEUC",
+          "quote": "Se debe presentar en el sobre único: el Anexo I."
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 23,
+          "section": "Sobre electrónico único",
+          "quote": "anexo I y resto de documentación cláusula 14 de PCAP"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 23,
+          "section": "Sobre electrónico único",
+          "quote": "Memoria firmada que desglosé los precios unitarios"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 24,
+          "section": "Sobre electrónico único",
+          "quote": "En la memoria se deberá desglosar de forma separada a la"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 23,
+          "section": "B.2 Criterios por fórmula, 3",
+          "quote": "En el sobre núm 1 deberá incluir una memoria justificativa de"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 24,
+          "section": "Sobre electrónico único",
+          "quote": "ficha técnica de módulo de croquización"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 13,
+          "section": "12. Demostración remota de las funcionalidades ofertadas",
+          "quote": "previa comunicación al licitador con una antelación mínima de [3/5] días"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 16,
+          "section": "16.1 Propuesta de adjudicación y requerimiento",
+          "quote": "Requerir a l'empresa que ha obtingut la millor puntuació mitjançant comunicació"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 16,
+          "section": "16.1 Anexos III y IV",
+          "quote": "ANNEX.IV:CERTIFICAT EMÈS PER LA COMPANYA D’ASSEGURANCES.(A incloure"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 13,
+          "section": "14. Contenido de las proposiciones",
+          "quote": "L'empresa contractista amb més 50 persones treballadores, haurà presentar"
+        }
+      ]
+    },
+    "rectifications": [
+      {
+        "date": "2026-11-24",
+        "description": "Decreto de ampliación del plazo de presentación de ofertas en dos días hábiles desde la publicación del decreto en la PLACE, por no haberse dado los diez días hábiles mínimos en la plataforma",
+        "sources": [
+          {
+            "doc_id": "general-ce822ad274",
+            "page": 1,
+            "section": "Decreto de ampliación del plazo",
+            "quote": "Ampliar el termini de presentació d’ofertes en dos (2) dies hàbils des de la"
+          }
+        ]
+      }
+    ]
+  },
+  "solvency": {
+    "economic": {
+      "value": "No se exige acreditar la solvencia económica y financiera (CCC, letra F.0 = NO; PCAP, cláusula 5, art. 159.6 LCSP)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 5,
+          "section": "5. Solvencia. Clasificación. Habilitación",
+          "quote": "no és exigible l'acreditació de la solvència"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 5,
+          "section": "5. Solvencia. Clasificación. Habilitación",
+          "quote": "econòmica i financera ni de la solvència tècnica o professional"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.0 Obligación de acreditar la solvencia (casilla: NO)",
+          "quote": "F.0 Obligación de acreditar la solvencia (artículo 159.6 LCSP)."
+        }
+      ]
+    },
+    "technical": {
+      "value": [
+        "No es exigible acreditar solvencia técnica o profesional (CCC F.0 = NO; PCAP cláusula 5)",
+        "Sí se exige comprometer la adscripción de medios personales (art. 76.2 LCSP, CCC F.5): un responsable del contrato con experiencia en EuroCop o plataformas policiales similares y personal técnico especializado en integraciones, mantenimiento y soporte. El compromiso va con la oferta; la relación nominal y profesional se presenta en el requerimiento previo a la adjudicación o, a más tardar, antes de iniciar los trabajos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 5,
+          "section": "5. Solvencia. Clasificación. Habilitación",
+          "quote": "no és exigible l'acreditació de la solvència"
+        },
+        {
+          "doc_id": "legal-e6986ba1bc",
+          "page": 6,
+          "section": "5. Solvencia (adscripción de medios)",
+          "quote": "Juntament amb la seva oferta caldrà que presenti compromís signat d’adscriu-re el personal i material suficient"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "Un responsable del contrato, con formación técnica suficiente y experiencia en"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 8,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "Compromiso de dedicar o adscribir a la ejecución del contrato los medios personales"
+        }
+      ],
+      "note": "Resuelta la duda del borrador: aunque el cuadro F.0 dice NO y el apartado F.5 se titula «Concreción de las condiciones de solvencia», la cláusula 5 del PCAP aclara que F.0 = NO exime de acreditar solvencia económica y técnica y que F.5 solo sirve para exigir la adscripción de medios (art. 76.2 LCSP). Quedan aparte la certificación ENS y la habilitación F.6, que se tratan en certifications y en exclusion_risks."
+    },
+    "prior_experience": {
+      "value": "Experiencia del responsable del contrato en sistemas EuroCop o plataformas policiales similares (apartado F.5). No se fija un mínimo de años ni de importe, y es un compromiso de adscripción, no una solvencia de la empresa",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "Un responsable del contrato, con formación técnica suficiente y experiencia en"
+        }
+      ]
+    },
+    "certifications": {
+      "value": "Certificación ENS categoría media, mediante certificadora autorizada por ENAC (CCC F.5; PPT apartados 4.8 y 6)",
+      "status": "pending_review",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "La empresa deberá acreditar estar certificada en ENS categoría media, mediante"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "6. Etiquetas o equivalentes",
+          "quote": "La empresa deberá acreditar estar certificada en ENS categoría media"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.8 Normativa y seguridad",
+          "quote": "La empresa adjudicataria debe contar con certificado de conformidad con ek"
+        }
+      ],
+      "note": "El CCC y el PPT dicen que la empresa «deberá acreditar» la certificación, pero F.0 = NO exime de acreditar solvencia y la cláusula 16 del PCAP no incluye este certificado entre los documentos que se piden a la mejor oferta. Los pliegos no dicen en qué momento ni si es causa de exclusión. Sigue abierta."
+    },
+    "min_staff": {
+      "value": [
+        "Responsable del contrato con experiencia en sistemas EuroCop",
+        "Personal técnico especializado en integraciones, mantenimiento y soporte"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "Personal técnico especializado en integraciones, mantenimiento y soporte"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": [
+        "Cualificación técnica suficiente en programación y mantenimiento de sistemas policiales",
+        "Cualificación técnica suficiente en integración de bases de datos externas",
+        "Cualificación técnica suficiente en gestión de servidores y entornos virtualizados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.5 Concreción de las condiciones de solvencia",
+          "quote": "El personal asignado debe contar con cualificación técnica suficiente en"
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 10,
+          "section": "7. Habilitación profesional previa",
+          "quote": "Gestión de servidores y entornos virtualizados."
+        }
+      ]
+    },
+    "registries": {
+      "value": "No es obligatoria la inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas. La clasificación es potestativa (art. 77.1 LCSP): grupo de servicios informáticos, subgrupo 1, categoría 1",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 1,
+          "section": "Datos generales",
+          "quote": "INSCRIPCIÓN EN EL REGISTRO OFICIAL DE LICITADORES Y EMPRESAS CLASIFICADAS DEL SECTOR PÚBLICO: NO"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 7,
+          "section": "F.1 Clasificación",
+          "quote": "Clasificación para contratos de servicios es potestativa, art. 77.1 LCSP"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Cumplimiento del ENS categoría media y del RGPD durante la ejecución",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 6,
+          "section": "4.3 Entorno tecnológico",
+          "quote": "El sistema deberá cumplir plenamente ENS (categoría media) y RGPD."
+        },
+        {
+          "doc_id": "technical-634392e66e",
+          "page": 8,
+          "section": "4.8 Normativa y seguridad",
+          "quote": "La empresa adjudicataria debe contar con certificado de conformidad con ek"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": "No se exige garantía definitiva ni provisional. Póliza de responsabilidad civil de al menos 800.000 € como condición especial de ejecución",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 11,
+          "section": "M.1 Condiciones especiales de ejecución",
+          "quote": "Poseer una póliza de responsabilidad civil por un importe no inferior a"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 6,
+          "section": "E. Plazo de garantía",
+          "quote": "No procede la devolución de la garantía, art. 111.5 LCSP, ya que en el procedimiento"
+        },
+        {
+          "doc_id": "additional-33a1ce4596",
+          "page": 21,
+          "section": "Y. Responsabilidad civil",
+          "quote": "deberá poseer una póliza de responsabilidad civil por un"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificación ENS categoría media por certificadora autorizada por ENAC",
+        "why": "El apartado F.5 del CCC y los apartados 4.8 y 6 del PPT dicen que la empresa debe acreditar o contar con esa certificación. El PCAP exime de acreditar solvencia (F.0 = NO) y no la nombra entre los documentos de la mejor oferta, por lo que los pliegos no aclaran cuándo se comprueba ni si su falta excluye.",
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 7,
+            "section": "F.5 Concreción de las condiciones de solvencia",
+            "quote": "La empresa deberá acreditar estar certificada en ENS categoría media, mediante"
+          },
+          {
+            "doc_id": "technical-634392e66e",
+            "page": 8,
+            "section": "4.8 Normativa y seguridad",
+            "quote": "La empresa adjudicataria debe contar con certificado de conformidad con ek"
+          }
+        ]
+      },
+      {
+        "requirement": "Habilitación empresarial: ser empresa fabricante de EuroCop o partner autorizado",
+        "why": "El apartado F.6 del CCC la exige y la cláusula 16 del PCAP manda acreditarla a la empresa con la mejor puntuación; la declaración responsable también debe afirmar que se está habilitado profesionalmente. Restringe la participación a quien sea fabricante de EuroCop o partner autorizado.",
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 8,
+            "section": "F.6 Habilitación empresarial o profesional",
+            "quote": "empresa fabricante de EUROCOP o partner autorizado"
+          },
+          {
+            "doc_id": "legal-e6986ba1bc",
+            "page": 16,
+            "section": "16.1 Propuesta de adjudicación y requerimiento",
+            "quote": "està habilitat professionalment per"
+          }
+        ]
+      },
+      {
+        "requirement": "Adscribir un responsable del contrato con experiencia en EuroCop o plataformas policiales similares, y personal técnico especializado",
+        "why": "Es un compromiso de adscripción de medios (F.5) con carácter de obligación esencial (arts. 211 y 192.2 LCSP); su incumplimiento puede dar lugar a penalización o resolución (PPT apartado 5).",
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 7,
+            "section": "F.5 Concreción de las condiciones de solvencia",
+            "quote": "Un responsable del contrato, con formación técnica suficiente y experiencia en"
+          },
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 8,
+            "section": "F.5 Concreción de las condiciones de solvencia",
+            "quote": "Carácter de obligaciones esenciales a los efectos previstos en el artículo 211 y 192.2"
+          }
+        ]
+      },
+      {
+        "requirement": "Póliza de responsabilidad civil de al menos 800.000 €",
+        "why": "Es condición especial de ejecución de carácter esencial (CCC M.1 e Y) y el PCAP pide el certificado de la aseguradora (anexo IV) al licitador propuesto como adjudicatario.",
+        "sources": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 11,
+            "section": "M.1 Condiciones especiales de ejecución",
+            "quote": "Poseer una póliza de responsabilidad civil por un importe no inferior a"
+          },
+          {
+            "doc_id": "legal-e6986ba1bc",
+            "page": 16,
+            "section": "16.1 Anexo IV",
+            "quote": "ANNEX.IV:CERTIFICAT EMÈS PER LA COMPANYA D’ASSEGURANCES.(A incloure"
+          }
+        ]
+      },
+      {
+        "requirement": "Plan de igualdad aprobado e inscrito, solo si la empresa tiene más de 50 personas trabajadoras",
+        "why": "La cláusula 14 del PCAP exige a esas empresas una declaración responsable de contar con el plan a la fecha de presentación de la oferta.",
+        "sources": [
+          {
+            "doc_id": "legal-e6986ba1bc",
+            "page": 13,
+            "section": "14. Contenido de las proposiciones",
+            "quote": "L'empresa contractista amb més 50 persones treballadores, haurà presentar"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "provisional",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Mantenimiento de un sistema policial a medida con ENS y RGPD, trazabilidad y cifrado, evolutivos, integración con al menos seis sistemas externos y municipales, y una migración de plantillas y de unos 240.000 expedientes del sistema anterior. El pliego no aclara si el software se aloja en servidores municipales o como servicio externo.",
+        "references": [
+          {
+            "doc_id": "technical-634392e66e",
+            "page": 4,
+            "section": "2.10 Sistema de movilidad policial",
+            "quote": "Migración histórica: transferencia de 240.000 expedientes desde el sistema anterior"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 8,
+        "justification": "No se exige solvencia económica ni técnica (F.0 = NO), pero sí habilitación como fabricante de EuroCop o partner autorizado (F.6), certificación ENS categoría media por certificadora acreditada por ENAC (pendiente de aclarar cuándo se exige), responsable con experiencia en EuroCop y póliza de 800.000 €. La habilitación F.6 es una barrera de acceso para quien no sea fabricante o partner.",
+        "references": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 7,
+            "section": "F.5 Concreción de las condiciones de solvencia",
+            "quote": "La empresa deberá acreditar estar certificada en ENS categoría media, mediante"
+          },
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 8,
+            "section": "F.6 Habilitación empresarial o profesional",
+            "quote": "empresa fabricante de EUROCOP o partner autorizado"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 8,
+        "justification": "Hay que integrar y mantener al menos seis sistemas externos o municipales (DGT, padrón, 112, AS400, GESTIONA y radar/ANPR), con mecanismos de integración a cargo del adjudicatario.",
+        "references": [
+          {
+            "doc_id": "technical-634392e66e",
+            "page": 6,
+            "section": "4.2 Integraciones obligatorias",
+            "quote": "Gestor de expedientes municipal (GESTIONA)."
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Soporte continuo con tiempo máximo de 4 horas para incidencias graves, guardia 24x7x365 y formación de 50 a 100 horas según escenario.",
+        "references": [
+          {
+            "doc_id": "technical-634392e66e",
+            "page": 5,
+            "section": "4.1 Servicio de mantenimiento",
+            "quote": "Resolver incidencias graves en un tiempo máximo de 4 horas."
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "El contrato dura 4 años y el documento no fija un plazo de implantación de corta duración. La fecha de inicio tiene una contradicción entre documentos.",
+        "references": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 6,
+            "section": "C. Duración del contrato",
+            "quote": "Duración del contrato: 4 AÑOS"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Sobre único con memoria que desglosa los precios unitarios, memoria de viabilidad si se oferta el tiempo de respuesta, ficha técnica del módulo de croquización y Anexos I y II; además, demostración remota previa a la valoración (apartado 12 del PPT). El PCAP es extenso (48 páginas, en catalán).",
+        "references": [
+          {
+            "doc_id": "additional-33a1ce4596",
+            "page": 23,
+            "section": "Sobre electrónico único",
+            "quote": "Memoria firmada que desglosé los precios unitarios"
+          },
+          {
+            "doc_id": "technical-634392e66e",
+            "page": 13,
+            "section": "12. Demostración remota de las funcionalidades ofertadas",
+            "quote": "los licitadores deberán realizar una demostración remota («DEMO») de la aplicación y/o de"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Encaje: no (licencias_sin_servicios) por la decisión D-011 del usuario (2026-11-29): el pliego exige ser fabricante o partner autorizado. Requisito que la activa: Cuadro de características (additional-33a1ce4596), apartado F.6, p. 8: «F.6: Habilitación empresarial o profesional exigida: - empresa fabricante de EUROCOP o partner autorizado.» (comprobado en el texto del pliego). La cláusula 16.1 del PCAP (legal-e6986ba1bc, p. 16) manda acreditar la habilitación profesional a la empresa con mejor puntuación. El objeto es el mantenimiento, actualización y soporte de un producto de terceros (EuroCop), con CPV 72267000-9. El resto del análisis (importes, baremo, plazo, solvencia, dificultad) sigue siendo válido; categories y subcategories quedan vacías, como en los demás expedientes con encaje no.",
+    "Documentos leídos: PCAP (legal-e6986ba1bc, 48 págs., en catalán), PPT (technical-634392e66e, 13 págs.), CCC (additional-33a1ce4596, 24 págs.) y cuatro documentos generales: propuesta de inicio (general-8aaf725d38), memoria justificativa (general-b3ef57289d), decreto de aprobación del expediente de 06/11/2026 (general-c6e3daf906) y decreto de ampliación del plazo de 24/11/2026 (general-ce822ad274).",
+    "Valoración funcional previa de K7 (anterior a D-011, sigue siendo válida como descripción del objeto) = yes. Es mantenimiento de software (CPV 72267000 y 72261000), con mantenimiento adaptativo y evolutivo, desarrollo e integración con servicios web y una bolsa de horas de evolutivo valorable. La partida de impresoras portátiles (apartado 2.11 del PPT) es solo configuración de los boletines de denuncia. 39.669,42 € sin IVA, por debajo de 70.000 €.",
+    "Contradicción abierta en la ejecución: el PPT (apartado 9) cuenta los 4 años desde la formalización; el CCC (apartado C), desde la recepción del decreto de adjudicación. El PCAP (cláusulas 3 y 19) apunta al CCC, pero ningún pliego lo declara expresamente.",
+    "Contradicción abierta en el entorno tecnológico: el PPT 4.3 pide instalar en servidores municipales físicos o virtuales y el PPT 4.7 dice que el software se ofrece como servicio fuera del CPD municipal. El CCC (letras R y S) apunta al modelo externo.",
+    "Prórroga: resuelta. El CCC (apartado D) dice «NO» y el XML recoge «No se permite». La frase del PPT (apartado 9) sobre preaviso «para prórrogas o no renovación» no establece prórroga.",
+    "Solvencia: el CCC dice F.0 = NO y la cláusula 5 del PCAP aclara que no se exige acreditar solvencia económica ni técnica; F.5 solo exige comprometer medios personales. La certificación ENS (F.5, PPT 4.8 y 6) queda en pending_review porque no se aclara cuándo se acredita. La habilitación F.6 (fabricante de EuroCop o partner autorizado) sí figura entre lo que el PCAP manda acreditar a la mejor oferta (cláusula 16).",
+    "Plazo de presentación: el CCC fija diez días hábiles desde la publicación del anuncio; el decreto de 24/11/2026 amplía dos días hábiles desde su publicación en la PLACE, por no haberse dado los diez días. La fecha de publicación del decreto no consta. El XML indica 2026-11-26 23:59 (hora de España sin zona) y coincide con dos días hábiles desde el 24/11/2026, pero los documentos no lo confirman.",
+    "Importes: 39.669,42 € sin IVA, 8.330,58 € de IVA (21 %) y 48.000,00 € con IVA, iguales a xml.budget. El desglose de costes del CCC (A.4) suma 39.669,43 € por redondeo y el PPT escribe «3.966,943 €» para el beneficio industrial: no afecta al importe oficial. Valor estimado 39.669,42 €, sin prórrogas ni modificaciones; la duración es de 4 años y el pliego no da un importe anual.",
+    "Criterios: 60 puntos por oferta económica (fórmula P = 60 X (OB/O), transcrita tal cual) y 40 puntos por criterios por fórmula en cuatro subcriterios de 10 puntos. Ningún pliego escribe un total de 100: la suma es deducida y el dato queda pending_review. Coincide con criteria_xml (60 + 40). La fórmula no define si «O» es el precio o el descuento; el texto previo habla de «la oferta económica más baja de acuerdo con el precio».",
+    "Baja anormal: letra K del CCC (arts. 149 y 159.4 LCSP) con parámetros distintos según haya uno, dos o tres o más licitadores; el pliego_text es literal. La audiencia es de 5 días hábiles.",
+    "Pagos: el CCC fija facturación semestral. Ningún pliego habla de «pagos parciales», por lo que ese campo sigue en pending_review.",
+    "Garantías: ni provisional ni definitiva (procedimiento abierto abreviado simplificado, art. 159.6 LCSP). Póliza de responsabilidad civil de 800.000 € como condición especial de ejecución. Modificación del contrato: el CCC (letra T) dice «No se permite»; no se ha cruzado con la cláusula 26 del PCAP. El plazo de ejecución total del CCC (letra C) está en blanco.",
+    "Cambios respecto del borrador de K6-A: ver docs/agent-reports/K7-2-analysis-verify.md."
+  ]
+}

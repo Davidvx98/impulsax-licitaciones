@@ -1,0 +1,1512 @@
+{
+  "key": "placsp-1044-20997668",
+  "reviewer": "verified",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-11-29T19:41:16+01:00",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "inteligencia_artificial",
+    "software",
+    "datos"
+  ],
+  "subcategories": [
+    "chatbots",
+    "llm",
+    "rag",
+    "digitalizacion"
+  ],
+  "documents_read": [
+    "legal-ef2a5c08e2",
+    "technical-88d786d220"
+  ],
+  "what": {
+    "summary": {
+      "value": "Suministro de un sistema de digitalización y clasificación automática con IA de los expedientes en papel del archivo de RRHH del Ayuntamiento de Reus (3.500 expedientes y 120.000 folios) con un año de soporte en la nube, y de un asistente virtual conversacional con IA generativa (RAG) integrado en la intranet municipal para consultas sobre normativa y convenio laboral. Incluye integración con el SSO/IAM municipal, Active Directory y APIs municipales, firma PAdES-LTV, cumplimiento del ENS y accesibilidad digital. Plazo de implantación de 6 meses para cada sistema. Resumen propio del sistema a partir de los pliegos.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3. Abast i terminis",
+          "quote": "de 3.500 expedients laborals que inclouen un total de 120.000 fulls a digitalitzar i"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2. Objecte del contracte",
+          "quote": "documents en format paper de l’arxiu de RRHH usant IA"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2. Objecte del contracte",
+          "quote": "Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Abast i terminis",
+          "quote": "s’haurà de subministrar en el núvol en un termini màxim de 6 mesos"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro e implantación de un sistema de digitalización y clasificación automática de documentos en papel del archivo de RRHH con IA",
+        "Suministro e instalación de un asistente virtual (chatbot) con IA generativa basado en RAG, integrado en el espacio laboral de la intranet",
+        "Soporte y mantenimiento en la nube durante 1 año, con plan de retorno de datos al finalizar"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2. Objecte del contracte",
+          "quote": "documents en format paper de l’arxiu de RRHH usant IA"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2. Objecte del contracte",
+          "quote": "garantir el seu funcionament i suport tècnic al núvol durant 1 any"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3. Abast i terminis",
+          "quote": "caldrà aplicar un pla de retorn segons els requisits del"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Clasificación automática de cada página y separación automática de expedientes",
+        "Validación asistida por RRHH y firma electrónica de expedientes con sello de órgano en formato PAdES-LTV",
+        "Asistente que responde solo con la documentación oficial cargada, indicando la fuente de cada respuesta",
+        "Backoffice para que RRHH cargue y actualice documentos y las directrices del asistente (system prompt)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4. Requeriments funcionals (processament)",
+          "quote": "El model realitzarà la classificació de cada pàgina"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 11,
+          "section": "5. Requeriments funcionals de l’assistent",
+          "quote": "L’assistent només respon a partir de la documentació oficial"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "5. Requeriments funcionals de l’assistent",
+          "quote": "Hi haurà un backoffice on personal de RRHH podrà fer la càrrega i actualització"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 13,
+          "section": "6.3. Signatura electrònica",
+          "quote": "usaran els WS API REST municipal a tal efecte que el signarà en format PADES-LTV"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Solución en la nube con certificación ENS de categoría media y ubicada en la UE",
+        "Tecnologías exclusivamente de código abierto",
+        "Arquitectura RAG para el asistente, que debe instalarse en la infraestructura municipal existente (servidor dedicado con Linux para proyectos de IA, capaz de ejecutar LLM de tamaño pequeño y mediano); es el entorno de destino descrito por el pliego, no un equipo que deba aportar la empresa",
+        "Autenticación con el IAM municipal (Red Hat SSO, Keycloak) y perfiles desde Active Directory (LDAP)",
+        "Contenedores (Docker, Kubernetes u otros), control de versiones y CI/CD con el código fuente y el despliegue en el GIT corporativo municipal, y microservicios",
+        "Monitorización externa de las funciones principales por los técnicos municipales con Zabbix"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 11,
+          "section": "5. Requeriments funcionals de l’assistent",
+          "quote": "Aquesta solució ha d’utilitzar l’estratègia RAG (Retrieval-Augmented Generation)"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "5. Requeriments funcionals de l’assistent",
+          "quote": "servidor dedicat amb linux per projectes IA que pot executar LLMs de mida"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "7.1. Requisits generals",
+          "quote": "Ús de tecnologies de codi obert"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "6.1. Autenticació",
+          "quote": "sistema IAM municipal basat en redhat SSO"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 13,
+          "section": "6.2. Perfils d’usuari",
+          "quote": "consultaran el MS Active Directory mitjançant protocol LDAP"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "7.1 Requisitos generales",
+          "quote": "Caldrà adoptar solucions de contenidorització"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "7.1 Requisitos generales",
+          "quote": "El codi font i el desplegament haurà d’estar al GIT corporatiu municipal."
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "7.1 Requisitos generales",
+          "quote": "Caldrà l’ús de microserveis per facilitar l’escalabilitat"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "7.1 Requisitos generales",
+          "quote": "a través de l’eina Zabbix"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Sistema de digitalización en la nube implantado en 6 meses",
+        "Asistente virtual instalado en el espacio laboral de la intranet en un plazo máximo de 6 meses",
+        "Entornos de test y de producción; copias de seguridad solo en producción",
+        "Plan de formación, documentación técnica y plan de retorno de datos",
+        "Todos los desarrollos y productos financiados por el contrato son propiedad intelectual exclusiva del Ayuntamiento",
+        "Sistemas, información y documentación íntegramente en catalán"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3. Abast i terminis",
+          "quote": "El sistema d’Assistent Virtual web o Xatbot s’haurà instal·lar exclusivament"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "7.1. Requisits generals",
+          "quote": "Caldrà configurar i tenir disponibles durant la vigència del contracte dos"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 40,
+          "section": "20. Pla de formació",
+          "quote": "S’haurà de presentar una proposta de formació en la implantació que"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 28,
+          "section": "10. Licenciamiento",
+          "quote": "serà de propietat intel·lectual exclusiva de la corporació municipal"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 29,
+          "section": "12. Idioma",
+          "quote": "hauran d’estar íntegrament en català"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Autenticación del backoffice con el IAM municipal (SSO Red Hat, Keycloak) mediante OpenID Connect, OAuth 2.0 o SAML",
+        "Perfiles de usuario definidos en Active Directory (LDAP o WS municipales)",
+        "Firma de expedientes mediante WS API REST del sello de órgano municipal (PAdES-LTV)",
+        "Integración con el portal empleado epsilon RH (Grupo Castilla) dentro de la intranet municipal"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "6.1. Autenticació backoffice amb el IAM",
+          "quote": "sistema IAM municipal basat en redhat SSO"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 13,
+          "section": "6.2. Perfils usuaris",
+          "quote": "consultaran el MS Active Directory mitjançant protocol LDAP"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 13,
+          "section": "6.3. Signatura electrònica",
+          "quote": "usaran els WS API REST municipal a tal efecte que el signarà en format PADES-LTV"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3. Abast i terminis",
+          "quote": "d’epsilon RH de Grupo Castilla) dins la intranet municipal"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Soporte y mantenimiento en la nube durante 1 año: correctivo, preventivo, consultas y servicio en la nube 24x7",
+        "Horario de cobertura de lunes a viernes de 9:00 a 14:00, excepto festivos nacionales y autonómicos. El PPT dice «es valorarà millorar l’horari de cobertura», aunque el único criterio de adjudicación del PCAP es el precio (no consta puntuación)",
+        "Gestión de incidencias con sistema de ticketing ITIL accesible por web",
+        "Copias de seguridad y RPO máximo de 24 horas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 29,
+          "section": "13.1. Horari de cobertura",
+          "quote": "Horari laboral de dilluns a divendres de 9:00 a 14:00 excepte"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 29,
+          "section": "13.1. Horari de cobertura",
+          "quote": "Es valorarà millorar l’horari de cobertura."
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 31,
+          "section": "13.3.1. Recursos tècnics",
+          "quote": "conforme a la metodologia ITIL"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "7.2. Requisits del servei al núvol",
+          "quote": "recuperació (RPO) que en cap cas no podrà ser superior a 24 hores"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Formación funcional a todo el personal usuario interno",
+        "Formación técnica a informáticos municipales en administración, seguridad, integración y desarrollo del sistema",
+        "Formación en gobernanza de datos para técnicos de datos",
+        "Formación telemática posible, con documentación técnica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 40,
+          "section": "20. Pla de formació i transferència de coneixement",
+          "quote": "Formació funcional a tot el personal usuari intern que podran gestionar els"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 40,
+          "section": "20. Pla de formació i transferència de coneixement",
+          "quote": "podent ser de forma telemàtica"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Accesibilidad digital de todo el sistema conforme al Real Decreto 1112/2018, con declaración de accesibilidad",
+        "Auditoría con la herramienta del Observatorio de Accesibilidad Web de la Administración General del Estado"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "7.4. Requisits d’accessibilitat digital",
+          "quote": "garantir l’accessibilitat digital de tot el sistema conforme el Real Decret"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "7.4. Requisits d’accessibilitat digital",
+          "quote": "de l’Observatori Accessibilitat web de l’Administració General de l’Estat"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del ENS (RD 311/2022) de categoría media",
+        "Cumplimiento del RGPD y de la LOPDGDD, con validación por el DPD municipal",
+        "Cifrado de datos sensibles, registro de todos los accesos y uso de SSO y 2FA para el personal",
+        "Plan de retorno y eliminación de los datos municipales al finalizar el contrato"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "Cl. 9 / solvencia técnica (certificación ENS)",
+          "quote": "certificació en vigor amb el RD 311/2022, de 3 de maig, pel que es regula el Esquema Nacional de Seguretat"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "7.1. Requisits generals",
+          "quote": "Haurà de complir i ser validat pel servei de DPD municipal conforme al"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 17,
+          "section": "7.3. Requisits de ciberseguretat",
+          "quote": "seran xifrades amb algorismes forts"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "7.1. Requisits generals",
+          "quote": "Tots els accessos i usos dels sistemes implantats hauran de ser registrats"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Responsable del contrato y responsable comercial (pueden ser la misma persona)",
+        "Jefe de proyecto de implantación con formación universitaria y al menos 3 años de experiencia, no subcontratable",
+        "Equipo de implantación de al menos 2 personas: consultor/a especialista en IA y programador/a sénior web",
+        "Responsable de soporte, referente y coordinador del servicio de soporte; todos los perfiles con al menos 3 años de experiencia"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G3. Adscripció de mitjans personals",
+          "quote": "haurà de disposar d’almenys 2 persones"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G3. Adscripció de mitjans personals",
+          "quote": "formació universitària amb una experiència mínima de 3 anys com a cap de"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "G3. Adscripció de mitjans personals",
+          "quote": "Tots els perfils hauran de tenir mínim 3 anys d’experiència en projectes similars de"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "G3. Adscripció de mitjans personals",
+          "quote": "serà la persona com a referent, interlocutora i"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 28181.76,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "B2 (tabla de valor estimado)",
+          "quote": "(20% pressupost durada inicial) 28.181,76€ 5.636,35€ 33.818,11€"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 58,
+          "section": "Model d’oferta econòmica",
+          "quote": "Preu total 1+2+3 (preu màxim 28.181,76€): XX.XXX,XX€"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 5918.17,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [],
+      "note": "Calculado: 34.099,93 € (IVA incluido) menos 28.181,76 € (base). El pliego no indica el importe del IVA."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [],
+      "note": "Deducido de 34.099,93 / 28.181,76 = 1,21. El pliego no escribe el tipo de IVA; revisar."
+    },
+    "budget_with_tax": {
+      "value": 34099.93,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "B3. Pressupost base de licitació",
+          "quote": "El pressupost base de licitació total és de 34.099,93€, IVA inclòs"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 33818.11,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "B2. Valor estimat",
+          "quote": "el valor estimat del contracte és de 33.818,11 euros (més"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "1 any i 6 mesos (6 mesos de subministrament i 1 any de suport i manteniment)",
+        "months": 18
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "D. Durada del contracte",
+          "quote": "La durada del contracte és d’un any i sis mesos, a comptar des de l’endemà de la"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Entrega de los sistemas en 6 meses y 1 año posterior de soporte y mantenimiento al núvol"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "D. Termini de lliurament",
+          "quote": "El termini de lliurament serà de 6 mesos pel subministrament dels sistemes objecte"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Abast i terminis",
+          "quote": "s’haurà de subministrar en el núvol en un termini màxim de 6 mesos"
+        }
+      ]
+    },
+    "extensions": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "note": "La cláusula cuarta (página 21) dice que el contrato «es podrà prorrogar» según el apartado D, pero el apartado D (página 9) fija solo 1 año y 6 meses y no prevé ninguna prórroga ni su duración. El valor estimado (apartado B2) solo suma un 20 % de modificaciones, sin prórrogas. No consta si hay prórroga.",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2"
+        },
+        {
+          "doc_id": "technical-88d786d220"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Pago contra factura electrónica; plazo máximo de 30 días desde la aprobación de la factura y de 60 días en total (art. 198 LCSP)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "27.2 Pagament",
+          "quote": "El pagament a l’empresa contractista s’efectuarà contra presentació de factura"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 41,
+          "section": "27.3 Demora",
+          "quote": "termini màxim de trenta dies per al seu pagament a partir de la seva aprovació"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 41,
+          "section": "27.3 Demora",
+          "quote": "sense que, en cap cas, el termini global pugui superar els 60 dies"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación por hitos: la implantación de cada sistema se factura tras el acta de recepción conforme, y el soporte en la nube se factura trimestralmente",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 35,
+          "section": "18. Facturació",
+          "quote": "El contractista facturarà la implantació de cada sistema a partir de l’acta de"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 35,
+          "section": "18. Facturació",
+          "quote": "es facturarà trimestralment a serveis prestats fins a la finalització del contracte"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Implantación de cada sistema: factura a partir del acta de recepción conforme",
+        "Soporte y mantenimiento en la nube: facturación trimestral de los servicios prestados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 35,
+          "section": "18. Facturació",
+          "quote": "El contractista facturarà la implantació de cada sistema a partir de l’acta de"
+        },
+        {
+          "doc_id": "technical-88d786d220",
+          "doc_type": "PPT",
+          "page": 35,
+          "section": "18. Facturació",
+          "quote": "es facturarà trimestralment a serveis prestats fins a la finalització del contracte"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exigen garantías provisional ni definitiva. Plazo de garantía de 1 año desde el acta de recepción o conformidad del suministro de los sistemas y, para el servicio, hasta el final de las prestaciones (apartado R).",
+        "provisional": "No s’exigeix (art. 106 LCSP)",
+        "definitive": "No s’exigeix (art. 159.6 f) LCSP)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "K. Garantia provisional",
+          "quote": "No s’exigeix, a l’empara de l’article 106 de la LCSP."
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "L. Garantia definitiva",
+          "quote": "No s’exigeix, a l’empara de l’article 159.6 f) de la LCSP."
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "R. Termini de garantia",
+          "quote": "El termini és d’un any a partir de l’acta de recepció o conformitat del"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "H. Criteris d’adjudicació",
+          "quote": "CRITERIS AUTOMÀTICS (FINS A 100 PUNTS)"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Preu de subministrament i instal·lació del sistema de digitalització i classificació automàtica",
+        "max_points": 67,
+        "kind": "price",
+        "how_calculated": "Fórmula lineal sobre el importe sin IVA (ver price_formula). Precio máximo 18.798,50 € sin IVA.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "H. Criteri 1",
+            "quote": "preu màxim 18.798,50€ sense IVA) fins a 67 punts"
+          }
+        ]
+      },
+      {
+        "name": "Preu de subministrament i instal·lació de l’Assistent Virtual (xatbot)",
+        "max_points": 13,
+        "kind": "price",
+        "how_calculated": "Fórmula lineal sobre el importe sin IVA (ver price_formula). Precio máximo 3.759,70 € sin IVA.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "H. Criteri 2",
+            "quote": "(preu màxim 3.759,70€ sense IVA) fins a 13 punts"
+          }
+        ]
+      },
+      {
+        "name": "Preu de suport i manteniment i del servei al núvol",
+        "max_points": 20,
+        "kind": "price",
+        "how_calculated": "Fórmula lineal sobre el importe sin IVA (ver price_formula). Precio máximo 5.623,56 € sin IVA.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "H. Criteri 3",
+            "quote": "3. Preu de suport i manteniment i del servei al núvol (preu màxim 5.623,56€ sense"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)",
+        "variables": [
+          {
+            "symbol": "Pi",
+            "meaning": "Puntuación obtenida por cada licitador"
+          },
+          {
+            "symbol": "Pmax",
+            "meaning": "Puntuación máxima del criterio"
+          },
+          {
+            "symbol": "Om",
+            "meaning": "Importe total más bajo ofertado por los licitadores (IVA excluido)"
+          },
+          {
+            "symbol": "Ov",
+            "meaning": "Importe total del licitador que se valora (IVA excluido)"
+          },
+          {
+            "symbol": "IMax",
+            "meaning": "Importe máximo de licitación (IVA excluido)"
+          }
+        ],
+        "rounding": "Dos decimales (La puntuació s’arrodonirà a dos decimals)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "H. Fórmula",
+          "quote": "Pi = Pmax * (IMax – Ov ) / (IMax – Om)"
+        }
+      ],
+      "note": "Según el apartado H, «Totes les propostes econòmiques es valoraran d’acord a la següent formula», es decir, se aplica a cada uno de los tres criterios de precio con su Pmax (67, 13 y 20) y su precio máximo de licitación sin IVA (18.798,50 €, 3.759,70 € y 5.623,56 €, que suman 28.181,76 €). El pliego no define de forma explícita si Om, Ov e IMax se refieren al importe de cada criterio o al total de la oferta; se interpreta por criterio por la redacción de H. Sin baja respecto al tipo no hay puntuación (PCAP pág. 13)."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Es consideraran, en principi, com a anormals o desproporcionades quan el preu global ofert resultant de la suma de tots els preus oferts es trobi en algun dels següents supòsits: - Quan concorrent un sol licitador, sigui inferior al pressupost base de licitació en més de 25 unitats percentuals. - Quan concorrin dos licitadors, la que sigui inferior en més de 20 unitats percentuals a l’altra oferta. - Quan concorrin tres licitadors, les que siguin inferiors en més de 10 unitats percentuals a la mitja aritmètica de les ofertes presentades. No obstant, s’exclourà pel còmput de l’esmentada mitja l’oferta de quantia més elevada quan sigui superior en més de 10 unitats percentuals a l’esmentada mitja. - Quan concorrin quatre o més licitadors, les que siguin inferiors en més de 10 unitats percentuals a la mitja aritmètica de les ofertes presentades. No obstant, si entre elles existeixen ofertes que siguin superiors a l’esmentada mitja en més de 10 unitats percentuals, es procedirà al càlcul d'una nova mitja només amb les ofertes que no es trobin en el supòsit indicat. En tot cas, si el número de les restants ofertes és inferior a tres, la nova mitja es calcularà sobre les tres ofertes de menor quantia. Si s'aprecia una baixa anormal s'aplicaria el tràmit previst legalment.",
+        "procedure": "Se requiere a la empresa que justifique y desglose el bajo nivel de precios; dispone de un máximo de 5 días hábiles (cláusula 14.5, págs. 31-32). Si no presenta la justificación en plazo, queda excluida; si la presenta, el órgano de contratación la evalúa y rechaza las ofertas basadas en hipótesis o prácticas inadecuadas.",
+        "legal_reference": "El pliego no cita el art. 149 LCSP. La cláusula 14.5 (págs. 31-32) cita solo el art. 201 LCSP para el rechazo de ofertas que incumplan obligaciones medioambientales, sociales o laborales; el apartado I (pág. 15) remite de forma genérica a «el tràmit previst legalment»."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "I. Baixes anormals",
+          "quote": "Quan concorrent un sol licitador, sigui inferior al pressupost base de licitació en"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "I. Baixes anormals",
+          "quote": "Quan concorrin quatre o més licitadors, les que siguin inferiors en més de 10"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "I. Baixes anormals (texto completo leído en imagen)"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 31,
+          "section": "14.5 Ofertes amb valors anormals",
+          "quote": "de màxim de 5 dies hàbils per presentar la informació i els documents que siguin"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "14.5 Ofertes amb valors anormals",
+          "quote": "quedant l’empresa licitadora exclosa del procediment"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "14.5 Ofertes amb valors anormals",
+          "quote": "en aplicació del que estableix l’article 201 de la LCSP"
+        }
+      ],
+      "note": "Texto literal de la página 15, leído en la imagen renderizada porque el texto extraído tiene líneas solapadas por un sello de firma. El borrador omitía el supuesto de tres licitadores."
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "U. Presentació d’ofertes a)",
+          "quote": "10 dies hàbils a comptar des de l’endemà de la"
+        }
+      ],
+      "note": "El PCAP fija el plazo en días hábiles desde la publicación del anuncio, sin fecha concreta. La fecha del XML no se contrasta con el pliego."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "U. Presentació d’ofertes a)"
+        }
+      ]
+    },
+    "time": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "U. Presentació d’ofertes a)"
+        }
+      ]
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "U. Presentació d’ofertes a)"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Presentación telemática de ofertas mediante la herramienta del Perfil del Contratante del Ayuntamiento de Reus",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "F. Tramitació",
+          "quote": "telemàtica d’ofertes» disponible al Perfil del Contractant de l’Ajuntament de"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contractaciopublica.gencat.cat/ecofin_pscp/AppJava/cap.pscp?reqCode=viewDetail&keyword=reus&idCap=1502462&ambit=&",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "11.2 Presentación de proposiciones",
+          "quote": "mitjançant l’eina denominada «presentació telemàtica"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 27,
+          "section": "11.2 Presentación de proposiciones",
+          "quote": "reqCode=viewDetail&keyword=reus&idCap=1502462&ambit=&"
+        }
+      ],
+      "note": "La cláusula 11.2 dice que la herramienta de presentación telemática es accesible en esta dirección (o desde el enlace de la web www.reus.cat). El PDF parte la URL en dos líneas; el valor es la URL reconstruida, que apunta al perfil del contratante en la Plataforma de Servicios de Contratación Pública de la Generalitat (cláusula 8.3, pág. 23)."
+    },
+    "submission_procedure": {
+      "value": "Sobre único electrónico con la documentación técnica y la oferta, según el guion del PCAP. Los documentos deben ser PDF firmados electrónicamente. Las proposiciones presentadas fuera de plazo no se admiten bajo ningún concepto.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Documentació a presentar amb l’oferta al sobre únic",
+          "quote": "DOCUMENTACIÓ A PRESENTAR AMB L’OFERTA AL SOBRE ÚNIC"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "U. b)",
+          "quote": "Documentació a presentar: Descrita a la clàusula 11.9 del plec de clàusules."
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 27,
+          "section": "11.4 Formato",
+          "quote": "El format dels documents electrònics admissible és el PDF i han d’estar signat"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 27,
+          "section": "11.2 Plazo",
+          "quote": "Les proposicions presentades fora de termini no seran admeses sota cap concepte."
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración responsable de cumplimiento de las condiciones legales para contratar, firmada electrónicamente (Anexo 1)",
+        "Guion técnico de 16 apartados (sistema de digitalización, asistente, integración, arquitectura, ciberseguridad, accesibilidad, IA, gobernanza de datos, licenciamiento, diseño, soporte y SLA, proyecto de implantación, formación, retorno, protección de datos y ENS)",
+        "Medios personales y equipo de proyecto (apartado 11.1 y G3)",
+        "Oferta económica según el modelo del anexo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Sobre únic, guion 1-16",
+          "quote": "Serà causa d'exclusió de l’oferta presentada en el cas que la documentació tècnica"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 58,
+          "section": "Model d’oferta econòmica",
+          "quote": "Preu total 1+2+3 (preu màxim 28.181,76€): XX.XXX,XX€"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "11.9 Contenido del sobre único electrónico",
+          "quote": "Declaració responsable de compliment de les condicions establertes"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": [
+        "Seguro de indemnización por riesgos profesionales vigente hasta el fin del plazo de presentación, por importe no inferior al valor estimado del contrato, con compromiso vinculante de renovación o prórroga durante toda la ejecución",
+        "Volumen anual de negocio igual o superior a 1,5 veces el valor anual medio del contrato, tomando el año de mayor volumen de los tres últimos concluidos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "note": "El art. 159.6 b) LCSP exime de acreditarlo documentalmente, pero los licitadores deben cumplir las condiciones (PCAP, apartado G1). La segunda condición está solapada por un sello en el texto extraído; se ha leído en la página renderizada.",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "G1. Solvència econòmica i financera",
+          "quote": "Tenir una assegurança d'indemnització per riscos professionals vigent fins a la"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "G1. Solvència econòmica i financera (volumen de negocio, leído en imagen)"
+        }
+      ]
+    },
+    "technical": {
+      "value": [
+        "Haber realizado suministros del mismo objeto para al menos 3 entidades del sector público o privado, con importe anual igual o superior a la mitad del presupuesto base (IVA incluido) en los últimos 3 años"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "G1. Solvència tècnica o professional",
+          "quote": "haver realitzat subministraments del mateix objecte del contracte per almenys 3 entitats del sector públic o privat"
+        }
+      ],
+      "note": "El art. 159.6 b) LCSP exime de acreditarlo documentalmente, pero los licitadores deben cumplir la condición (PCAP, apartado G1). Las empresas de nueva creación (menos de 5 años) quedan exentas del número de suministros y deben cumplir otro de los medios del art. 89.1 b) a g)."
+    },
+    "prior_experience": {
+      "value": "Cap de proyecto con experiencia mínima de 3 años como jefe de proyecto en contratos de objeto similar",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G3. Cap de projecte d’implantació",
+          "quote": "formació universitària amb una experiència mínima de 3 anys com a cap de"
+        }
+      ]
+    },
+    "certifications": {
+      "value": "No se exigen certificados de garantía de la calidad ni de gestión medioambiental (apartado G4)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "G4",
+          "quote": "i/o de gestió mediambiental: No s’exigeixen."
+        }
+      ]
+    },
+    "min_staff": {
+      "value": [
+        "Jefe de proyecto de implantación con formación universitaria y al menos 3 años de experiencia",
+        "Equipo de implantación de al menos 2 personas: consultor/a especialista en IA y programador/a sénior web",
+        "Todos los perfiles con al menos 3 años de experiencia en proyectos similares"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G3. Membres de l’equip",
+          "quote": "haurà de disposar d’almenys 2 persones"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "G3. Perfils",
+          "quote": "Tots els perfils hauran de tenir mínim 3 anys d’experiència en projectes similars de"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": [
+        "Formación universitaria para el jefe de proyecto de implantación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G3. Cap de projecte d’implantació",
+          "quote": "formació universitària amb una experiència mínima de 3 anys com a cap de"
+        }
+      ]
+    },
+    "registries": {
+      "value": "No se exige clasificación empresarial (apartado G2)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "G2. Classificació",
+          "quote": "la solvència econòmica o financera i tècnica o professional: No s’exigeix."
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Certificación en vigor del ENS (RD 311/2022), categoría media, de la plataforma en la nube",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "G1. Habilitació professional",
+          "quote": "certificació en vigor amb el RD 311/2022, de 3 de maig, pel que es regula el Esquema Nacional de Seguretat"
+        },
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Documentació sobre únic, punt 15",
+          "quote": "15. Acreditació del compliment de l’ENS"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": "No se exigen garantías provisional ni definitiva",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-ef2a5c08e2",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "K i L",
+          "quote": "No s’exigeix, a l’empara de l’article 106 de la LCSP."
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificación del ENS de categoría media en vigor para la plataforma en la nube",
+        "why": "Es un requisito de habilitación profesional del apartado G1: el servicio y la nube donde se ubique el sistema deben tener la certificación ENS de categoría media en vigor. Además hay que acreditar el cumplimiento del ENS en el guion técnico (punto 15), y la falta de acreditación de requisitos técnicos en esa documentación es causa de exclusión.",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "G1",
+            "quote": "certificació en vigor amb el RD 311/2022, de 3 de maig, pel que es regula el Esquema Nacional de Seguretat"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "Sobre únic, punt 15",
+            "quote": "15. Acreditació del compliment de l’ENS"
+          }
+        ]
+      },
+      {
+        "requirement": "Equipo mínimo: jefe de proyecto con formación universitaria y 3 años de experiencia; equipo de al menos 2 personas; todos los perfiles con 3 años de experiencia",
+        "why": "Son medios personales de obligación contractual esencial y no pueden subcontratarse.",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 11,
+            "section": "G3",
+            "quote": "Aquest perfil no podrà ser subcontractat ja que les seves funcions formen part essencial"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "G3",
+            "quote": "El compliment de mitjans personals té caràcter d'obligació contractual essencial als"
+          }
+        ]
+      },
+      {
+        "requirement": "Documentación técnica conforme al guion de 16 apartados, con acreditación de cada requisito técnico",
+        "why": "Si la documentación no sigue el guion o no acredita todos los requisitos técnicos, la oferta queda excluida.",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "Sobre únic",
+            "quote": "Serà causa d'exclusió de l’oferta presentada en el cas que la documentació tècnica"
+          }
+        ]
+      },
+      {
+        "requirement": "Suministros del mismo objeto para al menos 3 entidades, con importe anual igual o superior a la mitad del presupuesto base (IVA incluido) en las últimas 3 anualidades",
+        "why": "Condición de solvencia técnica que el licitador debe cumplir aunque el art. 159.6 b) LCSP lo exima de acreditarla documentalmente. Las empresas con menos de 5 años de antigüedad quedan exentas del número de suministros y deben cumplir otro de los medios del art. 89.1 b) a g). El pliego no aclara si el importe es por cada entidad o en total.",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "G1",
+            "quote": "haver realitzat subministraments del mateix objecte del contracte per almenys 3 entitats del sector públic o privat"
+          }
+        ]
+      },
+      {
+        "requirement": "Seguro de indemnización por riesgos profesionales con cobertura no inferior al valor estimado del contrato (33.818,11 €), vigente hasta el fin del plazo de presentación, con compromiso vinculante de renovación durante toda la ejecución",
+        "why": "Condición de solvencia económica que el licitador debe cumplir aunque no tenga que acreditarla documentalmente (art. 159.6 b) LCSP).",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "G1. Solvència econòmica i financera",
+            "quote": "Tenir una assegurança d'indemnització per riscos professionals vigent fins a la"
+          }
+        ]
+      },
+      {
+        "requirement": "Volumen anual de negocio igual o superior a 1,5 veces el valor anual medio del contrato, referido al año de mayor volumen de los tres últimos concluidos",
+        "why": "Condición de solvencia económica que el licitador debe cumplir aunque no tenga que acreditarla documentalmente (art. 159.6 b) LCSP). Leída en la página 10 renderizada porque el texto extraído la tiene solapada por un sello.",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "G1. Solvència econòmica i financera (leído en imagen)"
+          }
+        ]
+      },
+      {
+        "requirement": "Oferta que supere el presupuesto base de licitación",
+        "why": "El pliego no admite en ningún caso una oferta por encima del precio base de licitación (28.181,76 € sin IVA; 34.099,93 € con IVA).",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 8,
+            "section": "B3. Presupuesto base de licitación",
+            "quote": "En cap cas s’admetrà una oferta que superi el preu base de licitació"
+          }
+        ]
+      },
+      {
+        "requirement": "Tecnologías exclusivamente de código abierto",
+        "why": "Es un requisito técnico del PPT y el PCAP exige justificar en la documentación técnica el cumplimiento de todos y cada uno de los requisitos técnicos, bajo pena de exclusión.",
+        "sources": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 14,
+            "section": "7.1 Requisitos generales",
+            "quote": "tecnologies exclusivament de codi obert"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "Sobre únic",
+            "quote": "Serà causa d'exclusió de l’oferta presentada en el cas que la documentació tècnica"
+          }
+        ]
+      },
+      {
+        "requirement": "Plataforma, servicios y tratamiento de datos dentro de la UE",
+        "why": "Es condición especial de ejecución y obligación contractual esencial (PCAP) y requisito del servicio en la nube (PPT).",
+        "sources": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 17,
+            "section": "M. Condiciones especiales de ejecución",
+            "quote": "La plataforma i els serveis s’hauran de prestar i residir les dades dins la UE"
+          },
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 16,
+            "section": "7.2 Requisitos del servicio en la nube",
+            "quote": "qualsevol tractament de dades dins la UE"
+          }
+        ]
+      },
+      {
+        "requirement": "Sistemas, información y documentación íntegramente en catalán",
+        "why": "Requisito del PPT para sistemas internos; la documentación técnica debe acreditar el cumplimiento de todos los requisitos del PPT.",
+        "sources": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 29,
+            "section": "12. Idioma",
+            "quote": "hauran d’estar íntegrament en català"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "undetermined",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Digitalización con IA (OCR, clasificación con modelo LLM, separación de expedientes y firma PAdES-LTV) más un asistente RAG con citación de fuentes, con integración SSO, AD y APIs municipales y requisitos ENS y de accesibilidad. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 11,
+            "section": "5. Assistent RAG",
+            "quote": "Aquesta solució ha d’utilitzar l’estratègia RAG (Retrieval-Augmented Generation)"
+          },
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "4. Digitalització",
+            "quote": "i aplicarà OCR i models d'IA per reconèixer"
+          },
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 13,
+            "section": "6.2",
+            "quote": "consultaran el MS Active Directory mitjançant protocol LDAP"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 6,
+        "justification": "Solvencia técnica de suministros del mismo objeto para al menos 3 entidades (importe anual de la mitad del presupuesto base), certificado ENS de categoría media en vigor, seguro de responsabilidad profesional y volumen de negocio de 1,5 veces el valor anual medio, aunque el art. 159.6 b) LCSP exime de acreditarlos documentalmente; equipo con 3 años de experiencia. Sin clasificación ni garantías. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "G1",
+            "quote": "haver realitzat subministraments del mateix objecte del contracte per almenys 3 entitats del sector públic o privat"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "G3",
+            "quote": "Tots els perfils hauran de tenir mínim 3 anys d’experiència en projectes similars de"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Cuatro integraciones (IAM/SSO, Active Directory, firma mediante API REST y portal epsilon RH) con APIs municipales documentadas y colaboración del servicio TIC municipal. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 12,
+            "section": "6.1",
+            "quote": "sistema IAM municipal basat en redhat SSO"
+          },
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "3",
+            "quote": "d’epsilon RH de Grupo Castilla) dins la intranet municipal"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "3.500 expedientes y 120.000 folios a digitalizar y procesar, más un año de soporte con cobertura de lunes a viernes de 9:00 a 14:00. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "3. Abast i terminis",
+            "quote": "de 3.500 expedients laborals que inclouen un total de 120.000 fulls a digitalitzar i"
+          },
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 29,
+            "section": "13.1",
+            "quote": "Horari laboral de dilluns a divendres de 9:00 a 14:00 excepte"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Seis meses de implantación para cada sistema desde la formalización, con 10 días hábiles de plazo para presentar la oferta. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "technical-88d786d220",
+            "doc_type": "PPT",
+            "page": 4,
+            "section": "3. Abast i terminis",
+            "quote": "s’haurà de subministrar en el núvol en un termini màxim de 6 mesos"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 18,
+            "section": "U. a)",
+            "quote": "10 dies hàbils a comptar des de l’endemà de la"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 6,
+        "justification": "Guion técnico de 16 apartados con exclusión si no se sigue, desglose de costes por perfil y hora en el PCAP y un equipo y una metodología que hay que acreditar. Estimación propia del sistema.",
+        "references": [
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "Sobre únic",
+            "quote": "Serà causa d'exclusió de l’oferta presentada en el cas que la documentació tècnica"
+          },
+          {
+            "doc_id": "legal-ef2a5c08e2",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "Desglós de costos",
+            "quote": "El pressupost s’ha calculat a partir de les hores estimades dels perfils dels mitjans"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Los importes del PCAP (base 28.181,76 €, IVA incluido 34.099,93 €, valor estimado 33.818,11 €) coinciden con el XML. El PCAP integra el cuadro de características, así que el importe base, el valor estimado y la duración se leen en el propio PCAP.",
+    "El tipo de IVA (21 %) y su importe no están escritos en los documentos: se deducen de la relación 34.099,93 / 28.181,76 y quedan como pending_review.",
+    "El plazo de presentación es de 10 días hábiles desde la publicación del anuncio (PCAP U.a). El XML da 2026-12-09 23:59 y marca rectificación en esa fecha, pero no se ha localizado ninguna rectificación en los documentos; no se rellena fecha en el análisis.",
+    "Los criterios de adjudicación son tres criterios de precio (67 + 13 + 20 = 100 puntos) con la misma fórmula (página 13). Según el PCAP, una oferta sin baja respecto al tipo no puede tener puntuación en este criterio.",
+    "Procedimiento: abierto simplificado sumario (art. 159.6 LCSP) con único criterio automático (PCAP F). El PCAP no cita el art. 149 LCSP en la parte de bajas anormales.",
+    "Algunas líneas del texto extraído tienen texto solapado por sellos de firma (páginas 10, 11, 12, 15, 16 y 17 aprox.). Las páginas 10 y 15 se han leído en imagen: volumen de negocio (p. 10) y baja anormal con dos y tres licitadores (p. 15). Responsable de seguridad ENS (p. 12) no se ha citado.",
+    "Resuelta la duda sobre el servidor con Linux (PPT pág. 12): es la infraestructura municipal existente en la que debe instalarse el asistente (también PPT pág. 5: «exclusivament sobre el sistemes municipals on premise» (sic)), no un equipo que deba aportar la empresa.",
+    "La dificultad, el resumen y las categorías son valoraciones propias (ai_generated). Los importes y plazos son datos del pliego (official).",
+    "El PCAP (G3, pág. 12) y el PPT (págs. 13, 16, 28, 29 y 31) usan la expresión «es valorarà» (equipo, arquitectura, horario de cobertura, herramienta de ticketing), pero el apartado F (pág. 9) y el apartado H (pág. 13) fijan un único criterio de adjudicación, el precio, con fórmula automática. No consta ninguna puntuación para esos elementos; se tratan como contenido exigible de la oferta técnica (sin puntos), no como criterios.",
+    "El PPT (págs. 14-15) exige tecnologías exclusivamente de código abierto, contenedores, CI/CD con el código en el GIT municipal y microservicios, y el PPT (pág. 7) habla de «LLMs avançats» para el preprocesado y la clasificación; el pliego no aclara cómo se concilia con el requisito de código abierto. No se interpreta.",
+    "Reauditoría K7-1R (2026-11-29): releídos el PCAP completo del cuadro de características (págs. 4-19), las cláusulas 8-11 y 14.5 (págs. 23-32) y el PPT págs. 4-16, 28-31 y 35, y renderizadas de nuevo las páginas 10 y 15 del PCAP (PNG con prefijo K7). Confirmados los importes (28.181,76 € sin IVA = 18.798,50 + 3.759,70 + 5.623,56; 34.099,93 € con IVA; valor estimado 33.818,11 €), el baremo 67 + 13 + 20 = 100, la fórmula, los umbrales de baja anormal (1 licitador 25 puntos, 2 licitadores 20, 3 licitadores 10 sobre la media, 4 o más 10 sobre la media), la duración y la ausencia de garantías."
+  ],
+  "changes": "K7-1R: (1) deadline.submission_url: not_specified → verified, con la URL de la cláusula 11.2 (págs. 26-27, PCAP), que el borrador y la versión anterior daban por inexistente. (2) deadline.submission_procedure y required_documentation: añadidos formato PDF firmado, rechazo de ofertas fuera de plazo y la declaración responsable (Anexo 1, cláusula 11.9, pág. 28). (3) solvency.exclusion_risks: añadidos seguro de responsabilidad profesional, volumen de negocio de 1,5 veces el valor anual, oferta por encima del precio base, código abierto exclusivo, datos en la UE y catalán; corregido «tres suministros» por «al menos 3 entidades» y reescrito el motivo del ENS, que afirmaba una consecuencia que el pliego no dice para ese requisito. (4) criteria.abnormal_low: añadida la referencia legal exacta (el pliego no cita el art. 149 LCSP; solo el art. 201 LCSP en la cláusula 14.5) y la consecuencia de no justificar en 5 días hábiles (pág. 32). (5) criteria.price_formula: nota sobre la aplicación por criterio de precio. (6) what.mandatory_technologies: contenedores, CI/CD, microservicios y Zabbix; el servidor Linux se aclara como infraestructura municipal de destino (duda del ejecutor resuelta). (7) what.deliverables: propiedad intelectual municipal y catalán. (8) what.maintenance: aclarado que «es valorarà» no equivale a criterio puntuable. (9) money.guarantees: plazo de garantía de 1 año (apartado R). (10) subcategories: añadido «rag» (PPT pág. 11). (11) difficulty.solvency_admin: texto corregido. (12) notes: reescrita la nota de la fórmula y la del servidor, añadidas las de «es valorarà» y código abierto frente a LLM. Importes, IVA (no escrito: pending_review), criterios y duración contrastados con el PCAP: sin errores."
+}

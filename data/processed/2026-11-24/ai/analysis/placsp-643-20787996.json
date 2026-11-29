@@ -1,0 +1,1116 @@
+{
+  "key": "placsp-643-20787996",
+  "reviewer": "verified",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-11-29T19:38:35+01:00",
+  "fits_confirmed": "no",
+  "exclusion_reason": "licencias_sin_servicios",
+  "categories": [],
+  "subcategories": [],
+  "documents_read": [
+    "legal-8642f2da5c",
+    "technical-8ba2668df5",
+    "additional-f01fc8349b",
+    "general-53a3c6be31",
+    "general-1eb17476aa",
+    "general-e49797d7f1",
+    "general-372829d21d",
+    "general-b5971be27f"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contratación de un pack anual de un portal de empleo ya existente para ASEPEYO: publicación de ofertas (50 activas simultáneas, 50 archivadas, 30 perfiles ocultos, 600 relanzamientos) y 300 consultas a la base de datos de candidatos, con apps de empresa y candidatos, soporte y estadísticas. El pliego pide una empresa proveedora con gran repercusión nacional y mínimos de audiencia de 2025 (visitas, usuarios activos, ofertas y contratos), y ASEPEYO declara que no tiene plataforma propia y depende por completo del portal externo. No se pide desarrollar, implantar ni adaptar software a medida; la integración por API con Arca24 solo suma 2 puntos opcionales.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1. Objeto del pliego",
+          "quote": "una empresa proveedora, especializada y con gran repercusion a"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "C.2 Presupuesto base de licitación",
+          "quote": "Dicho presupuesto anual se trata del precio por pack de publicación anual que incluirá 50"
+        },
+        {
+          "doc_id": "general-1eb17476aa",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "Justificación de la necesidad",
+          "quote": "Asepeyo no cuenta internamente con una herramienta o plataforma tecnológica propia"
+        },
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo XI, criterio e)",
+          "quote": "Se valorará que los licitadores acrediten que su plataforma dispone de capacidad técnica comprobada"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Publicar ofertas de ASEPEYO: 50 activas y simultáneas, 50 archivadas y hasta 30 perfiles ocultos al año",
+        "Permitir el filtrado de CV con preguntas filtro, búsquedas guardadas y repositorio de CV",
+        "Gestionar el proceso de selección: estados de candidatura y comunicación automatizada a los aspirantes"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2.1 a)",
+          "quote": "El servicio debe permitir la publicacién de ofertas por parte de los usuarios, de un total de 50"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2.1 b)",
+          "quote": "Dispondra de herramientas de filtrado de CV mediante preguntas filtro"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.1 a) (seguimiento)",
+          "quote": "procesos de seleccién desde el inicio de publicacién de la oferta de empleo"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.1 d) (comunicación automatizada)",
+          "quote": "de seleccién (e-mails automaticos y notificaciones de estados a"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "App para la empresa: publicar ofertas, gestionar candidatos inscritos, clasificar CV, ver el detalle de los CV y contactar con los candidatos",
+        "App para candidatos: búsqueda de ofertas por población, edad, estudios, experiencia y fecha de inscripción, en Android e iOS",
+        "Zona de presentación de empresa dentro del portal, con logotipo y contenidos corporativos",
+        "Análisis estadístico de las ofertas con periodicidad máxima trimestral y mínima mensual"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.1 e)",
+          "quote": "Funcionalidades de la app empresa: publicar ofertas, gestionar candidatos"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.1 2.b)",
+          "quote": "Funcionalidades de la app candidatos: busqueda de ofertas de empleo filtrando"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.1 1.",
+          "quote": "Zona de presentaci6n de empresa dentro de la web del portal de empleo"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.1 4.b)",
+          "quote": "con una periodicidad maxima trimestral y"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Portal de empleo web del adjudicatario, con aplicación móvil para Android e iOS y diseño responsive"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "3. Medios técnicos y materiales",
+          "quote": "con las funcionalidades propias del portal de empleo y"
+        }
+      ],
+      "note": "La integración por API con Arca24 es solo un criterio puntuable de 2 puntos, no un requisito obligatorio."
+    },
+    "deliverables": {
+      "value": [
+        "Informes y estadísticas que pida ASEPEYO, sin coste adicional",
+        "Análisis estadístico de las ofertas con periodicidad máxima trimestral y mínima mensual"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2.3 Informes y estadísticas",
+          "quote": "realizara cuantos informes o estadisticas sean necesarias para la"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "4.b",
+          "quote": "con una periodicidad maxima trimestral y"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "API con Arca24 para la gestión de las ofertas publicadas (puntuable, no obligatoria según el Anexo XI)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo XI, criterio e)",
+          "quote": "Sí dispone de capacidad técnica integrada mediante API con Arca24 para la gestión de las ofertas publicadas. 2 puntos."
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Actualizaciones del software de reclutamiento a cargo del adjudicatario sin coste para ASEPEYO",
+        "Soporte técnico telefónico, por correo, chat y webinars, con interlocutor del personal de recursos humanos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.1 j)",
+          "quote": "Las posibles y sucesivas actualizaciones del software de reclutamiento las"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2.4 Personal (soporte)",
+          "quote": "o virtual a solicitud de la direccién de recursos"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Sesiones de formación presenciales o virtuales a solicitud de la dirección de recursos humanos (PPT, apartado 2.4)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2.4 Personal",
+          "quote": "o virtual a solicitud de la direccién de recursos"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 7
+        }
+      ],
+      "note": "No se ha encontrado un requisito de accesibilidad de la web ni de los documentos en los textos revisados."
+    },
+    "security": {
+      "value": [
+        "Tratamiento de datos personales: se exige un sistema de navegación que ayude a prevenir el phishing y garantice la confidencialidad",
+        "Tratamiento de datos personales conforme al marco normativo vigente y registro del fichero ante la AEPD"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "5. Tratamiento de datos de carácter confidencial",
+          "quote": "sera imprescindible contar con un sistema de"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Responsable de cuentas estratégicas (Key Account Manager) con 5 años de experiencia en portales de empleo y 3 años en grandes cuentas",
+        "Gestor de contratación: 9 usuarios simultáneos distribuidos por todo el territorio nacional"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.2 Equipo humano",
+          "quote": "deberá acreditar una experiencia mínima de 5 años en el sector de portales de empleo"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2.1 a) Gestor de contratación",
+          "quote": "distribuidos por todo el territorio nacional con posibilidad de publicar ofertas con"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 53170,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "C.2 Presupuesto base de licitación",
+          "quote": "53.170,00 € 64.335,70 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 11165.7,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "C.2 Presupuesto base de licitación",
+          "quote": "53.170,00 € 64.335,70 €"
+        }
+      ],
+      "note": "Calculado como 64.335,70 − 53.170,00 (21 %). El pliego no indica el importe del IVA por separado."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "0. Cuadro de características (resumen)",
+          "quote": "Servicio de publicación de 53.170,00 € 21% 64.335,70 €"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 64335.7,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "C.2 Presupuesto base de licitación",
+          "quote": "53.170,00 € 64.335,70 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 223314,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "C.1 Valor estimado del contrato",
+          "quote": "223.314,00 €, impuestos excluidos"
+        }
+      ],
+      "note": "Incluye prórrogas y 10.634,00 € de modificaciones previstas (PCAP p. 5)."
+    },
+    "duration": {
+      "value": {
+        "text": "1 año desde la entrada en vigor del contrato, con 3 prórrogas de 12 meses cada una (máximo 4 años)",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "G.1 Duración del contrato",
+          "quote": "1 años desde la fecha de entrada en vigor del contrato"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Desde la fecha que se estipule en el contrato (apartado G.2). El certificado de crédito prevé la primera anualidad del 01/01/2027 al 31/12/2027 y el PCAP las anualidades 2027 a 2030"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "G.2 Fecha prevista de entrada en vigor",
+          "quote": "A partir de la fecha que se estipule en el contrato"
+        },
+        {
+          "doc_id": "general-b5971be27f",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "Certificado de existencia de crédito",
+          "quote": "01/01/2027 31/12/2027 64.335,70 €"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Tres prórrogas de 12 meses cada una (apartado G.3)",
+        "allowed": true,
+        "months": 36
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "G.3 Prórrogas",
+          "quote": "Duración: 12 meses cada una"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Pago único (apartado H.2), por transferencia bancaria contra factura, una vez certificada la conformidad del servicio. El precio se fija a tanto alzado (H.1) y se presupuesta por pack anual.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "H.2 Forma de pago",
+          "quote": "Los pagos se realizarán por transferencia bancaria contra presentación de la factura o"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "H.1 Determinación del precio",
+          "quote": "H.1 Determinación del precio ☒ Tanto alzado"
+        }
+      ],
+      "note": "El PCAP marca «Pago único» y a la vez reparte 53.170,00 € en las anualidades 2027 a 2030 (C.4). No es una contradicción de datos (las anualidades son la distribución presupuestaria), pero el pliego no dice si hay un pago por cada año de pack o uno solo."
+    },
+    "partial_payments": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 8
+        }
+      ],
+      "note": "Los documentos no fijan hitos de facturación distintos de la forma de pago."
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía provisional (E.1) ni definitiva (E.2)",
+        "provisional": "No se exige (E.1)",
+        "definitive": "No se exige (E.2)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "E.2 Garantía definitiva (Art. 114 LCSP)",
+          "quote": "Garantía definitiva (Art. 114 LCSP) ☒ No se exige"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo XI"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "Cuadro de características (resumen)"
+        }
+      ],
+      "note": "El pliego no declara un total de puntos. 60 + 15 + 15 + 8 + 2 = 100 es un cálculo; el XML da un único criterio objetivo con peso 100."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 60,
+        "kind": "price",
+        "how_calculated": "Precio anual del servicio sin IVA. Puntuación = 60 x (oferta más ventajosa / oferta a valorar).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo XI, criterio a)",
+            "quote": "A la mejor oferta se le otorgarán 60 puntos y al resto con arreglo a la siguiente fórmula"
+          }
+        ]
+      },
+      {
+        "name": "Media de visitas mensuales de 2025 a través de la app del candidato",
+        "max_points": 15,
+        "kind": "automatic",
+        "how_calculated": "Puntuación = 15 x (media mensual de visitas de la oferta a valorar / media mensual de visitas de la propuesta con mayor media). Se tiene en cuenta el mínimo de 14 millones de visitas.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo XI, criterio b)",
+            "quote": "Se valorará la media aritmética del número de visitas mensuales (tráfico) de usuarios a través de la aplicación móvil nativa durante el año 2025"
+          }
+        ]
+      },
+      {
+        "name": "Número de ofertas de empleo del sector Sanidad y Salud publicadas en 2025",
+        "max_points": 15,
+        "kind": "automatic",
+        "how_calculated": "Puntuación = 15 x (ofertas de sanidad y salud de la oferta a valorar / ofertas de sanidad y salud de la propuesta con mayor número).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo XI, criterio c)",
+            "quote": "Se valorará el número total de ofertas de empleo publicadas en la categoría específica de"
+          }
+        ]
+      },
+      {
+        "name": "Número total de ofertas de empleo publicadas en 2025",
+        "max_points": 8,
+        "kind": "automatic",
+        "how_calculated": "Puntuación = 8 x (ofertas publicadas en 2025 de la oferta a valorar / ofertas publicadas en 2025 de la propuesta con mayor número). Se tiene en cuenta el mínimo de 500.000 ofertas.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo XI, criterio d)",
+            "quote": "Se valorará el número total de ofertas de empleo publicadas en 2025, teniendo en cuenta el mínimo establecido"
+          }
+        ]
+      },
+      {
+        "name": "Capacidad técnica comprobada para la integración por API con Arca24",
+        "max_points": 2,
+        "kind": "automatic",
+        "how_calculated": "2 puntos si dispone de la integración por API con Arca24; 0 puntos si no.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo XI, criterio e)",
+            "quote": "Sí dispone de capacidad técnica integrada mediante API con Arca24 para la gestión de las ofertas publicadas. 2 puntos."
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Puntuación = 60 x Oferta más ventajosa / Oferta a valorar",
+        "formula_normalized": "P = 60 × (Oferta más ventajosa / Oferta a valorar)",
+        "variables": [
+          {
+            "symbol": "Oferta más ventajosa",
+            "meaning": "Precio anual del servicio, impuestos excluidos, de la mejor oferta (a la que se otorgan 60 puntos)"
+          },
+          {
+            "symbol": "Oferta a valorar",
+            "meaning": "Precio anual del servicio, impuestos excluidos, de la oferta que se puntúa"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo XI, criterio a)",
+          "quote": "A la mejor oferta se le otorgarán 60 puntos y al resto con arreglo a la siguiente fórmula"
+        },
+        {
+          "doc_id": "general-e49797d7f1",
+          "doc_type": "OTRO",
+          "page": 4,
+          "section": "9. Criterios de adjudicación, 1",
+          "quote": "Precio anual del servicio (incluyendo 50 ofertas activas simultáneas, 50 ofertas archivadas, 30 perfiles"
+        }
+      ],
+      "note": "En el pliego es una fracción apilada («Oferta más ventajosa» sobre «Oferta a valorar»); aquí se transcribe en una línea con la barra de fracción como «/». El precio es el anual, impuestos excluidos, con el pack indicado."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se podrán considerar las proposiciones presentadas como anormales cuando las mismas sean inferiores al presupuesto base de licitación en más de 20 unidades porcentuales.",
+        "legal_reference": "El apartado C.5 del PCAP no cita el artículo del umbral. La cláusula 14 (p. 28) remite al apartado 4 del art. 149 LCSP para la justificación de ofertas anormalmente bajas. El art. 201 LCSP que aparece en C.5 (letra d) trata de las obligaciones medioambientales, sociales y laborales, no del umbral.",
+        "procedure": "Audiencia al licitador para que justifique la valoración de la oferta y precise sus condiciones (ahorro, soluciones técnicas, innovación, obligaciones medioambientales, sociales y laborales, ayuda de Estado). La Mesa y el órgano de contratación aceptan o no la oferta; si no se acepta, el licitador queda excluido."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "C.5 Ofertas anormalmente bajas",
+          "quote": "sean inferiores al presupuesto base de licitación en más de 20 unidades porcentuales"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "14. Adjudicación del contrato",
+          "quote": "apartado 4 del artículo 149 de la LCSP"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-03T14:00:00+01:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-53a3c6be31",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "Nota informativa de ampliación de plazo",
+          "quote": "prorrogado hasta el 3 de diciembre de 2026 a las 14:00 horas"
+        }
+      ],
+      "note": "Fecha fijada por la nota de ampliación (23.11.2026). El XML coincide: 2026-12-03 14:00."
+    },
+    "date": {
+      "value": "2026-12-03",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-53a3c6be31",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "Nota informativa de ampliación de plazo",
+          "quote": "prorrogado hasta el 3 de diciembre de 2026 a las 14:00 horas"
+        }
+      ]
+    },
+    "time": {
+      "value": "14:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-53a3c6be31",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "Nota informativa de ampliación de plazo",
+          "quote": "prorrogado hasta el 3 de diciembre de 2026 a las 14:00 horas"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Q. Presentación de las ofertas",
+          "quote": "A efectos del cómputo de plazos se tomará en cuenta la fecha y la hora oficial peninsular"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Portal de licitación electrónica de ASEPEYO",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Q. Presentación de las ofertas",
+          "quote": "se deberán presentar las ofertas en el PORTAL"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contratacion.asepeyo.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "Q. Presentación de las ofertas",
+          "quote": "https://contratacion.asepeyo.es"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Dos sobres electrónicos: el Sobre 1 con el DEUC (Anexo VII) y el Anexo II; el Sobre 2 con la oferta económica y los criterios automáticos (Anexo V).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 22,
+          "section": "11.3",
+          "quote": "La presentación de los dos sobres y los Datos identificativos de la empresa"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "I.1",
+          "quote": "presentar la siguiente documentación en el SOBRE 1:"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre 1: DEUC (Anexo VII) y datos identificativos de la empresa (Anexo II)",
+        "Sobre 1, solo empresas de más de 50 trabajadores: certificado de inscripción del plan de igualdad vigente",
+        "Sobre 2: oferta económica y criterios automáticos (Anexo V)",
+        "Con la oferta: documentación que acredite que la web dispone de la capacitación mínima del apartado 3 del PPT (PPT apartado 4; su no presentación es motivo de exclusión)",
+        "Solo el licitador propuesto: documentación de capacidad y solvencia (Anexos IV.1 a IV.3)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "I.1 Documentación a presentar",
+          "quote": "Solamente las empresas en las que recaiga la propuesta de adjudicación"
+        },
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "I.1 Documentación a presentar",
+          "quote": "SÓLO PARA EMPRESAS DE MÁS DE 50 TRABAJADORES: Certificado de"
+        },
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo V",
+          "quote": "Los criterios de adjudicación se acreditarán mediante la información que figure en este Anexo V"
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4.- Contenido de la oferta (leído en imagen renderizada)"
+        }
+      ],
+      "note": "El apartado 4 del PPT (p. 7) tiene la capa de texto desordenada; se ha leído en la imagen renderizada, por eso esa fuente va sin cita."
+    },
+    "rectifications": [
+      {
+        "date": "2026-11-23",
+        "description": "Ampliación del plazo de presentación hasta el 3 de diciembre de 2026 a las 14:00 horas. La nota informativa no indica la fecha anterior.",
+        "sources": [
+          {
+            "doc_id": "general-53a3c6be31",
+            "doc_type": "OTRO",
+            "page": 1,
+            "section": "Nota informativa de ampliación de plazo",
+            "quote": "prorrogado hasta el 3 de diciembre de 2026 a las 14:00 horas"
+          }
+        ]
+      }
+    ]
+  },
+  "solvency": {
+    "economic": {
+      "value": "Volumen anual de negocios referido al año de mayor volumen de los tres últimos concluidos: 1,5 veces el valor estimado si la duración es igual o inferior a un año, o 1,5 veces el valor anual medio si es superior. El pliego no dice cuál aplica; el importe no se ha calculado.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.1 Solvencia económica",
+          "quote": "Duración menor o igual a un año: Una vez y media el valor estimado del contrato"
+        }
+      ]
+    },
+    "technical": {
+      "value": "Relación de los principales servicios de los últimos tres años, con importe, fechas y destinatario. Requisito mínimo: el importe anual acumulado del año de mayor ejecución debe ser al menos el 70 % de la anualidad media del contrato.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.1 Experiencia",
+          "quote": "que el importe anual acumulado en el año de mayor ejecución sea igual o superior al 70% de la anualidad media del contrato"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": "Mismo requisito que la solvencia técnica: 70 % de la anualidad media en el año de mayor ejecución de los tres últimos años.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.1 Experiencia",
+          "quote": "que el importe anual acumulado en el año de mayor ejecución sea igual o superior al 70% de la anualidad media del contrato"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.4 (casillas ISO 9001 e ISO 14001 sin marcar)"
+        }
+      ],
+      "note": "Las casillas ISO 9001 e ISO 14001 del Anexo IV.1 aparecen sin marcar. No se menciona ENS ni accesibilidad en los documentos revisados."
+    },
+    "min_staff": {
+      "value": "Compromiso de adscribir medios personales o materiales suficientes para la ejecución del contrato (art. 76.2 LCSP, Anexo IV.2)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.2 Equipo humano",
+          "quote": "Compromiso a dedicar o adscribir a la ejecución del contrato los medios personales o materiales suficientes para ello"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": "Responsable de cuentas estratégicas (Key Account Manager) con 5 años de experiencia en portales de empleo y 3 años en la gestión de grandes cuentas",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-f01fc8349b",
+          "doc_type": "ANEXO",
+          "page": 1,
+          "section": "Anexo IV.1, 4.2.2 Equipo humano",
+          "quote": "deberá acreditar una experiencia mínima de 5 años en el sector de portales de empleo"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Si el licitador está inscrito en el Registro Oficial de Licitadores y Empresas Clasificadas (ROLECE), el certificado sustituye la documentación de capacidad y solvencia de los Anexos IV.1 a IV.3, con declaración de vigencia (Anexo IV.2)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "I.3 Registro Oficial de Licitadores",
+          "quote": "eximirá al licitador de la presentación de la documentación de capacidad y solvencia exigida en los Anexos IV.1 a IV.3"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 14
+        },
+        {
+          "doc_id": "technical-8ba2668df5",
+          "doc_type": "PPT",
+          "page": 5
+        }
+      ],
+      "note": "No se menciona el Esquema Nacional de Seguridad en los textos revisados."
+    },
+    "guarantees": {
+      "value": "No se exige garantía provisional ni definitiva",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-8642f2da5c",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "E.2 Garantía definitiva (Art. 114 LCSP)",
+          "quote": "Garantía definitiva (Art. 114 LCSP) ☒ No se exige"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Mínimos de la plataforma en 2025: media mensual de 14 millones de visitas en la app de candidatos (Android+iOS), 5 millones de visitas mensuales del portal, 2 millones de usuarios activos al mes en el portal y 1 millón en la app, 500.000 ofertas publicadas, 1.200.000 contratos de trabajo cerrados y 30.000 ofertas en la categoría de sanidad y salud",
+        "why": "El PPT (apartado 3) exige acreditar con una declaración responsable u otra documentación que la web dispone de esa capacitación mínima, y dice que no aportarla es motivo de exclusión. Es un requisito de la plataforma del licitador, no de un equipo.",
+        "sources": [
+          {
+            "doc_id": "technical-8ba2668df5",
+            "doc_type": "PPT",
+            "page": 7,
+            "section": "3. Medios técnicos y materiales (lista de mínimos leída en imagen renderizada)"
+          },
+          {
+            "doc_id": "technical-8ba2668df5",
+            "doc_type": "PPT",
+            "page": 7,
+            "section": "3. Medios técnicos y materiales",
+            "quote": "Media mensual minima de 14 millones de visitas"
+          },
+          {
+            "doc_id": "technical-8ba2668df5",
+            "doc_type": "PPT",
+            "page": 7,
+            "section": "4.- Contenido de la oferta",
+            "quote": "presentacién de la documentacisn solicitada sera motivo de exclusién de esta licitacion"
+          }
+        ]
+      },
+      {
+        "requirement": "Responsable de cuentas estratégicas (Key Account Manager) con al menos 5 años de experiencia en portales de empleo y 3 años en grandes cuentas",
+        "why": "Requisito de equipo humano del Anexo IV.1 (4.2.2), que debe acreditarse con el CV de la persona adscrita.",
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo IV.1, 4.2.2",
+            "quote": "deberá acreditar una experiencia mínima de 5 años en el sector de portales de empleo"
+          }
+        ]
+      },
+      {
+        "requirement": "Volumen anual de negocios de 1,5 veces el valor estimado (duración de un año o menos) o 1,5 veces el valor anual medio (duración mayor de un año)",
+        "why": "Umbral de solvencia económica del Anexo IV.1 (4.1). Con 1 año más 3 prórrogas el pliego no dice cuál de las dos bases aplica y no se ha calculado el importe.",
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo IV.1, 4.1",
+            "quote": "Duración menor o igual a un año: Una vez y media el valor estimado del contrato"
+          }
+        ]
+      },
+      {
+        "requirement": "Experiencia: importe anual acumulado del año de mayor ejecución igual o superior al 70 % de la anualidad media del contrato",
+        "why": "Umbral de solvencia técnica del Anexo IV.1 (4.2.1).",
+        "sources": [
+          {
+            "doc_id": "additional-f01fc8349b",
+            "doc_type": "ANEXO",
+            "page": 1,
+            "section": "Anexo IV.1, 4.2.1",
+            "quote": "que el importe anual acumulado en el año de mayor ejecución sea igual o superior al 70% de la anualidad media del contrato"
+          }
+        ]
+      },
+      {
+        "requirement": "Empresas de más de 50 trabajadores: certificado de inscripción del plan de igualdad vigente",
+        "why": "Documento del Sobre 1 (PCAP I.1). La memoria justificativa dice que la licitación anterior CP00193/2025 quedó desierta porque la única empresa licitadora no aportó el plan de igualdad vigente.",
+        "sources": [
+          {
+            "doc_id": "legal-8642f2da5c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "I.1 Documentación a presentar",
+            "quote": "SÓLO PARA EMPRESAS DE MÁS DE 50 TRABAJADORES: Certificado de"
+          },
+          {
+            "doc_id": "general-e49797d7f1",
+            "doc_type": "OTRO",
+            "page": 1,
+            "section": "3. Necesidad a satisfacer",
+            "quote": "quedó desierta al no aportar la única empresa licitadora la documentación acreditativa del Plan de Igualdad vigente"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "undetermined",
+    "technical": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "administrative": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "global": {
+      "score": null,
+      "label": "Indeterminada"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": null,
+        "justification": "",
+        "references": []
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": null,
+        "justification": "",
+        "references": []
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": null,
+        "justification": "",
+        "references": []
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": null,
+        "justification": "",
+        "references": []
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": null,
+        "justification": "",
+        "references": []
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": null,
+        "justification": "",
+        "references": []
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Encaje: no, motivo licencias_sin_servicios. Se compra el acceso anual a un portal de empleo comercial que ya existe: «precio por pack de publicación anual» (PCAP C.2, p. 5) con cuotas de ofertas y consultas, y mínimos de audiencia de 2025 que solo cumple un portal consolidado (PPT p. 7). ASEPEYO dice que no tiene plataforma propia ni medios para desarrollarla y que depende del portal externo (memoria de necesidad p. 1; informe de insuficiencia de medios p. 1). No hay desarrollo, implantación ni integración obligatoria; la API con Arca24 es un criterio opcional de 2 puntos. Alternativa discutible: no_tic (el objeto real es reclutamiento y publicidad de ofertas); se elige licencias_sin_servicios por ser una suscripción a una plataforma de terceros sin trabajos de software.",
+    "Rectificación: la nota informativa firmada el 23.11.2026 (general-53a3c6be31) prorroga el plazo de presentación hasta el 3 de diciembre de 2026 a las 14:00 horas porque no se había registrado ninguna oferta. La fecha anterior no aparece en los documentos. El XML registra la rectificación el 24/11/2026 y coincide (2026-12-03 14:00).",
+    "Importes contrastados con el PCAP (pp. 4-5) y el XML: presupuesto base 53.170,00 € sin IVA por 12 meses, IVA 21 %, 64.335,70 € con IVA (el pliego no da el importe del IVA; 11.165,70 € es un cálculo), valor estimado 223.314,00 € (tres prórrogas de 53.170,00 € más 10.634,00 € de modificaciones), límite máximo con IVA 270.209,94 €. El certificado de crédito confirma 64.335,70 € con IVA para 2027.",
+    "Duración: 1 año desde la entrada en vigor, con 3 prórrogas de 12 meses (PCAP G.1 y G.3, p. 8), 4 años como máximo. Sin garantía provisional ni definitiva (E.1 y E.2, p. 7). Sin revisión de precios (J, p. 11).",
+    "Duda resuelta (K6-D) sobre el pago: el PCAP H.2 marca «Pago único» y C.4 reparte 53.170,00 € por año en 2027 a 2030. No se trata de datos contradictorios; el pliego no dice si hay un único pago por pack anual o uno solo. Se deja el valor literal con su nota.",
+    "Duda resuelta (K6-D) sobre las cifras mínimas del PPT p. 7: la capa de texto está desordenada, pero la página renderizada (placsp-643-20787996-technical-8ba2668df5-p7.png) se lee bien. Las siete cifras son: 14 millones de visitas mensuales de media en 2025 en la app de candidatos, 5 millones de visitas mensuales del portal, 2 millones de usuarios activos al mes en el portal y 1 millón en la app, 500.000 ofertas publicadas en 2025, 1.200.000 contratos de trabajo cerrados en 2025 y 30.000 ofertas de sanidad y salud en 2025. Las pp. 6 y 7 del PPT se renderizaron para leerlas.",
+    "Duda resuelta (K6-D) sobre la solvencia económica: el Anexo IV.1 (4.1) fija 1,5 veces el valor estimado si la duración es igual o inferior a un año, o 1,5 veces el valor anual medio si es mayor. El pliego no dice cuál aplica con 1 año más 3 prórrogas; sigue abierta y no se ha calculado el importe.",
+    "Incoherencia del pliego: el Anexo XI, criterio c) (sanidad y salud, 15 puntos), dice que tiene en cuenta como mínimo del PPT «5 millones de visitas mensuales», que es otro mínimo; el mínimo de sanidad del PPT es de 30.000 ofertas en 2025. Se ha transcrito sin corregir.",
+    "Corrección del borrador en abnormal_low: citaba el art. 201 LCSP como referencia del umbral; en el PCAP C.5 el art. 201 aparece en la letra d) como obligación medioambiental, social y laboral. La referencia al art. 149.4 LCSP está en la cláusula 14 (p. 28).",
+    "Criterios: 60 (precio) + 15 (visitas de la app en 2025) + 15 (ofertas de sanidad en 2025) + 8 (ofertas totales en 2025) + 2 (integración API con Arca24) = 100. El pliego no declara un total. El Anexo XI (docx sin paginación) se cita como página 1.",
+    "Dificultad no puntuada porque el expediente no encaja. La solvencia, el equipo y los mínimos de la plataforma se recogen como exclusion_risks sin valorar si Impulsax los cumple.",
+    "Documentos: leídos PCAP (40 pp., cuadro de características, cláusulas 9, 14, 22 y recursos), PPT (7 pp., con renderizado de las pp. 6 y 7), anexos (docx), nota de ampliación de plazo, memoria de necesidad, memoria justificativa, informe de insuficiencia de medios y certificado de crédito. El DEUC (16 pp.) es un formulario en blanco y solo se revisó su estructura, por eso no figura en documents_read. No hay documentos no disponibles."
+  ]
+}

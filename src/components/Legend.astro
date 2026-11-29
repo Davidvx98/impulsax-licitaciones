@@ -1,0 +1,30 @@
+---
+/**
+ * Legend of the data statuses and of the non-official marks (IA / calculado). Official data
+ * carry no mark, only their source.
+ */
+import { FIELD_STATUSES } from '../lib/taxonomy.ts';
+import OriginBadge from './OriginBadge.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+<div class:list={['legend', { 'legend--compact': compact }]}>
+  <span class="legend__title">Leyenda:</span>
+  <ul class="legend__list">
+    {
+      FIELD_STATUSES.map((s) => (
+        <li>
+          <StatusBadge status={s} />
+        </li>
+      ))
+    }
+    <li><OriginBadge origin="ai_generated" /></li>
+    <li><OriginBadge origin="computed" /></li>
+    <li class="legend__note">Sin marca: dato oficial, con su fuente</li>
+  </ul>
+</div>

@@ -1,0 +1,26 @@
+---
+/**
+ * Inline SVG sprite with every icon of src/lib/icons.ts as a <symbol> (rendered once at the
+ * start of <body>). Icon.astro references them with <use href="#i-name">. The stroke
+ * attributes live on each symbol, so icons draw correctly even without the stylesheet.
+ */
+import { ICONS, type IconName } from '../lib/icons.ts';
+
+const names = Object.keys(ICONS) as IconName[];
+---
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  {
+    names.map((name) => (
+      <symbol
+        id={`i-${name}`}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        set:html={ICONS[name]}
+      />
+    ))
+  }
+</svg>

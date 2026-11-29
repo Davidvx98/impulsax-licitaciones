@@ -1,0 +1,38 @@
+---
+/**
+ * Page header (SPEC §11): exact title and subtitle, and the statistics when a dataset
+ * exists. Compact on purpose: no hero, no navigation menus.
+ */
+import type { HeaderStats } from '../lib/stats.ts';
+import Statistics from './Statistics.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  stats: HeaderStats | null;
+  maxBudget: number | null;
+}
+
+const { title, subtitle, stats, maxBudget } = Astro.props;
+---
+<header class="site-header">
+  <div class="site-header__inner container">
+    <div class="brand">
+      <svg class="brand__mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="9" fill="currentColor" opacity="0.14"></rect>
+        <path d="M11 28V12M17 28V18M23 28V15M29 28V21" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <h1 class="brand__title">{title}</h1>
+        <p class="brand__subtitle">{subtitle}</p>
+      </div>
+    </div>
+  </div>
+  {
+    stats !== null && maxBudget !== null && (
+      <div class="container">
+        <Statistics stats={stats} maxBudget={maxBudget} />
+      </div>
+    )
+  }
+</header>

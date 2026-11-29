@@ -1,0 +1,24 @@
+---
+/** Numbered section of the expanded tender card (always the same 9, in the same order). */
+import type { IconName } from '../lib/icons.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  n: number;
+  title: string;
+  icon: IconName;
+  id: string;
+}
+
+const { n, title, icon, id } = Astro.props;
+---
+<section class="dsec" aria-labelledby={id}>
+  <h4 class="dsec__title" id={id}>
+    <span class="dsec__num" aria-hidden="true">{n}</span>
+    <Icon name={icon} size={18} />
+    <span><span class="sr-only">{n}. </span>{title}</span>
+  </h4>
+  <div class="dsec__body">
+    <slot />
+  </div>
+</section>

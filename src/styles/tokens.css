@@ -1,0 +1,152 @@
+/*
+ * Design tokens of the explorer (SPEC §11 › Estética): very light grey background, white
+ * cards, dark blue as corporate colour, soft borders, discreet shadows and semantic colours
+ * for the difficulty levels. System fonts only (no external fonts). Light theme only: the
+ * aesthetic is a requirement, so it does not change with the operating system theme (D-012).
+ *
+ * Contrast (WCAG 2.2 AA), checked with the relative-luminance formula:
+ * - text tokens ≥ 4.5:1 on --surface and --bg;
+ * - badge texts ≥ 4.5:1 on their own badge background;
+ * - difficulty fills ≥ 3:1 on --surface (graphical objects); difficulty inks ≥ 4.5:1.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'SF Mono', Menlo, 'Liberation Mono', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --leading: 1.5;
+  --leading-tight: 1.25;
+
+  /* Spacing (generous, 4 px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Shape and depth */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 32 56 / 0.06);
+  --shadow: 0 1px 2px rgb(16 32 56 / 0.06), 0 2px 8px rgb(16 32 56 / 0.05);
+  --shadow-lg: 0 2px 4px rgb(16 32 56 / 0.06), 0 8px 24px rgb(16 32 56 / 0.08);
+
+  /* Layout */
+  --container: 78rem;
+  --gutter: var(--space-4);
+
+  /* Motion (minimal; disabled with prefers-reduced-motion) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 160ms;
+
+  /* Surfaces and text */
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --surface-3: #edf1f6;
+  --border: #dde3ec;
+  --border-strong: #8794a7;
+  --text: #142033;
+  --text-muted: #4f5d70;
+  --link: #1d4f86;
+  --link-hover: #0f2a4a;
+  --focus: #2563c9;
+  --selection: #cfe0f7;
+
+  /* Corporate dark blue */
+  --brand: #0f2a4a;
+  --brand-strong: #0a1d33;
+  --brand-600: #1d4f86;
+  --brand-700: #163f6c;
+  --brand-soft: #e5edf7;
+  --brand-ink: #0f2a4a;
+  --on-brand: #ffffff;
+  --header-bg: linear-gradient(180deg, #0f2a4a 0%, #12335a 100%);
+  --header-text: #ffffff;
+  --header-muted: #b9c9dd;
+  --header-tile: rgb(255 255 255 / 0.06);
+  --header-tile-border: rgb(255 255 255 / 0.14);
+
+  /* Semantic colours: ink (text) / bg / border */
+  --ok: #17692e;
+  --ok-bg: #e5f3e8;
+  --ok-border: #a9d5b4;
+  --warn: #7a4f00;
+  --warn-bg: #fbf0d6;
+  --warn-border: #e7c77e;
+  --danger: #a3231b;
+  --danger-bg: #fce8e6;
+  --danger-border: #efb3ad;
+  --info: #1d4f86;
+  --info-bg: #e5edf7;
+  --info-border: #aac3e3;
+  --neutral: #4f5d70;
+  --neutral-bg: #edf0f4;
+  --neutral-border: #c9d1dc;
+
+  /* Non-official values: AI assessments and system calculations */
+  --ai: #5f3596;
+  --ai-bg: #f0e9fa;
+  --ai-border: #c9b2ea;
+  --calc: #0d5f63;
+  --calc-bg: #e1f1f1;
+  --calc-border: #9fd0d1;
+
+  /* Award criteria groups (points bars) */
+  --g-price: #1d5fa8;
+  --g-tech: #0e7c86;
+  --g-impr: #b06f00;
+  --g-other: #6b7a90;
+  --track: #e3e8ef;
+
+  /* Difficulty scale 1-10, green → red (SPEC §10). fill = meters, ink = text. */
+  --diff-1: #1e7b34;
+  --diff-2: #3a8526;
+  --diff-3: #568a14;
+  --diff-4: #6f8608;
+  --diff-5: #867c00;
+  --diff-6: #9c6c00;
+  --diff-7: #b45a00;
+  --diff-8: #c2440c;
+  --diff-9: #c0301f;
+  --diff-10: #a3202a;
+  --diff-1-ink: #1b7130;
+  --diff-2-ink: #2f7522;
+  --diff-3-ink: #457312;
+  --diff-4-ink: #566f06;
+  --diff-5-ink: #6a6600;
+  --diff-6-ink: #805b00;
+  --diff-7-ink: #984c00;
+  --diff-8-ink: #ad3d0b;
+  --diff-9-ink: #b22c1d;
+  --diff-10-ink: #a3202a;
+  --diff-none: #8a96a6;
+  --diff-none-ink: #4f5d70;
+  --seg-off: #dfe4eb;
+  --tint: 13%;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: var(--space-8);
+  }
+}

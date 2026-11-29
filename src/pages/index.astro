@@ -1,0 +1,109 @@
+---
+/**
+ * IMPULSAX — Explorador de Licitaciones Públicas (one page, SPEC §11-12).
+ *
+ * The dataset is read and validated at build time (src/lib/data.ts). Without a dataset the
+ * page shows an honest empty state: it never falls back to sample or invented data.
+ * The fictitious fixture tests/fixtures/sample-dataset.json is only used when IMPULSAX_DATA
+ * points to it explicitly.
+ */
+import EmptyState from '../components/EmptyState.astro';
+import Filters from '../components/Filters.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import Legend from '../components/Legend.astro';
+import ReviewSection from '../components/ReviewSection.astro';
+import SourceAudit from '../components/SourceAudit.astro';
+import TenderCard from '../components/TenderCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_DATASET_PATH, loadDataset } from '../lib/data.ts';
+import { buildFilterOptions } from '../lib/filter-options.ts';
+import { formatDateTime } from '../lib/format.ts';
+import { tenderKey, toFilterRecord, toInlineJson } from '../lib/records.ts';
+import { computeStats } from '../lib/stats.ts';
+import { DEFAULT_SORT, sortRecords } from '../scripts/filter-core.ts';
+
+const TITLE = 'IMPULSAX — Explorador de Licitaciones Públicas';
+const SUBTITLE = 'Inteligencia, análisis y automatización de contratación pública.';
+
+const dataset = loadDataset();
+// Build instant: only used for the initial (no-JavaScript) order; the browser re-sorts on load.
+const buildNow = Date.now();
+
+const records = dataset === null ? [] : dataset.tenders.map((t, i) => toFilterRecord(t, tenderKey(i)));
+const tenderByKey = new Map(dataset === null ? [] : dataset.tenders.map((t, i) => [tenderKey(i), t] as const));
+const ordered = sortRecords(records, DEFAULT_SORT, buildNow);
+const statusLabels = new Map(dataset === null ? [] : dataset.tenders.map((t) => [t.basic.status.code, t.basic.status.label] as const));
+const options = buildFilterOptions(records, statusLabels);
+const stats = dataset === null ? null : computeStats(dataset);
+const description =
+  dataset === null
+    ? 'Explorador de licitaciones públicas: todavía no hay datos generados.'
+    : `Licitaciones publicadas el ${dataset.meta.analysis_date} con presupuesto sin IVA inferior a ${dataset.meta.max_budget} €: fichas, baremos, dificultad y fuentes oficiales.`;
+---
+<BaseLayout title={TITLE} description={description}>
+  <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} />
+
+  <main id="contenido" class="container main">
+    {
+      dataset === null ? (
+        <>
+          <EmptyState datasetPath={DEFAULT_DATASET_PATH.replaceAll('\\', '/')} />
+          <SourceAudit audit={null} meta={null} discardedLogPath={null} />
+        </>
+      ) : (
+        <>
+          <Filters options={options} total={records.length} />
+
+          <section class="results" id="resultados" aria-labelledby="resultados-titulo">
+            <div class="section-head">
+              <h2 id="resultados-titulo">
+                <Icon name="layers" size={20} /> Licitaciones <span class="count">{records.length}</span>
+              </h2>
+              <Legend compact />
+            </div>
+            {records.length === 0 ? (
+              <p class="panel muted">No hay licitaciones seleccionadas para la fecha analizada.</p>
+            ) : (
+              <div class="tender-list" id="lista-licitaciones">
+                {ordered.map((r) => {
+                  const t = tenderByKey.get(r.key);
+                  return t !== undefined && <TenderCard tender={t} recordKey={r.key} domId={`licitacion-${r.key}`} />;
+                })}
+              </div>
+            )}
+            <div class="panel no-results" id="sin-resultados" hidden>
+              <p>Ninguna licitación coincide con la búsqueda y los filtros elegidos.</p>
+              <button type="button" class="btn btn--ghost" data-clear-filters>
+                <Icon name="x" size={16} /> Limpiar filtros
+              </button>
+            </div>
+          </section>
+
+          <ReviewSection review={dataset.review} />
+
+          <SourceAudit audit={dataset.audit} meta={dataset.meta} discardedLogPath={dataset.discarded_log_path} />
+
+          <script is:inline type="application/json" id="datos-filtro" set:html={toInlineJson(records)} />
+        </>
+      )
+    }
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        IMPULSAX · Explorador de licitaciones públicas.
+        {dataset !== null && <span> Datos generados el {formatDateTime(dataset.meta.generated_at)} (hora peninsular).</span>}
+      </p>
+      <p class="muted">
+        Los datos oficiales proceden de los documentos publicados por cada órgano de contratación. Resúmenes, clasificación y dificultad son
+        valoraciones del sistema marcadas como generadas por IA.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/explorer.ts';
+  </script>
+</BaseLayout>
