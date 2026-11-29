@@ -18,7 +18,12 @@ FASE_ACTUAL: 11
 **2026-11-30, 00:30.** Petición del usuario: «Súbelo a GitHub con un master, cambia el despliegue a pnpm y súbelo a Cloudflare Pages» (D-020). Hecho:
 - npm → pnpm 10.32.1, con las mismas versiones resueltas. Comprobado con pnpm: build OK, `tsc` + `astro check` 0/0/0 y 253/253 tests.
 - GitHub: <https://github.com/Davidvx98/impulsax-licitaciones>, repositorio privado; rama `master` (por defecto).
-- Cloudflare Pages: proyecto `impulsax-licitaciones`, conectado al repositorio y con build `pnpm run build`. La primera build la dispara el push de este cambio. **Pendiente:** comprobar que termina bien y que <https://impulsax-licitaciones.pages.dev> sirve la web.
+- Cloudflare Pages: proyecto `impulsax-licitaciones`, conectado al repositorio y con build `pnpm run build`. **Comprobado a las 00:26:** la build del commit 26ea162 (despliegue cb1e3780, producción) terminó bien. El log de Cloudflare muestra pnpm@10.32.1 y Node 24.11.1 detectados, `pnpm install` con el lockfile al día y `pnpm run build`. <https://impulsax-licitaciones.pages.dev> responde con HTTP 200, y su HTML (910.511 bytes) es idéntico al `dist/index.html` local.
+- Notas:
+  - Cloudflare también instala PyMuPDF por `requirements.txt`. No hace falta para la web y solo alarga la build.
+  - Sin `404.html`, Pages sirve la portada en cualquier ruta inexistente, con HTTP 200.
+  - La URL propia del despliegue (`cb1e3780.…`) aún no respondía a las 00:27.
+- Cada push a `master` vuelve a desplegar. `pnpm run deploy` despliega a mano.
 
 **COMPLETADO de nuevo a las 23:52 del 2026-11-29.** Petición del usuario a las 23:30: «Resuelve todos los problemas antes de subir a git» (los 8 abiertos de `QUALITY_REPORT.md` §6). Hecho:
 - Resueltos en código, con tests:
