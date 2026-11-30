@@ -1,8 +1,8 @@
 ---
 /**
- * Document shell: metadata, global styles (native CSS with custom properties, light theme by
- * default (D-012) with an opt-in black version (D-024), no external fonts) and the
- * no-JavaScript fallback (cards expanded, interactive controls hidden, light theme).
+ * Document shell: metadata, global styles (native CSS with custom properties, dark theme by
+ * default (D-029) with an opt-in light version, no external fonts) and the no-JavaScript
+ * fallback (cards expanded, interactive controls hidden, dark theme).
  */
 import IconSprite from '../components/IconSprite.astro';
 import { THEME_COLORS, THEME_STORAGE_KEY } from '../scripts/theme.ts';
@@ -18,18 +18,22 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content={THEME_COLORS.light} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={THEME_COLORS.dark} />
     <title>{title}</title>
-    <!-- Stored black version applied before the first paint (src/scripts/theme.ts wires the toggle). -->
-    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+    <!-- Stored light version applied before the first paint (src/scripts/theme.ts wires the switch). -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY, lightColor: THEME_COLORS.light }}>
       try {
-        if (localStorage.getItem(key) === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (localStorage.getItem(key) === 'light') {
+          delete document.documentElement.dataset.theme;
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', lightColor);
+        }
       } catch (e) {}
     </script>
     <link

@@ -15,6 +15,7 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
+- [x] **D-029 · Tema oscuro por defecto.** El interruptor sol/luna está bajo los filtros y ya no está en la cabecera. Verificado en Chrome, con TypeScript, las 333 pruebas y la compilación. Pendiente de commit.
 - [x] **Gemini · Reanudar desde los borradores guardados.** Si falla la verificación, la siguiente pasada comprueba los borradores contra el registro o los pliegos vigentes y pide a Gemini solo los que falten o sean inválidos. Se sigue exigiendo verificación para completar el expediente. Verificado con 332 pruebas, TypeScript y compilación.
 - [~] **Pasada completa del 30/11.** La [ejecución manual con Gemini](https://github.com/Davidvx98/impulsax-licitaciones/actions/runs/46431413217) procesa las fechas pendientes del 25 al 27/11. Su resultado queda en GitHub Actions y en `data/processed/daily-status.json`. La ejecución se lanzó antes de la corrección de reanudación.
 
@@ -444,6 +445,10 @@ Historial de la sesión 4:
   - No usa navegador. No pide nada a portales cuyo robots.txt o antibot lo impiden.
   - Los enlaces de entrada manual de cada fuente viven en `BLOCKED_SOURCES`, con la nota de lo que respondieron al comprobarlos.
 - D-027 (2026-11-30, petición del usuario) **Captura manual desde la consola.** Se guarda un JSON por página visible con su procedencia, campos y enlaces. `review-capture` cruza el JSON con la extracción local de la fecha y distingue coincidencias claras, ambiguas y sin identificación local. El informe conserva la huella del JSON recibido.
+- D-029 (2026-11-30 15:20, petición del usuario: «pon el modo oscuro predefinido y el cambiador ponlo por debajo de los filtros, la opción de luna y sol») **Tema oscuro por defecto e interruptor sol/luna bajo los filtros.** Sustituye la parte de D-024 que dejaba la versión clara como predeterminada.
+  - **Por defecto.** La página se sirve con `<html data-theme="dark">`, `color-scheme` oscuro y `theme-color` negro, así que es oscura también sin JavaScript. Al imprimir sigue siendo clara (los tokens oscuros solo se aplican en pantalla).
+  - **Elección.** Solo se guarda `impulsax-theme = "light"`. Cualquier otro valor, incluido el `"dark"` que guardaba D-024, deja el oscuro. El script en línea de `BaseLayout.astro` aplica el claro guardado antes del primer pintado.
+  - **Interruptor.** `ThemeToggle.astro` tiene dos botones con `aria-pressed`, «Claro» (sol) y «Oscuro» (luna). Está bajo los filtros, en la columna lateral, o al final de la página si no hay datos. Se quita el botón «Versión negra» de la cabecera. La columna lateral fija se desplaza entera, filtros e interruptor juntos.
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -476,6 +481,7 @@ Historial de la sesión 4:
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-11-30 15:25 · Opus 5.5, VSCode · D-029: tema oscuro por defecto e interruptor sol/luna bajo los filtros. typecheck 0/0/0, 333/333 tests y build OK. Comprobado en Chrome sin interfaz a 1440 y 390 px: entra en oscuro, el sol pasa a claro y se mantiene al recargar, la luna vuelve a oscuro y borra la preferencia. No se tocó `README.md`, que tenía cambios de otra sesión.
 - 2026-11-30 · Codex · Revisados los registros de Gemini. Confirmados juicios verificados y errores de red, 503 y 429 en una pasada anterior. El diario retoma la verificación con los borradores válidos guardados. 332/332 pruebas, TypeScript y compilación correctos.
 - 2026-11-30 · Codex · D-028. Consulta automatizada de tres fuentes, pasada del 24 al 30/11, identificación de RTVA y corrección del checkout en GitHub Actions.
 - 2026-11-30 · Codex · Revisión de fuentes estatales y autonómicas. Cotejados los dos RSS gallegos, una muestra de Aena y Correos y la vía andaluza de contratos menores. El cruce gallego se guarda en `data/raw/auditoria-fuentes-2026-11-30/galicia-cotejo.json`.

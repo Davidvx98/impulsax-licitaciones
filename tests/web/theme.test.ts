@@ -1,22 +1,26 @@
 /**
- * Theme switch (src/scripts/theme.ts, D-024): only an explicit "dark" turns the black version
- * on; anything else stored keeps the default light theme required by SPEC §11.
+ * Theme switch (src/scripts/theme.ts, D-024 and D-029): dark is the default; only an explicit
+ * "light" stored in the browser turns the light version on.
  */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { THEME_COLORS, THEME_STORAGE_KEY, parseTheme } from '../../src/scripts/theme.ts';
+import { DEFAULT_THEME, THEME_COLORS, THEME_STORAGE_KEY, parseTheme } from '../../src/scripts/theme.ts';
 
 describe('parseTheme', () => {
-  it('turns the black version on only for "dark"', () => {
-    assert.equal(parseTheme('dark'), 'dark');
+  it('turns the light version on only for "light"', () => {
+    assert.equal(parseTheme('light'), 'light');
   });
 
-  it('falls back to light for missing, unknown or malformed values', () => {
-    for (const v of [null, undefined, '', 'light', 'DARK', ' dark', 'auto', 1, {}]) assert.equal(parseTheme(v), 'light');
+  it('falls back to dark for missing, unknown, malformed or old "dark" values', () => {
+    for (const v of [null, undefined, '', 'dark', 'LIGHT', ' light', 'auto', 1, {}]) assert.equal(parseTheme(v), 'dark');
   });
 });
 
 describe('theme constants', () => {
+  it('defaults to dark', () => {
+    assert.equal(DEFAULT_THEME, 'dark');
+  });
+
   it('keeps a namespaced storage key and one browser colour per theme', () => {
     assert.equal(THEME_STORAGE_KEY, 'impulsax-theme');
     assert.deepEqual(Object.keys(THEME_COLORS).sort(), ['dark', 'light']);

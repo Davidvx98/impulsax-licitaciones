@@ -1,11 +1,12 @@
 /**
- * Light / black theme switch (D-024, user request).
+ * Dark / light theme switch (D-024, D-029; user requests).
  *
- * Light is the default because SPEC §11 fixes the aesthetic (D-012); the black version is
- * opt-in from the header button and remembered per browser in localStorage. BaseLayout.astro
- * applies the stored choice with a tiny inline script before the first paint, so there is no
- * flash of the light theme. Storage can be unavailable (private mode, blocked site data): every
- * access is guarded and the page simply stays light.
+ * Dark is the default (D-029): the server renders <html data-theme="dark">, so the page is dark
+ * even without JavaScript. The light version is opt-in from the sun / moon switch under the
+ * filters and is remembered per browser in localStorage. BaseLayout.astro applies a stored
+ * "light" with a tiny inline script before the first paint, so there is no flash of the dark
+ * theme. Storage can be unavailable (private mode, blocked site data): every access is guarded
+ * and the page simply stays dark.
  */
 
 export const THEME_STORAGE_KEY = 'impulsax-theme';
@@ -15,22 +16,27 @@ export const THEME_COLORS = { light: '#0f2a4a', dark: '#000000' } as const;
 
 export type Theme = keyof typeof THEME_COLORS;
 
-/** Any stored value other than "dark" (missing, corrupted, old) means the default light theme. */
+export const DEFAULT_THEME: Theme = 'dark';
+
+/**
+ * Only an explicit "light" turns the light version on. Anything else (missing, corrupted, or the
+ * "dark" that D-024 stored when light was the default) means the default dark theme.
+ */
 export function parseTheme(value: unknown): Theme {
-  return value === 'dark' ? 'dark' : 'light';
+  return value === 'light' ? 'light' : 'dark';
 }
 
 function readStored(): Theme {
   try {
     return parseTheme(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    return 'light';
+    return DEFAULT_THEME;
   }
 }
 
 function store(theme: Theme): void {
   try {
-    if (theme === 'dark') localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (theme === 'light') localStorage.setItem(THEME_STORAGE_KEY, theme);
     else localStorage.removeItem(THEME_STORAGE_KEY);
   } catch {
     // Not persisted: the choice still applies to this page view.
@@ -38,7 +44,7 @@ function store(theme: Theme): void {
 }
 
 function currentTheme(): Theme {
-  return parseTheme(document.documentElement.dataset['theme']);
+  return document.documentElement.dataset['theme'] === 'dark' ? 'dark' : 'light';
 }
 
 function apply(theme: Theme, buttons: readonly HTMLButtonElement[]): void {
@@ -46,16 +52,18 @@ function apply(theme: Theme, buttons: readonly HTMLButtonElement[]): void {
   if (theme === 'dark') root.dataset['theme'] = 'dark';
   else delete root.dataset['theme'];
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
-  for (const b of buttons) b.setAttribute('aria-pressed', String(theme === 'dark'));
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset['themeSet'] === theme));
 }
 
-/** Wires every [data-theme-toggle] button (aria-pressed = black version on). */
+/** Wires every [data-theme-set="light" | "dark"] button (aria-pressed = that theme is on). */
 export function initThemeToggle(): void {
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-set]')];
   apply(currentTheme(), buttons);
   for (const b of buttons) {
     b.addEventListener('click', () => {
-      const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
+      const next = parseTheme(b.dataset['themeSet']);
+      if (next === currentTheme()) return;
       apply(next, buttons);
       store(next);
     });

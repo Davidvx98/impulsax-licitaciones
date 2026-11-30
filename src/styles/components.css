@@ -42,12 +42,10 @@
     gap: var(--space-8);
   }
 
+  /* The whole side column (filters and, under them, the theme switch) scrolls as one block. */
   .layout__side {
     position: sticky;
     top: var(--space-4);
-  }
-
-  .layout__side > .filters {
     max-height: calc(100vh - 2 * var(--space-4));
     max-height: calc(100dvh - 2 * var(--space-4));
     margin-inline: calc(-1 * var(--space-2));

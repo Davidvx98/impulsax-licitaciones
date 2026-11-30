@@ -1,10 +1,11 @@
 /*
  * Design tokens of the explorer (SPEC §11 › Estética): very light grey background, white
  * cards, dark blue as corporate colour, soft borders, discreet shadows and semantic colours
- * for the difficulty levels. System fonts only (no external fonts). Light is the default and
- * does not follow the operating system theme, because the aesthetic is a requirement (D-012).
- * The black version (D-024) is opt-in: the header toggle sets <html data-theme="dark"> and
- * the block at the end of this file overrides the colour tokens (screen only, print stays light).
+ * for the difficulty levels. System fonts only (no external fonts). The theme does not follow
+ * the operating system. Dark is the default (D-029): the page is served with
+ * <html data-theme="dark"> and the block at the end of this file overrides the colour tokens
+ * (screen only, print stays light). The sun / moon switch under the filters removes the
+ * attribute to show the light version.
  *
  * Contrast (WCAG 2.2 AA), checked with the relative-luminance formula:
  * - text tokens ≥ 4.5:1 on --surface and --bg;
@@ -168,7 +169,7 @@
 }
 
 /*
- * Black version (D-024, user request). Same token names, so every component follows without
+ * Dark version (D-024; default since D-029). Same token names, so every component follows without
  * changes. Same contrast targets as the light theme, checked against --surface, --surface-2 and
  * each badge background (the difficulty inks also against the score-chip tint).
  */

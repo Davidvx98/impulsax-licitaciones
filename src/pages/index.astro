@@ -16,6 +16,7 @@ import Legend from '../components/Legend.astro';
 import ReviewSection from '../components/ReviewSection.astro';
 import SourceAudit from '../components/SourceAudit.astro';
 import TenderCard from '../components/TenderCard.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadDailyStatus } from '../lib/daily-status.ts';
 import { DEFAULT_DATASET_PATH, loadDataset } from '../lib/data.ts';
@@ -55,11 +56,13 @@ const description =
         <>
           <EmptyState datasetPath={DEFAULT_DATASET_PATH.replaceAll('\\', '/')} />
           <SourceAudit audit={null} meta={null} discardedLogPath={null} />
+          <ThemeToggle />
         </>
       ) : (
         <div class="layout">
-          <aside class="layout__side js-only" aria-label="Buscador y filtros">
+          <aside class="layout__side js-only" aria-label="Buscador, filtros y tema">
             <Filters options={options} total={records.length} />
+            <ThemeToggle />
           </aside>
 
           <div class="layout__content">

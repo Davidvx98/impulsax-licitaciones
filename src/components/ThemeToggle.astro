@@ -1,0 +1,85 @@
+---
+/**
+ * Sun / moon switch (D-029): two aria-pressed buttons, light and dark, wired by
+ * src/scripts/theme.ts. Dark is the default. Placed under the filters in the side column.
+ * Hidden without JavaScript (it could not switch anything), so the page stays dark.
+ */
+import Icon from './Icon.astro';
+---
+<div class="theme-switch js-only" role="group" aria-label="Tema de la web">
+  <span class="theme-switch__label" aria-hidden="true">Tema</span>
+  <div class="theme-switch__track">
+    <button type="button" class="theme-switch__option" data-theme-set="light" aria-pressed="false" title="Tema claro">
+      <Icon name="sun" size={16} />
+      <span>Claro</span>
+    </button>
+    <button type="button" class="theme-switch__option" data-theme-set="dark" aria-pressed="true" title="Tema oscuro">
+      <Icon name="moon" size={16} />
+      <span>Oscuro</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme.ts';
+
+  initThemeToggle();
+</script>
+
+<style>
+  .theme-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+
+  .theme-switch__label {
+    font-size: var(--text-sm);
+    font-weight: 650;
+    color: var(--text-muted);
+  }
+
+  .theme-switch__track {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+  }
+
+  .theme-switch__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  }
+
+  .theme-switch__option:hover {
+    color: var(--text);
+  }
+
+  .theme-switch__option[aria-pressed='true'] {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+  }
+</style>
