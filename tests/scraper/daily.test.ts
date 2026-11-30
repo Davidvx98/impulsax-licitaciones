@@ -18,7 +18,7 @@ import {
   runOutcome,
   summaryMarkdown,
 } from '../../scraper/daily/core.ts';
-import { acceptanceProblem, acceptedDates, datasetJson, rebuildMainDataset } from '../../scraper/daily/datasets.ts';
+import { acceptanceProblem, acceptedDates, datasetJson, datasetSha256, rebuildMainDataset } from '../../scraper/daily/datasets.ts';
 import { agentArgs, agentPrompt } from '../../scraper/daily/run.ts';
 import { sha256 } from '../../scraper/lib/fs.ts';
 import { DailyStatusSchema, DatasetSchema, type Dataset, type Tender } from '../../src/lib/schema.ts';
@@ -170,6 +170,17 @@ describe('aceptación por auditoría y merge', () => {
     assert.deepEqual(written.tenders.map((t) => t.basic.id), ['a', 'e']);
     const again = await rebuildMainDataset(dir, target);
     assert.equal(again.changed, false, 'idempotente: sin cambios no reescribe');
+  });
+
+  it('una copia con CRLF (checkout de Windows) sigue aceptada; un cambio de contenido no', () => {
+    const dir = path.join(root, 'crlf');
+    const d = datasetOn('2026-11-24', [tenderOn('2026-11-24', 'a')]);
+    writeDate(dir, d, { sha: datasetSha256(datasetJson(d)) });
+    const file = path.join(dir, '2026-11-24', 'tenders.json');
+    writeFileSync(file, datasetJson(d).replace(/\n/g, '\r\n'));
+    assert.equal(acceptanceProblem('2026-11-24', dir), null);
+    writeFileSync(file, datasetJson(d).replace('"a"', '"b"'));
+    assert.match(acceptanceProblem('2026-11-24', dir) ?? '', /cambió después de la auditoría/);
   });
 
   it('sin ninguna fecha aceptada no toca el archivo publicado', async () => {

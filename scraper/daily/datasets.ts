@@ -23,6 +23,14 @@ export function datasetJson(dataset: Dataset): string {
   return `${JSON.stringify(dataset, null, 2)}\n`;
 }
 
+/**
+ * sha256 of a dataset file as audited: line endings normalised to LF, so a Windows checkout
+ * with CRLF (core.autocrlf) still matches the audit made on Linux, and the other way round.
+ */
+export function datasetSha256(text: string): string {
+  return sha256(text.replace(/\r\n/g, '\n'));
+}
+
 /** Dates that have a per-date dataset (data/processed/<date>/tenders.json), ascending. */
 export function datedDatasetDates(processedDir: string = PATHS.processed): string[] {
   if (!existsSync(processedDir)) return [];
@@ -55,7 +63,7 @@ export function acceptanceProblem(date: string, processedDir: string = PATHS.pro
   const failed = qc.summary?.failed_errors;
   if (typeof failed !== 'number') return 'quality-checks.json no trae el resumen de la auditoría';
   if (failed > 0) return `la auditoría tiene ${failed} comprobación(es) de nivel error sin superar`;
-  if (qc.dataset_sha256 !== sha256(readFileSync(datasetFile))) return 'el dataset cambió después de la auditoría (vuelve a ejecutar audit)';
+  if (qc.dataset_sha256 !== datasetSha256(readFileSync(datasetFile, 'utf8'))) return 'el dataset cambió después de la auditoría (vuelve a ejecutar audit)';
   return null;
 }
 

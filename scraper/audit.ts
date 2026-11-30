@@ -21,7 +21,8 @@ import { DatasetSchema, formatSchemaError, selectionIssues, type Dataset, type T
 import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
 import { assertKnownFlags, getBool, requireDate } from './lib/args.ts';
 import { COMMAND_FLAGS } from './lib/flags.ts';
-import { sha256, writeJsonAtomic } from './lib/fs.ts';
+import { writeJsonAtomic } from './lib/fs.ts';
+import { datasetSha256 } from './daily/datasets.ts';
 import { HttpClient, HttpError } from './lib/http.ts';
 import type { CommandContext } from './main.ts';
 import { parseFeedPage } from './parsers/codice.ts';
@@ -162,7 +163,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   const datasetFile = path.join(dir, 'tenders.json');
   if (!existsSync(datasetFile)) throw new Error(`Falta ${toRepoRelative(datasetFile)}: ejecuta antes pnpm run export --date=${date}`);
   const datasetText = readFileSync(datasetFile, 'utf8');
-  const datasetSha256 = sha256(datasetText);
+  const auditedSha256 = datasetSha256(datasetText);
   const raw = JSON.parse(datasetText) as unknown;
   const parsed = DatasetSchema.safeParse(raw);
   add({ id: 'contrato', level: 'error', passed: parsed.success, detail: parsed.success ? 'tenders.json cumple src/lib/schema.ts' : formatSchemaError(parsed.error, 20) });
@@ -323,7 +324,7 @@ export async function run(ctx: CommandContext): Promise<number> {
       run_id: runId,
       dataset: toRepoRelative(datasetFile),
       /** sha256 of the dataset these checks were run on (scraper/daily/datasets.ts › acceptanceProblem). */
-      dataset_sha256: datasetSha256,
+      dataset_sha256: auditedSha256,
       summary: { checks: checks.length, passed: checks.filter((c) => c.passed).length, failed_errors: failedErrors.length, failed_warnings: failedWarnings.length },
       checks,
     });
