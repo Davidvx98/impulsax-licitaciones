@@ -2,7 +2,7 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-26",
   "max_budget": 70000,
-  "generated_at": "2026-11-30T15:44:15.675Z",
+  "generated_at": "2026-11-30T22:04:35.985Z",
   "run_id": 10,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
   "count": 46,
@@ -1704,7 +1704,7 @@
       "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gGdYMkH5l%2B6OUi78BmzhOQ%3D%3D",
       "folder_id": "EASP26 038",
       "contracting_body": "Consejería Delegada de Extremadura Avante Servicios Avanzados a Pymes, S.L.U.",
-      "title": "Contratación del Servicio de Asistencia Técnica para la internacionalización de la empresa extremeña 2026: FILIPINAS y área de influencia (Singapur y Vietnam).",
+      "title": "Contratación del Servicio de consultoría informática para la gestión, el alojamiento, mantenimiento, soporte de incidencias, mejoras y migración de base de datos de la Herramienta online para elaboración de planes de empresas, integrando estándares de accesibilidad",
       "project": null,
       "lots": [],
       "cpv": [
@@ -1716,15 +1716,23 @@
       ],
       "contract_type_code": "2",
       "budget_without_tax": 40460,
-      "signal_strength": "medium",
-      "keyword_hits": [],
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bconsultoria (informatica|tecnologica|tic)\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\bbases? de datos\\b (title)"
+      ],
       "negative_hits": [],
       "hints": {
         "categories": [
+          "datos",
           "desarrollo_web",
-          "mantenimiento"
+          "mantenimiento",
+          "software"
         ],
-        "subcategories": []
+        "subcategories": [
+          "bases_datos"
+        ]
       }
     },
     {

@@ -4,7 +4,7 @@
   "max_budget": 70000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-11-30T14:53:23.928Z",
+  "generated_at": "2026-11-30T21:14:02.134Z",
   "run_id": 7,
   "count": 33,
   "items": [
@@ -6263,29 +6263,33 @@
       "feed": "643",
       "platform": "PLACSP",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008299",
-      "updated": "2026-11-26T11:38:31.305+01:00",
+      "updated": "2026-11-30T09:11:15.207+01:00",
       "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gGdYMkH5l%2B6OUi78BmzhOQ%3D%3D",
       "relation": "initial",
       "publication": {
         "has_cn": true,
         "cn_dates_profile": [
-          "2026-11-26"
+          "2026-11-26",
+          "2026-11-30"
         ],
         "cn_dates_any": [
-          "2026-11-26"
+          "2026-11-26",
+          "2026-11-30"
         ],
         "initial_profile": "2026-11-26",
         "initial_any": "2026-11-26",
         "initial": "2026-11-26",
         "initial_source": "perfil",
         "profile_differs": false,
-        "rectification_dates": [],
+        "rectification_dates": [
+          "2026-11-30"
+        ],
         "media": [
           "Perfil del contratante"
         ]
       },
       "relevance": {
-        "strength": "medium",
+        "strength": "strong",
         "cpv_hits": [
           {
             "code": "72000000",
@@ -6294,14 +6298,54 @@
             "where": "project"
           }
         ],
-        "keyword_hits": [],
-        "negative_hits": [],
-        "category_scores": {},
-        "categories_hint": [
-          "desarrollo_web",
-          "mantenimiento"
+        "keyword_hits": [
+          {
+            "term": "\\bconsultoria (informatica|tecnologica|tic)\\b",
+            "lang": "es",
+            "weight": 2,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\bbases? de datos\\b",
+            "lang": "es",
+            "weight": 3,
+            "field": "title",
+            "categories": [
+              "datos"
+            ],
+            "subcategories": [
+              "bases_datos"
+            ]
+          }
         ],
-        "subcategories_hint": []
+        "negative_hits": [],
+        "category_scores": {
+          "software": 2,
+          "datos": 3
+        },
+        "categories_hint": [
+          "datos",
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories_hint": [
+          "bases_datos"
+        ]
       },
       "budget": {
         "tax_exclusive": 40460,
@@ -6323,20 +6367,20 @@
       },
       "deleted": null,
       "provenance": {
-        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_2.atom",
-        "origin": "zip",
-        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611@20261130.zip",
-        "page_sha256": "5967954ab36aa92471c809b5abeccda505a38b1080560a02fc1f75af6caa8e94",
-        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
-        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_2.atom"
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/141d6535b0f1_licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
+        "page_sha256": "141d6535b0f1df31c61152a65fece1b7251fde41a732346ba2e3796f12616d18",
+        "zip_url": null,
+        "zip_member": null
       },
       "record": {
         "feed": "643",
         "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008299",
         "entry_num": "21008299",
-        "updated": "2026-11-26T11:38:31.305+01:00",
+        "updated": "2026-11-30T09:11:15.207+01:00",
         "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gGdYMkH5l%2B6OUi78BmzhOQ%3D%3D",
-        "title": "Contratación del Servicio de Asistencia Técnica para la internacionalización de la empresa extremeña 2026: FILIPINAS y área de influencia (Singapur y Vietnam).",
+        "title": "Contratación del Servicio de consultoría informática para la gestión, el alojamiento, mantenimiento, soporte de incidencias, mejoras y migración de base de datos de la Herramienta online para elaboración de planes de empresas, integrando estándares de accesibilidad",
         "summary": "Id licitación: EASP26 038; Órgano de Contratación: Consejería Delegada de Extremadura Avante Servicios Avanzados a Pymes, S.L.U.; Importe: 40460 EUR; Estado: PUB",
         "folder_id": "EASP26 038",
         "status_code": "PUB",
@@ -6377,7 +6421,7 @@
           "agent": null
         },
         "project": {
-          "name": "Contratación del Servicio de Asistencia Técnica para la internacionalización de la empresa extremeña 2026: FILIPINAS y área de influencia (Singapur y Vietnam).",
+          "name": "Contratación del Servicio de consultoría informática para la gestión, el alojamiento, mantenimiento, soporte de incidencias, mejoras y migración de base de datos de la Herramienta online para elaboración de planes de empresas, integrando estándares de accesibilidad",
           "type_code": "2",
           "subtype_code": "27",
           "mix_contract": false,
@@ -6420,39 +6464,12 @@
           "submission_method_code": "1",
           "part_presentation_code": null,
           "over_threshold": false,
-          "deadline_date": "2026-12-11",
+          "deadline_date": "2026-12-14",
           "deadline_time": "23:59:00"
         },
         "terms": {
           "submission_endpoint": "https://contrataciondelestado.es",
           "criteria": [
-            {
-              "lot_id": null,
-              "type_code": "OBJ",
-              "subtype_code": "2",
-              "description": "Ampliación de garantía",
-              "weight_raw": "10",
-              "weight": 10,
-              "note": "Según se indica en el apartado 8.1./ 2.4 del CRC.&#xD;"
-            },
-            {
-              "lot_id": null,
-              "type_code": "SUBJ",
-              "subtype_code": "99",
-              "description": "Calidad Técnica de la Propuesta: Hasta 10 puntos",
-              "weight_raw": "10",
-              "weight": 10,
-              "note": "Según apartado 8.2.1 del CRC.&#xD;\nDescripción particularizada del servicio. Hasta 5 puntos.&#xD;\nDescripción y organización del equipo de trabajo. Hasta 5 puntos"
-            },
-            {
-              "lot_id": null,
-              "type_code": "SUBJ",
-              "subtype_code": "99",
-              "description": "Planificación para el desarrollo de los trabajos. Hasta 20 puntos",
-              "weight_raw": "20",
-              "weight": 20,
-              "note": "Según apartado 8.2.2 del CRC.&#xD;\nOrganización del servicio y gestión de incidencias 5 puntos.&#xD;\nPlanificación y estrategia de mantenimiento preventivo 10 puntos &#xD;\nCalidad documental 5 puntos &#xD;"
-            },
             {
               "lot_id": null,
               "type_code": "OBJ",
@@ -6465,11 +6482,11 @@
             {
               "lot_id": null,
               "type_code": "OBJ",
-              "subtype_code": "2",
-              "description": "Mejora de valoración automática, hasta 15 puntos.",
-              "weight_raw": "15",
-              "weight": 15,
-              "note": "Según se indica en el apartado 8.1 / 2.3  del CRC:&#xD;\n&#xD;\nDisponibilidad de servicio  7 puntos&#xD;\nReduccion en los tiempos de recuperación de datos 5 puntos &#xD;\nDisponibilidad para reuniones presenciales 3 puntos &#xD;"
+              "subtype_code": "1",
+              "description": "Oferta económica",
+              "weight_raw": "30",
+              "weight": 30,
+              "note": "Según se indica en el apartado 8.1.1 del CRC en consonancia con el apartado 4 del PPT."
             },
             {
               "lot_id": null,
@@ -6483,11 +6500,38 @@
             {
               "lot_id": null,
               "type_code": "OBJ",
-              "subtype_code": "1",
-              "description": "Oferta económica",
-              "weight_raw": "30",
-              "weight": 30,
-              "note": "Según se indica en el apartado 8.1.1 del CRC en consonancia con el apartado 4 del PPT."
+              "subtype_code": "2",
+              "description": "Mejora de valoración automática, hasta 15 puntos.",
+              "weight_raw": "15",
+              "weight": 15,
+              "note": "Según se indica en el apartado 8.1 / 2.3  del CRC:&#xD;\n&#xD;\nDisponibilidad de servicio  7 puntos&#xD;\nReduccion en los tiempos de recuperación de datos 5 puntos &#xD;\nDisponibilidad para reuniones presenciales 3 puntos &#xD;"
+            },
+            {
+              "lot_id": null,
+              "type_code": "SUBJ",
+              "subtype_code": "99",
+              "description": "Planificación para el desarrollo de los trabajos. Hasta 20 puntos",
+              "weight_raw": "20",
+              "weight": 20,
+              "note": "Según apartado 8.2.2 del CRC.&#xD;\nOrganización del servicio y gestión de incidencias 5 puntos.&#xD;\nPlanificación y estrategia de mantenimiento preventivo 10 puntos &#xD;\nCalidad documental 5 puntos &#xD;"
+            },
+            {
+              "lot_id": null,
+              "type_code": "SUBJ",
+              "subtype_code": "99",
+              "description": "Calidad Técnica de la Propuesta: Hasta 10 puntos",
+              "weight_raw": "10",
+              "weight": 10,
+              "note": "Según apartado 8.2.1 del CRC.&#xD;\nDescripción particularizada del servicio. Hasta 5 puntos.&#xD;\nDescripción y organización del equipo de trabajo. Hasta 5 puntos"
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "Ampliación de garantía",
+              "weight_raw": "10",
+              "weight": 10,
+              "note": "Según se indica en el apartado 8.1./ 2.4 del CRC.&#xD;"
             }
           ],
           "guarantees": [
@@ -6585,7 +6629,7 @@
               {
                 "name": "Perfil del contratante",
                 "issue_dates": [
-                  "2026-11-26"
+                  "2026-11-30"
                 ]
               }
             ]
@@ -6596,7 +6640,8 @@
               {
                 "name": "Perfil del contratante",
                 "issue_dates": [
-                  "2026-11-26"
+                  "2026-11-26",
+                  "2026-11-30"
                 ]
               }
             ]
