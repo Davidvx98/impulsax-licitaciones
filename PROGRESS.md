@@ -15,7 +15,9 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
-**30/11/2026 04:25 · Interfaz (D-024, hecho y comprobado en local).** Barras de desplazamiento ocultas, buscador y filtros integrados en la página sin rebordes y botón «Versión negra» en la cabecera. Falta subirlo a `master`, lo que despliega Cloudflare; está pendiente de que el usuario lo pida.
+**30/11/2026 08:50 · Interfaz (D-024) subida a `master` (13a87ad).** El push fallaba porque, mientras se hacía la interfaz, el cron (ejecución manual 46345790590) había publicado 9a3634e en `master`. Se resolvió con un rebase sin conflictos: los archivos no se solapan. Antes de subir se comprobó: 309/309 tests, tsc limpio y build OK.
+
+**30/11/2026 08:50 · Estado del cron con Gemini.** El secreto `GEMINI_API_KEY` ya existe. La ejecución 46345790590 terminó en `failed`: del 25/11 verificó 10/48 y del 26 y 27/11, 0. Causa: **HTTP 429 (cuota de la API de Gemini agotada)** y un `fetch failed`. A las 08:50 sigue en curso una segunda ejecución manual (46345839341), lanzada 30 s después de la primera, que puede chocar con la misma cuota. **Pendiente del usuario:** ampliar la cuota o el plan de Gemini, o esperar a que se reinicie. El 25, 26 y 27/11 se reintentarán solos en el cron de las 08:00.
 
 **30/11/2026 · Scraping diario (D-022).** La extracción local del 25 al 28/11 terminó en las tres fuentes. El 28 pasó la auditoría con 0 candidatas. Los días 25, 26 y 27 tienen respectivamente 48, 46 y 53 entradas en las colas de clasificación. El acumulado local contiene el 24, el 28 y el 29/11.
 
@@ -401,6 +403,7 @@ Historial de la sesión 4:
   - P-005 sigue con HTTP 500 en origen.
 
   Revisados los ~513 archivos que subiría git: sin secretos ni datos personales. analyze 147 (16 válidos), export 148, audit 149 con 13/13 y 16/16 enlaces; build OK, astro check 0/0/0, tsc OK, 253/253 tests.
+- 2026-11-30 08:50 · Sesión 6 (Opus 5.5, VSCode) · Push rechazado por un commit del cron (9a3634e). Rebase sin conflictos, 309/309 tests, tsc y build OK; D-024 subido en 13a87ad. Cron: la primera ejecución con Gemini falló por cuota (429).
 - 2026-11-29 23:25 · Sesión 4 (cierre) · F11-S actualizó `QUALITY_REPORT.md` y `README.md` con las correcciones. El principal quitó de `.env.example` la `ANTHROPIC_API_KEY`, que no usa nada (D-009), y corrigió dos líneas del README. Audit 138: 13/13 en OK y 16/16 enlaces. Build, astro check 0/0/0, tsc y 248/248 tests en verde. ESTADO_GLOBAL → COMPLETADO.
 - 2026-11-29 23:14-23:24 · Sesión 4 (cont.) · F11-S (Sonnet, con H1 y H2 Haiku) escribió `QUALITY_REPORT.md` y actualizó `README.md`. Se corrigieron dos incoherencias que señaló: `fully_verified` tampoco admite datos clave `not_available` (IHOBE pasa a `partially_verified`) y `pipeline` reparte los flags por paso con la lista única `scraper/lib/flags.ts`. Export 133 y audit 136: 13/13 en OK, 16/16 enlaces. Build OK, astro check 0/0/0, tsc limpio, 248/248 tests. F11-S está actualizando los dos documentos con estas cifras.
 - 2026-11-29 22:35-23:08 · Sesión 4 (Opus 5.5, VSCode) · F3-R se había cortado sin informe y el principal revisó el frontend con Chrome headless (CDP): 12 correcciones de presentación y pruebas reales de filtros, ordenaciones, responsive y consola (`docs/agent-reports/F3R-frontend-principal.md`). F10-S (Sonnet, con H1…H5 Haiku) hizo la auditoría documental independiente (`F10-audit.md`) y sus hallazgos de datos se corrigieron en `export.ts` con tests (D-014). Además: P-004 resuelto con el nuevo `scrape --offline` (D-013), `documents_analyzed` con el mismo ámbito que los descargados (55/61) y contrato mixto leído del XML. Resultado: 2 seleccionadas y 3 en revisión; audit 132 con 13/13 en OK; build, astro check y tsc limpios; 243/243 tests.
