@@ -278,6 +278,33 @@ describe('revisión semántica con Gemini', () => {
     assert.match(readFileSync(path.join(root, 'docs', 'agent-reports', 'daily', `${DATE}-classify.md`), 'utf8'), /Detenido/);
   });
 
+  it('reanuda una verificación pendiente con el borrador guardado', async () => {
+    const root = tempRoot();
+    const dir = path.join(root, 'data', 'processed', DATE);
+    const item = scrapeItem('k-a', 'Desarrollo de la nueva sede electrónica municipal');
+    writeJson(path.join(dir, 'scrape-candidates.json'), { items: [item] });
+    writeJson(path.join(dir, 'scrape-review.json'), { items: [] });
+    writeJson(path.join(dir, 'classify', 'queue.json'), { items: [queueItem(item)] });
+    const options = { date: DATE, models: { draft: 'draft-model', verify: 'verify-model' }, deadline: Date.now() + 3_600_000, log: silentLog, root };
+    const interrupted = new FakeGemini([
+      () => JSON.stringify({ judgments: [judgmentA] }),
+      () => new GeminiError('Gemini: HTTP 503', 503, true),
+    ]);
+    const first = await geminiClassify({ ...options, client: interrupted });
+    assert.equal(first.verified, 0);
+    assert.equal(classifyItem(item, dir, false).status, 'pending');
+
+    const resumed = new FakeGemini([(req) => {
+      assert.equal(req.model, 'verify-model');
+      assert.match(req.parts[0]!.text!, /"borrador": \{/);
+      return JSON.stringify({ judgments: [{ ...judgmentA, changes: 'Sin cambios' }] });
+    }]);
+    const second = await geminiClassify({ ...options, client: resumed });
+    assert.equal(second.verified, 1);
+    assert.equal(resumed.requests.length, 1);
+    assert.equal(classifyItem(item, dir, false).status, 'selected');
+  });
+
   it('el prompt de sistema queda completo: fecha, criterio, taxonomía, esquema y ejemplos', () => {
     const p = classifySystemPrompt(DATE, 'verified');
     assert.ok(!/\{\{[A-Z_]+\}\}/.test(p));
@@ -340,20 +367,28 @@ describe('análisis de pliegos con Gemini', () => {
   it('repara un doc_id inexistente y escribe borrador y versión verificada', async () => {
     const { root, dir } = setup();
     const template = JSON.parse(readFileSync(templateSrc, 'utf8')) as Record<string, unknown>;
+    const options = { date: DATE, models: { draft: 'draft-model', verify: 'verify-model' }, deadline: Date.now() + 3_600_000, log: silentLog, root };
     const client = new FakeGemini([
       () => JSON.stringify({ ...template, documents_read: ['no-existe'] }),
       (req) => {
         assert.match(req.parts.at(-1)!.text!, /documents_read: "no-existe" no existe/);
         return JSON.stringify({ ...template, documents_read: ['legal-x'] });
       },
-      (req) => {
-        assert.match(req.system, /Tu papel: supervisor/);
-        assert.match(req.parts.at(-1)!.text!, /Borrador que debes revisar/);
-        return JSON.stringify({ ...template, documents_read: ['legal-x'], changes: 'Sin cambios' });
-      },
+      () => new GeminiError('Gemini: HTTP 503', 503, true),
     ]);
-    const outcome = await geminiAnalyze({ date: DATE, client, models: { draft: 'draft-model', verify: 'verify-model' }, deadline: Date.now() + 3_600_000, log: silentLog, root });
+    const first = await geminiAnalyze({ ...options, client });
+    assert.equal(first.verified, 0);
+    assert.equal(existsSync(path.join(dir, 'ai', 'analysis', `${TEMPLATE_KEY}.json`)), false);
+
+    const resumed = new FakeGemini([(req) => {
+      assert.equal(req.model, 'verify-model');
+      assert.match(req.system, /Tu papel: supervisor/);
+      assert.match(req.parts.at(-1)!.text!, /Borrador que debes revisar/);
+      return JSON.stringify({ ...template, documents_read: ['legal-x'], changes: 'Sin cambios' });
+    }]);
+    const outcome = await geminiAnalyze({ ...options, client: resumed });
     assert.deepEqual({ pending: outcome.pending, verified: outcome.verified, stopped: outcome.stopped }, { pending: 1, verified: 1, stopped: null });
+    assert.equal(resumed.requests.length, 1);
     const verified = JSON.parse(readFileSync(path.join(dir, 'ai', 'analysis', `${TEMPLATE_KEY}.json`), 'utf8')) as Record<string, unknown>;
     assert.equal(verified['reviewer'], 'verified');
     assert.equal(verified['model'], 'verify-model-001');

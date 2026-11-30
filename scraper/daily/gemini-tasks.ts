@@ -311,6 +311,18 @@ async function judgeBatch(
   return { ok, problems };
 }
 
+function readClassificationDraft(dir: string, item: ScrapeItem): ClassificationJudgment | null {
+  const file = path.join(dir, 'ai', 'classification-draft', `${item.key}.json`);
+  if (!existsSync(file)) return null;
+  try {
+    const parsed = ClassificationJudgmentSchema.safeParse(readJson<unknown>(file));
+    if (!parsed.success || parsed.data.key !== item.key || parsed.data.reviewer !== 'draft') return null;
+    return checkEvidence(parsed.data, item).length === 0 ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Writes the missing classification judgments of a date (draft + verification). */
 export async function geminiClassify(o: GeminiTaskOptions): Promise<TaskOutcome> {
   const ctx = makeCtx(o);
@@ -333,7 +345,13 @@ export async function geminiClassify(o: GeminiTaskOptions): Promise<TaskOutcome>
   process.stdout.write(`\n▶ Gemini (classify, ${o.date}): ${pending.length} expedientes · borradores ${o.models.draft} · verificación ${o.models.verify}\n`);
   try {
     for (const batch of chunks(pending, CLASSIFY_BATCH)) {
-      const d = await judgeBatch(ctx, 'draft', systems.draft, batch, scrape, drafts);
+      const missingDrafts = batch.filter((it) => {
+        const saved = readClassificationDraft(ctx.dir, scrape.get(it.key)!);
+        if (saved === null) return true;
+        drafts.set(it.key, saved);
+        return false;
+      });
+      const d = await judgeBatch(ctx, 'draft', systems.draft, missingDrafts, scrape, drafts);
       for (const [k, j] of d.ok) {
         drafts.set(k, j);
         await writeJsonAtomic(path.join(ctx.dir, 'ai', 'classification-draft', `${k}.json`), j);
@@ -345,7 +363,7 @@ export async function geminiClassify(o: GeminiTaskOptions): Promise<TaskOutcome>
         await writeJsonAtomic(path.join(ctx.dir, 'ai', 'classification', `${k}.json`), j);
       }
       for (const [k, p] of v.problems) failed.set(k, p);
-      process.stdout.write(`  lote de ${batch.length}: ${d.ok.size} borradores válidos · ${v.ok.size} verificados\n`);
+      process.stdout.write(`  lote de ${batch.length}: ${d.ok.size} borradores nuevos válidos · ${batch.length - missingDrafts.length} reutilizados · ${v.ok.size} verificados\n`);
     }
   } catch (err) {
     stopped = (err as Error).message;
@@ -586,14 +604,15 @@ async function askAnalysis(
   return { value: null, problems, warnings: [], last };
 }
 
-function hasValidVerified(ctx: Ctx, key: string, index: TextIndexEntry[]): boolean {
-  const file = path.join(ctx.dir, 'ai', 'analysis', `${key}.json`);
-  if (!existsSync(file)) return false;
+function readSavedAnalysis(ctx: Ctx, key: string, index: TextIndexEntry[], stage: Stage): AnalysisFile | null {
+  const folder = stage === 'draft' ? 'analysis-draft' : 'analysis';
+  const file = path.join(ctx.dir, 'ai', folder, `${key}.json`);
+  if (!existsSync(file)) return null;
   try {
     const v = validateAnalysis(readJson<unknown>(file), key, index, ctx.root);
-    return v.ok && v.analysis?.reviewer === 'verified';
+    return v.ok && v.analysis?.reviewer === stage ? v.analysis : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -602,7 +621,7 @@ export async function geminiAnalyze(o: GeminiTaskOptions): Promise<TaskOutcome> 
   const ctx = makeCtx(o);
   const queue = readJson<{ items: AnalysisQueueItem[] }>(path.join(ctx.dir, 'analysis', 'queue.json')).items;
   const index = readJson<{ items: Record<string, TextIndexEntry[]> }>(path.join(ctx.dir, 'text', 'index.json')).items;
-  const pending = queue.filter((it) => SAFE_KEY.test(it.key) && it.documents.length > 0 && !hasValidVerified(ctx, it.key, index[it.key] ?? []));
+  const pending = queue.filter((it) => SAFE_KEY.test(it.key) && it.documents.length > 0 && readSavedAnalysis(ctx, it.key, index[it.key] ?? [], 'verified') === null);
   const systems = { draft: analyzeSystemPrompt(o.date, 'draft'), verified: analyzeSystemPrompt(o.date, 'verified') };
   const done: { key: string; a: AnalysisFile; notes: string[]; warnings: number }[] = [];
   const failed = new Map<string, string[]>();
@@ -613,8 +632,11 @@ export async function geminiAnalyze(o: GeminiTaskOptions): Promise<TaskOutcome> 
       const docs = index[it.key] ?? [];
       const material = documentParts(it, ctx.root);
       const template = readJson<unknown>(path.join(ctx.root, it.template));
-      const draft = await askAnalysis(ctx, 'draft', systems.draft, it, template, material.parts, docs, null);
-      if (draft.value !== null) await writeJsonAtomic(path.join(ctx.dir, 'ai', 'analysis-draft', `${it.key}.json`), draft.value);
+      const saved = readSavedAnalysis(ctx, it.key, docs, 'draft');
+      const draft = saved === null
+        ? await askAnalysis(ctx, 'draft', systems.draft, it, template, material.parts, docs, null)
+        : { value: saved, last: saved, problems: [] };
+      if (saved === null && draft.value !== null) await writeJsonAtomic(path.join(ctx.dir, 'ai', 'analysis-draft', `${it.key}.json`), draft.value);
       const verified = await askAnalysis(ctx, 'verified', systems.verified, it, template, material.parts, docs, { value: draft.value ?? draft.last, problems: draft.problems });
       if (verified.value !== null) {
         await writeJsonAtomic(path.join(ctx.dir, 'ai', 'analysis', `${it.key}.json`), verified.value);
@@ -622,7 +644,8 @@ export async function geminiAnalyze(o: GeminiTaskOptions): Promise<TaskOutcome> 
       } else {
         failed.set(it.key, verified.problems);
       }
-      process.stdout.write(`  ${it.key}: borrador ${draft.value !== null ? 'válido' : 'no válido'} · verificación ${verified.value !== null ? 'válida' : 'no válida'}\n`);
+      const draftStatus = saved !== null ? 'reutilizado' : draft.value !== null ? 'válido' : 'no válido';
+      process.stdout.write(`  ${it.key}: borrador ${draftStatus} · verificación ${verified.value !== null ? 'válida' : 'no válida'}\n`);
     }
   } catch (err) {
     stopped = (err as Error).message;
