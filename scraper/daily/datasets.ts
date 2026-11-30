@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { PATHS, toRepoRelative } from '../config.ts';
 import { sha256, writeFileAtomic } from '../lib/fs.ts';
-import { DatasetSchema, formatSchemaError, type Dataset } from '../../src/lib/schema.ts';
+import { DatasetSchema, formatSchemaError, MetaSchema, type Dataset } from '../../src/lib/schema.ts';
 import { mergeDatasets } from './core.ts';
 
 const DATE_DIR_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -108,23 +108,28 @@ export async function rebuildMainDataset(processedDir: string = PATHS.processed,
     if (problem === null) dates.push(d);
     else skipped.push({ date: d, reason: problem });
   }
-  // Never replace a valid published accumulation with a subset of its dates.
+  // Never replace a valid published accumulation with a subset of its dates. The dates are read
+  // from `meta` alone, so that a file written with a previous version of the contract (e.g.
+  // before `excluded`) can still be protected and then rebuilt with the current one.
   if (existsSync(target)) {
-    let current: Dataset;
+    let published: string[];
+    let counts = { tenders: 0, review: 0 };
     try {
-      current = DatasetSchema.parse(JSON.parse(readFileSync(target, 'utf8')) as unknown);
+      const raw = JSON.parse(readFileSync(target, 'utf8')) as { meta?: unknown; tenders?: unknown; review?: unknown };
+      const meta = MetaSchema.parse(raw.meta);
+      published = meta.analysis_dates ?? [meta.analysis_date];
+      counts = { tenders: Array.isArray(raw.tenders) ? raw.tenders.length : 0, review: Array.isArray(raw.review) ? raw.review.length : 0 };
     } catch (err) {
       if (dates.length === 0) return { dates, skipped, blocked: [], changed: false, tenders: 0, review: 0 };
       throw new Error(`No se puede comprobar el acumulado publicado ${toRepoRelative(target)}: ${(err as Error).message}`);
     }
-    const published = current.meta.analysis_dates ?? [current.meta.analysis_date];
     const accepted = new Set(dates);
     const blocked = published.filter((date) => !accepted.has(date)).map((date) => ({
       date,
       reason: acceptanceProblem(date, processedDir) ?? 'la fecha publicada ya no está disponible',
     }));
     if (blocked.length > 0) {
-      return { dates: published, skipped, blocked, changed: false, tenders: current.tenders.length, review: current.review.length };
+      return { dates: published, skipped, blocked, changed: false, ...counts };
     }
   }
   if (dates.length === 0) return { dates, skipped, blocked: [], changed: false, tenders: 0, review: 0 };

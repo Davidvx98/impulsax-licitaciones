@@ -16,8 +16,11 @@ describe('flags por comando', () => {
   it('cada comando del despachador y cada paso del pipeline tiene su lista de flags', () => {
     for (const c of COMMANDS) assert.ok(isCommandName(c.name), c.name);
     for (const s of PIPELINE_ORDER) assert.ok(isCommandName(s), s);
-    for (const flags of Object.values(COMMAND_FLAGS)) {
-      assert.ok(flags.includes('date' as never) && flags.includes('max-budget' as never) && flags.includes('help' as never));
+    for (const [command, flags] of Object.entries(COMMAND_FLAGS)) {
+      assert.ok(flags.includes('date' as never) && flags.includes('help' as never), command);
+    }
+    for (const command of PIPELINE_ORDER.filter(isCommandName)) {
+      assert.ok(COMMAND_FLAGS[command].includes('max-budget' as never), command);
     }
   });
 

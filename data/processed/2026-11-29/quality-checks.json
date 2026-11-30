@@ -1,12 +1,12 @@
 {
   "analysis_date": "2026-11-29",
-  "generated_at": "2026-11-30T01:13:45.416Z",
-  "run_id": 212,
+  "generated_at": "2026-11-30T09:08:27.234Z",
+  "run_id": 236,
   "dataset": "data/processed/2026-11-29/tenders.json",
-  "dataset_sha256": "f4f3857396a0e4b06b40cdbb022a8bb3a8d83019d0fb11cceb9db726a2cdfac2",
+  "dataset_sha256": "0e0b46bd8c3cf392d7f7f8984ccec437570e45170e6337a7ac4170ffd61aa1ae",
   "summary": {
-    "checks": 13,
-    "passed": 12,
+    "checks": 15,
+    "passed": 14,
     "failed_errors": 0,
     "failed_warnings": 1
   },
@@ -41,7 +41,14 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "1 de 1 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "0 de 0 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "items": []
+    },
+    {
+      "id": "trazabilidad_excluidas",
+      "level": "error",
+      "passed": true,
+      "detail": "1 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
@@ -83,7 +90,14 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "1 de 1 enlaces responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "0 de 0 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "items": []
+    },
+    {
+      "id": "enlaces_excluidas",
+      "level": "warning",
+      "passed": true,
+      "detail": "2 de 2 enlaces de las excluidas por decisión de revisión responden; 0 rotos; 0 sin comprobar (rechazados por el WAF)",
       "items": []
     },
     {

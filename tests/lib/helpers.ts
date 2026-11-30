@@ -77,6 +77,7 @@ export function makeDataset(tenders: Tender[] = [makeTender()], review: Tender[]
     },
     tenders,
     review,
+    excluded: [],
     discarded_log_path: 'data/processed/2026-11-24/scrape-discarded.json',
   };
 }

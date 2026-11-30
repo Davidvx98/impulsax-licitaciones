@@ -1,0 +1,125 @@
+---
+/**
+ * «Excluidas» (dataset.excluded): records that passed the broad filter (TIC CPV or keyword) but
+ * whose real object is not web development, software or AI under the strict criterion (D-011,
+ * D-015). Each one shows the reason, the step that excluded it, the explanation (marked as AI
+ * when it is an AI assessment) and the literal evidence with where it was checked. Collapsed by
+ * default, not affected by the filters and not counted in the header statistics. The automatic
+ * discards of the broad filter are only counted here (they stay in the discarded log).
+ */
+import { formatDateShort, formatDateTime, formatEuros, withPage } from '../lib/format.ts';
+import type { ExcludedTender } from '../lib/schema.ts';
+import { EXCLUSION_EVIDENCE_KIND_LABELS, EXCLUSION_REASON_LABELS, EXCLUSION_REASONS, EXCLUSION_STAGE_LABELS, type ExclusionStage } from '../lib/taxonomy.ts';
+import Icon from './Icon.astro';
+import OriginBadge from './OriginBadge.astro';
+
+interface Props {
+  excluded: readonly ExcludedTender[];
+  /** Records discarded automatically by the broad filter (audit.discarded_count − excluded). */
+  filterDiscards: number;
+}
+
+const { excluded, filterDiscards } = Astro.props;
+
+const STAGE_ORDER: Readonly<Record<ExclusionStage, number>> = { review_decision: 0, analyze: 1, classify: 2 };
+const ordered = [...excluded].sort((a, b) => STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage] || a.title.localeCompare(b.title, 'es'));
+const byReason = EXCLUSION_REASONS.map((r) => ({ reason: r, count: excluded.filter((e) => e.reason === r).length })).filter((x) => x.count > 0);
+
+const amountText = (e: ExcludedTender): string | null => {
+  if (e.budget_without_tax !== null && e.budget_without_tax > 0) return `${formatEuros(e.budget_without_tax)} sin IVA`;
+  if (e.estimated_value !== null && e.estimated_value > 0) return `valor estimado ${formatEuros(e.estimated_value)}`;
+  return null;
+};
+const where = (ev: ExcludedTender['evidence'][number]): string =>
+  [ev.document, ev.page !== undefined ? `página ${ev.page}` : undefined, ev.section].filter((x) => x !== undefined).join(' · ');
+---
+<section class="group excluded" id="excluidas" aria-labelledby="excluidas-titulo">
+  <details class="group__details">
+    <summary class="group__summary">
+      <h2 id="excluidas-titulo"><Icon name="slash" size={20} /> Excluidas <span class="count">{excluded.length}</span></h2>
+      <Icon name="chevron" size={18} class="chevron" />
+    </summary>
+    <div class="group__body">
+      <p class="hint">
+        Expedientes que pasaron el filtro amplio (CPV o palabras clave tecnológicas) pero cuyo objeto real no es desarrollo web, software ni
+        IA con el criterio estricto del análisis: licencias o suscripciones de un producto, pliegos que exigen ser fabricante o partner,
+        suministro de equipos, infraestructura o soporte sin desarrollo, u objetos no tecnológicos. Cada uno indica el motivo, en qué paso se
+        excluyó y las citas que lo justifican. No entran en los filtros ni en las estadísticas de la cabecera.
+        {filterDiscards > 0 && <> Los {filterDiscards} descartes automáticos del filtro amplio (sin señal tecnológica, presupuesto superior al límite…) se cuentan en «Metodología y cobertura de datos».</>}
+      </p>
+      {
+        excluded.length === 0 ? (
+          <p class="panel muted">No hay expedientes excluidos en las fechas analizadas.</p>
+        ) : (
+          <>
+            <ul class="chips excl-reasons" aria-label="Motivos de exclusión">
+              {byReason.map((r) => (
+                <li class="chip chip--sub">
+                  {EXCLUSION_REASON_LABELS[r.reason]} · <strong>{r.count}</strong>
+                </li>
+              ))}
+            </ul>
+            <ol class="excl-list">
+              {ordered.map((e) => {
+                const amount = amountText(e);
+                return (
+                  <li class="excl" id={`excluida-${e.id}`}>
+                    <h3 class="excl__title">
+                      <a href={e.official_url} target="_blank" rel="noopener noreferrer">
+                        {e.title}
+                        <Icon name="external" size={13} />
+                        <span class="sr-only"> (expediente oficial; se abre en una pestaña nueva)</span>
+                      </a>
+                    </h3>
+                    <p class="excl__meta">
+                      <span>{e.contracting_body}</span>
+                      <span>Expte. {e.expediente}</span>
+                      {e.publication_date_initial !== null && <span>Publicado el {formatDateShort(e.publication_date_initial)}</span>}
+                      {amount !== null && <span>{amount}</span>}
+                    </p>
+                    <p class="excl__reason">
+                      <span class="pill excl__badge">{e.reason_label}</span>
+                      <span class="excl__stage">{EXCLUSION_STAGE_LABELS[e.stage]}</span>
+                    </p>
+                    <p class="excl__why">
+                      {e.explanation_origin === 'ai_generated' && <OriginBadge origin="ai_generated" short />} {e.explanation}
+                    </p>
+                    {e.decision !== undefined && (
+                      <p class="excl__decision">
+                        <Icon name="check" size={14} /> Decisión de revisión: {e.decision.decided_by}, {formatDateTime(e.decision.decided_at)}. Informe:{' '}
+                        <code class="break">{e.decision.report}</code>
+                      </p>
+                    )}
+                    {e.evidence.length > 0 && (
+                      <details class="quotes">
+                        <summary>
+                          <Icon name="file" size={13} />
+                          {e.evidence.length === 1 ? 'Ver la prueba literal' : `Ver las ${e.evidence.length} pruebas literales`}
+                        </summary>
+                        <ul class="sources">
+                          {e.evidence.map((ev) => (
+                            <li class="source excl__evidence">
+                              <span class="excl__evhead">
+                                <a href={withPage(ev.url, ev.page)} target="_blank" rel="noopener noreferrer">
+                                  {where(ev)}
+                                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                                </a>
+                                <span class="kind">{EXCLUSION_EVIDENCE_KIND_LABELS[ev.kind]}</span>
+                              </span>
+                              <q class="excl__quote">{ev.quote}</q>
+                              <span class="muted excl__check">{ev.check}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        )
+      }
+    </div>
+  </details>
+</section>

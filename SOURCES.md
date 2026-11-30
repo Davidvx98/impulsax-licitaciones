@@ -2,6 +2,8 @@
 
 Fecha de verificación: **2026-11-29** (hora de España). Redactado y verificado por S1 (Sonnet) a partir de la investigación de R1 (sindicación de PLACSP) y R2 (otras fuentes), repitiendo por su cuenta las comprobaciones clave.
 
+El 30/11 se incorporó el contraste autonómico de RV-S y RV2 en las secciones 2, 6.4 y 9, junto con la [guía de captura manual](docs/captura-manual.md).
+
 **Convención de veracidad.** «Verificado» = comprobado con una petición o lectura real en esta sesión (se indica cómo). «No verificado» = no se pudo comprobar o no se intentó; no hay que darlo por cierto. Los detalles, cifras y muestras están en `docs/research/placsp-feeds.md` (sección 11 = revisión de S1), `docs/research/other-sources.md` y `data/raw/samples/`. Los informes de los agentes están en `docs/agent-reports/` (R1, R2, S1).
 
 ---
@@ -38,9 +40,11 @@ Resultado: **OK** = verificado y usable; **parcial** = verificado con reservas; 
 | TED (Tenders Electronic Daily), API de búsqueda v3 | `POST https://api.ted.europa.eu/v3/notices/search` | JSON | Público, sin clave (no se comprobó un límite) | Anuncios europeos; España: 35 con CPV 48*/72* el 24/11 | No verificada | Solo publicación por encima de umbral europeo; el importe es el valor estimado | 2026-11-29 | **contraste** (HTTP 200) |
 | BOE: API de sumarios | `GET https://www.boe.es/datosabiertos/api/boe/sumario/AAAAMMDD` (`Accept: application/json` o `application/xml`) | JSON / XML | Público | Sección V-A «Contratación del Sector Público»: 34 anuncios el 24/11 | Diaria (no verificada en documentación) | Solo lo que los órganos envían al BOE; fecha **posterior** a la de PLACSP | 2026-11-29 | **contraste** (HTTP 200) |
 | Cataluña: datos abiertos de contratación (`ybgg-dgi6`) | `https://analisi.transparenciacatalunya.cat/resource/ybgg-dgi6.json` (SoQL) | JSON/CSV/XML | Público | Una fila por lote; 24/11: 258 filas, 128 expedientes (120 con «Anunci de licitació») | «Diària» (metadatos) | Redundante con 1044 (117 de 120 ya están) | 2026-11-29 | **contraste** (SoQL 200) |
-| Navarra: `anuncios-licitaciones` | `https://datosabiertos.navarra.es/dataset/anuncios-licitaciones` | CSV/JSON/XML | Público | Declarado 01-01-2026 a 27-11-2026 | Diaria (declarada) | Datos no descargados ni revisados | 2026-11-29 | página 200; contenido **no verificado** |
+| Navarra: `anuncios-licitaciones` | `https://datosabiertos.navarra.es/dataset/anuncios-licitaciones` | CSV/JSON/XML | Público | Cuatro registros del 24/11 en el CSV | Diaria (declarada) | Los cuatro figuran en 1044 | 2026-11-30 (RV-S) | **contraste** |
 | Galicia: RSS (dataset 0288) | `https://abertos.xunta.gal/…/0288/ultimos-dias-de-presentacion-de-ofertas` | RSS | Público | Concursos con plazo abierto | — | No es un feed de publicación | 2026-11-29 (R2; S1 solo la página) | parcial |
-| Euskadi, Madrid, La Rioja, Andalucía (posterior a 2019), Canarias, C. Valenciana, Aragón, Castilla y León | — | — | — | — | — | Sin dataset de licitaciones localizado | 2026-11-29 | **no localizado** (ver sección 6) |
+| Euskadi: KontratazioA | [API de contratación](https://opendata.euskadi.eus/api-procurements/?api=procurements) | JSON | Público | 36 licitaciones del 24/11; todas figuran en 1044 | No determinada | El filtro de fecha de la API usa la última publicación. El contraste usa la primera publicación del registro | 2026-11-30 (RV2-H2, D-026) | **OK** para el contraste autonómico |
+| Madrid: Portal de la Contratación Pública | [Buscador](https://contratos-publicos.comunidad.madrid/contratos) | HTML | Público; consulta manual | Las convocatorias ordinarias se agregan a 1044 | No determinada | El envío automático del filtro falló durante la revisión | 2026-11-30 (RV2-H3) | **parcial** |
+| La Rioja, Andalucía (posterior a 2019), C. Valenciana, Canarias, Aragón, Castilla y León | — | — | — | — | — | Sin fuente autonómica de anuncios iniciales validada para la fecha | 2026-11-30 | **no localizado** (ver sección 6.4) |
 
 ---
 
@@ -210,8 +214,10 @@ Todo noviembre de 2026 (14.873 expedientes únicos) contiene **exactamente 7 dom
 ### 6.4 Plataformas autonómicas (fuera de PLACSP)
 
 - **Cataluña**: dataset Socrata `ybgg-dgi6` (una fila por lote; 24/11: 258 filas, 128 expedientes, 120 con «Anunci de licitació»; 117 de esos 120 están en 1044). Sirve de comprobación cruzada de 1044; no hace falta como fuente primaria.
-- **Navarra, Galicia**: datasets/RSS localizados (R2); su contenido no se ha revisado a nivel de registro.
-- **Euskadi, Madrid, La Rioja, Andalucía (posterior a 2019), Canarias, Comunitat Valenciana, Aragón, Castilla y León**: sin dataset de licitaciones localizado (el buscador de `opendata.euskadi.eus` devolvió 403 a curl). Madrid, Euskadi, Andalucía, Galicia, Navarra, La Rioja y Cataluña **ya llegan por 1044**; el resto de comunidades publica en PLACSP (643).
+- **Navarra**: el CSV de anuncios contiene cuatro registros del 24/11. Los cuatro figuran en 1044 y ninguno era TIC (RV-S). **Galicia**: el RSS 0288 recoge concursos con plazo abierto y sirve de consulta, no como registro de altas por día.
+- **Euskadi**: la [API oficial](https://opendata.euskadi.eus/api-procurements/?api=procurements) aporta anuncios con fecha de primera publicación aunque falle el buscador del catálogo. En el contraste del 24/11, las 36 licitaciones figuraban en 1044 (RV2-H2). El 25/11, el menor 2026/CO_MSUM/0046 tenía plazo de ofertas y apareció en la API sin coincidencia en los feeds consultados.
+- **Madrid**: los anuncios ordinarios se agregan a 1044. El formulario directo por fecha rechazó los envíos automáticos de la prueba (RV2-H3). La [guía de captura manual](docs/captura-manual.md) enlaza al buscador y permite cotejar un listado abierto por el usuario. [Información oficial sobre la agregación](https://contratos-publicos.comunidad.madrid/perfil-contratante/publicidad-contrataciones)
+- **Canarias, Aragón y Castilla y León**: las vías autonómicas revisadas aportaron adjudicaciones con retraso, anuncios históricos o datos desactualizados, respectivamente. Para el periodo de prueba se usaron 643 y 1143 (RV2-H3). **La Rioja, Andalucía y Comunitat Valenciana**: la evidencia de esta revisión no permite declarar la cobertura de los portales propios.
 - El informe de la IAS 2026 (OIReScon) afirma que todas las plataformas autonómicas ofrecen datos abiertos (verificado en el PDF por R2); no se han analizado.
 
 ---
@@ -260,6 +266,7 @@ Todo noviembre de 2026 (14.873 expedientes únicos) contiene **exactamente 7 dom
 7. El tamaño y la intermitencia del servidor (respuestas `200` con error, un PDF con 500) obligan a validar y reintentar; ver 7.
 8. Documentos de 1044: sin hash; estabilidad de los enlaces no verificada.
 9. La serie diaria de nuevas licitaciones es muy irregular entre días laborables y festivos: 643 ≈ 310–440 expedientes nuevos por día laborable en noviembre (24/11: 414), 1044 ≈ 150–200 (24/11: 161).
+10. El [feed 1044](https://datos.gob.es/es/catalogo/e05250001-licitaciones-publicadas-en-la-plataforma-mediante-mecanismos-de-agregacion-excluyendo-los-contratos-menores) excluye los menores de plataformas agregadas. Una convocatoria todavía abierta puede constar solo en el portal de origen. 1143 recoge los menores publicados en perfiles alojados en PLACSP. El cruce del 25/11 con la API del País Vasco confirmó un caso de este hueco en la muestra.
 
 ---
 

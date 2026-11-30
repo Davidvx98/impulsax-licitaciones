@@ -1,0 +1,305 @@
+{
+  "schema": "impulsax-blocked-sources/1",
+  "analysis_date": "2026-11-28",
+  "max_budget": 70000,
+  "generated_at": "2026-11-30T10:22:08+01:00",
+  "run_id": 255,
+  "sources": [
+    {
+      "id": "euskadi",
+      "name": "Euskadi · KontratazioA (catálogo de datos abiertos)",
+      "blocked": "El buscador del catálogo (opendata.euskadi.eus/catalogo/-/busqueda) responde 403 también con Chrome; el catálogo se genera con JavaScript.",
+      "route": "API oficial documentada api.euskadi.eus/procurements/contracting-notices (sin token), ordenada por fecha de primera publicación.",
+      "manual_links": [
+        {
+          "label": "KontratazioA: portal de contratación de Euskadi (buscador de anuncios)",
+          "url": "https://www.contratacion.euskadi.eus/inicio/",
+          "note": "HTTP 200 el 30/11/2026 (RV2-H2)"
+        },
+        {
+          "label": "Catálogo de datos abiertos de contratación (ábrelo con el navegador)",
+          "url": "https://opendata.euskadi.eus/datu-katalogoa/?r01kQry=tC:euskadi;tT:ds_contrataciones",
+          "note": "HTTP 200; la lista se genera con JavaScript (RV2-H2, Chrome)"
+        },
+        {
+          "label": "Contrataciones de los últimos 90 días (JSON, diario)",
+          "url": "https://opendata.euskadi.eus/contenidos/ds_contrataciones/ultimas_contrataciones_admin/opendata/contratos.json",
+          "note": "HTTP 200, 1,4 MB (RV2-H2)"
+        },
+        {
+          "label": "Documentación de la API de contrataciones",
+          "url": "https://opendata.euskadi.eus/api-procurements/?api=procurements",
+          "note": "HTTP 200, Swagger (RV2-H2)"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": [
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426287",
+          "expediente": "GET/2026029072",
+          "title": "Bentaranoarako proiektagailu /sumi. proyect",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029072/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426284",
+          "expediente": "GET/2026029026",
+          "title": "Campaña de comunicaciónprogramación navideña 2026",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029026/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426288",
+          "expediente": "GET/2026029076",
+          "title": "Curso primeros auxilios y dea",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029076/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426285",
+          "expediente": "GET/2026029065",
+          "title": "Mantenimiento ibm iseries (30/12/2026-29/12/2027)",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029065/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426286",
+          "expediente": "GET/2026029071",
+          "title": "Montajes cámaras humedad y cableado cementerio",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029071/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426290",
+          "expediente": "AUK/2026003055",
+          "title": "Rotulación vinilo buks biblioteca villamonte",
+          "contracting_body": "ORGANISMO AUTONOMO LOCAL GETXO KULTURA",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo22026003055/es_doc/index.html"
+        },
+        {
+          "source": "euskadi",
+          "id": "euskadi-1426289",
+          "expediente": "GET/2026029094",
+          "title": "Tablets firma biométrica coches patrulla",
+          "contracting_body": "Ayuntamiento de Getxo",
+          "published": "2026-11-28",
+          "phase": "Adjudicación · contrato menor",
+          "budget_without_tax": null,
+          "cpv": [],
+          "tic_signal": "ninguna",
+          "below_limit": null,
+          "placsp_key": null,
+          "pipeline": "No es una licitación (adjudicación u otra fase): la Plataforma no la sindica como licitación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expgegetxo12026029094/es_doc/index.html"
+        }
+      ]
+    },
+    {
+      "id": "madrid",
+      "name": "Comunidad de Madrid · Portal de la Contratación Pública",
+      "blocked": "El formulario de búsqueda por fecha activa un sistema antibot («Submission failed») y rechaza el envío automatizado (RV2-H3, dos intentos).",
+      "route": "Los anuncios del portal llegan a la Plataforma de Contratación del Sector Público por agregación (feed 1044): registros cuyo enlace oficial es contratos-publicos.comunidad.madrid.",
+      "manual_links": [
+        {
+          "label": "Buscador de contratos (filtra por «Fecha de publicación en el Portal»)",
+          "url": "https://contratos-publicos.comunidad.madrid/contratos",
+          "note": "HTTP 200; a mano funciona, el envío automatizado lo bloquea el antibot (RV2-H3)"
+        },
+        {
+          "label": "Portada del portal",
+          "url": "https://contratos-publicos.comunidad.madrid/",
+          "note": "HTTP 200 (RV2-H3)"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": []
+    },
+    {
+      "id": "castilla_leon",
+      "name": "Castilla y León · datos abiertos de contratación",
+      "blocked": "El robots.txt de analisis.datosabiertos.jcyl.es prohíbe /api/ a los agentes; sus conjuntos de contratación se actualizaron por última vez el 03/11/2026.",
+      "route": "Los órganos de Castilla y León publican en la Plataforma de Contratación (feeds 643 y 1143): registros cuyo código postal o NUTS es de Castilla y León.",
+      "manual_links": [
+        {
+          "label": "Portal de datos abiertos: búsqueda «licitación»",
+          "url": "https://analisis.datosabiertos.jcyl.es/explore/?search=licitaci%C3%B3n",
+          "note": "HTTP 200 con navegador; 23 resultados (RV2-H3)"
+        },
+        {
+          "label": "Contratación administrativa de la Junta (enlaza a la Plataforma)",
+          "url": "https://contratacion.jcyl.es/web/es/contratacion-administrativa.html",
+          "note": "HTTP 200 (RV2-H3)"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": []
+    },
+    {
+      "id": "canarias",
+      "name": "Canarias · plataforma y datos abiertos",
+      "blocked": "contratacion.gobiernodecanarias.org no resuelve el DNS; el catálogo de datos abiertos solo tiene adjudicaciones, con un mes de retraso.",
+      "route": "Los órganos de Canarias publican en la Plataforma de Contratación (feeds 643 y 1143): registros cuyo código postal o NUTS es de Canarias.",
+      "manual_links": [
+        {
+          "label": "Datos abiertos de Canarias: búsqueda «licitaciones» (API CKAN, JSON)",
+          "url": "https://datos.canarias.es/catalogos/general/api/3/action/package_search?q=licitaciones",
+          "note": "HTTP 200; solo adjudicaciones (RV2-H3)"
+        },
+        {
+          "label": "Plataforma de contratación del Gobierno de Canarias",
+          "url": "https://contratacion.gobiernodecanarias.org/",
+          "note": "No resolvía el DNS el 30/11/2026 (RV2-H3)"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": [
+        {
+          "source": "canarias",
+          "id": "placsp-643-21025105",
+          "expediente": "OBR/2026/0000221324",
+          "title": "Ejecución de las obras para la Construcción de 100 VPO DE PP y 100 plazas de garaje en el T.M. Tazacorte, Isla de La Palma, Provincia de Sta.Cruz de Tenerife, Expte. OBR-PAU-MRR.P6.C02.I02-04/26, mediante procedimiento abierto sujeto a regulación armonizada y tramitación urgente, financiados con financiación NEXT GENERATION con cargo al Mecanismo de Recuperación y Resiliencia.",
+          "contracting_body": "Instituto Canario de la Vivienda",
+          "published": "2026-11-28",
+          "phase": "Licitación (publicación inicial)",
+          "budget_without_tax": 17645661.55,
+          "cpv": [
+            "45211000"
+          ],
+          "tic_signal": "ninguna",
+          "below_limit": false,
+          "placsp_key": "placsp-643-21025105",
+          "pipeline": "Descartada por el filtro amplio: Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nPFKo8OmpEpVkTabT%2FRM8A%3D%3D"
+        },
+        {
+          "source": "canarias",
+          "id": "placsp-643-21025110",
+          "expediente": "6384/2026",
+          "title": "Limpieza de los Colegios Públicos de Botazo, Buenavista, Breñas, Miranda y Manuel Galván de Las Casas, La Escuela Infantil y Locales Municipales",
+          "contracting_body": "Alcaldía del Ayuntamiento de La Villa de Breña Alta",
+          "published": "2026-11-28",
+          "phase": "Licitación (publicación inicial)",
+          "budget_without_tax": 285130.22,
+          "cpv": [
+            "90911200"
+          ],
+          "tic_signal": "ninguna",
+          "below_limit": false,
+          "placsp_key": "placsp-643-21025110",
+          "pipeline": "Descartada por el filtro amplio: Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9mY%2FVDoJErnCfVQHDepjGQ%3D%3D"
+        }
+      ]
+    },
+    {
+      "id": "aragon",
+      "name": "Aragón · datos abiertos de contratación",
+      "blocked": "El robots.txt de opendata.aragon.es prohíbe GA_OD_Core; los «Anuncios del perfil del contratante» terminan el 12/02/2021 porque desde entonces se publica en la Plataforma.",
+      "route": "Los órganos de Aragón publican en la Plataforma de Contratación (feeds 643 y 1143): registros cuyo código postal o NUTS es de Aragón.",
+      "manual_links": [
+        {
+          "label": "Ficha del conjunto «Anuncios del perfil del contratante» (API CKAN, JSON)",
+          "url": "https://opendata.aragon.es/aod/api/3/action/package_show?id=anuncios-del-perfil-del-contratante-del-gobierno-de-aragon",
+          "note": "HTTP 200; datos hasta el 12/02/2021 (RV2-H3)"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": [
+        {
+          "source": "aragon",
+          "id": "placsp-643-21025411",
+          "expediente": "42/2026",
+          "title": "Reforma 6 viviendas",
+          "contracting_body": "Pleno del Ayuntamiento de Azaila",
+          "published": "2026-11-28",
+          "phase": "Licitación (publicación inicial)",
+          "budget_without_tax": 403423.31,
+          "cpv": [
+            "45262700",
+            "45400000"
+          ],
+          "tic_signal": "ninguna",
+          "below_limit": false,
+          "placsp_key": "placsp-643-21025411",
+          "pipeline": "Descartada por el filtro amplio: Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=leXb1D6T1zjLIx6q1oPaMg%3D%3D"
+        }
+      ]
+    },
+    {
+      "id": "placsp_documentos",
+      "name": "Plataforma de Contratación · documentos que el pipeline no pudo obtener",
+      "blocked": "El robots.txt de contrataciondelestado.es es «Disallow: /» (P-008): no se abren sus páginas con navegador automatizado. Algunos enlaces de documentos fallan en el origen (HTTP 500).",
+      "route": "documents.json de la fecha: cada documento no descargado, con la página oficial de su expediente para abrirlo a mano.",
+      "manual_links": [
+        {
+          "label": "Plataforma de Contratación del Sector Público (buscadores de licitaciones)",
+          "url": "https://contrataciondelestado.es/wps/portal/plataforma",
+          "note": "Enlazada desde contratacion.jcyl.es (RV2-H3); robots.txt «Disallow: /» para rastreadores"
+        }
+      ],
+      "status": "ok",
+      "consulted_at": "2026-11-30T10:22:08+01:00",
+      "items": []
+    }
+  ]
+}

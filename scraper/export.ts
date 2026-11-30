@@ -14,7 +14,10 @@
  *   (schema, doc_id and literal quotes). Without a valid analysis they stay not_available
  *   and the difficulty is undetermined.
  * - Main list: object confirmed to fit + no review flags + `isSelectable` (D-004). Everything
- *   else kept goes to `review`. Semantic exclusions go to the discarded log.
+ *   else kept goes to `review`. Semantic exclusions go to `excluded` (with reason, step and
+ *   evidence; shown in «Excluidas») and to the discarded log.
+ * - A review decision (review-decisions.json, scraper/review-decisions.ts) whose evidence holds
+ *   moves a record to `excluded`; one that does not hold is reported and ignored.
  * The dataset is validated with DatasetSchema BEFORE writing; an invalid dataset is never written.
  *
  * Outputs: data/processed/<date>/tenders.json, data/processed/<date>/discarded.json,
@@ -37,6 +40,10 @@ import {
   type AuditSource,
   type Basic,
   type Dataset,
+  type ExcludedTender,
+  type ExclusionEvidence,
+  type ExclusionReason,
+  type ExclusionStage,
   type Provenance,
   type ReviewFlag,
   type Sourced,
@@ -49,6 +56,7 @@ import type { AnalysisCheck, TextIndexEntry } from '../analyzer/analysis/analyze
 import type { ClassifiedItem } from '../analyzer/classification/classify.ts';
 import { EXCLUSION_REASON_LABELS, type AnalysisFile } from '../analyzer/schemas.ts';
 import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
+import { checkReviewDecision, excludedBase, excludedFromDecision, loadReviewDecisions } from './review-decisions.ts';
 import { assertKnownFlags, requireDate } from './lib/args.ts';
 import { COMMAND_FLAGS } from './lib/flags.ts';
 import { codeLabel, CONTRACT_TYPE_LABELS, geoOf, GUARANTEE_LABELS, PROCEDURE_LABELS, STATUS_LABELS, SUBMISSION_METHOD_LABELS } from './lib/codes.ts';
@@ -740,6 +748,84 @@ export function buildTender(it: ScrapeItem, c: ClassifiedItem, inp: ExportInputs
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// «Excluidas» (Dataset.excluded): reason, step and literal evidence of each exclusion
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Stage names of the discarded log and its CSV (unchanged wording). */
+const EXCLUSION_STAGE_LOG: Readonly<Record<ExclusionStage, string>> = {
+  classify: 'revisión semántica (classify)',
+  analyze: 'lectura de pliegos (analyze)',
+  review_decision: 'revisión manual (decisión de revisión)',
+};
+
+/** Evidence of the classification judgment: literal quotes of the official record, checked by classify. */
+function recordEvidence(it: ScrapeItem, c: ClassifiedItem): ExclusionEvidence[] {
+  const url = it.official_url ?? it.record.link;
+  if (url === null || c.judgment === null) return [];
+  return c.judgment.evidence.map((e) => ({
+    kind: 'official_record' as const,
+    document: `Registro oficial · ${e.field === 'title' ? 'título' : e.field === 'project' ? 'objeto del contrato' : e.field.startsWith('cpv:') ? `CPV ${e.field.slice(4)}` : `lote ${e.field.slice(4)}`}`,
+    url,
+    quote: e.quote,
+    check: 'Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)',
+  }));
+}
+
+function reasonOf(r: ExclusionReason | null | undefined, key: string): ExclusionReason {
+  // classify and analyze reject fits = "no" without exclusion_reason, so this never happens.
+  if (r === null || r === undefined) throw new Error(`${key}: excluido sin exclusion_reason`);
+  return r;
+}
+
+/** Excluded in the semantic review of the official record (classify). */
+export function excludedFromClassification(it: ScrapeItem, c: ClassifiedItem, date: string): ExcludedTender {
+  const reason = reasonOf(c.judgment?.exclusion_reason, c.key);
+  return {
+    ...excludedBase(it, date),
+    reason,
+    reason_label: EXCLUSION_REASON_LABELS[reason],
+    stage: 'classify',
+    explanation: c.judgment?.rationale ?? EXCLUSION_REASON_LABELS[reason],
+    explanation_origin: 'ai_generated',
+    evidence: recordEvidence(it, c),
+  };
+}
+
+/**
+ * Excluded after reading the pliegos (analyze). The explanation is the supervisor's note on the
+ * fit when there is one («Encaje: no …»), otherwise the summary of the object; the evidence is
+ * the literal quotes of that summary (checked page by page by analyze) and of the record.
+ */
+export function excludedFromAnalysis(it: ScrapeItem, c: ClassifiedItem, a: AnalysisFile, text: readonly TextIndexEntry[], date: string): ExcludedTender {
+  const reason = reasonOf(a.exclusion_reason, c.key);
+  const note = a.notes.find((n) => /^Encaje\s*:\s*no\b/i.test(n.trim()));
+  const docs = new Map(text.map((t) => [t.doc_id, t]));
+  const fromDocs: ExclusionEvidence[] = a.what.summary.sources.flatMap((s) => {
+    const doc = s.doc_id === undefined ? undefined : docs.get(s.doc_id);
+    const url = doc?.url_official ?? s.url;
+    if (s.quote === undefined || url === undefined) return [];
+    return [{
+      kind: 'document' as const,
+      document: doc?.title ?? s.doc_type ?? 'Documento del expediente',
+      url,
+      ...(s.page !== undefined ? { page: s.page } : {}),
+      ...(s.section !== undefined ? { section: s.section } : {}),
+      quote: s.quote,
+      check: `Cita literal comprobada por el pipeline en el texto extraído${s.page !== undefined ? ` (página ${s.page})` : ''}`,
+    }];
+  });
+  return {
+    ...excludedBase(it, date),
+    reason,
+    reason_label: EXCLUSION_REASON_LABELS[reason],
+    stage: 'analyze',
+    explanation: (note ?? a.what.summary.value ?? c.judgment?.rationale ?? EXCLUSION_REASON_LABELS[reason]).trim(),
+    explanation_origin: 'ai_generated',
+    evidence: [...fromDocs.slice(0, 3), ...recordEvidence(it, c)],
+  };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // CSV
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -834,44 +920,53 @@ export async function run(ctx: CommandContext): Promise<number> {
 
   const tenders: Tender[] = [];
   const review: Tender[] = [];
-  const excluded: { key: string; title: string | null; body: string | null; reason: string; rationale: string; official_url: string | null; stage: string }[] = [];
+  const excludedTenders: ExcludedTender[] = [];
   const problems: string[] = [];
+  const decisions = new Map((loadReviewDecisions(dir)?.items ?? []).map((d) => [d.key, d]));
+  for (const key of decisions.keys()) {
+    if (!cls.items.some((c) => c.key === key)) problems.push(`${key}: la decisión de revisión no corresponde a ningún expediente clasificado de esta fecha`);
+  }
   for (const c of cls.items) {
     const it = byKey.get(c.key);
     if (!it) {
       problems.push(`${c.key}: no está en los archivos del scrape`);
       continue;
     }
-    if (c.status === 'excluded' && !inp.analysis.get(c.key)) {
-      excluded.push({
-        key: c.key,
-        title: it.record.title,
-        body: it.record.party.name,
-        reason: c.exclusion_label ?? 'Excluido en la revisión semántica',
-        rationale: c.judgment?.rationale ?? '',
-        official_url: it.official_url,
-        stage: 'revisión semántica (classify)',
-      });
+    // A review decision (checked evidence) takes precedence over the AI judgments.
+    const decision = decisions.get(c.key);
+    if (decision !== undefined) {
+      const checked = checkReviewDecision(decision, it, inp.text[c.key] ?? []);
+      if (checked.problems.length === 0) {
+        excludedTenders.push(excludedFromDecision(decision, it, date, checked.evidence));
+        continue;
+      }
+      problems.push(...checked.problems.map((p) => `${c.key}: decisión de revisión no aplicada: ${p}`));
+    }
+    const analysis = inp.analysis.get(c.key);
+    if (c.status === 'excluded' && !analysis) {
+      excludedTenders.push(excludedFromClassification(it, c, date));
       continue;
     }
     const built = buildTender(it, c, inp, cpvLabels);
     if (built.section === 'excluded') {
-      const a = inp.analysis.get(c.key)?.analysis;
-      excluded.push({
-        key: c.key,
-        title: it.record.title,
-        body: it.record.party.name,
-        reason: built.exclusion ?? 'Excluido',
-        rationale: a?.what.summary.value ?? c.judgment?.rationale ?? '',
-        official_url: it.official_url,
-        stage: a ? 'lectura de pliegos (analyze)' : 'revisión semántica (classify)',
-      });
+      excludedTenders.push(analysis?.analysis ? excludedFromAnalysis(it, c, analysis.analysis, inp.text[c.key] ?? [], date) : excludedFromClassification(it, c, date));
     } else if (built.section === 'tenders') tenders.push(built.tender);
     else review.push(built.tender);
   }
   const sortKey = (t: Tender) => t.basic.id;
   tenders.sort((x, y) => sortKey(x).localeCompare(sortKey(y)));
   review.sort((x, y) => sortKey(x).localeCompare(sortKey(y)));
+  excludedTenders.sort((x, y) => x.id.localeCompare(y.id));
+  // Discarded log and CSV rows (same columns as before).
+  const excluded = excludedTenders.map((e) => ({
+    key: e.id,
+    title: e.title,
+    body: e.contracting_body,
+    reason: e.reason_label,
+    rationale: e.explanation,
+    official_url: e.official_url,
+    stage: EXCLUSION_STAGE_LOG[e.stage],
+  }));
 
   // Audit block (SPEC §12).
   const allDocs = [...inp.documents.values()].flat();
@@ -951,6 +1046,7 @@ export async function run(ctx: CommandContext): Promise<number> {
     },
     tenders,
     review,
+    excluded: excludedTenders,
     discarded_log_path: toRepoRelative(path.join(dir, 'discarded.json')),
   };
 
@@ -986,7 +1082,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   process.stdout.write(
     [
       `export ${date} → ${toRepoRelative(path.join(dir, 'tenders.json'))} (validado con el contrato; se publica en ${toRepoRelative(PATHS.tendersJson)} con audit + merge)`,
-      `  seleccionadas ${tenders.length} · en revisión ${review.length} · excluidas en revisión semántica ${excluded.length} · descartes del filtro ${disc.items.length}`,
+      `  seleccionadas ${tenders.length} · en revisión ${review.length} · excluidas ${excluded.length} (${excludedTenders.filter((e) => e.stage === 'review_decision').length} por decisión de revisión) · descartes del filtro ${disc.items.length}`,
       `  verificación: ${JSON.stringify(levels)}`,
       `  exportaciones: ${toRepoRelative(exportDir)}/{tenders.json,tenders.csv,discarded.csv}`,
       ...problems.map((p) => `  AVISO ${p}`),

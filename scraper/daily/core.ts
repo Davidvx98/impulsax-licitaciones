@@ -8,7 +8,7 @@
  *   header panel of the web) reports.
  */
 import { addDays } from '../lib/dates.ts';
-import type { Audit, DailyDateResult, DailyRunOutcome, DailyStatus, Dataset, Tender } from '../../src/lib/schema.ts';
+import type { Audit, DailyDateResult, DailyRunOutcome, DailyStatus, Dataset, ExcludedTender, Tender } from '../../src/lib/schema.ts';
 
 /** Local time of the cron (the workflow uses the same value with `timezone: Europe/Madrid`). */
 export const DAILY_LOCAL_TIME = '08:00';
@@ -91,20 +91,24 @@ export function mergeDatasets(datasets: readonly Dataset[]): Dataset {
     throw new Error(`Los datasets por fecha usan límites de presupuesto distintos (${[...budgets].join(', ')} €): no se pueden juntar en una sola lista`);
   }
 
-  const byId = new Map<string, { tender: Tender; section: 'tenders' | 'review'; date: string }>();
+  // One entry per id across the three sections: the most recent date wins (a record excluded on
+  // one date and kept on a later one, or the other way round, shows only its latest state).
+  type Entry = { section: 'tenders' | 'review'; tender: Tender } | { section: 'excluded'; excluded: ExcludedTender };
+  const byId = new Map<string, Entry>();
   const repeatedIds: string[] = [];
+  const put = (id: string, entry: Entry): void => {
+    if (byId.delete(id)) repeatedIds.push(id);
+    byId.set(id, entry);
+  };
   for (const d of sorted) {
-    const date = d.meta.analysis_date;
-    for (const [section, list] of [['tenders', d.tenders], ['review', d.review]] as const) {
-      for (const tender of list) {
-        if (byId.delete(tender.basic.id)) repeatedIds.push(tender.basic.id);
-        byId.set(tender.basic.id, { tender, section, date });
-      }
-    }
+    for (const tender of d.tenders) put(tender.basic.id, { section: 'tenders', tender });
+    for (const tender of d.review) put(tender.basic.id, { section: 'review', tender });
+    for (const excluded of d.excluded) put(excluded.id, { section: 'excluded', excluded });
   }
   const entries = [...byId.values()];
-  const tenders = entries.filter((e) => e.section === 'tenders').map((e) => e.tender);
-  const review = entries.filter((e) => e.section === 'review').map((e) => e.tender);
+  const tenders = entries.flatMap((e) => (e.section === 'tenders' ? [e.tender] : []));
+  const review = entries.flatMap((e) => (e.section === 'review' ? [e.tender] : []));
+  const excluded = entries.flatMap((e) => (e.section === 'excluded' ? [e.excluded] : [])).sort((a, b) => a.id.localeCompare(b.id));
 
   const sum = (pick: (a: Audit) => number): number => sorted.reduce((acc, d) => acc + pick(d.audit), 0);
   const reasons = new Map<string, number>();
@@ -137,6 +141,7 @@ export function mergeDatasets(datasets: readonly Dataset[]): Dataset {
     },
     tenders,
     review,
+    excluded,
     discarded_log_path: MERGED_DISCARDED_LOG_PATH,
   };
 }

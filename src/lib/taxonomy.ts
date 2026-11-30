@@ -183,6 +183,39 @@ export const REVIEW_FLAG_LABELS: Readonly<Record<ReviewFlag, string>> = {
   unverifiable: 'No verificable',
 };
 
+/**
+ * Why a broad-filter candidate does not fit the object of the analysis (SPEC §6; D-011 and
+ * D-015 set the strict reading: a product licence or subscription, or a pliego that requires
+ * being the manufacturer or an authorised partner, is `licencias_sin_servicios`).
+ */
+export const EXCLUSION_REASONS = ['hardware', 'telecom', 'licencias_sin_servicios', 'no_tic', 'servicio_tic_fuera_de_objeto'] as const;
+export type ExclusionReason = (typeof EXCLUSION_REASONS)[number];
+export const EXCLUSION_REASON_LABELS: Readonly<Record<ExclusionReason, string>> = {
+  hardware: 'Suministro de hardware o equipamiento',
+  telecom: 'Telecomunicaciones, conectividad o redes',
+  licencias_sin_servicios: 'Licencia o suscripción de un producto, o exige ser fabricante o partner',
+  no_tic: 'El objeto no es tecnológico',
+  servicio_tic_fuera_de_objeto: 'Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)',
+};
+
+/** Step of the pipeline that excluded a tender. */
+export const EXCLUSION_STAGES = ['classify', 'analyze', 'review_decision'] as const;
+export type ExclusionStage = (typeof EXCLUSION_STAGES)[number];
+export const EXCLUSION_STAGE_LABELS: Readonly<Record<ExclusionStage, string>> = {
+  classify: 'Revisión semántica del registro oficial',
+  analyze: 'Lectura de los pliegos',
+  review_decision: 'Revisión manual de un expediente pendiente',
+};
+
+/** How an exclusion evidence was checked (shown next to it in the web). */
+export const EXCLUSION_EVIDENCE_KINDS = ['official_record', 'document', 'external_document'] as const;
+export type ExclusionEvidenceKind = (typeof EXCLUSION_EVIDENCE_KINDS)[number];
+export const EXCLUSION_EVIDENCE_KIND_LABELS: Readonly<Record<ExclusionEvidenceKind, string>> = {
+  official_record: 'Registro oficial',
+  document: 'Documento descargado por el pipeline',
+  external_document: 'Documento oficial comprobado en la revisión',
+};
+
 /** Kind of award criterion (SPEC §8, bloque 3). */
 export const CRITERION_KINDS = ['price', 'automatic', 'judgment', 'improvements', 'experience', 'other'] as const;
 export type CriterionKind = (typeof CRITERION_KINDS)[number];

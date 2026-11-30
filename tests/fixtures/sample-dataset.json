@@ -5868,5 +5868,65 @@
       ]
     }
   ],
+  "excluded": [
+    {
+      "id": "ficticio-x1",
+      "expediente": "FICT-X1",
+      "title": "Suministro de licencias de un producto de ofimática (FICTICIO — solo pruebas)",
+      "contracting_body": "Ayuntamiento de Ejemplo (FICTICIO — solo pruebas)",
+      "official_url": "https://example.org/ficticio/expedientes/x1",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 12000,
+      "estimated_value": 12000,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "El objeto es la renovación de licencias, sin trabajos de desarrollo (FICTICIO — solo pruebas)",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://example.org/ficticio/expedientes/x1",
+          "section": "title",
+          "quote": "licencias de un producto de ofimática",
+          "check": "Cita comprobada en el registro (FICTICIO — solo pruebas)"
+        }
+      ]
+    },
+    {
+      "id": "ficticio-x2",
+      "expediente": "FICT-X2",
+      "title": "Suministro de equipos de simulación (FICTICIO — solo pruebas)",
+      "contracting_body": "Organismo de Ejemplo (FICTICIO — solo pruebas)",
+      "official_url": "https://example.org/ficticio/expedientes/x2",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-20",
+      "budget_without_tax": null,
+      "estimated_value": 900000,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "review_decision",
+      "explanation": "La prestación principal es el suministro de equipos (FICTICIO — solo pruebas)",
+      "explanation_origin": "reviewer",
+      "evidence": [
+        {
+          "kind": "external_document",
+          "document": "Pliego de cláusulas administrativas (FICTICIO — solo pruebas)",
+          "url": "https://example.org/ficticio/expedientes/x2/pcap.pdf",
+          "page": 10,
+          "section": "2.2",
+          "quote": "siendo la prestación principal el suministro",
+          "check": "Cita comprobada en la revisión (FICTICIO — solo pruebas)"
+        }
+      ],
+      "decision": {
+        "decided_by": "Revisor de ejemplo (FICTICIO — solo pruebas)",
+        "decided_at": "2026-11-29T12:00:00+01:00",
+        "report": "docs/agent-reports/FICTICIO.md"
+      }
+    }
+  ],
   "discarded_log_path": "tests/fixtures/FICTICIO-sin-registro-de-descartados.json"
 }

@@ -76,7 +76,7 @@ function cpvLabelOf(item: ScrapeItem, code: string): string | null {
 }
 
 /** Checks every evidence quote against the official record. Returns the problems found. */
-export function checkEvidence(j: ClassificationJudgment, item: ScrapeItem): string[] {
+export function checkEvidence(j: Pick<ClassificationJudgment, 'evidence'>, item: ScrapeItem): string[] {
   const problems: string[] = [];
   const r = item.record;
   for (const [i, e] of j.evidence.entries()) {

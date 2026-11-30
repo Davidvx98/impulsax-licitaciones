@@ -7,9 +7,11 @@
  *  2. Unique ids; no duplicated (file number, body) pairs between sections.
  *  3. Independent re-read of the raw XML (the stored page or ZIP member of each record):
  *     file number, title, budget without VAT, deadline and initial publication date.
+ *     «Excluidas»: each one traces back to its classification, analysis or review decision.
  *  4. Award criteria: points sum vs declared total, price formula, abnormally low offers.
  *  5. Deadlines: present, with offset, after the initial publication.
- *  6. Links: GET of every official URL and document URL (no HEAD: the server cuts it).
+ *  6. Links: GET of every official URL and document URL of the selected and review records
+ *     (no HEAD: the server cuts it), and of the review decisions of «Excluidas».
  *  7. No credentials in the repository text files.
  *  8. False negatives: the independent baseline of the 24/11 (docs/agent-reports/
  *     CODEX-LUNA-baseline-<date>.json), if present, must be fully accounted for.
@@ -28,6 +30,9 @@ import type { CommandContext } from './main.ts';
 import { parseFeedPage } from './parsers/codice.ts';
 import { publicationInfo } from './filters/publication.ts';
 import type { DiscardedItem, ScrapeItem } from './scrape.ts';
+import type { AnalysisCheck } from '../analyzer/analysis/analyze.ts';
+import type { ClassifiedItem } from '../analyzer/classification/classify.ts';
+import { loadReviewDecisions } from './review-decisions.ts';
 import { ZipPageStore } from './sources/pages.ts';
 
 export type CheckLevel = 'error' | 'warning';
@@ -222,6 +227,25 @@ export async function run(ctx: CommandContext): Promise<number> {
   }
   add({ id: 'contraste_xml_original', level: 'error', passed: mismatches.length === 0, detail: `${reread} de ${all.length} expedientes releídos de la página original guardada en disco y comparados campo a campo`, items: mismatches });
 
+  // 3b. «Excluidas»: every exclusion traces back to the step that decided it, with the same reason.
+  const classified = new Map(
+    (existsSync(path.join(dir, 'classification.json')) ? (JSON.parse(readFileSync(path.join(dir, 'classification.json'), 'utf8')) as { items: ClassifiedItem[] }).items : []).map((c) => [c.key, c]),
+  );
+  const analysisChecks = new Map(
+    (existsSync(path.join(dir, 'analysis.json')) ? (JSON.parse(readFileSync(path.join(dir, 'analysis.json'), 'utf8')) as { items: AnalysisCheck[] }).items : []).map((a) => [a.key, a]),
+  );
+  const decisions = new Map((loadReviewDecisions(dir)?.items ?? []).map((x) => [x.key, x]));
+  const untraced: string[] = [];
+  for (const e of d.excluded) {
+    if (!scrape.has(e.id)) untraced.push(`${e.id}: no está en los archivos del scrape`);
+    const why =
+      e.stage === 'review_decision' ? decisions.get(e.id)?.exclusion_reason
+      : e.stage === 'analyze' ? (analysisChecks.get(e.id)?.status === 'valid' && analysisChecks.get(e.id)?.analysis?.fits_confirmed === 'no' ? analysisChecks.get(e.id)?.analysis?.exclusion_reason : undefined)
+      : classified.get(e.id)?.judgment?.fits === 'no' ? classified.get(e.id)?.judgment?.exclusion_reason : undefined;
+    if (why !== e.reason) untraced.push(`${e.id}: excluida en «${e.stage}» con motivo ${e.reason}, pero ese paso dice ${why ?? 'otra cosa'}`);
+  }
+  add({ id: 'trazabilidad_excluidas', level: 'error', passed: untraced.length === 0, detail: `${d.excluded.length} excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión`, items: untraced });
+
   // 4. Criteria
   const pointsBad = all.filter((t) => t.criteria.points_check.matches === false).map((t) => `${t.basic.id}: suma ${t.criteria.points_check.computed_sum} ≠ total ${t.criteria.points_check.declared_total}`);
   add({ id: 'suma_puntos', level: 'warning', passed: pointsBad.length === 0, detail: 'La suma de los criterios coincide con el total declarado en el pliego', items: pointsBad });
@@ -244,43 +268,82 @@ export async function run(ctx: CommandContext): Promise<number> {
 
   // 6. Links
   if (checkLinks) {
-    // Gentle: the WAF rejects bursts. Only the first bytes are read (the server ignores Range, the client stops reading).
-    const http = new HttpClient({ db, logger: log, runId, limits: { retries: 1, perHostConcurrency: 2, minDelayPerHostMs: 1500 } });
-    const urls = new Map<string, string>();
+    // Gentle: the WAF of the platform rejects bursts. One request at a time per host, only the
+    // first bytes (the server ignores Range, the client stops reading). The links of the selected
+    // and review records come first (rejected ones: one retry after a 60 s pause). The links of
+    // «Excluidas» go after them, slower, and stop at the second WAF rejection in a row instead of
+    // insisting: the rest are reported as not checked.
+    const critical = new Map<string, string>();
     for (const t of all) {
-      urls.set(t.basic.official_url, `${t.basic.id} (enlace oficial)`);
-      for (const doc of t.documents) if (doc.status === 'downloaded') urls.set(doc.url_official, `${t.basic.id} · ${doc.type}`);
+      critical.set(t.basic.official_url, `${t.basic.id} (enlace oficial)`);
+      for (const doc of t.documents) if (doc.status === 'downloaded') critical.set(doc.url_official, `${t.basic.id} · ${doc.type}`);
     }
-    const broken: string[] = [];
-    const blocked: string[] = [];
-    let ok = 0;
-    const list = [...urls.entries()];
-    let next = 0;
-    await Promise.all(
-      Array.from({ length: 2 }, async () => {
-        for (;;) {
-          const i = next++;
-          if (i >= list.length) return;
-          const [url, label] = list[i] as [string, string];
-          try {
-            const res = await http.get(url, { cache: 'no-store', timeoutMs: 60_000, range: { start: 0, end: 2047 } });
-            if (res.status === 200 || res.status === 206) ok++;
-            else broken.push(`${label}: HTTP ${res.status} ${url}`);
-          } catch (err) {
-            const e = err as HttpError;
-            if (e instanceof HttpError && e.kind === 'waf') blocked.push(`${label}: no comprobado (el WAF rechazó la petición) ${url}`);
-            else broken.push(`${label}: ${e.message} ${url}`);
+    // Of «Excluidas», only the review decisions: their links were written by hand. The automatic
+    // exclusions use the link of the XML, like everything else, and checking ~40 more pages per
+    // run would only add load on a portal whose robots.txt asks crawlers to stay away.
+    const secondary = new Map<string, string>();
+    for (const e of d.excluded.filter((x) => x.stage === 'review_decision')) {
+      if (!critical.has(e.official_url)) secondary.set(e.official_url, `${e.id} (enlace oficial)`);
+      for (const ev of e.evidence) {
+        if (ev.kind === 'external_document' && !critical.has(ev.url) && !secondary.has(ev.url)) secondary.set(ev.url, `${e.id} (prueba: ${ev.document})`);
+      }
+    }
+    const probe = async (entries: [string, string][], client: HttpClient, stopAfterWaf = Infinity) => {
+      const r = { ok: 0, broken: [] as string[], rejected: [] as [string, string][], skipped: [] as [string, string][] };
+      let wafInARow = 0;
+      for (const [i, [url, label]] of entries.entries()) {
+        if (wafInARow >= stopAfterWaf) {
+          r.skipped.push(...entries.slice(i));
+          break;
+        }
+        try {
+          const res = await client.get(url, { cache: 'no-store', timeoutMs: 60_000, range: { start: 0, end: 2047 } });
+          wafInARow = 0;
+          if (res.status === 200 || res.status === 206) r.ok++;
+          else r.broken.push(`${label}: HTTP ${res.status} ${url}`);
+        } catch (err) {
+          const e = err as HttpError;
+          if (e instanceof HttpError && e.kind === 'waf') {
+            wafInARow++;
+            r.rejected.push([url, label]);
+          } else {
+            wafInARow = 0;
+            r.broken.push(`${label}: ${e.message} ${url}`);
           }
         }
-      }),
-    );
+      }
+      return r;
+    };
+    const first = await probe([...critical.entries()], new HttpClient({ db, logger: log, runId, limits: { retries: 1, perHostConcurrency: 1, minDelayPerHostMs: 2000 } }));
+    let { ok } = first;
+    let rejected = first.rejected;
+    if (rejected.length > 0) {
+      log.info(`audit: el WAF rechazó ${rejected.length} enlace(s); pausa de 60 s y segundo intento más lento`);
+      await new Promise((r) => setTimeout(r, 60_000));
+      const again = await probe(rejected, new HttpClient({ db, logger: log, runId, limits: { retries: 0, perHostConcurrency: 1, minDelayPerHostMs: 6000 } }));
+      ok += again.ok;
+      first.broken.push(...again.broken);
+      rejected = again.rejected;
+    }
+    const blocked = rejected.map(([url, label]) => `${label}: no comprobado (el WAF rechazó la petición) ${url}`);
     add({
       id: 'enlaces',
       level: 'warning',
-      passed: broken.length === 0 && blocked.length === 0,
-      detail: `${ok} de ${list.length} enlaces responden (GET de los primeros bytes); ${broken.length} rotos; ${blocked.length} sin comprobar por el WAF`,
-      items: [...broken, ...blocked],
+      passed: first.broken.length === 0 && blocked.length === 0,
+      detail: `${ok} de ${critical.size} enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); ${first.broken.length} rotos; ${blocked.length} sin comprobar por el WAF`,
+      items: [...first.broken, ...blocked],
     });
+    if (secondary.size > 0) {
+      const ex = await probe([...secondary.entries()], new HttpClient({ db, logger: log, runId, limits: { retries: 0, perHostConcurrency: 1, minDelayPerHostMs: 5000 } }), 2);
+      const notChecked = [...ex.rejected, ...ex.skipped];
+      add({
+        id: 'enlaces_excluidas',
+        level: 'warning',
+        passed: ex.broken.length === 0 && notChecked.length === 0,
+        detail: `${ex.ok} de ${secondary.size} enlaces de las excluidas por decisión de revisión responden; ${ex.broken.length} rotos; ${notChecked.length} sin comprobar (${ex.skipped.length > 0 ? 'se paró tras dos rechazos seguidos del WAF para no insistir' : 'rechazados por el WAF'})`,
+        items: [...ex.broken, ...notChecked.map(([url, label]) => `${label}: no comprobado ${url}`)],
+      });
+    }
   } else {
     add({ id: 'enlaces', level: 'warning', passed: false, detail: 'No comprobados (--no-links)' });
   }

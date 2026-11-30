@@ -102,6 +102,21 @@ export const COMMANDS: readonly CommandSpec[] = [
     usage: '--max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--ai-provider=gemini|claude] [--trigger=schedule|manual|local]',
     load: async () => (await import('./daily/run.ts')).run,
   },
+  {
+    name: 'blocked-sources',
+    phase: 1,
+    summary:
+      'Licitaciones de las fuentes que bloquean el acceso automático (Euskadi por su API oficial; Comunidad de Madrid, Castilla y León, Canarias y Aragón desde la Plataforma de Contratación; documentos no obtenidos), con el enlace de cada una y los enlaces para revisarlas a mano.',
+    usage: '--date=AAAA-MM-DD [--max-budget=N] [--offline]',
+    load: async () => (await import('./blocked-sources.ts')).run,
+  },
+  {
+    name: 'review-capture',
+    phase: 1,
+    summary: 'Coteja el JSON de una captura manual con los expedientes del scrape local de una fecha.',
+    usage: '--date=AAAA-MM-DD --file=ruta-del-JSON',
+    load: async () => (await import('./manual-captures.ts')).run,
+  },
 ];
 
 /** Order of `pipeline` (SPEC §15). */

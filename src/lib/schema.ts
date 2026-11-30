@@ -25,6 +25,10 @@ import {
   DOC_TYPES,
   DOCUMENT_PROBLEM_KINDS,
   DOCUMENT_STATUSES,
+  EXCLUSION_EVIDENCE_KINDS,
+  EXCLUSION_REASON_LABELS,
+  EXCLUSION_REASONS,
+  EXCLUSION_STAGES,
   FIELD_STATUSES,
   ORIGINS,
   PLATFORMS,
@@ -43,6 +47,8 @@ export {
   DIFFICULTY_STATUSES,
   DOC_TYPES,
   DOCUMENT_STATUSES,
+  EXCLUSION_REASONS,
+  EXCLUSION_STAGES,
   FIELD_STATUSES,
   ORIGINS,
   PLATFORMS,
@@ -1111,6 +1117,69 @@ export function datasetDates(meta: Pick<Meta, 'analysis_date' | 'analysis_dates'
   return meta.analysis_dates !== undefined ? [...meta.analysis_dates] : [meta.analysis_date];
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Excluded tenders («Excluidas»): passed the broad filter (TIC CPV or keyword) but their real
+// object is not web development, software or AI. Each one says why, at which step, and the
+// literal evidence. The automatic discards of the broad filter stay in the discarded log.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const ExclusionReasonSchema = z.enum(EXCLUSION_REASONS);
+export const ExclusionStageSchema = z.enum(EXCLUSION_STAGES);
+export const ExclusionEvidenceKindSchema = z.enum(EXCLUSION_EVIDENCE_KINDS);
+export type ExclusionReason = z.infer<typeof ExclusionReasonSchema>;
+export type ExclusionStage = z.infer<typeof ExclusionStageSchema>;
+
+export const ExclusionEvidenceSchema = z.strictObject({
+  kind: ExclusionEvidenceKindSchema,
+  /** What was read: «Registro oficial · título», the title of a document… */
+  document: NonEmpty,
+  /** Where it is published: the official page of the file or the link of the document. */
+  url: HttpUrlSchema,
+  page: z.number().int().positive().optional(),
+  section: NonEmpty.optional(),
+  /** Short LITERAL excerpt. */
+  quote: NonEmpty,
+  /** How the quote was checked (by the pipeline, or by the reviewer with the hash of the copy read). */
+  check: NonEmpty,
+});
+export type ExclusionEvidence = z.infer<typeof ExclusionEvidenceSchema>;
+
+export const ExcludedTenderSchema = z
+  .strictObject({
+    id: NonEmpty,
+    expediente: NonEmpty,
+    title: NonEmpty,
+    contracting_body: NonEmpty,
+    official_url: HttpUrlSchema,
+    /** Publication date whose analysis excluded it. */
+    analysis_date: IsoDateSchema,
+    publication_date_initial: IsoDateSchema.nullable(),
+    /** As published in the official record (informative: an exclusion is never about the amount). */
+    budget_without_tax: AmountSchema.nullable(),
+    estimated_value: AmountSchema.nullable(),
+    reason: ExclusionReasonSchema,
+    reason_label: NonEmpty,
+    stage: ExclusionStageSchema,
+    /** Why, in Spanish. An AI assessment unless a reviewer wrote it (`explanation_origin`). */
+    explanation: NonEmpty,
+    explanation_origin: z.enum(['ai_generated', 'reviewer']),
+    evidence: z.array(ExclusionEvidenceSchema),
+    /** Only for `review_decision`: who decided it and the report with the verification. */
+    decision: z.strictObject({ decided_by: NonEmpty, decided_at: IsoDateTimeSchema, report: NonEmpty }).optional(),
+  })
+  .superRefine((e, ctx) => {
+    if (e.reason_label !== EXCLUSION_REASON_LABELS[e.reason]) {
+      ctx.addIssue({ code: 'custom', path: ['reason_label'], message: `reason_label debe ser «${EXCLUSION_REASON_LABELS[e.reason]}»` });
+    }
+    if ((e.stage === 'review_decision') !== (e.decision !== undefined)) {
+      ctx.addIssue({ code: 'custom', path: ['decision'], message: 'decision se usa si y solo si stage es "review_decision"' });
+    }
+    if (e.stage === 'review_decision' && (e.evidence.length === 0 || e.explanation_origin !== 'reviewer')) {
+      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Una exclusión por revisión manual necesita pruebas y la explicación del revisor' });
+    }
+  });
+export type ExcludedTender = z.infer<typeof ExcludedTenderSchema>;
+
 /**
  * Why a tender can NOT be in the main list (`tenders`) for a given date and budget limit;
  * empty array → selectable. Single rule shared by the dataset validator and the pipeline
@@ -1170,21 +1239,29 @@ export const DatasetSchema = z
     tenders: z.array(TenderSchema),
     /** Separate section for review (rectifications, minor contracts, lots, ambiguous, unverifiable). */
     review: z.array(TenderSchema),
+    /** «Excluidas»: candidates whose real object does not fit, each with its reason and evidence. */
+    excluded: z.array(ExcludedTenderSchema),
     /** Repository-relative path of the discarded log (for false-negative review). */
     discarded_log_path: NonEmpty,
   })
   .superRefine((d, ctx) => {
     const seen = new Set<string>();
-    const check = (list: Tender[], key: 'tenders' | 'review'): void => {
-      list.forEach((t, i) => {
-        if (seen.has(t.basic.id)) {
-          ctx.addIssue({ code: 'custom', path: [key, i, 'basic', 'id'], message: `id duplicado en el dataset: ${t.basic.id}` });
-        }
-        seen.add(t.basic.id);
+    const check = (ids: string[], key: 'tenders' | 'review' | 'excluded', idPath: string[]): void => {
+      ids.forEach((id, i) => {
+        if (seen.has(id)) ctx.addIssue({ code: 'custom', path: [key, i, ...idPath], message: `id duplicado en el dataset: ${id}` });
+        seen.add(id);
       });
     };
-    check(d.tenders, 'tenders');
-    check(d.review, 'review');
+    check(d.tenders.map((t) => t.basic.id), 'tenders', ['basic', 'id']);
+    check(d.review.map((t) => t.basic.id), 'review', ['basic', 'id']);
+    check(d.excluded.map((e) => e.id), 'excluded', ['id']);
+    if (d.excluded.length > d.audit.discarded_count) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['audit', 'discarded_count'],
+        message: `discarded_count (${d.audit.discarded_count}) no puede ser menor que el número de excluidas (${d.excluded.length})`,
+      });
+    }
     if (d.audit.selected_count !== d.tenders.length) {
       ctx.addIssue({
         code: 'custom',

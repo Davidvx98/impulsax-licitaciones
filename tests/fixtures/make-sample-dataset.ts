@@ -41,6 +41,7 @@ import {
   type Tender,
   type TenderDocument,
 } from '../../src/lib/schema.ts';
+import { EXCLUSION_REASON_LABELS } from '../../src/lib/taxonomy.ts';
 
 export const FAKE = 'FICTICIO — solo pruebas';
 export const SAMPLE_DATASET_PATH = path.join('tests', 'fixtures', 'sample-dataset.json');
@@ -765,6 +766,62 @@ export function buildSampleDataset(): Dataset {
     },
     tenders,
     review,
+    excluded: [
+      {
+        id: 'ficticio-x1',
+        expediente: 'FICT-X1',
+        title: f('Suministro de licencias de un producto de ofimática'),
+        contracting_body: f('Ayuntamiento de Ejemplo'),
+        official_url: `${BASE}/expedientes/x1`,
+        analysis_date: ANALYSIS_DATE,
+        publication_date_initial: ANALYSIS_DATE,
+        budget_without_tax: 12000,
+        estimated_value: 12000,
+        reason: 'licencias_sin_servicios',
+        reason_label: EXCLUSION_REASON_LABELS.licencias_sin_servicios,
+        stage: 'classify',
+        explanation: f('El objeto es la renovación de licencias, sin trabajos de desarrollo'),
+        explanation_origin: 'ai_generated',
+        evidence: [
+          {
+            kind: 'official_record',
+            document: 'Registro oficial · título',
+            url: `${BASE}/expedientes/x1`,
+            section: 'title',
+            quote: 'licencias de un producto de ofimática',
+            check: f('Cita comprobada en el registro'),
+          },
+        ],
+      },
+      {
+        id: 'ficticio-x2',
+        expediente: 'FICT-X2',
+        title: f('Suministro de equipos de simulación'),
+        contracting_body: f('Organismo de Ejemplo'),
+        official_url: `${BASE}/expedientes/x2`,
+        analysis_date: ANALYSIS_DATE,
+        publication_date_initial: '2026-11-20',
+        budget_without_tax: null,
+        estimated_value: 900000,
+        reason: 'hardware',
+        reason_label: EXCLUSION_REASON_LABELS.hardware,
+        stage: 'review_decision',
+        explanation: f('La prestación principal es el suministro de equipos'),
+        explanation_origin: 'reviewer',
+        evidence: [
+          {
+            kind: 'external_document',
+            document: f('Pliego de cláusulas administrativas'),
+            url: `${BASE}/expedientes/x2/pcap.pdf`,
+            page: 10,
+            section: '2.2',
+            quote: 'siendo la prestación principal el suministro',
+            check: f('Cita comprobada en la revisión'),
+          },
+        ],
+        decision: { decided_by: f('Revisor de ejemplo'), decided_at: '2026-11-29T12:00:00+01:00', report: 'docs/agent-reports/FICTICIO.md' },
+      },
+    ],
     discarded_log_path: 'tests/fixtures/FICTICIO-sin-registro-de-descartados.json',
   };
 }

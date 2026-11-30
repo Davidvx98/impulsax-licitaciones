@@ -8,20 +8,12 @@
  */
 import { z } from 'zod';
 import { CriteriaSchema, DeadlineSchema, DifficultySchema, DocumentNamingSchema, MoneySchema, SolvencySchema, WhatSchema } from '../src/lib/schema.ts';
-import { CATEGORY_SLUGS, SUBCATEGORY_SLUGS } from '../src/lib/taxonomy.ts';
+import { CATEGORY_SLUGS, EXCLUSION_REASONS, SUBCATEGORY_SLUGS } from '../src/lib/taxonomy.ts';
+
+// The exclusion reasons belong to the shared contract: the web shows them in «Excluidas».
+export { EXCLUSION_REASON_LABELS, EXCLUSION_REASONS, type ExclusionReason } from '../src/lib/taxonomy.ts';
 
 const NonEmpty = z.string().trim().min(1);
-
-/** Why a broad-filter candidate does not fit the object of the analysis (SPEC §6). */
-export const EXCLUSION_REASONS = ['hardware', 'telecom', 'licencias_sin_servicios', 'no_tic', 'servicio_tic_fuera_de_objeto'] as const;
-export type ExclusionReason = (typeof EXCLUSION_REASONS)[number];
-export const EXCLUSION_REASON_LABELS: Readonly<Record<ExclusionReason, string>> = {
-  hardware: 'Suministro de hardware o equipamiento',
-  telecom: 'Telecomunicaciones, conectividad o redes',
-  licencias_sin_servicios: 'Licencias o suscripciones sin trabajos relevantes de software',
-  no_tic: 'El objeto no es tecnológico',
-  servicio_tic_fuera_de_objeto: 'Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)',
-};
 
 /** Literal evidence taken from the official record (checked by the pipeline). */
 export const EvidenceSchema = z.strictObject({
@@ -99,3 +91,58 @@ export const AnalysisFileSchema = z.strictObject({
   notes: z.array(z.string()),
 });
 export type AnalysisFile = z.infer<typeof AnalysisFileSchema>;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Review decisions: data/processed/<date>/review-decisions.json
+// A doubtful record of «Pendientes de revisión» that a supervisor checked against the official
+// sources and the user decided to exclude. Written by hand (never by an unsupervised agent);
+// `export` checks every evidence it can (scraper/review-decisions.ts) and applies it.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const Sha256 = z.string().regex(/^[a-f0-9]{64}$/, 'sha256 no válido (64 hex en minúsculas)');
+
+export const ReviewDecisionEvidenceSchema = z.discriminatedUnion('kind', [
+  /** A literal excerpt of the official record (same fields as the classification evidence). */
+  z.strictObject({ kind: z.literal('official_record'), field: EvidenceSchema.shape.field, quote: NonEmpty }),
+  /** A document downloaded by the pipeline (documents.json): the quote must be on that page of its text. */
+  z.strictObject({ kind: z.literal('document'), doc_id: NonEmpty, page: z.number().int().positive(), section: NonEmpty.optional(), quote: NonEmpty }),
+  /**
+   * An official document the pipeline does not download (an award notice, a document published
+   * only on the official page...), checked by the reviewer: where it is published, the hash of
+   * the copy that was read and when. The original is kept locally in data/raw/evidence/<key>/.
+   */
+  z.strictObject({
+    kind: z.literal('external_document'),
+    document: NonEmpty,
+    url: z.url({ protocol: /^https?$/ }),
+    page: z.number().int().positive(),
+    section: NonEmpty.optional(),
+    quote: NonEmpty,
+    sha256: Sha256,
+    checked_at: z.iso.datetime({ offset: true }),
+  }),
+]);
+export type ReviewDecisionEvidence = z.infer<typeof ReviewDecisionEvidenceSchema>;
+
+export const ReviewDecisionSchema = z.strictObject({
+  key: NonEmpty,
+  /** Only exclusions: a record is never promoted to the main list by hand. */
+  fits: z.literal('no'),
+  exclusion_reason: z.enum(EXCLUSION_REASONS),
+  /** 1-3 sentences in Spanish: why the real object does not fit, from the evidence. */
+  rationale: NonEmpty,
+  evidence: z.array(ReviewDecisionEvidenceSchema).min(1),
+  /** Who proposed, verified and decided it. */
+  decided_by: NonEmpty,
+  decided_at: z.iso.datetime({ offset: true }),
+  /** Report with the full verification (docs/agent-reports/...). */
+  report: NonEmpty,
+});
+export type ReviewDecision = z.infer<typeof ReviewDecisionSchema>;
+
+export const ReviewDecisionsFileSchema = z.strictObject({
+  schema: z.literal('impulsax-review-decisions/1'),
+  analysis_date: z.iso.date(),
+  items: z.array(ReviewDecisionSchema),
+});
+export type ReviewDecisionsFile = z.infer<typeof ReviewDecisionsFileSchema>;

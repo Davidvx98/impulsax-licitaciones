@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-11-30T02:13:44+01:00",
+    "generated_at": "2026-11-30T10:04:43+01:00",
     "analysis_date": "2026-11-29",
     "max_budget": 70000,
     "budget_basis": "sin_iva",
@@ -33,7 +33,7 @@
       {
         "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
         "url": "https://contrataciondelestado.es/",
-        "consulted_at": "2026-11-30T02:13:44+01:00",
+        "consulted_at": "2026-11-30T10:04:43+01:00",
         "records_processed": 2,
         "status": "partial",
         "error": "2 documento(s) no disponibles o con error de descarga"
@@ -41,7 +41,7 @@
     ],
     "unique_records": 77,
     "duplicates_removed": 0,
-    "discarded_count": 76,
+    "discarded_count": 77,
     "discard_reasons": [
       {
         "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
@@ -54,6 +54,10 @@
       {
         "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
         "count": 3
+      },
+      {
+        "reason": "Revisión semántica: Suministro de hardware o equipamiento",
+        "count": 1
       }
     ],
     "selected_count": 0,
@@ -72,7 +76,7 @@
         "message": "Error de descarga: El WAF rechazó la petición (\"Request Rejected\")"
       }
     ],
-    "pending_review_count": 1,
+    "pending_review_count": 0,
     "coverage_limitations": [
       "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
       "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
@@ -90,621 +94,62 @@
     ]
   },
   "tenders": [],
-  "review": [
+  "review": [],
+  "excluded": [
     {
-      "basic": {
-        "id": "placsp-643-21025378",
-        "expediente": "2026/SP03038000/00003276E",
-        "title_full": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME",
-        "title_short": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de…",
-        "contracting_body": {
-          "name": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias",
-          "nif": "S2800475B",
-          "dir3": "EA0002979",
-          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=jA9g6LUYR3E%3D"
-        },
-        "administration_type": "ADMINISTRACIÓN GENERAL DEL ESTADO",
-        "autonomous_community": "Comunidad de Madrid",
-        "province": "Madrid",
-        "location": {
-          "city": "Torrejón de Ardoz, Madrid",
-          "postal_code": "28850",
-          "nuts": "ES30"
-        },
-        "publication_date_initial": "2026-11-29",
-        "status": {
-          "code": "PUB",
-          "label": "En plazo"
-        },
-        "procedure": {
-          "code": "1",
-          "label": "Abierto"
-        },
-        "contract_type": {
-          "code": "1",
-          "label": "Suministros (contrato mixto)"
-        },
-        "cpv": [
-          {
-            "code": "34150000"
-          },
-          {
-            "code": "38970000"
-          },
-          {
-            "code": "72212517",
-            "label": "Servicios de desarrollo de software de TI."
-          },
-          {
-            "code": "72212700",
-            "label": "Utilidades de servicios de desarrollo de software."
-          },
-          {
-            "code": "72212514",
-            "label": "Servicios de desarrollo de software de acceso remoto."
-          },
-          {
-            "code": "34740000"
-          },
-          {
-            "code": "72212500",
-            "label": "Servicios de desarrollo de software de comunicación y multimedia."
-          },
-          {
-            "code": "72212520",
-            "label": "Servicios de desarrollo de software multimedia."
-          },
-          {
-            "code": "72212510",
-            "label": "Servicios de desarrollo de software de comunicación."
-          },
-          {
-            "code": "34741400"
-          },
-          {
-            "code": "34741500"
-          }
-        ],
-        "categories": [],
-        "subcategories": [],
-        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
-        "platform": "PLACSP",
-        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-        "lots": []
-      },
-      "what": {
-        "summary": {
-          "value": null,
-          "status": "not_available",
-          "origin": "ai_generated",
-          "sources": []
-        },
-        "main_tasks": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "functionalities": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "mandatory_technologies": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "deliverables": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "integrations": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "maintenance": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "training": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "accessibility": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "security": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "staffing": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        }
-      },
-      "money": {
-        "budget_without_tax": {
-          "value": 0,
-          "status": "pending_review",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
-              "quote": "0"
-            }
-          ],
-          "note": "Presupuesto sin IVA = 0 en el XML (habitual en acuerdos marco): hay que leer el pliego"
-        },
-        "vat_amount": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "vat_rate": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "budget_with_tax": {
-          "value": 0,
-          "status": "pending_review",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
-              "quote": "0"
-            }
-          ],
-          "note": "Presupuesto con IVA = 0 en el XML (habitual en acuerdos marco): hay que leer el pliego"
-        },
-        "estimated_value": {
-          "value": 11707387.09,
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
-              "quote": "11707387.09"
-            }
-          ]
-        },
-        "duration": {
-          "value": {
-            "text": "4 años",
-            "months": 48
-          },
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
-              "quote": "4 ANN"
-            }
-          ]
-        },
-        "execution_period": {
-          "value": {
-            "text": "Desde 2026-02-02",
-            "start_date": "2026-02-02"
-          },
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:ProcurementProject/cac:PlannedPeriod"
-            }
-          ]
-        },
-        "extensions": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "payment_method": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "partial_payments": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "billing_milestones": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "guarantees": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        }
-      },
-      "criteria": {
-        "declared_total": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "items": [],
-        "points_check": {
-          "computed_sum": 0,
-          "declared_total": null,
-          "matches": null
-        },
-        "price_formula": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "abnormal_low": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        }
-      },
-      "deadline": {
-        "deadline_iso": {
-          "value": "2026-12-28T10:00:00+01:00",
-          "status": "verified",
-          "origin": "computed",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
-              "quote": "2026-12-28"
-            },
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
-              "quote": "10:00:00"
-            }
-          ],
-          "note": "Fecha, hora y zona combinadas"
-        },
-        "date": {
-          "value": "2026-12-28",
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
-              "quote": "2026-12-28"
-            }
-          ]
-        },
-        "time": {
-          "value": "10:00:00",
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
-              "quote": "10:00:00"
-            }
-          ]
-        },
-        "timezone": {
-          "value": "Europe/Madrid",
-          "status": "verified",
-          "origin": "computed",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
-            },
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
-              "quote": "28850"
-            }
-          ],
-          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Madrid, Comunidad de Madrid, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
-        },
-        "submission_platform": {
-          "value": "Plataforma de Contratación del Sector Público",
-          "status": "verified",
-          "origin": "computed",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingTerms/cac:TenderRecipientParty/cbc:EndpointID",
-              "quote": "https://contrataciondelestado.es"
-            }
-          ],
-          "note": "Deducido del punto de presentación del XML"
-        },
-        "submission_url": {
-          "value": "https://contrataciondelestado.es",
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingTerms/cac:TenderRecipientParty/cbc:EndpointID",
-              "quote": "https://contrataciondelestado.es"
-            }
-          ]
-        },
-        "submission_procedure": {
-          "value": "Presentación electrónica",
-          "status": "verified",
-          "origin": "official",
-          "sources": [
-            {
-              "doc_type": "XML_PLACSP",
-              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-              "section": "cac:TenderingProcess/cbc:SubmissionMethodCode",
-              "quote": "1"
-            }
-          ]
-        },
-        "required_documentation": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "rectifications": []
-      },
-      "solvency": {
-        "economic": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "technical": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "prior_experience": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "certifications": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "min_staff": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "qualifications": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "registries": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "security_ens": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "guarantees": {
-          "value": null,
-          "status": "not_available",
-          "origin": "official",
-          "sources": []
-        },
-        "exclusion_risks": []
-      },
-      "difficulty": {
-        "status": "undetermined",
-        "technical": {
-          "score": null,
-          "label": "Indeterminada"
-        },
-        "administrative": {
-          "score": null,
-          "label": "Indeterminada"
-        },
-        "global": {
-          "score": null,
-          "label": "Indeterminada"
-        },
-        "factors": [
-          {
-            "key": "technical_complexity",
-            "weight": 0.3,
-            "score": null,
-            "justification": "",
-            "references": []
-          },
-          {
-            "key": "solvency_admin",
-            "weight": 0.2,
-            "score": null,
-            "justification": "",
-            "references": []
-          },
-          {
-            "key": "integrations",
-            "weight": 0.15,
-            "score": null,
-            "justification": "",
-            "references": []
-          },
-          {
-            "key": "workload",
-            "weight": 0.15,
-            "score": null,
-            "justification": "",
-            "references": []
-          },
-          {
-            "key": "timeline",
-            "weight": 0.1,
-            "score": null,
-            "justification": "",
-            "references": []
-          },
-          {
-            "key": "bid_preparation",
-            "weight": 0.1,
-            "score": null,
-            "justification": "",
-            "references": []
-          }
-        ],
-        "origin": "ai_generated",
-        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
-      },
-      "documents": [
+      "id": "placsp-643-21025378",
+      "expediente": "2026/SP03038000/00003276E",
+      "title": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME",
+      "contracting_body": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
+      "analysis_date": "2026-11-29",
+      "publication_date_initial": "2026-11-29",
+      "budget_without_tax": 0,
+      "estimated_value": 11707387.09,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "review_decision",
+      "explanation": "Acuerdo marco con 11.707.387,09 € de valor estimado y sin presupuesto base («No procede»), muy por encima del límite. El PCAP declara que el suministro es la prestación principal (58,34 % del valor estimado), con CPV principal 34150000 (simuladores): es suministro de equipos, aunque incluya software a medida como prestación accesoria.",
+      "explanation_origin": "reviewer",
+      "evidence": [
         {
-          "id": "legal-2cd0cc2d98",
-          "type": "PCAP",
-          "title": "41 PCAP AM ATLANTIS N2.pdf",
-          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=kIsU/s1YGFZG4ZLChxO4F6fQwkmA/PUvMNZb572GP67oPgZOCkbnU3qJCA8ifvqr7blToCzULobTwDT4GhA23dMXz3eJA9BQeXDSTOy/J%2B1t/o8fNevwsujgRzaBbugn",
-          "problem": {
-            "kind": "blocked",
-            "resolved": false,
-            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
-            "why": "El cortafuegos (WAF) de la Plataforma rechazó todas las peticiones a este documento.",
-            "attempts": [
-              "6 peticiones al enlace del registro oficial entre el 30/11/2026 01:04 y el 30/11/2026 01:15, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
-              "Página oficial del expediente revisada el 30/11/2026 01:15: no permite identificar este documento por su nombre."
-            ],
-            "checked_at": "2026-11-30T01:15:41+01:00"
-          },
-          "status": "error",
-          "analyzed": false
+          "kind": "external_document",
+          "document": "Pliego de cláusulas administrativas particulares (PCAP)",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=kIsU/s1YGFZG4ZLChxO4F6fQwkmA/PUvMNZb572GP67oPgZOCkbnU3qJCA8ifvqr7blToCzULobTwDT4GhA23dMXz3eJA9BQeXDSTOy/J%2B1t/o8fNevwsujgRzaBbugn",
+          "page": 11,
+          "section": "2.2 Naturaleza contractual",
+          "quote": "la prestación de suministro representa aproximadamente el 58,34 % del valor estimado",
+          "check": "Cita comprobada en la revisión del 30/11/2026 09:05 sobre la copia con SHA-256 754abaf38e71…; el documento está enlazado en el registro oficial"
         },
         {
-          "id": "technical-e82fc11c12",
-          "type": "PPT",
-          "title": "12 PPT AM Simulacion 2026 UME.pdf",
-          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=yWk66RzasmlNBarNPGg/Kx97rEtKsDpLGIBuBo96mTeohjbJfHaG3d2jTkBTryAsoudtkbBQc%2B%2BtuWWYAaRSvjlBglZTEjbmazFufOOGrjP3GVhXrFFqN7yFncy7YfRK",
-          "problem": {
-            "kind": "blocked",
-            "resolved": false,
-            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
-            "why": "El cortafuegos (WAF) de la Plataforma rechazó todas las peticiones a este documento.",
-            "attempts": [
-              "6 peticiones al enlace del registro oficial entre el 30/11/2026 01:04 y el 30/11/2026 01:15, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 3 rechazos del WAF, superados al reintentar.",
-              "Página oficial del expediente revisada el 30/11/2026 01:15: no permite identificar este documento por su nombre."
-            ],
-            "checked_at": "2026-11-30T01:15:42+01:00"
-          },
-          "status": "error",
-          "analyzed": false
+          "kind": "external_document",
+          "document": "Pliego de cláusulas administrativas particulares (PCAP)",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=kIsU/s1YGFZG4ZLChxO4F6fQwkmA/PUvMNZb572GP67oPgZOCkbnU3qJCA8ifvqr7blToCzULobTwDT4GhA23dMXz3eJA9BQeXDSTOy/J%2B1t/o8fNevwsujgRzaBbugn",
+          "page": 2,
+          "section": "D. Presupuesto base de licitación",
+          "quote": "Presupuesto base de licitación del AM No procede.",
+          "check": "Cita comprobada en la revisión del 30/11/2026 09:05 sobre la copia con SHA-256 754abaf38e71…; el documento está enlazado en el registro oficial"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 34150000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
+          "quote": "34150000",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
+          "quote": "suministro de sistemas de simulación",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
         }
       ],
-      "verification": {
-        "level": "unverified",
-        "checks": [
-          {
-            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
-            "passed": true,
-            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
-          },
-          {
-            "name": "Encaje temático decidido y verificado por el supervisor",
-            "passed": false,
-            "detail": "uncertain · Es un acuerdo marco de suministro (contrato mixto) de sistemas de simulación para instrucción y adiestramiento táctico que incluye CPV de servicios de desarrollo de software. El registro oficial no precisa qué peso tienen el equipamiento y el desarrollo de software en el objeto, así que habrá que decidirlo al leer el PPT y el PCAP."
-          },
-          {
-            "name": "PCAP descargado",
-            "passed": false,
-            "detail": "41 PCAP AM ATLANTIS N2.pdf: error"
-          },
-          {
-            "name": "PPT descargado",
-            "passed": false,
-            "detail": "12 PPT AM Simulacion 2026 UME.pdf: error"
-          },
-          {
-            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
-            "passed": false,
-            "detail": "no_documents: Sin documentos descargados (2 documento(s) no disponibles en origen): no hay pliegos que analizar"
-          },
-          {
-            "name": "Análisis revisado por el supervisor",
-            "passed": false,
-            "detail": "sin análisis"
-          },
-          {
-            "name": "Importes del XML y de los pliegos coinciden",
-            "passed": true,
-            "detail": "sin contradicciones"
-          },
-          {
-            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
-            "passed": false,
-            "detail": "resumen del objeto (no disponible); presupuesto sin IVA (pendiente de revisión); presupuesto con IVA (pendiente de revisión); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
-          }
-        ],
-        "audited_at": "2026-11-30T02:13:44+01:00",
-        "auditor": "pipeline (pnpm run export)"
-      },
-      "review_flags": [
-        "ambiguous_amount",
-        "unverifiable"
-      ]
+      "decision": {
+        "decided_by": "Usuario (30/11/2026), sobre la propuesta de RV-S verificada por el agente principal",
+        "decided_at": "2026-11-30T09:39:00+01:00",
+        "report": "docs/agent-reports/RV-S.md"
+      }
     }
   ],
   "discarded_log_path": "data/processed/2026-11-29/discarded.json"

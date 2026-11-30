@@ -8,6 +8,7 @@
  * points to it explicitly.
  */
 import EmptyState from '../components/EmptyState.astro';
+import ExcludedSection from '../components/ExcludedSection.astro';
 import Filters from '../components/Filters.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
@@ -93,6 +94,8 @@ const description =
             </section>
 
             <ReviewSection review={dataset.review} />
+
+            <ExcludedSection excluded={dataset.excluded} filterDiscards={Math.max(0, dataset.audit.discarded_count - dataset.excluded.length)} />
 
             <SourceAudit audit={dataset.audit} meta={dataset.meta} discardedLogPath={dataset.discarded_log_path} />
           </div>
