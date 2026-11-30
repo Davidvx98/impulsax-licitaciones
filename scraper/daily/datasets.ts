@@ -59,9 +59,10 @@ export function acceptanceProblem(date: string, processedDir: string = PATHS.pro
   } catch {
     return 'quality-checks.json no se puede leer';
   }
+  if (!qc || typeof qc !== 'object') return 'quality-checks.json no contiene una auditoría válida';
   if (qc.analysis_date !== date) return `quality-checks.json es de otra fecha (${String(qc.analysis_date)})`;
   const failed = qc.summary?.failed_errors;
-  if (typeof failed !== 'number') return 'quality-checks.json no trae el resumen de la auditoría';
+  if (typeof failed !== 'number' || !Number.isSafeInteger(failed) || failed < 0) return 'quality-checks.json no trae un recuento válido de errores';
   if (failed > 0) return `la auditoría tiene ${failed} comprobación(es) de nivel error sin superar`;
   if (qc.dataset_sha256 !== datasetSha256(readFileSync(datasetFile, 'utf8'))) return 'el dataset cambió después de la auditoría (vuelve a ejecutar audit)';
   return null;
@@ -87,6 +88,8 @@ export interface MergeResult {
   dates: string[];
   /** Dates with a dataset that were left out, with the reason. */
   skipped: { date: string; reason: string }[];
+  /** Previously published dates that are no longer accepted; target was preserved. */
+  blocked: { date: string; reason: string }[];
   changed: boolean;
   tenders: number;
   review: number;
@@ -105,12 +108,31 @@ export async function rebuildMainDataset(processedDir: string = PATHS.processed,
     if (problem === null) dates.push(d);
     else skipped.push({ date: d, reason: problem });
   }
-  if (dates.length === 0) return { dates, skipped, changed: false, tenders: 0, review: 0 };
+  // Never replace a valid published accumulation with a subset of its dates.
+  if (existsSync(target)) {
+    let current: Dataset;
+    try {
+      current = DatasetSchema.parse(JSON.parse(readFileSync(target, 'utf8')) as unknown);
+    } catch (err) {
+      if (dates.length === 0) return { dates, skipped, blocked: [], changed: false, tenders: 0, review: 0 };
+      throw new Error(`No se puede comprobar el acumulado publicado ${toRepoRelative(target)}: ${(err as Error).message}`);
+    }
+    const published = current.meta.analysis_dates ?? [current.meta.analysis_date];
+    const accepted = new Set(dates);
+    const blocked = published.filter((date) => !accepted.has(date)).map((date) => ({
+      date,
+      reason: acceptanceProblem(date, processedDir) ?? 'la fecha publicada ya no está disponible',
+    }));
+    if (blocked.length > 0) {
+      return { dates: published, skipped, blocked, changed: false, tenders: current.tenders.length, review: current.review.length };
+    }
+  }
+  if (dates.length === 0) return { dates, skipped, blocked: [], changed: false, tenders: 0, review: 0 };
   const merged = mergeDatasets(dates.map((d) => loadDatedDataset(d, processedDir)));
   const parsed = DatasetSchema.safeParse(merged);
   if (!parsed.success) throw new Error(`El dataset acumulado no cumple el contrato:\n${formatSchemaError(parsed.error, 40)}`);
   const json = datasetJson(parsed.data);
   const changed = !existsSync(target) || readFileSync(target, 'utf8') !== json;
   if (changed) await writeFileAtomic(target, json);
-  return { dates, skipped, changed, tenders: parsed.data.tenders.length, review: parsed.data.review.length };
+  return { dates, skipped, blocked: [], changed, tenders: parsed.data.tenders.length, review: parsed.data.review.length };
 }

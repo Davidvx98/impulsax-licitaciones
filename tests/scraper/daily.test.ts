@@ -15,6 +15,7 @@ import {
   mergeDatasets,
   nextStatus,
   planDates,
+  publicationResults,
   runOutcome,
   summaryMarkdown,
 } from '../../scraper/daily/core.ts';
@@ -55,6 +56,9 @@ describe('planDates', () => {
   });
   it('con --date procesa exactamente esa fecha, aunque ya esté hecha', () => {
     assert.deepEqual(planDates({ today: '2026-12-02', processed: ['2026-11-24'], explicit: '2026-11-24' }), ['2026-11-24']);
+    for (const explicit of ['2026-12-02', '2026-12-03']) {
+      assert.throws(() => planDates({ today: '2026-12-02', processed: [], explicit }), /ya terminada/);
+    }
   });
   it('cruza bien el cambio de mes y de año', () => {
     assert.deepEqual(planDates({ today: '2027-01-01', processed: [], since: '2026-12-30', maxDates: 5 }), ['2026-12-30', '2026-12-31']);
@@ -192,6 +196,19 @@ describe('aceptación por auditoría y merge', () => {
     assert.equal(r.changed, false);
     assert.equal(readFileSync(target, 'utf8'), 'previo');
   });
+
+  it('una auditoría nula o con errores negativos deja la fecha pendiente', () => {
+    const dir = path.join(root, 'invalid-qc');
+    const date = '2026-11-24';
+    const dataset = datasetOn(date, []);
+    const sha = datasetSha256(datasetJson(dataset));
+    writeDate(dir, dataset, { sha });
+    const file = path.join(dir, date, 'quality-checks.json');
+    for (const qc of [null, { analysis_date: date, dataset_sha256: sha, summary: { failed_errors: -1 } }]) {
+      writeFileSync(file, JSON.stringify(qc));
+      assert.deepEqual(acceptedDates(dir), []);
+    }
+  });
 });
 
 describe('estado diario (cabecera de la web)', () => {
@@ -221,6 +238,29 @@ describe('estado diario (cabecera de la web)', () => {
     assert.equal(runOutcome([none, ok]), 'new');
     assert.equal(runOutcome([ok, bad]), 'partial');
     assert.equal(runOutcome([bad]), 'failed');
+  });
+
+  it('un merge bloqueado no anuncia nuevas y explica el día que requiere reparación', () => {
+    const ok = dateResult('2026-11-30', datasetOn('2026-11-30', [tenderOn('2026-11-30', 'a')]));
+    const error = dateResult('2026-11-29', null, 'scrape falló');
+    const blocked = [{ date: '2026-11-24', reason: 'falta audit' }];
+    assert.deepEqual(publicationResults([ok], []), [ok]);
+    const results = publicationResults([ok, error], blocked);
+    assert.deepEqual(results.map((r) => r.date), [ok.date, error.date, blocked[0]!.date]);
+    assert.equal(runOutcome(results), 'failed');
+    assert.equal(results[0]!.selected, 0);
+    assert.match(results[0]!.message!, /24\/11\/2026: falta audit/);
+    assert.deepEqual(results[1], error);
+    assert.equal(nextStatus(null, run(results)).last_new, null);
+    assert.equal(runOutcome(publicationResults([], blocked)), 'failed');
+  });
+
+  it('la cabecera conserva la fecha más reciente y muestra solo los conteos de ese día', () => {
+    const first = dateResult('2026-11-25', datasetOn('2026-11-25', [tenderOn('2026-11-25', 'a')]));
+    const later = dateResult('2026-11-29', datasetOn('2026-11-29', [], [tenderOn('2026-11-29', 'b')]));
+    const initial = nextStatus(null, run([later, first]));
+    assert.deepEqual(initial.last_new, { date: later.date, selected: 0, review: 1, found_at: initial.last_run!.finished_at });
+    assert.deepEqual(nextStatus(initial, run([first])).last_new, initial.last_new);
   });
 
   it('last_new solo avanza cuando hay nuevas; el estado cumple el contrato', () => {

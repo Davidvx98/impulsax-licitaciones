@@ -41,7 +41,10 @@ export interface PlanOptions {
  * `maxDates` per run. Today is never included: its publications are not complete yet.
  */
 export function planDates(o: PlanOptions): string[] {
-  if (o.explicit !== undefined) return [o.explicit];
+  if (o.explicit !== undefined) {
+    if (o.explicit >= o.today) throw new Error('La actualización diaria requiere una fecha de publicación ya terminada en Madrid');
+    return [o.explicit];
+  }
   const since = o.since ?? DAILY_SINCE;
   const lookback = o.lookbackDays ?? DAILY_LOOKBACK_DAYS;
   const max = o.maxDates ?? DAILY_MAX_DATES;
@@ -148,6 +151,18 @@ export function dateResult(date: string, dataset: Dataset | null, failure?: stri
   return { date, outcome: selected + review > 0 ? 'new' : 'none', selected, review };
 }
 
+/** If publication is blocked, the status must describe the dataset that remains visible. */
+export function publicationResults(results: DailyDateResult[], blocked: readonly { date: string; reason: string }[]): DailyDateResult[] {
+  if (blocked.length === 0) return results;
+  const detail = blocked.map((b) => `${shortDate(b.date)}: ${b.reason}`).join(', ');
+  const message = `Se conserva el acumulado anterior. Revisa ${detail}`;
+  const reported = results.map((r) => r.outcome === 'failed' ? r : dateResult(r.date, null, message));
+  for (const b of blocked) {
+    if (!reported.some((r) => r.date === b.date)) reported.push(dateResult(b.date, null, message));
+  }
+  return reported;
+}
+
 /** Overall outcome of a run from the results of its dates. */
 export function runOutcome(results: readonly DailyDateResult[]): DailyRunOutcome {
   if (results.length === 0) return 'up_to_date';
@@ -166,8 +181,12 @@ export interface RunInfo {
 
 /** Status after a run; `last_new` only moves forward when this run found new tenders. */
 export function nextStatus(previous: DailyStatus | null, run: RunInfo): DailyStatus {
-  const found = run.results.filter((r) => r.outcome === 'new');
-  const last = found[found.length - 1];
+  let lastNew = previous?.last_new ?? null;
+  for (const r of run.results) {
+    if (r.outcome === 'new' && (lastNew === null || r.date >= lastNew.date)) {
+      lastNew = { date: r.date, found_at: run.finishedAt, selected: r.selected, review: r.review };
+    }
+  }
   return {
     schema_version: '1',
     schedule: { local_time: DAILY_LOCAL_TIME, timezone: DAILY_TIMEZONE, workflow: DAILY_WORKFLOW },
@@ -179,15 +198,7 @@ export function nextStatus(previous: DailyStatus | null, run: RunInfo): DailySta
       outcome: runOutcome(run.results),
       dates: [...run.results],
     },
-    last_new:
-      last === undefined
-        ? (previous?.last_new ?? null)
-        : {
-            date: last.date,
-            found_at: run.finishedAt,
-            selected: found.reduce((a, r) => a + r.selected, 0),
-            review: found.reduce((a, r) => a + r.review, 0),
-          },
+    last_new: lastNew,
   };
 }
 

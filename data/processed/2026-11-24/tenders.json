@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-11-30T00:45:45+01:00",
+    "generated_at": "2026-11-30T02:13:26+01:00",
     "analysis_date": "2026-11-24",
     "max_budget": 70000,
     "budget_basis": "sin_iva",
@@ -33,7 +33,7 @@
       {
         "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
         "url": "https://contrataciondelestado.es/",
-        "consulted_at": "2026-11-30T00:45:45+01:00",
+        "consulted_at": "2026-11-30T02:13:26+01:00",
         "records_processed": 64,
         "status": "partial",
         "error": "3 documento(s) no disponibles o con error de descarga"
@@ -1776,7 +1776,7 @@
             "detail": "todos disponibles, ninguno pendiente ni contradictorio"
           }
         ],
-        "audited_at": "2026-11-30T00:45:45+01:00",
+        "audited_at": "2026-11-30T02:13:26+01:00",
         "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
@@ -3479,13 +3479,13 @@
             "kind": "broken_link",
             "resolved": false,
             "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
-            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso.",
             "attempts": [
-              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "27 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 01:15, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
               "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
-              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+              "Página oficial del expediente revisada el 30/11/2026 01:15: no permite identificar este documento por su nombre."
             ],
-            "checked_at": "2026-11-30T00:42:29+01:00"
+            "checked_at": "2026-11-30T01:15:07+01:00"
           },
           "status": "unavailable",
           "analyzed": false
@@ -3499,13 +3499,13 @@
             "kind": "broken_link",
             "resolved": false,
             "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
-            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso.",
             "attempts": [
-              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "27 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 01:15, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
               "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
-              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+              "Página oficial del expediente revisada el 30/11/2026 01:15: no permite identificar este documento por su nombre."
             ],
-            "checked_at": "2026-11-30T00:42:28+01:00"
+            "checked_at": "2026-11-30T01:15:08+01:00"
           },
           "status": "unavailable",
           "analyzed": false
@@ -3560,7 +3560,7 @@
             "detail": "puntuación total del pliego (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-30T00:45:45+01:00",
+        "audited_at": "2026-11-30T02:13:26+01:00",
         "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
@@ -4765,7 +4765,7 @@
             "detail": "presupuesto con IVA (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
           }
         ],
-        "audited_at": "2026-11-30T00:45:45+01:00",
+        "audited_at": "2026-11-30T02:13:26+01:00",
         "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
@@ -5265,13 +5265,13 @@
             "kind": "broken_link",
             "resolved": false,
             "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
-            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso.",
             "attempts": [
-              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:05 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
+              "27 peticiones al enlace del registro oficial entre el 29/11/2026 18:05 y el 30/11/2026 01:15, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
               "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
-              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+              "Página oficial del expediente revisada el 30/11/2026 01:15: no permite identificar este documento por su nombre."
             ],
-            "checked_at": "2026-11-30T00:42:22+01:00"
+            "checked_at": "2026-11-30T01:15:00+01:00"
           },
           "status": "unavailable",
           "analyzed": false
@@ -5321,7 +5321,7 @@
             "detail": "resumen del objeto (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible); fecha de cierre (pendiente de revisión); instante de cierre (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-30T00:45:45+01:00",
+        "audited_at": "2026-11-30T02:13:26+01:00",
         "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
@@ -6373,7 +6373,7 @@
             "detail": "resumen del objeto (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-30T00:45:45+01:00",
+        "audited_at": "2026-11-30T02:13:26+01:00",
         "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-11-30T02:01:29+01:00",
+    "analysis_date": "2026-11-28",
+    "max_budget": 70000,
+    "budget_basis": "sin_iva",
+    "timezone": "Europe/Madrid"
+  },
+  "audit": {
+    "sources": [
+      {
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "consulted_at": "2026-11-30T01:01:27.856Z",
+        "records_processed": 315,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "consulted_at": "2026-11-30T01:01:28.512Z",
+        "records_processed": 85,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · contratos menores (sindicación 1143)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+        "consulted_at": "2026-11-30T01:01:28.575Z",
+        "records_processed": 114,
+        "status": "ok"
+      }
+    ],
+    "unique_records": 33,
+    "duplicates_removed": 2,
+    "discarded_count": 33,
+    "discard_reasons": [
+      {
+        "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+        "count": 32
+      },
+      {
+        "reason": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+        "count": 1
+      }
+    ],
+    "selected_count": 0,
+    "documents_downloaded": 0,
+    "documents_analyzed": 0,
+    "documents_unavailable": 0,
+    "extraction_errors": [],
+    "pending_review_count": 0,
+    "coverage_limitations": [
+      "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-30T01:01:27.856Z.",
+      "Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-30T01:01:28.512Z.",
+      "Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-30T01:01:28.575Z.",
+      "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
+    ]
+  },
+  "tenders": [],
+  "review": [],
+  "discarded_log_path": "data/processed/2026-11-28/discarded.json"
+}

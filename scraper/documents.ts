@@ -88,8 +88,21 @@ export interface FailureDiagnosis {
   history: { requests: number; first: string | null; last: string | null; ok: number; waf: number; statuses: number[] };
   /** Same path on the other official domain of the platform. */
   alternate: { url: string; status: number | null; server_message: string | null; ok: boolean } | null;
-  /** Whether the document is listed on the official page of the file (by its name). */
-  official_page: { url: string; checked: boolean; listed: boolean | null; error: string | null } | null;
+  /**
+   * The official page of the file: how many linked documents were examined (file name given by
+   * the server for each), whether one of them is this document (`listed`; null when it cannot be
+   * told) and that link's result. If it works, the document is downloaded from there.
+   */
+  official_page: {
+    url: string;
+    checked: boolean;
+    listed: boolean | null;
+    files_checked?: number;
+    /** How many of them gave their file name (the others did not answer). */
+    files_identified?: number;
+    match?: { url: string; status: number | null; ok: boolean } | null;
+    error: string | null;
+  } | null;
 }
 
 /** The two official domains of the platform serve the same paths. */
@@ -300,24 +313,110 @@ async function fetchDocument(http: HttpClient, key: string, doc: PlannedDocument
   }
 }
 
+/** A document linked from the official page, identified by the file name the server gives. */
+export interface PageFile {
+  url: string;
+  status: number | null;
+  /** From the Content-Disposition header of the response (null if the server gives none). */
+  filename: string | null;
+  /** The link returns a file (2xx and not an HTML page). */
+  ok: boolean;
+}
+
 interface OfficialPage {
   url: string;
   /** Plain text of the page; null when it could not be read. */
   text: string | null;
+  /** Every document linked from the page (first bytes requested), or null if not examined. */
+  files: PageFile[] | null;
+  linkCount: number;
   error: string | null;
 }
 
-/** The official page of the file (deeplink), as plain text. A plain GET is enough (no browser). */
+/** File name of a Content-Disposition header (`inline;filename=DOC.pdf`, RFC 5987 too). */
+export function contentDispositionFilename(header: string | null | undefined): string | null {
+  if (!header) return null;
+  const star = /filename\*\s*=\s*(?:UTF-8|utf-8)?''([^;]+)/.exec(header);
+  if (star?.[1]) {
+    try {
+      return decodeURIComponent(star[1].trim());
+    } catch {
+      return star[1].trim();
+    }
+  }
+  const plain = /filename\s*=\s*"?([^";]+)"?/i.exec(header);
+  return plain?.[1]?.trim() || null;
+}
+
+/** Document links of the official page (absolute, without duplicates). */
+export function pageDocumentLinks(html: string, baseUrl: string): string[] {
+  const out = new Set<string>();
+  const base = new URL(baseUrl);
+  const markup = html.replace(/<!--[^]*?-->|<(script|style)\b[^>]*>[^]*?<\/\1>/gi, '');
+  for (const anchor of markup.matchAll(/<a\s[^>]*>/gi)) {
+    const attr = /\shref\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(anchor[0]);
+    const href = (attr?.[1] ?? attr?.[2] ?? '').replace(/&amp;/gi, '&');
+    if (!/GetDocumentByIdServlet|GetDocumentsById|docAccCmpnt/i.test(href)) continue;
+    try {
+      const link = new URL(href, base);
+      const official = PLATFORM_HOSTS.some((host) => host === link.hostname) && !link.port;
+      if (/^https?:$/.test(link.protocol) && !link.username && !link.password && (link.origin === base.origin || official)) out.add(link.href);
+    } catch {
+      // ignore malformed links
+    }
+  }
+  return [...out];
+}
+
+/** File name of a planned document: "Estudio (Memoria firmada.pdf)" → "Memoria firmada.pdf". */
+export function plannedFileName(title: string): string | null {
+  const inParens = /\(([^()]+\.[a-z0-9]{2,5})\)\s*$/i.exec(title);
+  if (inParens?.[1]) return inParens[1].trim();
+  return /\.[a-z0-9]{2,5}$/i.test(title.trim()) ? title.trim() : null;
+}
+
+/** Identify a unique file by its full name; a partial sample cannot establish absence. */
+export function pageFileEvidence(title: string, files: readonly PageFile[], linkCount: number): { match: PageFile | null; listed: boolean | null } {
+  const wanted = plannedFileName(title);
+  if (wanted === null) return { match: null, listed: null };
+  const key = fold(wanted);
+  const matches = files.filter((f) => f.filename !== null && fold(f.filename) === key);
+  const complete = files.length === linkCount && files.length > 0 && files.every((f) => f.filename !== null);
+  return { match: matches.length === 1 ? matches[0]! : null, listed: matches.length > 0 ? true : complete ? false : null };
+}
+
+const MAX_PAGE_FILES = 15;
+
+/**
+ * The official page of the file (deeplink): its text and the documents it links, each one
+ * identified by the file name the server returns for its first bytes. A plain GET is enough
+ * (no browser; H-004).
+ */
 async function fetchOfficialPage(http: HttpClient, url: string | null): Promise<OfficialPage | null> {
   if (url === null || !/^https?:\/\//.test(url)) return null;
+  let html: string;
+  let finalUrl = url;
   try {
     const res = await http.get(url, { cache: 'revalidate', maxAgeMs: 6 * 3_600_000, expect: EXPECT.html, timeoutMs: 60_000, retries: 2 });
-    const text = htmlToText(res.body.toString('utf8'));
-    if (/Request Rejected/i.test(text)) return { url, text: null, error: 'El WAF rechazó la petición de la página' };
-    return { url, text, error: null };
+    html = res.body.toString('utf8');
+    finalUrl = res.finalUrl || url;
   } catch (err) {
-    return { url, text: null, error: (err as Error).message };
+    return { url, text: null, files: null, linkCount: 0, error: (err as Error).message };
   }
+  const text = htmlToText(html);
+  if (/Request Rejected/i.test(text)) return { url, text: null, files: null, linkCount: 0, error: 'El WAF rechazó la petición de la página' };
+  const files: PageFile[] = [];
+  const links = pageDocumentLinks(html, finalUrl);
+  for (const link of links.slice(0, MAX_PAGE_FILES)) {
+    try {
+      const r = await http.get(link, { cache: 'no-store', range: { start: 0, end: 1023 }, timeoutMs: 30_000, retries: 1 });
+      const isHtml = /html/i.test(r.contentType ?? '') || detectFormat(r.body) === 'html';
+      files.push({ url: link, status: r.status, filename: contentDispositionFilename(r.headers['content-disposition']), ok: r.body.length > 0 && !isHtml });
+    } catch (err) {
+      files.push({ url: link, status: err instanceof HttpError ? err.status : null, filename: null, ok: false });
+    }
+  }
+  return { url, text, files, linkCount: links.length, error: null };
 }
 
 function initialDiagnosis(cause: FailureCause, status: number | null, serverMessage: string | null): FailureDiagnosis {
@@ -342,7 +441,7 @@ async function diagnoseFailure(
   db: CommandContext['db'],
   key: string,
   doc: DocumentResult,
-  page: () => Promise<{ url: string; text: string | null; error: string | null } | null>,
+  page: () => Promise<OfficialPage | null>,
 ): Promise<DocumentResult> {
   const base = doc.diagnosis ?? initialDiagnosis(failureCause({ status: doc.http_status }, null), doc.http_status, null);
   let result: DocumentResult = doc;
@@ -359,8 +458,37 @@ async function diagnoseFailure(
     }
   }
   const p = await page();
-  const officialPage: FailureDiagnosis['official_page'] =
-    p === null ? null : { url: p.url, checked: p.text !== null, listed: p.text === null ? null : listedOnPage(doc.title, p.text), error: p.error };
+  let officialPage: FailureDiagnosis['official_page'] = null;
+  if (p !== null) {
+    const files = p.files ?? [];
+    const evidence = pageFileEvidence(doc.title, files, p.linkCount);
+    const match = evidence.match;
+    // By file name (server header) first; by the name shown on the page only for documents the
+    // page lists by name (annexes, other documents: PCAP and PPT appear as a generic "Pliego").
+    const byText = p.text !== null && (doc.kind === 'general' || doc.kind === 'additional') && listedOnPage(doc.title, p.text);
+    // "Not listed" is only stated when the name of EVERY linked file was identified: a link that
+    // did not answer (e.g. rejected by the WAF) could be this very document.
+    const identified = files.filter((f) => f.filename !== null).length;
+    const listed = p.text === null ? null : byText ? true : evidence.listed;
+    officialPage = {
+      url: p.url,
+      checked: p.text !== null,
+      listed,
+      files_checked: files.length,
+      files_identified: identified,
+      match: match === null ? null : { url: match.url, status: match.status, ok: match.ok },
+      error: p.error,
+    };
+    if (result.status !== 'downloaded' && match?.ok === true) {
+      const fromPage = await fetchDocument(http, key, { ...doc, url_official: match.url });
+      if (fromPage.status === 'downloaded') {
+        result = {
+          ...fromPage,
+          note: [fromPage.note, `El enlace del XML falló (HTTP ${doc.http_status ?? '?'}); descargado del enlace de la página oficial del expediente`].filter(Boolean).join(' · '),
+        };
+      }
+    }
+  }
   const diagnosis: FailureDiagnosis = { ...base, history: db.httpHistory(doc.url_official), alternate, official_page: officialPage };
   return { ...result, diagnosis };
 }

@@ -346,12 +346,18 @@ export function documentProblem(d: DocumentResult, all: readonly DocumentResult[
       network: 'Error de red o tiempo de espera agotado al pedir el documento.',
     };
     const page = dg.official_page;
+    const match = page?.match ?? null;
+    const checked = page?.files_checked ?? 0;
+    const identified = page?.files_identified;
+    const confirmedAbsent = page?.listed === false && checked > 0 && identified === checked;
     const pageNote =
-      page?.checked === true && page.listed === false
-        ? ' El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).'
-        : page?.checked === true && page.listed === true
-          ? ' La página oficial del expediente sí lo menciona.'
-          : '';
+      page?.checked === true && confirmedAbsent
+        ? ' Ninguno de los archivos identificados en la página oficial tiene el nombre de este documento.'
+        : page?.checked === true && page.listed === true && match !== null && !match.ok
+          ? ` La página oficial del expediente sí lo enlaza, pero ese enlace también falla (HTTP ${match.status ?? '?'}).`
+          : page?.checked === true && page.listed === true && match === null
+            ? ' La página oficial del expediente sí lo menciona por su nombre.'
+            : '';
     const attempts: string[] = [];
     const h = dg.history;
     if (h.requests > 0) {
@@ -371,10 +377,19 @@ export function documentProblem(d: DocumentResult, all: readonly DocumentResult[
       );
     }
     if (page !== null) {
+      const examined = checked === 1 ? '1 documento enlazado' : `los ${checked} documentos enlazados`;
       attempts.push(
-        page.checked
-          ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: el documento ${page.listed ? 'figura' : 'no figura'} en ella.`
-          : `No se pudo revisar la página oficial del expediente (${page.error ?? 'error desconocido'}).`,
+        !page.checked
+          ? `No se pudo revisar la página oficial del expediente (${page.error ?? 'error desconocido'}).`
+          : match !== null
+            ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: enlaza este documento (identificado por el nombre de archivo que da el servidor) y ${match.ok ? 'ese enlace sí funciona' : `ese enlace también falla (HTTP ${match.status ?? '?'})`}.`
+            : page.listed === true
+              ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: menciona el documento por su nombre.`
+              : confirmedAbsent
+                ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: se comprobó el nombre de archivo de ${examined} y ninguno es este.`
+                : identified !== undefined && identified < checked
+                  ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: de ${page.files_checked} documentos enlazados solo ${page.files_identified} dieron su nombre de archivo (el resto no respondió), y ninguno de ellos es este; no se puede descartar que sea uno de los que no respondieron.`
+                  : `Página oficial del expediente revisada el ${when(dg.checked_at)}: no permite identificar este documento por su nombre.`,
       );
     }
     if (attempts.length === 0) attempts.push(`Descarga intentada el ${when(dg.checked_at)}.`);
@@ -382,7 +397,9 @@ export function documentProblem(d: DocumentResult, all: readonly DocumentResult[
       kind,
       resolved,
       what: resolved
-        ? 'El enlace del registro oficial fallaba; el documento se ha obtenido del otro dominio oficial de la Plataforma.'
+        ? dg.alternate?.ok === true
+          ? 'El enlace del registro oficial fallaba; el documento se ha obtenido del otro dominio oficial de la Plataforma.'
+          : 'El enlace del registro oficial fallaba; el documento se ha obtenido del enlace de la página oficial del expediente.'
         : 'No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.',
       why: reasons[dg.cause] + pageNote,
       attempts,

@@ -15,6 +15,13 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
+**30/11/2026 · Scraping diario (D-022).** La extracción local del 25 al 28/11 terminó en las tres fuentes. El 28 pasó la auditoría con 0 candidatas. Los días 25, 26 y 27 tienen respectivamente 48, 46 y 53 entradas en las colas de clasificación. El acumulado local contiene el 24, el 28 y el 29/11.
+
+- [x] Preparados 18 documentos de cuatro expedientes de webs o aplicaciones. Se recalculó el SHA-256 de los 18 originales. El extractor obtuvo texto de 15 y dejó tres sin extracción. Los cuatro análisis siguen pendientes.
+- [x] Revisión con Terra 6.1 y Luna 6. Histórico protegido, cinco diagnósticos de documentos corregidos, auditorías del 24 y 29 repetidas. Pasaron las 289 pruebas, tipos y build. Huellas de los ocho archivos revisados en [el relevo del 30/11](docs/agent-reports/CODEX-DIARIO-2026-11-30.md).
+- [~] Reanudar `pnpm run daily --max-budget=70000 --max-dates=3` con Claude autenticado. A las 02:02 el CLI local informó de límite de uso hasta las 03:30, hora de Madrid. La pasada de las 08:00 utiliza las credenciales de GitHub Actions. Verificar su resultado por separado.
+- [!] **Cron de GitHub sin credenciales (comprobado el 30/11 a las 03:37).** El workflow está `active`, pero tiene 0 ejecuciones y el repositorio tiene 0 secretos de Actions (`gh api …/actions/secrets` → `total_count: 0`). Mientras no exista `CLAUDE_CODE_OAUTH_TOKEN` o `ANTHROPIC_API_KEY`, la pasada de las 08:00 se detendrá en el paso «¿Hay IA disponible?» sin tocar nada. Cuando exista el secreto, procesará el 25, 26 y 27/11, que son las fechas sin auditoría aprobada.
+
 **2026-11-30, 01:10.** Petición del usuario: «Crea un cron a las 8 de la mañana (GitHub Actions) que haga una pasada de scraping todos los días y que aparezca en la cabecera; si no hay nada, que descanse; si hay, que añada las nuevas con todos sus datos» (D-022). Hecho y comprobado:
 - `.github/workflows/daily-update.yml`:
   - `cron: '0 8 * * *'` con `timezone: Europe/Madrid`, más ejecución manual;
@@ -48,7 +55,7 @@ FASE_ACTUAL: 11
 1. Crear en GitHub el secreto `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) o `ANTHROPIC_API_KEY`. Sin él, el job falla al principio y no toca nada.
 2. Opcional: lanzar a mano la primera ejecución desde *Actions → Actualización diaria de licitaciones → Run workflow* para verla antes de las 08:00.
 
-El primer cron (01/12, 08:00) procesará el 27, el 28 y el 30/11, y el siguiente el 25, el 26 y el 01/12.
+La programación incluye el 30/11 a las 08:00 de Madrid. Las fechas de cada pasada dependen de qué datasets auditados estén en la rama predeterminada cuando arranque.
 
 **2026-11-30, 00:30.** Petición del usuario: «Súbelo a GitHub con un master, cambia el despliegue a pnpm y súbelo a Cloudflare Pages» (D-020). Hecho:
 - npm → pnpm 10.32.1, con las mismas versiones resueltas. Comprobado con pnpm: build OK, `tsc` + `astro check` 0/0/0 y 253/253 tests.
@@ -356,6 +363,8 @@ Historial de la sesión 4:
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-11-30 03:35 · Sesión 7 (Opus 5.5, VSCode; petición: «haz git push y ¿el cron ya funciona?»). Se subió el trabajo local de Codex: código del diario, datos del 24 al 29/11 y el relevo. Antes se comprobó lo siguiente: 289/289 tests, typecheck 0/0/0, build OK y ningún secreto en el diff. Estado del cron: workflow `active`, 0 ejecuciones y 0 secretos de Actions, de modo que la pasada de las 08:00 fallará por falta de credenciales hasta que el usuario cree el secreto.
+- 2026-11-30 · Codex con Terra 6.1 y Luna 6. Extracciones locales 25–28/11 y auditoría del día 28. Registros del scraper en `data/processed/<fecha>/scrape-audit.json`. Relevo y versiones de código revisadas en `docs/agent-reports/CODEX-DIARIO-2026-11-30.md`.
 - 2026-11-30 00:42-01:10 · Sesión 6 (Opus 5.5, VSCode; petición: cron diario a las 08:00 en GitHub Actions y aviso en la cabecera) · D-022.
   - **Nuevos:** `scraper/daily/{core,datasets,run}.ts` con los prompts, los comandos `merge` y `daily`, el workflow `daily-update.yml`, el panel de `Header.astro`, `DailyStatusSchema` y `meta.analysis_dates`.
   - **Cambios:** `export` escribe solo su fecha, `audit` lee el dataset de la fecha y guarda su sha256, y se añaden `formatDateRanges`, estadísticas y metodología con varias fechas.

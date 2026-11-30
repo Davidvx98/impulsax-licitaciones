@@ -9,7 +9,21 @@ import { documentNamingProblems, findQuote, normalizeDerived, normalizeForQuote 
 import { checkEvidence, dedupe, quoteForm } from '../../analyzer/classification/classify.ts';
 import { ClassificationJudgmentSchema, type ClassificationJudgment } from '../../analyzer/schemas.ts';
 import { docxXmlToText } from '../../analyzer/text/extract.ts';
-import { alternateHostUrl, detectFormat, docTypeOf, failureCause, htmlToText, listedOnPage, mergeDocumentItems, type DocumentResult, type DocumentsItem } from '../../scraper/documents.ts';
+import {
+  alternateHostUrl,
+  contentDispositionFilename,
+  detectFormat,
+  docTypeOf,
+  failureCause,
+  htmlToText,
+  listedOnPage,
+  pageFileEvidence,
+  mergeDocumentItems,
+  pageDocumentLinks,
+  plannedFileName,
+  type DocumentResult,
+  type DocumentsItem,
+} from '../../scraper/documents.ts';
 import { contractTypeOf, countAnalyzedDocuments, deadlineTimezone, deriveVat, documentChecks, documentProblem, fitCheck, keyFieldsCheck, mergeAmount, shortTitle, toCsv } from '../../scraper/export.ts';
 import { makeTender } from '../lib/helpers.ts';
 import { geoOf } from '../../scraper/lib/codes.ts';
@@ -348,6 +362,22 @@ describe('documentos con incidencias (enlaces rotos, mal subidos)', () => {
     bytes: 1, format: 'pdf', content_type: 'application/pdf', http_status: 200, from_cache: false, fetched_at: null, note: null, ...over,
   });
 
+  it('un diagnóstico antiguo conserva la incertidumbre cuando faltan los nombres de los enlaces', () => {
+    for (const counts of [{}, { files_checked: 3 }]) {
+      const d = doc({
+        status: 'unavailable',
+        diagnosis: {
+          checked_at: '2026-11-30T00:15:38.000Z', cause: 'not_found', http_status: 404, server_message: null,
+          history: { requests: 0, first: null, last: null, ok: 0, waf: 0, statuses: [] }, alternate: null,
+          official_page: { url: PLACSP, checked: true, listed: false, error: null, ...counts },
+        },
+      });
+      const problem = documentProblem(d, []);
+      assert.match(problem!.attempts.join(' '), /no permite identificar/);
+      assert.doesNotMatch(JSON.stringify(problem), /undefined|no está publicado|Ninguno de los archivos identificados/);
+    }
+  });
+
   it('dominio alternativo oficial, causa del fallo y presencia en la página oficial', () => {
     assert.equal(alternateHostUrl(PLACSP), PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es'));
     assert.equal(alternateHostUrl(PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es')), PLACSP);
@@ -370,7 +400,7 @@ describe('documentos con incidencias (enlaces rotos, mal subidos)', () => {
           checked_at: '2026-11-29T23:42:29.298Z', cause: 'origin_server_error', http_status: 500, server_message: 'Error 500: java.lang.NullPointerException',
           history: { requests: 24, first: '2026-11-29T17:06:03.706Z', last: '2026-11-29T23:42:29.296Z', ok: 0, waf: 2, statuses: [500] },
           alternate: { url: PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es'), status: 500, server_message: 'Error 500: java.lang.NullPointerException', ok: false },
-          official_page: { url: 'https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=x', checked: true, listed: false, error: null },
+          official_page: { url: 'https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=x', checked: true, listed: false, files_checked: 9, files_identified: 9, match: null, error: null },
         },
       }),
       [],
@@ -379,11 +409,29 @@ describe('documentos con incidencias (enlaces rotos, mal subidos)', () => {
     assert.equal(p.kind, 'broken_link');
     assert.equal(p.resolved, false);
     assert.match(p.why, /HTTP 500 \(«Error 500: java\.lang\.NullPointerException»\).*no encuentra\. No es un bloqueo de acceso\./);
-    assert.match(p.why, /tampoco figura en la página oficial/);
+    assert.match(p.why, /Ninguno de los archivos identificados/);
     assert.equal(p.attempts.length, 3);
     assert.match(p.attempts[0] ?? '', /^24 peticiones .* entre el 29\/11\/2026 18:06 y el 30\/11\/2026 00:42.*ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF/);
     assert.match(p.attempts[1] ?? '', /contrataciondelsectorpublico\.gob\.es\): HTTP 500/);
-    assert.match(p.attempts[2] ?? '', /no figura en ella\.$/);
+    assert.match(p.attempts[2] ?? '', /nombre de archivo de los 9 documentos enlazados y ninguno es este\.$/);
+  });
+
+  it('si algún enlace de la página no respondió, no se afirma que el documento no figure', () => {
+    const p = documentProblem(
+      doc({
+        status: 'error', local_path: null, sha256: null, http_status: 200,
+        diagnosis: {
+          checked_at: '2026-11-30T00:15:40.000Z', cause: 'waf', http_status: 200, server_message: null,
+          history: { requests: 3, first: '2026-11-30T00:15:38.000Z', last: '2026-11-30T00:15:40.000Z', ok: 0, waf: 3, statuses: [] },
+          alternate: null,
+          official_page: { url: 'https://contrataciondelestado.es/wps/poc?x', checked: true, listed: null, files_checked: 3, files_identified: 1, match: null, error: null },
+        },
+      }),
+      [],
+    );
+    assert.equal(p?.kind, 'blocked');
+    assert.doesNotMatch(p?.why ?? '', /tampoco figura/);
+    assert.match(p?.attempts.at(-1) ?? '', /de 3 documentos enlazados solo 1 dieron su nombre de archivo .* no se puede descartar/);
   });
 
   it('memoria subida en el lugar del PCAP y el mismo archivo otra vez en el del PPT', () => {
@@ -400,5 +448,37 @@ describe('documentos con incidencias (enlaces rotos, mal subidos)', () => {
   it('archivo distinto del hash del registro y documento sin incidencias', () => {
     assert.equal(documentProblem(doc({ hash_check: 'mismatch', sha1_base64: 'AAA=', xml_hash: 'BBB=' }), [])?.kind, 'changed');
     assert.equal(documentProblem(doc({}), []), null);
+  });
+});
+
+describe('página oficial: documentos identificados por el nombre que da el servidor', () => {
+  it('lee el nombre de Content-Disposition y los enlaces de la página', () => {
+    assert.equal(contentDispositionFilename('inline;filename=DOC_CN2026-000860164.pdf'), 'DOC_CN2026-000860164.pdf');
+    assert.equal(contentDispositionFilename('attachment; filename="41 PCAP AM ATLANTIS N2.pdf"'), '41 PCAP AM ATLANTIS N2.pdf');
+    assert.equal(contentDispositionFilename("attachment; filename*=UTF-8''Memoria%20econ%C3%B3mica.pdf"), 'Memoria económica.pdf');
+    assert.equal(contentDispositionFilename(null), null);
+    const html =
+      '<a href="/FileSystem/servlet/GetDocumentByIdServlet?cifrado=a&amp;DocumentIdParam=1">x</a>' +
+      '<A HREF=\'/FileSystem/servlet/GetDocumentByIdServlet?cifrado=a&amp;DocumentIdParam=1\'>y</A><a href="/otra">z</a>' +
+      '<a href="https://external.example/GetDocumentByIdServlet">externo</a>' +
+      '<!-- <a href="/GetDocumentByIdServlet?old"> -->';
+    assert.deepEqual(pageDocumentLinks(html, 'https://contrataciondelestado.es/wps/portal/x'), [
+      'https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=a&DocumentIdParam=1',
+    ]);
+  });
+
+  it('empareja el documento planificado con el archivo de la página por su nombre de archivo', () => {
+    assert.equal(plannedFileName('Estudio Económico (Memoria economica firmada_20261023.pdf)'), 'Memoria economica firmada_20261023.pdf');
+    assert.equal(plannedFileName('41 PCAP AM ATLANTIS N2.pdf'), '41 PCAP AM ATLANTIS N2.pdf');
+    assert.equal(plannedFileName('Memoria justificativa'), null);
+    const files = [
+      { url: 'https://x/1', status: 200, filename: 'DOC_CN2026-000860164.pdf', ok: true },
+      { url: 'https://x/2', status: 200, filename: '41 PCAP AM ATLANTIS N2.PDF', ok: true },
+    ];
+    assert.equal(pageFileEvidence('41 PCAP AM ATLANTIS N2.pdf', files, 2).match?.url, 'https://x/2');
+    assert.deepEqual(pageFileEvidence('41 PCAP AM ATLANTIS N2.docx', files, 2), { match: null, listed: false });
+    assert.deepEqual(pageFileEvidence('12 PPT AM Simulacion 2026 UME.pdf', files, 16), { match: null, listed: null });
+    assert.deepEqual(pageFileEvidence('Memoria justificativa', files, 2), { match: null, listed: null });
+    assert.deepEqual(pageFileEvidence('41 PCAP AM ATLANTIS N2.pdf', [...files, { ...files[1]!, url: 'https://x/3' }], 3), { match: null, listed: true });
   });
 });

@@ -28,7 +28,7 @@ import { COMMAND_FLAGS } from '../lib/flags.ts';
 import { writeJsonAtomic } from '../lib/fs.ts';
 import type { Logger } from '../lib/log.ts';
 import type { CommandContext } from '../main.ts';
-import { dateResult, nextStatus, planDates, shortDate, summaryMarkdown } from './core.ts';
+import { dateResult, nextStatus, planDates, publicationResults, shortDate, summaryMarkdown } from './core.ts';
 import { acceptanceProblem, acceptedDates, loadDatedDataset, rebuildMainDataset } from './datasets.ts';
 
 export const DAILY_STATUS_PATH = path.join(PATHS.processed, 'daily-status.json');
@@ -218,7 +218,7 @@ function triggerFrom(env: NodeJS.ProcessEnv): (typeof TRIGGERS)[number] {
   return 'local';
 }
 
-function githubOutputs(status: DailyStatus): void {
+function githubOutputs(status: DailyStatus, attemptedDates: readonly string[]): void {
   const run = status.last_run;
   if (run === null) return;
   const summaryFile = process.env['GITHUB_STEP_SUMMARY'];
@@ -236,7 +236,7 @@ function githubOutputs(status: DailyStatus): void {
             ? 'Actualización diaria: sin fechas pendientes'
             : `Actualización diaria con incidencias (${dates})`;
     // `dates` (ISO, space-separated) bounds what the workflow lets change before committing.
-    appendFileSync(outputFile, `outcome=${run.outcome}\ndates=${run.dates.map((r) => r.date).join(' ')}\ncommit_title=${title}\n`);
+    appendFileSync(outputFile, `outcome=${run.outcome}\ndates=${attemptedDates.join(' ')}\ncommit_title=${title}\n`);
   }
 }
 
@@ -259,13 +259,16 @@ export async function run(ctx: CommandContext): Promise<number> {
   log.info('daily: plan', { today, dates, ai: ai.enabled, trigger });
 
   const results: DailyDateResult[] = [];
+  const attemptedDates: string[] = [];
   for (const date of dates) {
     // A date not started stays pending and is planned again in the next run.
     if (Date.now() > deadline - LAST_DATE_MARGIN_MS) {
       process.stdout.write(`\nSin tiempo para empezar ${date} en esta ejecución: queda pendiente para la siguiente\n`);
       log.info('daily: fecha aplazada por tiempo', { date });
+      results.push(dateResult(date, null, 'Fecha aplazada por falta de tiempo en esta ejecución'));
       continue;
     }
+    attemptedDates.push(date);
     results.push(await processDate(date, maxBudget, ai, log));
   }
 
@@ -275,12 +278,13 @@ export async function run(ctx: CommandContext): Promise<number> {
       merge.skipped.map((s) => `  sin publicar ${s.date}: ${s.reason}\n`).join(''),
   );
 
-  const status = nextStatus(readDailyStatus(), { startedAt, finishedAt: toZonedDateTime(new Date()), trigger, results });
+  const publishedResults = publicationResults(results, merge.blocked);
+  const status = nextStatus(readDailyStatus(), { startedAt, finishedAt: toZonedDateTime(new Date()), trigger, results: publishedResults });
   const parsed = DailyStatusSchema.parse(status);
   await writeJsonAtomic(DAILY_STATUS_PATH, parsed);
-  githubOutputs(parsed);
+  githubOutputs(parsed, attemptedDates);
   process.stdout.write(summaryMarkdown(parsed));
-  log.info('daily: fin', { outcome: parsed.last_run?.outcome, results });
+  log.info('daily: fin', { outcome: parsed.last_run?.outcome, results: publishedResults });
   const outcome = parsed.last_run?.outcome;
   return outcome === 'partial' || outcome === 'failed' ? 1 : 0;
 }
@@ -290,6 +294,10 @@ export async function runMerge(ctx: CommandContext): Promise<number> {
   assertKnownFlags(ctx.args, COMMAND_FLAGS.merge);
   const merge = await rebuildMainDataset();
   for (const s of merge.skipped) process.stdout.write(`  sin publicar ${s.date}: ${s.reason}\n`);
+  if (merge.blocked.length > 0) {
+    process.stderr.write(`merge: se conserva el acumulado anterior. Revisa ${merge.blocked.map((b) => b.date + ' (' + b.reason + ')').join(', ')}\n`);
+    return 1;
+  }
   if (merge.dates.length === 0) {
     process.stderr.write(`merge: ninguna fecha tiene una auditoría superada; ${toRepoRelative(PATHS.tendersJson)} no se toca\n`);
     return 1;
