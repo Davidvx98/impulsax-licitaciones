@@ -1,20 +1,24 @@
 ---
 /**
  * Section 9 · official documentation: link to the official file, the documents (PCAP, PPT,
- * notices…) with their download/analysis status, the basic official data of the record and
- * the verification checks.
+ * notices…) with their download/analysis status, the problems found with them (what happened,
+ * why and what was tried), the basic official data of the record and the verification checks.
  */
 import { formatDateShort, formatDateTime, formatEuros } from '../lib/format.ts';
 import type { Tender } from '../lib/schema.ts';
-import { DOC_TYPE_LABELS, DOCUMENT_STATUS_LABELS, PLATFORM_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
+import { DOC_TYPE_LABELS, DOCUMENT_PROBLEM_LABELS, DOCUMENT_STATUS_LABELS, PLATFORM_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
 import Icon from './Icon.astro';
 import SourceList from './SourceList.astro';
 
 interface Props {
   tender: Tender;
+  /** Unique prefix for ids (the card dom id). */
+  idPrefix?: string;
 }
 
-const { tender } = Astro.props;
+const { tender, idPrefix = 'doc' } = Astro.props;
+const issuesId = `${idPrefix}-incidencias`;
+const withProblems = tender.documents.filter((d) => d.problem !== undefined);
 const { basic, documents, verification } = tender;
 const location = [basic.location.city, basic.location.postal_code, basic.location.nuts !== undefined ? `NUTS ${basic.location.nuts}` : undefined]
   .filter((x): x is string => x !== undefined)
@@ -62,6 +66,11 @@ const isUrl = /^https?:\/\//.test(basic.source_feed);
                 </th>
                 <td data-label="Estado">
                   <span class:list={['docstatus', `docstatus--${d.status}`]}>{DOCUMENT_STATUS_LABELS[d.status]}</span>
+                  {d.problem !== undefined && (
+                    <a class="doc-issue-tag" href={`#${issuesId}`}>
+                      <Icon name="alert" size={13} /> {DOCUMENT_PROBLEM_LABELS[d.problem.kind]}
+                    </a>
+                  )}
                   {d.note !== undefined && d.note !== '' && <span class="field__note">{d.note}</span>}
                 </td>
                 <td class="num" data-label="Páginas">
@@ -77,6 +86,56 @@ const isUrl = /^https?:\/\//.test(basic.source_feed);
           </tbody>
         </table>
       </div>
+    )
+  }
+
+  {
+    withProblems.length > 0 && (
+      <section class="doc-issues" id={issuesId} aria-labelledby={`${issuesId}-titulo`}>
+        <h5 class="subhead" id={`${issuesId}-titulo`}>
+          <Icon name="alert" size={16} /> Incidencias con los documentos ({withProblems.length})
+        </h5>
+        <p class="hint">
+          Problemas de los documentos publicados por el órgano o de la plataforma de origen. Para cada uno: qué ha pasado, por qué y qué se ha
+          hecho para resolverlo (todo comprobado con peticiones reales).
+        </p>
+        <ul class="doc-issues__list">
+          {withProblems.map((d) => {
+            const p = d.problem;
+            return (
+              p !== undefined && (
+                <li class:list={['doc-issue', { 'doc-issue--resolved': p.resolved }]}>
+                  <p class="doc-issue__head">
+                    <span class="doc-issue__kind">{DOCUMENT_PROBLEM_LABELS[p.kind]}</span>
+                    <span class="doc-issue__state">{p.resolved ? 'Documento disponible' : 'Documento no disponible'}</span>
+                  </p>
+                  <p class="doc-issue__title">
+                    <a href={d.url_official} target="_blank" rel="noopener noreferrer">
+                      {d.title}
+                      <span class="sr-only"> (enlace del registro oficial; se abre en una pestaña nueva)</span>
+                    </a>
+                  </p>
+                  <dl class="doc-issue__body">
+                    <dt>Qué ha pasado</dt>
+                    <dd>{p.what}</dd>
+                    <dt>Por qué</dt>
+                    <dd>{p.why}</dd>
+                    <dt>Qué se ha hecho</dt>
+                    <dd>
+                      <ul>
+                        {p.attempts.map((a) => (
+                          <li>{a}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </dl>
+                  {p.checked_at !== undefined && <p class="doc-issue__date">Comprobado el {formatDateTime(p.checked_at)} (hora peninsular).</p>}
+                </li>
+              )
+            );
+          })}
+        </ul>
+      </section>
     )
   }
 
@@ -205,3 +264,116 @@ const isUrl = /^https?:\/\//.test(basic.source_feed);
     )
   }
 </div>
+
+<style>
+  /* Problems with the documents (DocumentProblem): visible, but in amber, not red: they are
+     problems of the source, explained, not errors of this record. */
+  .doc-issue-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: fit-content;
+    margin-top: 0.25rem;
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-pill);
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .doc-issue-tag:hover {
+    text-decoration: underline;
+  }
+
+  .doc-issues {
+    display: grid;
+    gap: var(--space-2);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .doc-issues__list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .doc-issue {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--warn-border);
+    border-left-width: 4px;
+    border-radius: var(--radius);
+    background: var(--warn-bg);
+    color: var(--text);
+    font-size: var(--text-md);
+  }
+
+  .doc-issue--resolved {
+    border-color: var(--border);
+    border-left-color: var(--warn-border);
+    background: var(--surface-2);
+  }
+
+  .doc-issue__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    align-items: center;
+  }
+
+  .doc-issue__kind {
+    color: var(--warn);
+    font-weight: 700;
+  }
+
+  .doc-issue__state {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .doc-issue__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .doc-issue__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem var(--space-3);
+  }
+
+  .doc-issue__body dt {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .doc-issue__body dd {
+    margin: 0 0 var(--space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .doc-issue__body ul {
+    display: grid;
+    gap: 0.25rem;
+    padding-left: var(--space-5);
+  }
+
+  .doc-issue__date {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .doc-issue__body {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+</style>

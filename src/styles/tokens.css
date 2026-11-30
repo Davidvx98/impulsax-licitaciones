@@ -44,9 +44,10 @@
   --shadow: 0 1px 2px rgb(16 32 56 / 0.06), 0 2px 8px rgb(16 32 56 / 0.05);
   --shadow-lg: 0 2px 4px rgb(16 32 56 / 0.06), 0 8px 24px rgb(16 32 56 / 0.08);
 
-  /* Layout */
-  --container: 78rem;
+  /* Layout: wide container (side filters + 3 cards per row), not a centred mobile column */
+  --container: 120rem;
   --gutter: var(--space-4);
+  --sidebar: 18rem;
 
   /* Motion (minimal; disabled with prefers-reduced-motion) */
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -148,5 +149,17 @@
 @media (min-width: 64rem) {
   :root {
     --gutter: var(--space-8);
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --sidebar: 19.5rem;
+  }
+}
+
+@media (min-width: 110rem) {
+  :root {
+    --sidebar: 21rem;
   }
 }

@@ -1,8 +1,12 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-11-29T23:47:37+01:00",
-    "analysis_date": "2026-11-24",
+    "generated_at": "2026-11-30T01:04:59+01:00",
+    "analysis_date": "2026-11-29",
+    "analysis_dates": [
+      "2026-11-24",
+      "2026-11-29"
+    ],
     "max_budget": 70000,
     "budget_basis": "sin_iva",
     "timezone": "Europe/Madrid"
@@ -10,50 +14,79 @@
   "audit": {
     "sources": [
       {
-        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643) (24/11/2026)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
         "consulted_at": "2026-11-29T19:14:16.869Z",
         "records_processed": 11295,
         "status": "ok"
       },
       {
-        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044) (24/11/2026)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
         "consulted_at": "2026-11-29T16:52:07.814Z",
         "records_processed": 4840,
         "status": "ok"
       },
       {
-        "name": "PLACSP · contratos menores (sindicación 1143)",
+        "name": "PLACSP · contratos menores (sindicación 1143) (24/11/2026)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
         "consulted_at": "2026-11-29T16:52:13.402Z",
         "records_processed": 8090,
         "status": "ok"
       },
       {
-        "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
+        "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas) (24/11/2026)",
         "url": "https://contrataciondelestado.es/",
-        "consulted_at": "2026-11-29T23:47:37+01:00",
+        "consulted_at": "2026-11-30T00:45:45+01:00",
         "records_processed": 64,
         "status": "partial",
         "error": "3 documento(s) no disponibles o con error de descarga"
+      },
+      {
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643) (29/11/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "consulted_at": "2026-11-30T00:03:20.885Z",
+        "records_processed": 315,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044) (29/11/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "consulted_at": "2026-11-30T00:03:21.262Z",
+        "records_processed": 85,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · contratos menores (sindicación 1143) (29/11/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+        "consulted_at": "2026-11-30T00:03:21.297Z",
+        "records_processed": 114,
+        "status": "ok"
+      },
+      {
+        "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas) (29/11/2026)",
+        "url": "https://contrataciondelestado.es/",
+        "consulted_at": "2026-11-30T01:04:59+01:00",
+        "records_processed": 2,
+        "status": "partial",
+        "error": "2 documento(s) no disponibles o con error de descarga"
       }
     ],
-    "unique_records": 831,
+    "unique_records": 908,
     "duplicates_removed": 1030,
-    "discarded_count": 826,
+    "discarded_count": 902,
     "discard_reasons": [
       {
         "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
-        "count": 709
+        "count": 774
       },
       {
         "reason": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
-        "count": 42
+        "count": 50
       },
       {
         "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
-        "count": 38
+        "count": 41
       },
       {
         "reason": "Revisión semántica: Licencias o suscripciones sin trabajos relevantes de software",
@@ -83,39 +116,63 @@
     "selected_count": 2,
     "documents_downloaded": 61,
     "documents_analyzed": 55,
-    "documents_unavailable": 3,
+    "documents_unavailable": 5,
     "extraction_errors": [
       {
         "stage": "download-documents",
         "id": "placsp-1143-21000568:additional-d327c65953",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "24/11/2026: No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       },
       {
         "stage": "download-documents",
         "id": "placsp-643-21009879:general-06c03e95f4",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "24/11/2026: No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       },
       {
         "stage": "download-documents",
         "id": "placsp-643-21009879:general-1163e1db40",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "24/11/2026: No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
+      },
+      {
+        "stage": "download-documents",
+        "id": "placsp-643-21025378:legal-2cd0cc2d98",
+        "message": "29/11/2026: No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
+      },
+      {
+        "stage": "download-documents",
+        "id": "placsp-643-21025378:technical-e82fc11c12",
+        "message": "29/11/2026: No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       }
     ],
-    "pending_review_count": 3,
+    "pending_review_count": 4,
     "coverage_limitations": [
-      "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
-      "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
-      "La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
-      "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
-      "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
-      "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
-      "Extracción repetida en modo --offline desde la caché local: los datos corresponden a la última consulta real indicada en cada feed.",
-      "Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-29T19:14:16.869Z.",
-      "Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-29T16:52:07.814Z.",
-      "Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-29T16:52:13.402Z.",
-      "Expedientes cuyos documentos enlazados no se pudieron descargar (error del servidor de origen): placsp-1143-21000568.",
-      "Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1143-21000568.",
-      "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
+      "24/11/2026: Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "24/11/2026: No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "24/11/2026: La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "24/11/2026: Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "24/11/2026: Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "24/11/2026: Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "24/11/2026: Extracción repetida en modo --offline desde la caché local: los datos corresponden a la última consulta real indicada en cada feed.",
+      "24/11/2026: Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-29T19:14:16.869Z.",
+      "24/11/2026: Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-29T16:52:07.814Z.",
+      "24/11/2026: Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-29T16:52:13.402Z.",
+      "24/11/2026: Expedientes sin ningún documento descargable: placsp-1143-21000568.",
+      "24/11/2026: Documentos no disponibles: 3, de ellos 3 con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial y 3 no figuran en la página oficial de su expediente): «INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf» (placsp-1143-21000568); «Informe sobre consulta preliminares (PET202~1.PDF)» (placsp-643-21009879); «Estudio Económico (Memoria economica firmada_20261023.pdf)» (placsp-643-21009879). Cada ficha explica qué pasó y qué se intentó.",
+      "24/11/2026: Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1143-21000568.",
+      "24/11/2026: Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales.",
+      "29/11/2026: Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "29/11/2026: No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "29/11/2026: La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "29/11/2026: Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "29/11/2026: Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "29/11/2026: Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "29/11/2026: Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-30T00:03:20.885Z.",
+      "29/11/2026: Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-30T00:03:21.262Z.",
+      "29/11/2026: Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-30T00:03:21.297Z.",
+      "29/11/2026: Expedientes sin ningún documento descargable: placsp-643-21025378.",
+      "29/11/2026: Documentos no disponibles: 2, de ellos 2 con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial y 2 no figuran en la página oficial de su expediente): «41 PCAP AM ATLANTIS N2.pdf» (placsp-643-21025378); «12 PPT AM Simulacion 2026 UME.pdf» (placsp-643-21025378). Cada ficha explica qué pasó y qué se intentó.",
+      "29/11/2026: Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-643-21025378.",
+      "29/11/2026: Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
     ]
   },
   "tenders": [
@@ -1775,8 +1832,8 @@
             "detail": "todos disponibles, ninguno pendiente ni contradictorio"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
     },
@@ -3474,18 +3531,40 @@
           "type": "OTRO",
           "title": "Informe sobre consulta preliminares (PET202~1.PDF)",
           "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-59117a89-ef7d-41ab-b645-32a774bf8647",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:29+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         },
         {
           "id": "general-1163e1db40",
           "type": "OTRO",
           "title": "Estudio Económico (Memoria economica firmada_20261023.pdf)",
           "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-74b5dba2-109a-4178-911b-8d6c888707cb",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:28+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         }
       ],
       "verification": {
@@ -3537,8 +3616,8 @@
             "detail": "puntuación total del pliego (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
     }
@@ -4742,8 +4821,8 @@
             "detail": "presupuesto con IVA (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "rectification_on_date"
@@ -5238,9 +5317,20 @@
           "type": "ANEXO",
           "title": "INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ZQ/VHP7Tptmpc2My/UY41ATqjVP%2BDh%2BHJCKPa2NvayG4zD8k7uXv9FBjx%2Brg7pGp4%2BOVLvlp5FTy5HjYnxG30sIyuM9Vvla6v3BGB8VeRV6Cx2e6p7hqtlp2aFupgHMr",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:05 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:22+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         }
       ],
       "verification": {
@@ -5287,8 +5377,8 @@
             "detail": "resumen del objeto (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible); fecha de cierre (pendiente de revisión); instante de cierre (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "minor_contract",
@@ -6248,6 +6338,15 @@
           "type": "MEMORIA",
           "title": "01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=2yn3TO/lyB4x0chYvGB2%2B9FiKk5n1yLaXLMUSztxIFvlVzzhv1vswXa5oa7XhQfUwaOQ0ZvG5rZeySdeLwYqhSsoM8usLKBRl%2BWU5v32iP76CYyL7SIrUOBFfNf52ZqA",
+          "problem": {
+            "kind": "misfiled",
+            "resolved": true,
+            "what": "El órgano lo publicó en el lugar del pliego de cláusulas administrativas (PCAP), pero es una memoria justificativa o informe de necesidad.",
+            "why": "Lo indica el nombre del archivo («01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf»). El expediente no tiene ningún PCAP publicado.",
+            "attempts": [
+              "Se ha clasificado como memoria justificativa por el nombre del archivo; no se toma como pliego."
+            ]
+          },
           "local_path": "data/documents/placsp-1143-21021735/legal-fe81708154.pdf",
           "sha256": "a23ef27f787d737a6907ba82f2ae3a05fd905f208d753f7611e289f7bda8da0f",
           "pages": 5,
@@ -6262,6 +6361,15 @@
           "type": "MEMORIA",
           "title": "01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=jKZP7my1eBL/6VUcW0nl9j9hy9rEe3y%2BYCDLKiQ4Gltp8WDuqe2VPiGNmybuHGorYJCRjLGXDBh2ClpfUFecZq%2B%2BJu1rTjs2Sf5RYP5gB44C1/zDIE0Kw/PWNnLS0Z0z",
+          "problem": {
+            "kind": "duplicate",
+            "resolved": true,
+            "what": "Es el mismo archivo que «01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf»: el órgano lo subió dos veces, esta vez en el lugar del pliego de prescripciones técnicas (PPT).",
+            "why": "Las dos huellas SHA-256 son idénticas.",
+            "attempts": [
+              "Se ha comparado la huella SHA-256 de todos los documentos del expediente."
+            ]
+          },
           "local_path": "data/documents/placsp-1143-21021735/technical-693b31f282.pdf",
           "sha256": "a23ef27f787d737a6907ba82f2ae3a05fd905f208d753f7611e289f7bda8da0f",
           "pages": 5,
@@ -6269,7 +6377,7 @@
           "ocr": false,
           "status": "downloaded",
           "analyzed": true,
-          "note": "DocumentHash del XML verificado (SHA-1) · Es el mismo archivo (SHA-256) que «01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf», enlazado con otro tipo de documento"
+          "note": "DocumentHash del XML verificado (SHA-1)"
         }
       ],
       "verification": {
@@ -6321,14 +6429,631 @@
             "detail": "resumen del objeto (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "minor_contract",
         "rectification_on_date"
       ]
+    },
+    {
+      "basic": {
+        "id": "placsp-643-21025378",
+        "expediente": "2026/SP03038000/00003276E",
+        "title_full": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME",
+        "title_short": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de…",
+        "contracting_body": {
+          "name": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias",
+          "nif": "S2800475B",
+          "dir3": "EA0002979",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=jA9g6LUYR3E%3D"
+        },
+        "administration_type": "ADMINISTRACIÓN GENERAL DEL ESTADO",
+        "autonomous_community": "Comunidad de Madrid",
+        "province": "Madrid",
+        "location": {
+          "city": "Torrejón de Ardoz, Madrid",
+          "postal_code": "28850",
+          "nuts": "ES30"
+        },
+        "publication_date_initial": "2026-11-29",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "1",
+          "label": "Suministros (contrato mixto)"
+        },
+        "cpv": [
+          {
+            "code": "34150000"
+          },
+          {
+            "code": "38970000"
+          },
+          {
+            "code": "72212517",
+            "label": "Servicios de desarrollo de software de TI."
+          },
+          {
+            "code": "72212700",
+            "label": "Utilidades de servicios de desarrollo de software."
+          },
+          {
+            "code": "72212514",
+            "label": "Servicios de desarrollo de software de acceso remoto."
+          },
+          {
+            "code": "34740000"
+          },
+          {
+            "code": "72212500",
+            "label": "Servicios de desarrollo de software de comunicación y multimedia."
+          },
+          {
+            "code": "72212520",
+            "label": "Servicios de desarrollo de software multimedia."
+          },
+          {
+            "code": "72212510",
+            "label": "Servicios de desarrollo de software de comunicación."
+          },
+          {
+            "code": "34741400"
+          },
+          {
+            "code": "34741500"
+          }
+        ],
+        "categories": [],
+        "subcategories": [],
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
+        "platform": "PLACSP",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "lots": []
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 0,
+          "status": "pending_review",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "0"
+            }
+          ],
+          "note": "Presupuesto sin IVA = 0 en el XML (habitual en acuerdos marco): hay que leer el pliego"
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": 0,
+          "status": "pending_review",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "0"
+            }
+          ],
+          "note": "Presupuesto con IVA = 0 en el XML (habitual en acuerdos marco): hay que leer el pliego"
+        },
+        "estimated_value": {
+          "value": 11707387.09,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
+              "quote": "11707387.09"
+            }
+          ]
+        },
+        "duration": {
+          "value": {
+            "text": "4 años",
+            "months": 48
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "4 ANN"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": {
+            "text": "Desde 2026-02-02",
+            "start_date": "2026-02-02"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod"
+            }
+          ]
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-28T10:00:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-28"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "10:00:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-28",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-28"
+            }
+          ]
+        },
+        "time": {
+          "value": "10:00:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "10:00:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+              "quote": "28850"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Madrid, Comunidad de Madrid, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": "Plataforma de Contratación del Sector Público",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingTerms/cac:TenderRecipientParty/cbc:EndpointID",
+              "quote": "https://contrataciondelestado.es"
+            }
+          ],
+          "note": "Deducido del punto de presentación del XML"
+        },
+        "submission_url": {
+          "value": "https://contrataciondelestado.es",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingTerms/cac:TenderRecipientParty/cbc:EndpointID",
+              "quote": "https://contrataciondelestado.es"
+            }
+          ]
+        },
+        "submission_procedure": {
+          "value": "Presentación electrónica",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+              "section": "cac:TenderingProcess/cbc:SubmissionMethodCode",
+              "quote": "1"
+            }
+          ]
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "legal-2cd0cc2d98",
+          "type": "PCAP",
+          "title": "41 PCAP AM ATLANTIS N2.pdf",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=kIsU/s1YGFZG4ZLChxO4F6fQwkmA/PUvMNZb572GP67oPgZOCkbnU3qJCA8ifvqr7blToCzULobTwDT4GhA23dMXz3eJA9BQeXDSTOy/J%2B1t/o8fNevwsujgRzaBbugn",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "3 peticiones al enlace del registro oficial entre el 30/11/2026 01:04 y el 30/11/2026 01:04, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 01:04: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T01:04:53+01:00"
+          },
+          "status": "unavailable",
+          "analyzed": false
+        },
+        {
+          "id": "technical-e82fc11c12",
+          "type": "PPT",
+          "title": "12 PPT AM Simulacion 2026 UME.pdf",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=yWk66RzasmlNBarNPGg/Kx97rEtKsDpLGIBuBo96mTeohjbJfHaG3d2jTkBTryAsoudtkbBQc%2B%2BtuWWYAaRSvjlBglZTEjbmazFufOOGrjP3GVhXrFFqN7yFncy7YfRK",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "3 peticiones al enlace del registro oficial entre el 30/11/2026 01:04 y el 30/11/2026 01:04, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 01:04: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T01:04:53+01:00"
+          },
+          "status": "unavailable",
+          "analyzed": false
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": false,
+            "detail": "uncertain · Es un acuerdo marco de suministro (contrato mixto) de sistemas de simulación para instrucción y adiestramiento táctico que incluye CPV de servicios de desarrollo de software. El registro oficial no precisa qué peso tienen el equipamiento y el desarrollo de software en el objeto, así que habrá que decidirlo al leer el PPT y el PCAP."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "41 PCAP AM ATLANTIS N2.pdf: unavailable"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "12 PPT AM Simulacion 2026 UME.pdf: unavailable"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (2 documento(s) no disponibles en origen): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); presupuesto sin IVA (pendiente de revisión); presupuesto con IVA (pendiente de revisión); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-11-30T01:04:59+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "ambiguous_amount",
+        "unverifiable"
+      ]
     }
   ],
-  "discarded_log_path": "data/processed/2026-11-24/discarded.json"
+  "discarded_log_path": "data/processed/AAAA-MM-DD/discarded.json"
 }

@@ -3,7 +3,7 @@
  * Header statistics (SPEC §11 › Cabecera), computed from the real dataset by
  * src/lib/stats.ts. Without a dataset the page does not render this component.
  */
-import { formatDateLong, formatDateShort, formatDateTime, formatEuros, formatWeekday } from '../lib/format.ts';
+import { formatDateLong, formatDateRanges, formatDateShort, formatDateTime, formatEuros, formatWeekday } from '../lib/format.ts';
 import type { IconName } from '../lib/icons.ts';
 import type { HeaderStats } from '../lib/stats.ts';
 import Icon from './Icon.astro';
@@ -22,13 +22,25 @@ interface Tile {
   sub: string;
 }
 
+const dates = stats.analysisDates;
+const first = dates[0] ?? stats.analysisDate;
+const dateTile: Tile =
+  dates.length <= 1
+    ? {
+        icon: 'calendar',
+        label: 'Fecha analizada',
+        value: formatDateShort(stats.analysisDate),
+        sub: `${formatWeekday(stats.analysisDate)}, ${formatDateLong(stats.analysisDate)} · publicación inicial del anuncio`,
+      }
+    : {
+        icon: 'calendar',
+        label: 'Fechas analizadas',
+        value: `${formatDateShort(first).slice(0, 5)} – ${formatDateShort(stats.analysisDate).slice(0, 5)}`,
+        sub: `${dates.length} días: ${formatDateRanges(dates)} · publicación inicial del anuncio`,
+      };
+
 const tiles: Tile[] = [
-  {
-    icon: 'calendar',
-    label: 'Fecha analizada',
-    value: formatDateShort(stats.analysisDate),
-    sub: `${formatWeekday(stats.analysisDate)}, ${formatDateLong(stats.analysisDate)} · publicación inicial del anuncio`,
-  },
+  dateTile,
   {
     icon: 'refresh',
     label: 'Actualización de los datos',

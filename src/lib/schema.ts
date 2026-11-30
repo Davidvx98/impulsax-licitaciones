@@ -23,6 +23,7 @@ import {
   CRITERION_KINDS,
   DIFFICULTY_STATUSES,
   DOC_TYPES,
+  DOCUMENT_PROBLEM_KINDS,
   DOCUMENT_STATUSES,
   FIELD_STATUSES,
   ORIGINS,
@@ -817,12 +818,31 @@ export const DEFAULT_DIFFICULTY_DISCLAIMER =
 // Documents, verification, tender
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * A problem with a document of the official record, explained for people: what happened, why
+ * (the diagnosis made by the pipeline with real requests) and what was done to solve it. Shown
+ * in the record so that nobody has to guess why a document is missing or odd.
+ */
+export const DocumentProblemSchema = z.strictObject({
+  kind: z.enum(DOCUMENT_PROBLEM_KINDS),
+  /** Has it been solved (e.g. downloaded from the other official domain)? */
+  resolved: z.boolean(),
+  what: NonEmpty,
+  why: NonEmpty,
+  /** What was tried, in order (each item is a fact recorded by the pipeline). */
+  attempts: z.array(NonEmpty),
+  checked_at: IsoDateTimeSchema.optional(),
+});
+export type DocumentProblem = z.infer<typeof DocumentProblemSchema>;
+
 export const TenderDocumentSchema = z
   .strictObject({
     id: NonEmpty,
     type: DocTypeSchema,
     title: NonEmpty,
     url_official: HttpUrlSchema,
+    /** Explained problem with this document, if any (see DocumentProblemSchema). */
+    problem: DocumentProblemSchema.optional(),
     /** Path relative to the repository root (e.g. data/documents/<id>/<file>.pdf). */
     local_path: NonEmpty.optional(),
     sha256: Sha256Schema.optional(),
@@ -1071,8 +1091,14 @@ export type Audit = z.infer<typeof AuditSchema>;
 export const MetaSchema = z.strictObject({
   schema_version: NonEmpty,
   generated_at: IsoDateTimeSchema,
-  /** Target publication date (YYYY-MM-DD, Europe/Madrid). */
+  /** Target publication date (YYYY-MM-DD, Europe/Madrid). In an accumulated dataset, the latest one. */
   analysis_date: IsoDateSchema,
+  /**
+   * Accumulated dataset only (daily update, scraper/daily/core.ts › mergeDatasets): every
+   * publication date it covers, ascending, the last one being `analysis_date`. Absent in a
+   * single-date dataset.
+   */
+  analysis_dates: z.array(IsoDateSchema).min(2).optional(),
   /** Budget limit: selected tenders have budget_without_tax STRICTLY below it. */
   max_budget: z.number().positive(),
   budget_basis: z.literal('sin_iva'),
@@ -1080,24 +1106,31 @@ export const MetaSchema = z.strictObject({
 });
 export type Meta = z.infer<typeof MetaSchema>;
 
+/** Publication dates covered by a dataset, ascending (one, unless it is accumulated). */
+export function datasetDates(meta: Pick<Meta, 'analysis_date' | 'analysis_dates'>): string[] {
+  return meta.analysis_dates !== undefined ? [...meta.analysis_dates] : [meta.analysis_date];
+}
+
 /**
  * Why a tender can NOT be in the main list (`tenders`) for a given date and budget limit;
  * empty array → selectable. Single rule shared by the dataset validator and the pipeline
  * (D-004): initial publication on the analysed date and a budget without VAT that is
  * VERIFIED, non-null and strictly below the limit. `contradictory`, `pending_review` and
  * the other statuses go to `review` (origin is not required to be `official`: a verified
- * computed amount is acceptable).
+ * computed amount is acceptable). `analysisDate` may be the list of dates of an accumulated
+ * dataset: the initial publication must be one of them.
  */
 export function selectionIssues(
   t: Pick<Tender, 'basic' | 'money'>,
-  analysisDate: string,
+  analysisDate: string | readonly string[],
   maxBudget: number,
 ): { path: (string | number)[]; message: string }[] {
   const issues: { path: (string | number)[]; message: string }[] = [];
-  if (t.basic.publication_date_initial !== analysisDate) {
+  const dates: readonly string[] = typeof analysisDate === 'string' ? [analysisDate] : analysisDate;
+  if (!dates.includes(t.basic.publication_date_initial)) {
     issues.push({
       path: ['basic', 'publication_date_initial'],
-      message: `Publicación inicial ${t.basic.publication_date_initial} ≠ fecha analizada ${analysisDate}`,
+      message: `Publicación inicial ${t.basic.publication_date_initial} ≠ fecha analizada ${dates.join(', ')}`,
     });
   }
   const budget = t.money.budget_without_tax;
@@ -1117,7 +1150,7 @@ export function selectionIssues(
 }
 
 /** True when the tender satisfies the main-list rule of `selectionIssues`. */
-export function isSelectable(t: Pick<Tender, 'basic' | 'money'>, analysisDate: string, maxBudget: number): boolean {
+export function isSelectable(t: Pick<Tender, 'basic' | 'money'>, analysisDate: string | readonly string[], maxBudget: number): boolean {
   return selectionIssues(t, analysisDate, maxBudget).length === 0;
 }
 
@@ -1125,9 +1158,10 @@ export function isSelectable(t: Pick<Tender, 'basic' | 'money'>, analysisDate: s
  * Dataset invariants (besides each Tender's own):
  * - tender ids unique across `tenders` and `review`;
  * - audit.selected_count === tenders.length and audit.pending_review_count === review.length;
- * - every selected tender passes `selectionIssues` (initial publication on meta.analysis_date
- *   and a VERIFIED budget_without_tax strictly below meta.max_budget); anything else belongs
- *   to `review`.
+ * - every selected tender passes `selectionIssues` (initial publication on meta.analysis_date,
+ *   or on one of meta.analysis_dates, and a VERIFIED budget_without_tax strictly below
+ *   meta.max_budget); anything else belongs to `review`;
+ * - meta.analysis_dates, when present, is strictly ascending and ends with meta.analysis_date.
  */
 export const DatasetSchema = z
   .strictObject({
@@ -1165,13 +1199,93 @@ export const DatasetSchema = z
         message: `pending_review_count (${d.audit.pending_review_count}) ≠ número de review (${d.review.length})`,
       });
     }
+    const dates = d.meta.analysis_dates;
+    if (dates !== undefined) {
+      const ascending = dates.every((date, i) => i === 0 || date > dates[i - 1]!);
+      if (!ascending || dates[dates.length - 1] !== d.meta.analysis_date) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['meta', 'analysis_dates'],
+          message: `analysis_dates debe ir en orden creciente, sin repetir, y terminar en analysis_date (${d.meta.analysis_date})`,
+        });
+      }
+    }
+    const covered = datasetDates(d.meta);
     d.tenders.forEach((t, i) => {
-      for (const issue of selectionIssues(t, d.meta.analysis_date, d.meta.max_budget)) {
+      for (const issue of selectionIssues(t, covered, d.meta.max_budget)) {
         ctx.addIssue({ code: 'custom', path: ['tenders', i, ...issue.path], message: issue.message });
       }
     });
   });
 export type Dataset = z.infer<typeof DatasetSchema>;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Daily update status (data/processed/daily-status.json, written by scraper/daily/run.ts
+// after each run of the GitHub Actions cron and shown in the header of the web)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const DAILY_DATE_OUTCOMES = ['new', 'none', 'failed'] as const;
+export const DAILY_RUN_OUTCOMES = ['new', 'none', 'up_to_date', 'partial', 'failed'] as const;
+export type DailyRunOutcome = (typeof DAILY_RUN_OUTCOMES)[number];
+
+export const DailyDateResultSchema = z
+  .strictObject({
+    /** Publication date processed. */
+    date: IsoDateSchema,
+    /** new: tenders were added · none: nothing passed the filter and the review · failed: see message. */
+    outcome: z.enum(DAILY_DATE_OUTCOMES),
+    /** Tenders of that date in the main list. */
+    selected: Count,
+    /** Tenders of that date in the review section. */
+    review: Count,
+    message: NonEmpty.optional(),
+  })
+  .superRefine((r, ctx) => {
+    const total = r.selected + r.review;
+    if (r.outcome === 'new' && total === 0) ctx.addIssue({ code: 'custom', path: ['outcome'], message: '"new" exige al menos una licitación' });
+    if (r.outcome !== 'new' && total > 0) ctx.addIssue({ code: 'custom', path: ['outcome'], message: `"${r.outcome}" no puede tener licitaciones` });
+    if (r.outcome === 'failed' && r.message === undefined) ctx.addIssue({ code: 'custom', path: ['message'], message: 'Una fecha fallida debe explicar el error' });
+  });
+export type DailyDateResult = z.infer<typeof DailyDateResultSchema>;
+
+export const DailyStatusSchema = z
+  .strictObject({
+    schema_version: z.literal('1'),
+    schedule: z.strictObject({
+      /** Local time of the cron, HH:MM. */
+      local_time: z.string().regex(/^\d{2}:\d{2}$/),
+      timezone: z.literal('Europe/Madrid'),
+      /** Repository path of the workflow. */
+      workflow: NonEmpty,
+    }),
+    /** Day the automatic update was set up. */
+    enabled_since: IsoDateSchema,
+    /** null → scheduled but never run yet. */
+    last_run: z
+      .strictObject({
+        started_at: IsoDateTimeSchema,
+        finished_at: IsoDateTimeSchema,
+        trigger: z.enum(['schedule', 'manual', 'local']),
+        outcome: z.enum(DAILY_RUN_OUTCOMES),
+        dates: z.array(DailyDateResultSchema),
+      })
+      .nullable(),
+    /** Last run that found new tenders. */
+    last_new: z
+      .strictObject({ date: IsoDateSchema, found_at: IsoDateTimeSchema, selected: Count, review: Count })
+      .nullable(),
+  })
+  .superRefine((s, ctx) => {
+    const run = s.last_run;
+    if (run === null) return;
+    if ((run.outcome === 'up_to_date') !== (run.dates.length === 0)) {
+      ctx.addIssue({ code: 'custom', path: ['last_run', 'outcome'], message: '"up_to_date" si y solo si la ejecución no tenía fechas pendientes' });
+    }
+    if (Date.parse(run.finished_at) < Date.parse(run.started_at)) {
+      ctx.addIssue({ code: 'custom', path: ['last_run', 'finished_at'], message: 'finished_at es anterior a started_at' });
+    }
+  });
+export type DailyStatus = z.infer<typeof DailyStatusSchema>;
 
 /** Human-readable Zod error (used by loadDataset and the pipeline). */
 export function formatSchemaError(error: z.ZodError, maxIssues = 25): string {

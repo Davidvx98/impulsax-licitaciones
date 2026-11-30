@@ -50,6 +50,13 @@ function handler(req: IncomingMessage, res: ServerResponse): void {
     case '/missing':
       res.writeHead(404).end('no');
       return;
+    case '/npe':
+      // Same answer as the platform for a link to a document it no longer has (P-005).
+      res.writeHead(500, { 'Content-Type': 'text/html;charset=ISO-8859-1' }).end('Error 500: java.lang.NullPointerException\n');
+      return;
+    case '/binary-500':
+      res.writeHead(500, { 'Content-Type': 'application/octet-stream' }).end(Buffer.from([1, 2, 3]));
+      return;
     case '/doc.pdf':
       res.writeHead(200, { 'Content-Type': 'application/pdf' }).end('%PDF-1.7\n%âãÏÓ\n1 0 obj\n');
       return;
@@ -218,6 +225,16 @@ describe('http · peticiones', () => {
     });
     assert.equal(hits.get('/missing'), 1);
     assert.ok(db.listErrors(42).some((e) => e.ref === `${base}/missing`));
+  });
+
+  it('guarda el texto de la página de error del servidor (solo texto, sin binarios)', async () => {
+    await assert.rejects(client().get(`${base}/npe`, { cache: 'no-store', retries: 0 }), (err: unknown) => {
+      assert.ok(err instanceof HttpError);
+      assert.equal(err.status, 500);
+      assert.equal(err.serverMessage, 'Error 500: java.lang.NullPointerException');
+      return true;
+    });
+    await assert.rejects(client().get(`${base}/binary-500`, { cache: 'no-store', retries: 0 }), (err: unknown) => err instanceof HttpError && err.serverMessage === null);
   });
 
   it('valida content-type y firma (sin reintentar)', async () => {

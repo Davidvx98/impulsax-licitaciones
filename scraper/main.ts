@@ -86,11 +86,28 @@ export const COMMANDS: readonly CommandSpec[] = [
     usage: '--date=AAAA-MM-DD',
     load: async () => (await import('./export.ts')).run,
   },
+  {
+    name: 'merge',
+    phase: 9,
+    summary:
+      'Publica en data/processed/tenders.json (lo que lee la web) todas las fechas cuyo audit no tiene errores, acumuladas. Sin cambios, no reescribe nada.',
+    usage: '',
+    load: async () => (await import('./daily/run.ts')).runMerge,
+  },
+  {
+    name: 'daily',
+    phase: 11,
+    summary:
+      'Actualización diaria (cron de GitHub Actions a las 08:00): procesa ayer y los días que falten, pide a Claude los juicios de IA solo si hay candidatas, publica con merge y escribe data/processed/daily-status.json.',
+    usage: '--max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--trigger=schedule|manual|local]',
+    load: async () => (await import('./daily/run.ts')).run,
+  },
 ];
 
 /** Order of `pipeline` (SPEC §15). */
-// export builds the dataset and audit checks it against the contract and the original sources (D-008).
-export const PIPELINE_ORDER: readonly string[] = ['scrape', 'classify', 'download-documents', 'analyze', 'export', 'audit'];
+// export builds the dataset of the date, audit checks it against the contract and the original
+// sources (D-008) and merge publishes the accepted dates in data/processed/tenders.json (D-022).
+export const PIPELINE_ORDER: readonly string[] = ['scrape', 'classify', 'download-documents', 'analyze', 'export', 'audit', 'merge'];
 
 export function notImplementedMessage(spec: Pick<CommandSpec, 'phase'>): string {
   return `No implementado todavía (Fase ${spec.phase})`;

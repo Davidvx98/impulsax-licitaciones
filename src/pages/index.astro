@@ -16,10 +16,12 @@ import ReviewSection from '../components/ReviewSection.astro';
 import SourceAudit from '../components/SourceAudit.astro';
 import TenderCard from '../components/TenderCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadDailyStatus } from '../lib/daily-status.ts';
 import { DEFAULT_DATASET_PATH, loadDataset } from '../lib/data.ts';
 import { buildFilterOptions } from '../lib/filter-options.ts';
-import { formatDateTime } from '../lib/format.ts';
+import { formatDateRanges, formatDateTime } from '../lib/format.ts';
 import { tenderKey, toFilterRecord, toInlineJson } from '../lib/records.ts';
+import { datasetDates } from '../lib/schema.ts';
 import { computeStats } from '../lib/stats.ts';
 import { DEFAULT_SORT, sortRecords } from '../scripts/filter-core.ts';
 
@@ -36,13 +38,15 @@ const ordered = sortRecords(records, DEFAULT_SORT, buildNow);
 const statusLabels = new Map(dataset === null ? [] : dataset.tenders.map((t) => [t.basic.status.code, t.basic.status.label] as const));
 const options = buildFilterOptions(records, statusLabels);
 const stats = dataset === null ? null : computeStats(dataset);
+const daily = loadDailyStatus();
+const coveredDates = dataset === null ? [] : datasetDates(dataset.meta);
 const description =
   dataset === null
     ? 'Explorador de licitaciones públicas: todavía no hay datos generados.'
-    : `Licitaciones publicadas el ${dataset.meta.analysis_date} con presupuesto sin IVA inferior a ${dataset.meta.max_budget} €: fichas, baremos, dificultad y fuentes oficiales.`;
+    : `Licitaciones publicadas ${coveredDates.length === 1 ? `el ${formatDateRanges(coveredDates)}` : `en ${formatDateRanges(coveredDates)}`} con presupuesto sin IVA inferior a ${dataset.meta.max_budget} €: fichas, baremos, dificultad y fuentes oficiales.`;
 ---
 <BaseLayout title={TITLE} description={description}>
-  <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} />
+  <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} daily={daily} />
 
   <main id="contenido" class="container main">
     {
@@ -52,40 +56,49 @@ const description =
           <SourceAudit audit={null} meta={null} discardedLogPath={null} />
         </>
       ) : (
-        <>
-          <Filters options={options} total={records.length} />
+        <div class="layout">
+          <aside class="layout__side js-only" aria-label="Buscador y filtros">
+            <Filters options={options} total={records.length} />
+          </aside>
 
-          <section class="results" id="resultados" aria-labelledby="resultados-titulo">
-            <div class="section-head">
-              <h2 id="resultados-titulo">
-                <Icon name="layers" size={20} /> Licitaciones <span class="count">{records.length}</span>
-              </h2>
-              <Legend compact />
-            </div>
-            {records.length === 0 ? (
-              <p class="panel muted">No hay licitaciones seleccionadas para la fecha analizada.</p>
-            ) : (
-              <div class="tender-list" id="lista-licitaciones">
-                {ordered.map((r) => {
-                  const t = tenderByKey.get(r.key);
-                  return t !== undefined && <TenderCard tender={t} recordKey={r.key} domId={`licitacion-${r.key}`} />;
-                })}
-              </div>
-            )}
-            <div class="panel no-results" id="sin-resultados" hidden>
-              <p>Ninguna licitación coincide con la búsqueda y los filtros elegidos.</p>
-              <button type="button" class="btn btn--ghost" data-clear-filters>
-                <Icon name="x" size={16} /> Limpiar filtros
-              </button>
-            </div>
-          </section>
+          <div class="layout__content">
+            <section class="group results" id="resultados" aria-labelledby="resultados-titulo">
+              <details class="group__details" open>
+                <summary class="group__summary">
+                  <h2 id="resultados-titulo">
+                    <Icon name="layers" size={20} /> Licitaciones <span class="count">{records.length}</span>
+                  </h2>
+                  <Icon name="chevron" size={18} class="chevron" />
+                </summary>
+                <div class="group__body">
+                  <Legend compact />
+                  {records.length === 0 ? (
+                    <p class="panel muted">No hay licitaciones seleccionadas para la fecha analizada.</p>
+                  ) : (
+                    <div class="tender-list" id="lista-licitaciones">
+                      {ordered.map((r) => {
+                        const t = tenderByKey.get(r.key);
+                        return t !== undefined && <TenderCard tender={t} recordKey={r.key} domId={`licitacion-${r.key}`} />;
+                      })}
+                    </div>
+                  )}
+                  <div class="panel no-results" id="sin-resultados" hidden>
+                    <p>Ninguna licitación coincide con la búsqueda y los filtros elegidos.</p>
+                    <button type="button" class="btn btn--ghost" data-clear-filters>
+                      <Icon name="x" size={16} /> Limpiar filtros
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </section>
 
-          <ReviewSection review={dataset.review} />
+            <ReviewSection review={dataset.review} />
 
-          <SourceAudit audit={dataset.audit} meta={dataset.meta} discardedLogPath={dataset.discarded_log_path} />
+            <SourceAudit audit={dataset.audit} meta={dataset.meta} discardedLogPath={dataset.discarded_log_path} />
+          </div>
 
           <script is:inline type="application/json" id="datos-filtro" set:html={toInlineJson(records)} />
-        </>
+        </div>
       )
     }
   </main>

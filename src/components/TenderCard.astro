@@ -13,7 +13,7 @@
 import { emptyValueText, formatClockTime, formatDateShort, formatDateTime, formatEuros, formatMonths, timezoneLabel } from '../lib/format.ts';
 import { closingDateOf } from '../lib/records.ts';
 import type { Tender } from '../lib/schema.ts';
-import { CATEGORY_LABELS, DIFFICULTY_STATUS_LABELS, REVIEW_FLAG_LABELS, SUBCATEGORY_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
+import { CATEGORY_LABELS, DIFFICULTY_STATUS_LABELS, DOCUMENT_PROBLEM_LABELS, REVIEW_FLAG_LABELS, SUBCATEGORY_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
 import AbnormalLow from './AbnormalLow.astro';
 import CriteriaTable from './CriteriaTable.astro';
 import DeadlineCountdown from './DeadlineCountdown.astro';
@@ -93,6 +93,8 @@ const showFullTitle = headingTitle !== basic.title_full;
 
 const summary = what.summary;
 const risks = solvency.exclusion_risks;
+// Documents with an explained problem (broken link, misfiled, duplicate…): flagged in the summary.
+const docProblems = docs.filter((d) => d.problem !== undefined);
 const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABELS.provisional : undefined;
 ---
 <article
@@ -210,6 +212,29 @@ const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABEL
         </ul>
         <p class="risk-flag__more">
           <a href={`#${sec(7)}`} data-open-detail>Detalle y fuentes en «Solvencia y requisitos»</a>
+        </p>
+      </details>
+    )
+  }
+
+  {
+    docProblems.length > 0 && (
+      <details class="doc-alert">
+        <summary>
+          <Icon name="file" size={16} />
+          <strong>{docProblems.length === 1 ? '1 documento con incidencias' : `${docProblems.length} documentos con incidencias`}</strong>
+          <span class="doc-alert__hint">ver</span>
+        </summary>
+        <ul class="doc-alert__list">
+          {docProblems.map((d) => (
+            <li>
+              <strong>{d.problem !== undefined && DOCUMENT_PROBLEM_LABELS[d.problem.kind]}</strong>
+              {d.problem?.resolved === false && ' (no disponible)'}: {d.title}
+            </li>
+          ))}
+        </ul>
+        <p class="doc-alert__more">
+          <a href={`#${domId}-incidencias`} data-open-detail>Qué ha pasado y qué se ha intentado</a>
         </p>
       </details>
     )
@@ -403,7 +428,56 @@ const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABEL
     </DetailSection>
 
     <DetailSection n={9} title="Documentación oficial" icon="folder" id={sec(9)}>
-      <DocumentsSection tender={tender} />
+      <DocumentsSection tender={tender} idPrefix={domId} />
     </DetailSection>
   </div>
 </article>
+
+<style>
+  /* "N documentos con incidencias" of the summary: collapsed, fits the compact card (~20rem). */
+  .doc-alert {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius);
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: var(--text-md);
+  }
+
+  .doc-alert > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .doc-alert > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .doc-alert__hint {
+    font-size: var(--text-sm);
+    text-decoration: underline;
+  }
+
+  .doc-alert[open] .doc-alert__hint {
+    display: none;
+  }
+
+  .doc-alert__list {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .doc-alert__more {
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+  }
+</style>

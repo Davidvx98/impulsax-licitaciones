@@ -3,10 +3,12 @@
  * Only the selected tenders (`dataset.tenders`) count; the review section is reported apart.
  */
 import { difficultyBand } from '../scripts/filter-core.ts';
-import type { Dataset } from './schema.ts';
+import { datasetDates, type Dataset } from './schema.ts';
 
 export interface HeaderStats {
   analysisDate: string;
+  /** Publication dates covered, ascending (several in the accumulated dataset of the daily update). */
+  analysisDates: string[];
   generatedAt: string;
   tenderCount: number;
   reviewCount: number;
@@ -45,6 +47,7 @@ export function computeStats(dataset: Dataset): HeaderStats {
   }
   return {
     analysisDate: dataset.meta.analysis_date,
+    analysisDates: datasetDates(dataset.meta),
     generatedAt: dataset.meta.generated_at,
     tenderCount: dataset.tenders.length,
     reviewCount: dataset.review.length,

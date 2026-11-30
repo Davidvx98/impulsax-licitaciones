@@ -126,16 +126,31 @@ function initToggles(): void {
   });
 }
 
-/** Opens the record that contains the element targeted by the URL hash (e.g. #licitacion-t0-s7). */
+/**
+ * Opens what hides the element targeted by the URL hash (e.g. #licitacion-t0-s7): the collapsed
+ * section accordions around it and the record it belongs to.
+ */
 function revealHashTarget(): void {
   const id = decodeURIComponent(window.location.hash.slice(1));
   if (id === '') return;
   const target = document.getElementById(id);
-  const panel = target?.closest<HTMLElement>('.tender__detail[hidden]');
-  if (target === null || target === undefined || panel === null || panel === undefined) return;
-  const button = document.querySelector<HTMLButtonElement>(`button[aria-controls="${CSS.escape(panel.id)}"]`);
-  if (button !== null) setExpanded(button, true);
-  target.scrollIntoView();
+  if (target === null) return;
+  let revealed = false;
+  for (let d = target.parentElement?.closest('details:not([open])'); d instanceof HTMLDetailsElement; d = d.parentElement?.closest('details:not([open])')) {
+    d.open = true;
+    revealed = true;
+  }
+  const panel = target.closest<HTMLElement>('.tender__detail[hidden]');
+  if (panel !== null) {
+    const button = document.querySelector<HTMLButtonElement>(`button[aria-controls="${CSS.escape(panel.id)}"]`);
+    if (button !== null) {
+      setExpanded(button, true);
+      revealed = true;
+    }
+  }
+  // The layout has just changed (an expanded card takes a whole row): jump instead of a long
+  // smooth scroll over content that is still moving.
+  if (revealed) target.scrollIntoView({ behavior: 'instant' });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -212,8 +227,14 @@ function initFilters(records: FilterRecord[]): (() => void) | null {
     render();
   };
 
-  form.addEventListener('input', schedule);
-  form.addEventListener('change', schedule);
+  // Filtering while the results accordion is collapsed would show nothing: open it.
+  const group = list.closest('details');
+  const onEdit = (): void => {
+    if (group !== null && !group.open) group.open = true;
+    schedule();
+  };
+  form.addEventListener('input', onEdit);
+  form.addEventListener('change', onEdit);
   form.addEventListener('submit', (event) => event.preventDefault());
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-clear-filters]')) {
     button.addEventListener('click', () => {
@@ -226,9 +247,10 @@ function initFilters(records: FilterRecord[]): (() => void) | null {
   // Browsers may restore form values when coming back to the page.
   window.addEventListener('pageshow', () => render());
 
-  // Compact layout on small screens: start with the advanced filters collapsed.
+  // Without the side column (below 64rem the filters sit above the results): start with the
+  // advanced filters collapsed so that the results are visible.
   const more = document.getElementById('filtros-avanzados');
-  if (more instanceof HTMLDetailsElement && window.matchMedia('(max-width: 40rem)').matches) more.open = false;
+  if (more instanceof HTMLDetailsElement && window.matchMedia('(max-width: 63.99rem)').matches) more.open = false;
 
   render();
   return render;

@@ -26,7 +26,7 @@ import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
 import { assertKnownFlags, getBool, getList, requireDate } from './lib/args.ts';
 import { COMMAND_FLAGS } from './lib/flags.ts';
 import { sha256, writeJsonAtomic } from './lib/fs.ts';
-import { HttpClient, HttpError } from './lib/http.ts';
+import { EXPECT, HttpClient, HttpError } from './lib/http.ts';
 import type { CommandContext } from './main.ts';
 import type { ScrapeItem } from './scrape.ts';
 import type { DocRef } from './types.ts';
@@ -61,6 +61,94 @@ export interface DocumentResult extends PlannedDocument {
   from_cache: boolean | null;
   fetched_at: string | null;
   note: string | null;
+  /** Only for documents that could not be obtained: what failed and what was tried. */
+  diagnosis?: FailureDiagnosis | null;
+}
+
+/** Why a document could not be obtained. */
+export type FailureCause =
+  | 'origin_server_error' // the platform's server fails while looking the document up (5xx)
+  | 'not_found' // 404/410
+  | 'html_instead_of_document' // an HTML page instead of the file
+  | 'empty' // 0 bytes
+  | 'waf' // still rejected by the WAF after the retries
+  | 'network'; // network error or timeout
+
+/**
+ * What the pipeline did to get a failing document, recorded so that the record can explain it
+ * (all of it comes from real requests: nothing is assumed).
+ */
+export interface FailureDiagnosis {
+  checked_at: string;
+  cause: FailureCause;
+  http_status: number | null;
+  /** Text of the server's error page, e.g. "Error 500: java.lang.NullPointerException". */
+  server_message: string | null;
+  /** Real requests to the XML link over every run (SQLite http_requests). */
+  history: { requests: number; first: string | null; last: string | null; ok: number; waf: number; statuses: number[] };
+  /** Same path on the other official domain of the platform. */
+  alternate: { url: string; status: number | null; server_message: string | null; ok: boolean } | null;
+  /** Whether the document is listed on the official page of the file (by its name). */
+  official_page: { url: string; checked: boolean; listed: boolean | null; error: string | null } | null;
+}
+
+/** The two official domains of the platform serve the same paths. */
+const PLATFORM_HOSTS = ['contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es'] as const;
+
+/** Same URL on the other official domain of the platform, or null for any other host. */
+export function alternateHostUrl(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  const i = PLATFORM_HOSTS.indexOf(u.hostname as (typeof PLATFORM_HOSTS)[number]);
+  if (i < 0) return null;
+  const other = PLATFORM_HOSTS[1 - i] as string;
+  return url.replace(`//${u.hostname}`, `//${other}`);
+}
+
+/** Cause of a failure from the HTTP error (status, kind) or from what was received instead. */
+export function failureCause(e: { kind?: string; status?: number | null } | null, received: 'html' | 'empty' | null): FailureCause {
+  if (received === 'html') return 'html_instead_of_document';
+  if (received === 'empty') return 'empty';
+  if (e?.kind === 'waf') return 'waf';
+  if (e?.status === 404 || e?.status === 410) return 'not_found';
+  if (e?.status !== null && e?.status !== undefined && e.status >= 500) return 'origin_server_error';
+  return 'network';
+}
+
+const fold = (s: string): string =>
+  s
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Whether a document is listed on the official page of the file, by its name: the title as
+ * planned ("Estudio Económico (Memoria economica firmada.pdf)") gives the label and the file
+ * name, without extension. Only distinctive names (12+ characters) are used, so a generic word
+ * such as "Anexo" never counts as a match.
+ */
+export function listedOnPage(title: string, pageText: string): boolean {
+  const page = fold(pageText);
+  const parts = [title, ...title.split(/\s*\(([^)]*)\)\s*/)]
+    .map((p) => fold(p).replace(/\.(pdf|docx?|xlsx?|odt|zip|rtf)$/i, '').trim())
+    .filter((p) => p.length >= 12);
+  return [...new Set(parts)].some((p) => page.includes(p));
+}
+
+/** Plain text of an HTML page (scripts and styles removed); used only to search for names. */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
 }
 
 const RELEVANT_NOTICES = new Set(['DOC_CN', 'DOC_CD']);
@@ -170,9 +258,18 @@ async function fetchDocument(http: HttpClient, key: string, doc: PlannedDocument
       fetched_at: res.fetchedAt,
     };
     if (format === 'html') {
-      return { ...base, status: 'unavailable', sha1_base64: null, hash_check: null, note: 'El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)' };
+      return {
+        ...base,
+        status: 'unavailable',
+        sha1_base64: null,
+        hash_check: null,
+        note: 'El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)',
+        diagnosis: initialDiagnosis(failureCause(null, 'html'), res.status, null),
+      };
     }
-    if (res.bytes === 0) return { ...base, status: 'unavailable', sha1_base64: null, hash_check: null, note: 'Respuesta vacía (0 bytes)' };
+    if (res.bytes === 0) {
+      return { ...base, status: 'unavailable', sha1_base64: null, hash_check: null, note: 'Respuesta vacía (0 bytes)', diagnosis: initialDiagnosis('empty', res.status, null) };
+    }
     const sha1 = sha1Base64(res.path);
     const hashCheck: HashCheck = doc.xml_hash === null ? 'absent' : doc.xml_hash.trim() === sha1 ? 'match' : 'mismatch';
     return {
@@ -191,14 +288,81 @@ async function fetchDocument(http: HttpClient, key: string, doc: PlannedDocument
     const e = err as HttpError;
     const status = e instanceof HttpError ? e.status : null;
     const unavailable = status !== null && (status === 404 || status === 410 || status >= 500);
+    const serverMessage = e instanceof HttpError ? e.serverMessage : null;
     return {
       ...doc,
       ...empty,
       status: unavailable ? 'unavailable' : 'error',
       http_status: status,
-      note: `${unavailable ? 'No disponible' : 'Error de descarga'}: ${e.message}`,
+      note: `${unavailable ? 'No disponible' : 'Error de descarga'}: ${e.message}${serverMessage ? ` («${serverMessage}»)` : ''}`,
+      diagnosis: initialDiagnosis(failureCause(e instanceof HttpError ? e : null, null), status, serverMessage),
     };
   }
+}
+
+interface OfficialPage {
+  url: string;
+  /** Plain text of the page; null when it could not be read. */
+  text: string | null;
+  error: string | null;
+}
+
+/** The official page of the file (deeplink), as plain text. A plain GET is enough (no browser). */
+async function fetchOfficialPage(http: HttpClient, url: string | null): Promise<OfficialPage | null> {
+  if (url === null || !/^https?:\/\//.test(url)) return null;
+  try {
+    const res = await http.get(url, { cache: 'revalidate', maxAgeMs: 6 * 3_600_000, expect: EXPECT.html, timeoutMs: 60_000, retries: 2 });
+    const text = htmlToText(res.body.toString('utf8'));
+    if (/Request Rejected/i.test(text)) return { url, text: null, error: 'El WAF rechazó la petición de la página' };
+    return { url, text, error: null };
+  } catch (err) {
+    return { url, text: null, error: (err as Error).message };
+  }
+}
+
+function initialDiagnosis(cause: FailureCause, status: number | null, serverMessage: string | null): FailureDiagnosis {
+  return {
+    checked_at: new Date().toISOString(),
+    cause,
+    http_status: status,
+    server_message: serverMessage,
+    history: { requests: 0, first: null, last: null, ok: 0, waf: 0, statuses: [] },
+    alternate: null,
+    official_page: null,
+  };
+}
+
+/**
+ * Tries everything reasonable for a document that failed, and records it (FailureDiagnosis):
+ * the same path on the other official domain (if it works, the document is downloaded from
+ * there), whether the official page of the file lists it, and the request history of the link.
+ */
+async function diagnoseFailure(
+  http: HttpClient,
+  db: CommandContext['db'],
+  key: string,
+  doc: DocumentResult,
+  page: () => Promise<{ url: string; text: string | null; error: string | null } | null>,
+): Promise<DocumentResult> {
+  const base = doc.diagnosis ?? initialDiagnosis(failureCause({ status: doc.http_status }, null), doc.http_status, null);
+  let result: DocumentResult = doc;
+  let alternate: FailureDiagnosis['alternate'] = null;
+  const altUrl = base.cause === 'origin_server_error' || base.cause === 'not_found' ? alternateHostUrl(doc.url_official) : null;
+  if (altUrl !== null) {
+    const alt = await fetchDocument(http, key, { ...doc, url_official: altUrl });
+    alternate = { url: altUrl, status: alt.http_status, server_message: alt.diagnosis?.server_message ?? null, ok: alt.status === 'downloaded' };
+    if (alt.status === 'downloaded') {
+      result = {
+        ...alt,
+        note: [alt.note, `El enlace del XML falló (HTTP ${doc.http_status ?? '?'}); descargado del dominio oficial alternativo`].filter(Boolean).join(' · '),
+      };
+    }
+  }
+  const p = await page();
+  const officialPage: FailureDiagnosis['official_page'] =
+    p === null ? null : { url: p.url, checked: p.text !== null, listed: p.text === null ? null : listedOnPage(doc.title, p.text), error: p.error };
+  const diagnosis: FailureDiagnosis = { ...base, history: db.httpHistory(doc.url_official), alternate, official_page: officialPage };
+  return { ...result, diagnosis };
 }
 
 async function pool<T, R>(items: T[], n: number, fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -269,7 +433,13 @@ export async function run(ctx: CommandContext): Promise<number> {
       continue;
     }
     const planned = planDocuments(item);
-    const docs = await pool(planned, CONCURRENCY, (d) => fetchDocument(http, c.key, d));
+    const fetched = await pool(planned, CONCURRENCY, (d) => fetchDocument(http, c.key, d));
+    // Failures are diagnosed (other official domain, official page, request history). The official
+    // page is requested at most once per file, and only if some document failed.
+    let pageOnce: Promise<OfficialPage | null> | undefined;
+    const page = (): Promise<OfficialPage | null> => (pageOnce ??= fetchOfficialPage(http, item.record.link));
+    const docs: DocumentResult[] = [];
+    for (const d of fetched) docs.push(d.status === 'downloaded' ? d : await diagnoseFailure(http, db, c.key, d, page));
     for (const d of docs) {
       if (d.status !== 'downloaded') db.recordError({ runId, stage: 'download-documents', ref: `${c.key}:${d.id}`, message: d.note ?? d.status });
     }

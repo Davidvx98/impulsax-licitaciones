@@ -33,6 +33,10 @@ const { title, description } = Astro.props;
       <style>
         .js-only { display: none !important; }
         .tender__detail[hidden] { display: block !important; }
+        .layout { display: block !important; }
+        .tender-list { grid-template-columns: minmax(0, 1fr) !important; }
+        .tender__title, .tender__summary-text { display: block !important; -webkit-line-clamp: none !important; line-clamp: none !important; }
+        .tender__fulltitle { display: block !important; }
       </style>
     </noscript>
   </head>

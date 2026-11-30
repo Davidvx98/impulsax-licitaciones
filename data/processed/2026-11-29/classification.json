@@ -1,0 +1,55 @@
+{
+  "schema": "impulsax-classify/1",
+  "analysis_date": "2026-11-29",
+  "max_budget": 70000,
+  "generated_at": "2026-11-30T00:04:50.026Z",
+  "run_id": 164,
+  "accept_drafts": false,
+  "counts": {
+    "selected": 0,
+    "excluded": 0,
+    "uncertain": 1,
+    "pending": 0,
+    "invalid": 0
+  },
+  "duplicates_removed": [],
+  "items": [
+    {
+      "key": "placsp-643-21025378",
+      "section": "review",
+      "review_flags": [
+        "ambiguous_amount"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21025378",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es un acuerdo marco de suministro (contrato mixto) de sistemas de simulación para instrucción y adiestramiento táctico que incluye CPV de servicios de desarrollo de software. El registro oficial no precisa qué peso tienen el equipamiento y el desarrollo de software en el objeto, así que habrá que decidirlo al leer el PPT y el PCAP.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME"
+          },
+          {
+            "field": "cpv:72212517",
+            "quote": "Servicios de desarrollo de software de TI."
+          },
+          {
+            "field": "cpv:72212520",
+            "quote": "Servicios de desarrollo de software multimedia."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-30T01:04:23+01:00",
+        "changes": "Se mantiene la decisión «uncertain» del borrador. Se reescribe la justificación para recoger que el registro lo declara suministro y contrato mixto, y se quita que «el registro remite» a los pliegos (solo los enlaza). Se añade como evidencia el CPV 72212520."
+      },
+      "judgment_file": "data/processed/2026-11-29/ai/classification/placsp-643-21025378.json",
+      "exclusion_label": null,
+      "problems": []
+    }
+  ]
+}

@@ -72,6 +72,22 @@ export function formatDateShort(isoDate: string): string {
   return d === null ? isoDate : dateShort.format(d);
 }
 
+/**
+ * Ascending calendar dates → consecutive runs joined, so gaps stay visible:
+ * ["2026-11-24", "2026-11-25", "2026-11-26", "2026-11-28"] → "24/11/2026–26/11/2026 y 28/11/2026".
+ */
+export function formatDateRanges(isoDates: readonly string[]): string {
+  const dayMs = 86_400_000;
+  const runs: [string, string][] = [];
+  for (const d of isoDates) {
+    const last = runs[runs.length - 1];
+    if (last !== undefined && Date.parse(`${d}T00:00:00Z`) - Date.parse(`${last[1]}T00:00:00Z`) === dayMs) last[1] = d;
+    else runs.push([d, d]);
+  }
+  const parts = runs.map(([a, b]) => (a === b ? formatDateShort(a) : `${formatDateShort(a)}–${formatDateShort(b)}`));
+  return parts.length <= 1 ? (parts[0] ?? '') : `${parts.slice(0, -1).join(', ')} y ${parts[parts.length - 1]}`;
+}
+
 /** "2026-11-24" → "martes". */
 export function formatWeekday(isoDate: string): string {
   const d = parseCalendarDate(isoDate);

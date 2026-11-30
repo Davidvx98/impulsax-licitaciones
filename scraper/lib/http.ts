@@ -116,21 +116,60 @@ export class HttpError extends Error {
   readonly kind: HttpErrorKind;
   readonly status: number | null;
   readonly retryable: boolean;
+  /** Text of the error page the server sent (tags removed, at most 200 chars), when it had one. */
+  readonly serverMessage: string | null;
   attempts = 0;
 
-  constructor(url: string, kind: HttpErrorKind, message: string, options: { status?: number | null; retryable?: boolean; cause?: unknown } = {}) {
+  constructor(url: string, kind: HttpErrorKind, message: string, options: { status?: number | null; retryable?: boolean; cause?: unknown; serverMessage?: string | null } = {}) {
     super(message, options.cause !== undefined ? { cause: options.cause } : undefined);
     this.name = 'HttpError';
     this.url = url;
     this.kind = kind;
     this.status = options.status ?? null;
     this.retryable = options.retryable ?? false;
+    this.serverMessage = options.serverMessage ?? null;
   }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Validation helpers (exported for tests and parsers)
 // ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Readable text of an error response (e.g. "Error 500: java.lang.NullPointerException"), so a
+ * failure can be explained to people: at most 2 KiB are read, tags are removed and the result is
+ * cut to 200 characters. Binary or empty bodies give null. The body is untrusted: it is only kept
+ * as plain text, never interpreted.
+ */
+export async function readErrorSnippet(response: Response): Promise<string | null> {
+  const type = mediaType(response.headers.get('content-type'));
+  if (response.body === null || type === null || !/^text\/|html|xml|json/.test(type)) {
+    void response.body?.cancel().catch(() => undefined);
+    return null;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (total < 2048) {
+      const { done, value } = await reader.read();
+      if (done || value === undefined) break;
+      chunks.push(value);
+      total += value.length;
+    }
+  } catch {
+    return null;
+  } finally {
+    void reader.cancel().catch(() => undefined);
+  }
+  const text = new TextDecoder('latin1')
+    .decode(Buffer.concat(chunks).subarray(0, 2048))
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text === '' ? null : text.slice(0, 200);
+}
 
 /** Media type without parameters, lower-case (`text/xml; charset=utf-8` → `text/xml`). */
 export function mediaType(contentType: string | null | undefined): string | null {
@@ -444,7 +483,7 @@ export class HttpClient {
           return this.resultFromCache(url, key, cached.row, cached.body, true, attempt);
         }
 
-        this.assertStatus(url, response, rangeText);
+        await this.assertStatus(url, response, rangeText);
         const { body, rangeHonored } = await this.readBody(url, response, options, controller.signal);
         this.stats.bytesDownloaded += body.length;
         if (isWafRejection(contentType, body)) {
@@ -558,7 +597,7 @@ export class HttpClient {
           return this.downloadResultFromCache(url, key, row, dest, true, attempt + 1);
         }
 
-        this.assertStatus(url, response, rangeText);
+        await this.assertStatus(url, response, rangeText);
         const limit = this.rangeLimit(url, response, options.range);
         await mkdir(path.dirname(dest), { recursive: true });
         const hash = createHash('sha256');
@@ -680,12 +719,12 @@ export class HttpClient {
     return new HttpError(url, 'network', `Error de red: ${(err as Error).message}`, { retryable: true, cause: err });
   }
 
-  private assertStatus(url: string, response: Response, rangeText: string | null): void {
+  private async assertStatus(url: string, response: Response, rangeText: string | null): Promise<void> {
     const s = response.status;
     if (s === 200 || (s === 206 && rangeText !== null)) return;
-    void response.body?.cancel().catch(() => undefined);
+    const serverMessage = await readErrorSnippet(response);
     const retryable = RETRYABLE_STATUSES.has(s);
-    const err = new HttpError(url, 'status', `HTTP ${s} ${response.statusText}`.trim(), { status: s, retryable });
+    const err = new HttpError(url, 'status', `HTTP ${s} ${response.statusText}`.trim(), { status: s, retryable, serverMessage });
     const retryAfter = parseRetryAfter(response.headers.get('retry-after'));
     if (retryAfter !== null) (err as HttpError & { retryAfterMs?: number }).retryAfterMs = retryAfter;
     throw err;

@@ -1,7 +1,8 @@
 /**
  * `pnpm run export --date=YYYY-MM-DD`  (Phases 9 and 16)
  *
- * Builds the dataset read by the web (data/processed/tenders.json) from the pipeline outputs:
+ * Builds the dataset of one date (data/processed/<date>/tenders.json; after `audit`, `merge`
+ * joins the accepted dates into data/processed/tenders.json, read by the web) from the pipeline outputs:
  *   scrape-*.json (official XML data) + classification.json (semantic review) +
  *   documents.json + text/index.json (documents) + analysis.json (blocks read in the pliegos).
  *
@@ -16,8 +17,8 @@
  *   else kept goes to `review`. Semantic exclusions go to the discarded log.
  * The dataset is validated with DatasetSchema BEFORE writing; an invalid dataset is never written.
  *
- * Outputs: data/processed/tenders.json, data/processed/<date>/tenders.json,
- * data/processed/<date>/discarded.json, data/exports/<date>/{tenders.json,tenders.csv,discarded.csv}.
+ * Outputs: data/processed/<date>/tenders.json, data/processed/<date>/discarded.json,
+ * data/exports/<date>/{tenders.json,tenders.csv,discarded.csv}.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -40,6 +41,7 @@ import {
   type ReviewFlag,
   type Sourced,
   type Tender,
+  type DocumentProblem,
   type TenderDocument,
   type VerificationLevel,
 } from '../src/lib/schema.ts';
@@ -52,8 +54,9 @@ import { COMMAND_FLAGS } from './lib/flags.ts';
 import { codeLabel, CONTRACT_TYPE_LABELS, geoOf, GUARANTEE_LABELS, PROCEDURE_LABELS, STATUS_LABELS, SUBMISSION_METHOD_LABELS } from './lib/codes.ts';
 import { toZonedDateTime, zonedLocalToInstant } from './lib/dates.ts';
 import { writeFileAtomic, writeJsonAtomic } from './lib/fs.ts';
+import { datasetJson } from './daily/datasets.ts';
 import type { CommandContext } from './main.ts';
-import type { DocumentResult } from './documents.ts';
+import type { DocumentResult, FailureCause } from './documents.ts';
 import type { DiscardedItem, ScrapeItem } from './scrape.ts';
 import { loadRelevanceReference } from './filters/relevance.ts';
 import { DISCARD_REASONS } from './filters/select.ts';
@@ -297,6 +300,129 @@ function buildDeadline(it: ScrapeItem, a: AnalysisCheck['analysis'], zoneBasis: 
   return { deadline: base, notes };
 }
 
+const madridTime = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string | null): string => (iso === null ? '?' : madridTime.format(new Date(iso)).replace(',', ''));
+const hostOf = (url: string): string => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+};
+const SLOT_NAMES: Partial<Record<DocumentResult['kind'], string>> = {
+  legal: 'pliego de cláusulas administrativas (PCAP)',
+  technical: 'pliego de prescripciones técnicas (PPT)',
+};
+
+/**
+ * Explains a problem with a document for people (SPEC §1 veracity: every sentence comes from a
+ * fact the pipeline recorded — the HTTP status and server message, the request history, the
+ * other official domain, the official page, the file name and the SHA-256). Null if no problem.
+ */
+export function documentProblem(d: DocumentResult, all: readonly DocumentResult[], twin?: DocumentResult): DocumentProblem | null {
+  const dg = d.diagnosis ?? null;
+  if (dg !== null) {
+    const resolved = d.status === 'downloaded';
+    const kind: DocumentProblem['kind'] =
+      dg.cause === 'origin_server_error' || dg.cause === 'not_found'
+        ? 'broken_link'
+        : dg.cause === 'html_instead_of_document' || dg.cause === 'empty'
+          ? 'not_a_document'
+          : dg.cause === 'waf'
+            ? 'blocked'
+            : 'network';
+    const msg = dg.server_message !== null ? ` («${dg.server_message}»)` : '';
+    const reasons: Record<FailureCause, string> = {
+      origin_server_error:
+        `El servidor de la Plataforma de Contratación responde HTTP ${dg.http_status ?? '5xx'}${msg} al pedir este documento: ` +
+        (/NullPointerException/i.test(dg.server_message ?? '')
+          ? 'el enlace del registro oficial apunta a un documento que el servidor no encuentra.'
+          : 'es un error interno del servidor de origen.') +
+        ' No es un bloqueo de acceso.',
+      not_found: `El servidor responde HTTP ${dg.http_status ?? 404}: el documento ya no existe en la dirección que da el registro oficial.`,
+      html_instead_of_document: 'En lugar del archivo, el servidor devuelve una página web.',
+      empty: 'El servidor devuelve una respuesta vacía (0 bytes).',
+      waf: 'El cortafuegos (WAF) de la Plataforma rechazó todas las peticiones a este documento.',
+      network: 'Error de red o tiempo de espera agotado al pedir el documento.',
+    };
+    const page = dg.official_page;
+    const pageNote =
+      page?.checked === true && page.listed === false
+        ? ' El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).'
+        : page?.checked === true && page.listed === true
+          ? ' La página oficial del expediente sí lo menciona.'
+          : '';
+    const attempts: string[] = [];
+    const h = dg.history;
+    if (h.requests > 0) {
+      const outcome = h.ok > 0 ? `${h.ok} con respuesta correcta` : 'ninguna devolvió el documento';
+      const statuses = h.statuses.length > 0 ? `; respuestas del servidor: HTTP ${h.statuses.join(', ')}` : '';
+      const waf = h.waf > 0 ? `; ${h.waf} rechazos del WAF, superados al reintentar` : '';
+      attempts.push(
+        `${h.requests} ${h.requests === 1 ? 'petición' : 'peticiones'} al enlace del registro oficial entre el ${when(h.first)} y el ${when(h.last)}, con reintentos automáticos y espera progresiva: ${outcome}${statuses}${waf}.`,
+      );
+    }
+    if (dg.alternate !== null) {
+      const a = dg.alternate;
+      attempts.push(
+        a.ok
+          ? `Mismo documento en el otro dominio oficial (${hostOf(a.url)}): descargado correctamente.`
+          : `Mismo documento en el otro dominio oficial (${hostOf(a.url)}): HTTP ${a.status ?? '?'}${a.server_message ? ` («${a.server_message}»)` : ''}, el mismo fallo.`,
+      );
+    }
+    if (page !== null) {
+      attempts.push(
+        page.checked
+          ? `Página oficial del expediente revisada el ${when(dg.checked_at)}: el documento ${page.listed ? 'figura' : 'no figura'} en ella.`
+          : `No se pudo revisar la página oficial del expediente (${page.error ?? 'error desconocido'}).`,
+      );
+    }
+    if (attempts.length === 0) attempts.push(`Descarga intentada el ${when(dg.checked_at)}.`);
+    return {
+      kind,
+      resolved,
+      what: resolved
+        ? 'El enlace del registro oficial fallaba; el documento se ha obtenido del otro dominio oficial de la Plataforma.'
+        : 'No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.',
+      why: reasons[dg.cause] + pageNote,
+      attempts,
+      checked_at: toZonedDateTime(new Date(dg.checked_at), 'Europe/Madrid'),
+    };
+  }
+  const slot = SLOT_NAMES[d.kind];
+  const misfiled = slot !== undefined && d.type === 'MEMORIA';
+  if (twin !== undefined) {
+    return {
+      kind: 'duplicate',
+      resolved: true,
+      what: `Es el mismo archivo que «${twin.title}»: el órgano lo subió dos veces${misfiled ? `, esta vez en el lugar del ${slot}` : ' con distinto tipo de documento'}.`,
+      why: 'Las dos huellas SHA-256 son idénticas.',
+      attempts: ['Se ha comparado la huella SHA-256 de todos los documentos del expediente.'],
+    };
+  }
+  if (misfiled) {
+    const sameType = d.kind === 'legal' ? 'PCAP' : 'PPT';
+    const hasRealOne = all.some((x) => x.type === sameType && x.status === 'downloaded');
+    return {
+      kind: 'misfiled',
+      resolved: true,
+      what: `El órgano lo publicó en el lugar del ${slot}, pero es una memoria justificativa o informe de necesidad.`,
+      why: `Lo indica el nombre del archivo («${d.title}»). ${hasRealOne ? `El expediente tiene además un ${sameType} publicado.` : `El expediente no tiene ningún ${sameType} publicado.`}`,
+      attempts: ['Se ha clasificado como memoria justificativa por el nombre del archivo; no se toma como pliego.'],
+    };
+  }
+  if (d.hash_check === 'mismatch') {
+    return {
+      kind: 'changed',
+      resolved: true,
+      what: 'El archivo descargado no coincide con la huella (DocumentHash) que publica el registro oficial.',
+      why: 'El documento cambió después de la versión del registro que se ha leído: puede ser una sustitución o una rectificación.',
+      attempts: [`Se ha comparado el SHA-1 del archivo (${d.sha1_base64 ?? '?'}) con el DocumentHash del XML (${d.xml_hash ?? '?'}).`],
+    };
+  }
+  return null;
+}
+
 function buildDocuments(docs: DocumentResult[], text: TextIndexEntry[], read: Set<string>, analyzed: boolean): TenderDocument[] {
   const out: TenderDocument[] = [];
   const byId = new Map(text.map((t) => [t.doc_id, t]));
@@ -314,11 +440,13 @@ function buildDocuments(docs: DocumentResult[], text: TextIndexEntry[], read: Se
       doc.ocr = false;
       doc.analyzed = analyzed && read.has(d.id);
     }
-    const notes = [d.note, t?.note].filter((x): x is string => !!x);
+    // The failure itself is explained in `problem`; the raw note keeps only other remarks.
+    const notes = [d.diagnosis ? null : d.note, t?.note].filter((x): x is string => !!x);
     if (d.hash_check === 'match') notes.push('DocumentHash del XML verificado (SHA-1)');
     if (d.hash_check === 'absent' && d.status === 'downloaded') notes.push('El registro oficial no publica el hash de este documento: se guarda el SHA-256 de la descarga');
-    if (twin !== undefined) notes.push(`Es el mismo archivo (SHA-256) que «${twin.title}», enlazado con otro tipo de documento`);
     if (notes.length) doc.note = notes.join(' · ');
+    const problem = documentProblem(d, docs, twin);
+    if (problem !== null) doc.problem = problem;
     out.push(doc);
   }
   for (const t of text) {
@@ -768,7 +896,20 @@ export async function run(ctx: CommandContext): Promise<number> {
   const keptWithoutDocs = [...inp.documents.entries()].filter(([, ds]) => ds.length === 0).map(([k]) => k);
   if (keptWithoutDocs.length) limitations.push(`Expedientes sin documentos enlazados en el XML (sus pliegos están solo en la plataforma de origen): ${keptWithoutDocs.join(', ')}.`);
   const unreachableDocs = [...inp.documents.entries()].filter(([, ds]) => ds.length > 0 && !ds.some((d) => d.status === 'downloaded')).map(([k]) => k);
-  if (unreachableDocs.length) limitations.push(`Expedientes cuyos documentos enlazados no se pudieron descargar (error del servidor de origen): ${unreachableDocs.join(', ')}.`);
+  if (unreachableDocs.length) limitations.push(`Expedientes sin ningún documento descargable: ${unreachableDocs.join(', ')}.`);
+  // Every document that could not be obtained, with its diagnosed cause (details in each record).
+  const failed = [...inp.documents.entries()].flatMap(([k, ds]) => ds.filter((d) => d.status !== 'downloaded').map((d) => ({ k, d })));
+  if (failed.length) {
+    const broken = failed.filter(({ d }) => d.diagnosis?.cause === 'origin_server_error' || d.diagnosis?.cause === 'not_found');
+    const notListed = broken.filter(({ d }) => d.diagnosis?.official_page?.listed === false).length;
+    limitations.push(
+      `Documentos no disponibles: ${failed.length}` +
+        (broken.length
+          ? `, de ellos ${broken.length} con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial${notListed ? ` y ${notListed} no figuran en la página oficial de su expediente` : ''})`
+          : '') +
+        `: ${failed.map(({ k, d }) => `«${d.title}» (${k})`).join('; ')}. Cada ficha explica qué pasó y qué se intentó.`,
+    );
+  }
   const pendingAnalysis = analysisItems.filter((x) => x.status !== 'valid').map((x) => x.key);
   if (pendingAnalysis.length) limitations.push(`Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): ${pendingAnalysis.join(', ')}.`);
   if (analysisFile?.accept_drafts) limitations.push('Algunos análisis son borradores del ejecutor aún no verificados por el supervisor (ver la verificación de cada ficha).');
@@ -801,8 +942,9 @@ export async function run(ctx: CommandContext): Promise<number> {
     process.stderr.write(`El dataset no cumple el contrato (src/lib/schema.ts); no se escribe nada:\n${formatSchemaError(parsed.error, 40)}\n`);
     return 1;
   }
-  const json = `${JSON.stringify(parsed.data, null, 2)}\n`;
-  await writeFileAtomic(PATHS.tendersJson, json);
+  // Only the per-date dataset: `merge` publishes data/processed/tenders.json from the dates
+  // whose audit passed (scraper/daily/datasets.ts).
+  const json = datasetJson(parsed.data);
   await writeFileAtomic(path.join(dir, 'tenders.json'), json);
   await writeJsonAtomic(path.join(dir, 'discarded.json'), {
     analysis_date: date,
@@ -826,7 +968,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   log.info('export: fin', { tenders: tenders.length, review: review.length, excluded: excluded.length });
   process.stdout.write(
     [
-      `export ${date} → ${toRepoRelative(PATHS.tendersJson)} (validado con el contrato)`,
+      `export ${date} → ${toRepoRelative(path.join(dir, 'tenders.json'))} (validado con el contrato; se publica en ${toRepoRelative(PATHS.tendersJson)} con audit + merge)`,
       `  seleccionadas ${tenders.length} · en revisión ${review.length} · excluidas en revisión semántica ${excluded.length} · descartes del filtro ${disc.items.length}`,
       `  verificación: ${JSON.stringify(levels)}`,
       `  exportaciones: ${toRepoRelative(exportDir)}/{tenders.json,tenders.csv,discarded.csv}`,

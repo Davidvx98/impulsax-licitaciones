@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-11-29T23:47:37+01:00",
+    "generated_at": "2026-11-30T00:45:45+01:00",
     "analysis_date": "2026-11-24",
     "max_budget": 70000,
     "budget_basis": "sin_iva",
@@ -33,7 +33,7 @@
       {
         "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
         "url": "https://contrataciondelestado.es/",
-        "consulted_at": "2026-11-29T23:47:37+01:00",
+        "consulted_at": "2026-11-30T00:45:45+01:00",
         "records_processed": 64,
         "status": "partial",
         "error": "3 documento(s) no disponibles o con error de descarga"
@@ -88,17 +88,17 @@
       {
         "stage": "download-documents",
         "id": "placsp-1143-21000568:additional-d327c65953",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       },
       {
         "stage": "download-documents",
         "id": "placsp-643-21009879:general-06c03e95f4",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       },
       {
         "stage": "download-documents",
         "id": "placsp-643-21009879:general-1163e1db40",
-        "message": "No disponible: HTTP 500 Internal Server Error"
+        "message": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
       }
     ],
     "pending_review_count": 3,
@@ -113,7 +113,8 @@
       "Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-29T19:14:16.869Z.",
       "Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-29T16:52:07.814Z.",
       "Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-29T16:52:13.402Z.",
-      "Expedientes cuyos documentos enlazados no se pudieron descargar (error del servidor de origen): placsp-1143-21000568.",
+      "Expedientes sin ningún documento descargable: placsp-1143-21000568.",
+      "Documentos no disponibles: 3, de ellos 3 con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial y 3 no figuran en la página oficial de su expediente): «INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf» (placsp-1143-21000568); «Informe sobre consulta preliminares (PET202~1.PDF)» (placsp-643-21009879); «Estudio Económico (Memoria economica firmada_20261023.pdf)» (placsp-643-21009879). Cada ficha explica qué pasó y qué se intentó.",
       "Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1143-21000568.",
       "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
     ]
@@ -1775,8 +1776,8 @@
             "detail": "todos disponibles, ninguno pendiente ni contradictorio"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
     },
@@ -3474,18 +3475,40 @@
           "type": "OTRO",
           "title": "Informe sobre consulta preliminares (PET202~1.PDF)",
           "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-59117a89-ef7d-41ab-b645-32a774bf8647",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:29+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         },
         {
           "id": "general-1163e1db40",
           "type": "OTRO",
           "title": "Estudio Económico (Memoria economica firmada_20261023.pdf)",
           "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-74b5dba2-109a-4178-911b-8d6c888707cb",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:06 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF, superados al reintentar.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:28+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         }
       ],
       "verification": {
@@ -3537,8 +3560,8 @@
             "detail": "puntuación total del pliego (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": []
     }
@@ -4742,8 +4765,8 @@
             "detail": "presupuesto con IVA (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "rectification_on_date"
@@ -5238,9 +5261,20 @@
           "type": "ANEXO",
           "title": "INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ZQ/VHP7Tptmpc2My/UY41ATqjVP%2BDh%2BHJCKPa2NvayG4zD8k7uXv9FBjx%2Brg7pGp4%2BOVLvlp5FTy5HjYnxG30sIyuM9Vvla6v3BGB8VeRV6Cx2e6p7hqtlp2aFupgHMr",
+          "problem": {
+            "kind": "broken_link",
+            "resolved": false,
+            "what": "No se ha podido descargar este documento: el enlace del registro oficial no lo devuelve.",
+            "why": "El servidor de la Plataforma de Contratación responde HTTP 500 («Error 500: java.lang.NullPointerException») al pedir este documento: el enlace del registro oficial apunta a un documento que el servidor no encuentra. No es un bloqueo de acceso. El documento tampoco figura en la página oficial del expediente: no está publicado ahí (o se retiró).",
+            "attempts": [
+              "24 peticiones al enlace del registro oficial entre el 29/11/2026 18:05 y el 30/11/2026 00:42, con reintentos automáticos y espera progresiva: ninguna devolvió el documento; respuestas del servidor: HTTP 500.",
+              "Mismo documento en el otro dominio oficial (contrataciondelsectorpublico.gob.es): HTTP 500 («Error 500: java.lang.NullPointerException»), el mismo fallo.",
+              "Página oficial del expediente revisada el 30/11/2026 00:42: el documento no figura en ella."
+            ],
+            "checked_at": "2026-11-30T00:42:22+01:00"
+          },
           "status": "unavailable",
-          "analyzed": false,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "analyzed": false
         }
       ],
       "verification": {
@@ -5287,8 +5321,8 @@
             "detail": "resumen del objeto (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible); fecha de cierre (pendiente de revisión); instante de cierre (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "minor_contract",
@@ -6248,6 +6282,15 @@
           "type": "MEMORIA",
           "title": "01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=2yn3TO/lyB4x0chYvGB2%2B9FiKk5n1yLaXLMUSztxIFvlVzzhv1vswXa5oa7XhQfUwaOQ0ZvG5rZeySdeLwYqhSsoM8usLKBRl%2BWU5v32iP76CYyL7SIrUOBFfNf52ZqA",
+          "problem": {
+            "kind": "misfiled",
+            "resolved": true,
+            "what": "El órgano lo publicó en el lugar del pliego de cláusulas administrativas (PCAP), pero es una memoria justificativa o informe de necesidad.",
+            "why": "Lo indica el nombre del archivo («01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf»). El expediente no tiene ningún PCAP publicado.",
+            "attempts": [
+              "Se ha clasificado como memoria justificativa por el nombre del archivo; no se toma como pliego."
+            ]
+          },
           "local_path": "data/documents/placsp-1143-21021735/legal-fe81708154.pdf",
           "sha256": "a23ef27f787d737a6907ba82f2ae3a05fd905f208d753f7611e289f7bda8da0f",
           "pages": 5,
@@ -6262,6 +6305,15 @@
           "type": "MEMORIA",
           "title": "01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf",
           "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=jKZP7my1eBL/6VUcW0nl9j9hy9rEe3y%2BYCDLKiQ4Gltp8WDuqe2VPiGNmybuHGorYJCRjLGXDBh2ClpfUFecZq%2B%2BJu1rTjs2Sf5RYP5gB44C1/zDIE0Kw/PWNnLS0Z0z",
+          "problem": {
+            "kind": "duplicate",
+            "resolved": true,
+            "what": "Es el mismo archivo que «01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf»: el órgano lo subió dos veces, esta vez en el lugar del pliego de prescripciones técnicas (PPT).",
+            "why": "Las dos huellas SHA-256 son idénticas.",
+            "attempts": [
+              "Se ha comparado la huella SHA-256 de todos los documentos del expediente."
+            ]
+          },
           "local_path": "data/documents/placsp-1143-21021735/technical-693b31f282.pdf",
           "sha256": "a23ef27f787d737a6907ba82f2ae3a05fd905f208d753f7611e289f7bda8da0f",
           "pages": 5,
@@ -6269,7 +6321,7 @@
           "ocr": false,
           "status": "downloaded",
           "analyzed": true,
-          "note": "DocumentHash del XML verificado (SHA-1) · Es el mismo archivo (SHA-256) que «01 Memoria Justificativa CM_100_2026_Canal de denuncias_36125206.pdf», enlazado con otro tipo de documento"
+          "note": "DocumentHash del XML verificado (SHA-1)"
         }
       ],
       "verification": {
@@ -6321,8 +6373,8 @@
             "detail": "resumen del objeto (pendiente de revisión)"
           }
         ],
-        "audited_at": "2026-11-29T23:47:37+01:00",
-        "auditor": "pipeline (npm run export)"
+        "audited_at": "2026-11-30T00:45:45+01:00",
+        "auditor": "pipeline (pnpm run export)"
       },
       "review_flags": [
         "minor_contract",

@@ -464,6 +464,34 @@ export class Db {
     ).run(toParams({ ...row, ts: nowIso() }));
   }
 
+  /**
+   * Real requests made to one URL over every run (cache hits excluded): how many, the first and
+   * the last, how many got a 2xx and the distinct statuses seen. Explains how a failure was retried.
+   */
+  httpHistory(url: string): { requests: number; first: string | null; last: string | null; ok: number; waf: number; statuses: number[] } {
+    // A WAF rejection comes with HTTP 200 but is logged as an error: it is neither "ok" nor a server status.
+    const row = this.stmt(
+      `SELECT COUNT(*) AS n, MIN(ts) AS first, MAX(ts) AS last,
+              SUM(CASE WHEN outcome <> 'error' AND status BETWEEN 200 AND 299 THEN 1 ELSE 0 END) AS ok,
+              SUM(CASE WHEN error LIKE 'waf:%' THEN 1 ELSE 0 END) AS waf
+         FROM http_requests WHERE url = :url AND outcome <> 'cache_hit'`,
+    ).get({ url });
+    const statuses = this.stmt(
+      `SELECT DISTINCT status FROM http_requests
+        WHERE url = :url AND outcome <> 'cache_hit' AND status IS NOT NULL AND (error IS NULL OR error NOT LIKE 'waf:%') ORDER BY status`,
+    )
+      .all({ url })
+      .map((r) => Number(r['status']));
+    return {
+      requests: Number(row?.['n'] ?? 0),
+      first: row?.['first'] != null ? String(row['first']) : null,
+      last: row?.['last'] != null ? String(row['last']) : null,
+      ok: Number(row?.['ok'] ?? 0),
+      waf: Number(row?.['waf'] ?? 0),
+      statuses,
+    };
+  }
+
   /** Request counts by outcome (optionally for one run). */
   httpStats(runId?: number): Record<string, number> {
     const rows =

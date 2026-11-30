@@ -11,6 +11,9 @@ export const COMMAND_FLAGS = {
   analyze: ['date', 'max-budget', 'accept-drafts', 'keys', 'help'],
   export: ['date', 'max-budget', 'help'],
   audit: ['date', 'max-budget', 'links', 'help'],
+  // Accepted and ignored like in every command (merge always joins every accepted date).
+  merge: ['date', 'max-budget', 'help'],
+  daily: ['date', 'max-budget', 'max-dates', 'ai', 'trigger', 'help'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CommandName = keyof typeof COMMAND_FLAGS;

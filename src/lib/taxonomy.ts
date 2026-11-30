@@ -205,6 +205,27 @@ export const DOCUMENT_STATUS_LABELS: Readonly<Record<DocumentStatus, string>> = 
   pending: 'Pendiente',
 };
 
+/** Problems with a document of the official record, explained in the record (DocumentProblem). */
+export const DOCUMENT_PROBLEM_KINDS = [
+  'broken_link', // the platform fails to serve the linked document (5xx) or it no longer exists (404/410)
+  'not_a_document', // an HTML page or an empty response instead of the file
+  'blocked', // still rejected by the WAF after the retries
+  'network', // network error or timeout
+  'misfiled', // uploaded in the wrong slot (e.g. a memoria where the PCAP should be)
+  'duplicate', // the same file uploaded twice under different document types
+  'changed', // the file differs from the DocumentHash of the official record
+] as const;
+export type DocumentProblemKind = (typeof DOCUMENT_PROBLEM_KINDS)[number];
+export const DOCUMENT_PROBLEM_LABELS: Readonly<Record<DocumentProblemKind, string>> = {
+  broken_link: 'Enlace roto en el origen',
+  not_a_document: 'El origen no devuelve el archivo',
+  blocked: 'Acceso rechazado por el origen',
+  network: 'Error de red',
+  misfiled: 'Mal ubicado por el órgano',
+  duplicate: 'Subido dos veces',
+  changed: 'Distinto del registro oficial',
+};
+
 /** Overall verification level of a tender record. */
 export const VERIFICATION_LEVELS = ['fully_verified', 'partially_verified', 'unverified'] as const;
 export type VerificationLevel = (typeof VERIFICATION_LEVELS)[number];

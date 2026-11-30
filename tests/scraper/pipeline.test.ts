@@ -9,8 +9,8 @@ import { documentNamingProblems, findQuote, normalizeDerived, normalizeForQuote 
 import { checkEvidence, dedupe, quoteForm } from '../../analyzer/classification/classify.ts';
 import { ClassificationJudgmentSchema, type ClassificationJudgment } from '../../analyzer/schemas.ts';
 import { docxXmlToText } from '../../analyzer/text/extract.ts';
-import { detectFormat, docTypeOf, mergeDocumentItems, type DocumentsItem } from '../../scraper/documents.ts';
-import { contractTypeOf, countAnalyzedDocuments, deadlineTimezone, deriveVat, documentChecks, fitCheck, keyFieldsCheck, mergeAmount, shortTitle, toCsv } from '../../scraper/export.ts';
+import { alternateHostUrl, detectFormat, docTypeOf, failureCause, htmlToText, listedOnPage, mergeDocumentItems, type DocumentResult, type DocumentsItem } from '../../scraper/documents.ts';
+import { contractTypeOf, countAnalyzedDocuments, deadlineTimezone, deriveVat, documentChecks, documentProblem, fitCheck, keyFieldsCheck, mergeAmount, shortTitle, toCsv } from '../../scraper/export.ts';
 import { makeTender } from '../lib/helpers.ts';
 import { geoOf } from '../../scraper/lib/codes.ts';
 import type { ScrapeItem } from '../../scraper/scrape.ts';
@@ -337,5 +337,68 @@ describe('export · IVA derivado', () => {
     assert.deepEqual(deriveVat(s(100, 'verified'), s(121, 'pending_review')), { amount: null, rate: null });
     assert.deepEqual(deriveVat(s(100, 'verified'), s(null, 'not_available')), { amount: null, rate: null });
     assert.deepEqual(deriveVat(s(121, 'verified'), s(100, 'verified')), { amount: null, rate: null });
+  });
+});
+
+describe('documentos con incidencias (enlaces rotos, mal subidos)', () => {
+  const PLACSP = 'https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&DocumentIdParam=2026-x';
+  const doc = (over: Partial<DocumentResult>): DocumentResult => ({
+    id: 'general-1', type: 'OTRO', kind: 'general', title: 'Estudio Económico (Memoria economica firmada_20261023.pdf)', url_official: PLACSP,
+    xml_hash: null, notice_type: null, status: 'downloaded', local_path: 'x.pdf', sha256: 'a'.repeat(64), sha1_base64: null, hash_check: 'absent',
+    bytes: 1, format: 'pdf', content_type: 'application/pdf', http_status: 200, from_cache: false, fetched_at: null, note: null, ...over,
+  });
+
+  it('dominio alternativo oficial, causa del fallo y presencia en la página oficial', () => {
+    assert.equal(alternateHostUrl(PLACSP), PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es'));
+    assert.equal(alternateHostUrl(PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es')), PLACSP);
+    assert.equal(alternateHostUrl('https://contractaciopublica.cat/doc/1'), null);
+    assert.equal(failureCause({ kind: 'status', status: 500 }, null), 'origin_server_error');
+    assert.equal(failureCause({ kind: 'status', status: 404 }, null), 'not_found');
+    assert.equal(failureCause({ kind: 'waf', status: 200 }, null), 'waf');
+    assert.equal(failureCause(null, 'html'), 'html_instead_of_document');
+    const page = htmlToText('<table><tr><td>19/11/2026</td><td><a href="#">Memoria justificativa</a></td></tr></table><script>var estudio="Estudio Económico";</script>');
+    assert.equal(listedOnPage('Memoria justificativa', page), true);
+    assert.equal(listedOnPage('Estudio Económico (Memoria economica firmada_20261023.pdf)', page), false, 'el texto de los scripts no cuenta');
+    assert.equal(listedOnPage('Anexo', 'Anexo I'), false, 'un nombre genérico corto nunca cuenta como coincidencia');
+  });
+
+  it('enlace roto: qué pasó, por qué y qué se intentó, todo con datos registrados', () => {
+    const p = documentProblem(
+      doc({
+        status: 'unavailable', local_path: null, sha256: null, http_status: 500,
+        diagnosis: {
+          checked_at: '2026-11-29T23:42:29.298Z', cause: 'origin_server_error', http_status: 500, server_message: 'Error 500: java.lang.NullPointerException',
+          history: { requests: 24, first: '2026-11-29T17:06:03.706Z', last: '2026-11-29T23:42:29.296Z', ok: 0, waf: 2, statuses: [500] },
+          alternate: { url: PLACSP.replace('contrataciondelestado.es', 'contrataciondelsectorpublico.gob.es'), status: 500, server_message: 'Error 500: java.lang.NullPointerException', ok: false },
+          official_page: { url: 'https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=x', checked: true, listed: false, error: null },
+        },
+      }),
+      [],
+    );
+    assert.ok(p !== null);
+    assert.equal(p.kind, 'broken_link');
+    assert.equal(p.resolved, false);
+    assert.match(p.why, /HTTP 500 \(«Error 500: java\.lang\.NullPointerException»\).*no encuentra\. No es un bloqueo de acceso\./);
+    assert.match(p.why, /tampoco figura en la página oficial/);
+    assert.equal(p.attempts.length, 3);
+    assert.match(p.attempts[0] ?? '', /^24 peticiones .* entre el 29\/11\/2026 18:06 y el 30\/11\/2026 00:42.*ninguna devolvió el documento; respuestas del servidor: HTTP 500; 2 rechazos del WAF/);
+    assert.match(p.attempts[1] ?? '', /contrataciondelsectorpublico\.gob\.es\): HTTP 500/);
+    assert.match(p.attempts[2] ?? '', /no figura en ella\.$/);
+  });
+
+  it('memoria subida en el lugar del PCAP y el mismo archivo otra vez en el del PPT', () => {
+    const memo = doc({ id: 'legal-1', kind: 'legal', type: 'MEMORIA', title: '01 Memoria Justificativa CM_100_2026.pdf', sha256: 'b'.repeat(64) });
+    const copy = doc({ ...memo, id: 'technical-1', kind: 'technical' });
+    const misfiled = documentProblem(memo, [memo, copy]);
+    assert.equal(misfiled?.kind, 'misfiled');
+    assert.match(misfiled?.why ?? '', /El expediente no tiene ningún PCAP publicado\./);
+    const duplicate = documentProblem(copy, [memo, copy], memo);
+    assert.equal(duplicate?.kind, 'duplicate');
+    assert.match(duplicate?.what ?? '', /esta vez en el lugar del pliego de prescripciones técnicas \(PPT\)/);
+  });
+
+  it('archivo distinto del hash del registro y documento sin incidencias', () => {
+    assert.equal(documentProblem(doc({ hash_check: 'mismatch', sha1_base64: 'AAA=', xml_hash: 'BBB=' }), [])?.kind, 'changed');
+    assert.equal(documentProblem(doc({}), []), null);
   });
 });

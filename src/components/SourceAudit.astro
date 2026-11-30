@@ -8,7 +8,7 @@
  * Without a dataset (audit = null) it is still rendered, with no figures: it says that no
  * source has been consulted yet and keeps the method and the official/AI distinction.
  */
-import { formatDateLong, formatDateTime, formatEuros, formatPercent } from '../lib/format.ts';
+import { formatDateLong, formatDateRanges, formatDateTime, formatEuros, formatPercent } from '../lib/format.ts';
 import {
   CRITICAL_DIFFICULTY_FACTORS,
   DIFFICULTY_FACTOR_KEYS,
@@ -214,8 +214,10 @@ const criticalLabels = CRITICAL_DIFFICULTY_FACTORS.map((k) => DIFFICULTY_FACTOR_
         {
           meta !== null ? (
             <li>
-              Fecha analizada: {formatDateLong(meta.analysis_date)}. Cuenta la fecha de publicación inicial del anuncio de licitación (zona{' '}
-              {meta.timezone}), no la última actualización del registro.
+              {meta.analysis_dates === undefined
+                ? `Fecha analizada: ${formatDateLong(meta.analysis_date)}.`
+                : `Fechas analizadas (${meta.analysis_dates.length}, acumuladas por la actualización diaria): ${formatDateRanges(meta.analysis_dates)}.`}{' '}
+              Cuenta la fecha de publicación inicial del anuncio de licitación (zona {meta.timezone}), no la última actualización del registro.
             </li>
           ) : (
             <li>Fecha analizada (<code>--date</code>): cuenta la fecha de publicación inicial del anuncio de licitación, no la última actualización del registro.</li>

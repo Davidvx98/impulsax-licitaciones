@@ -1,8 +1,8 @@
 {
   "schema": "impulsax-documents/1",
   "analysis_date": "2026-11-24",
-  "generated_at": "2026-11-29T22:40:16.112Z",
-  "run_id": 139,
+  "generated_at": "2026-11-29T23:42:34.744Z",
+  "run_id": 150,
   "include_pending": false,
   "counts": {
     "items": 17,
@@ -22,12 +22,12 @@
     ]
   },
   "http": {
-    "network": 0,
+    "network": 2,
     "cacheHits": 61,
     "revalidated": 0,
-    "errors": 3,
-    "retries": 6,
-    "bytesDownloaded": 0
+    "errors": 6,
+    "retries": 12,
+    "bytesDownloaded": 237309
   },
   "skipped": [
     {
@@ -536,7 +536,35 @@
           "fetched_at": null,
           "status": "unavailable",
           "http_status": 500,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "note": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)",
+          "diagnosis": {
+            "checked_at": "2026-11-29T23:42:22.441Z",
+            "cause": "origin_server_error",
+            "http_status": 500,
+            "server_message": "Error 500: java.lang.NullPointerException",
+            "history": {
+              "requests": 24,
+              "first": "2026-11-29T17:05:36.802Z",
+              "last": "2026-11-29T23:42:22.439Z",
+              "ok": 0,
+              "waf": 0,
+              "statuses": [
+                500
+              ]
+            },
+            "alternate": {
+              "url": "https://contrataciondelsectorpublico.gob.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ZQ/VHP7Tptmpc2My/UY41ATqjVP%2BDh%2BHJCKPa2NvayG4zD8k7uXv9FBjx%2Brg7pGp4%2BOVLvlp5FTy5HjYnxG30sIyuM9Vvla6v3BGB8VeRV6Cx2e6p7hqtlp2aFupgHMr",
+              "status": 500,
+              "server_message": "Error 500: java.lang.NullPointerException",
+              "ok": false
+            },
+            "official_page": {
+              "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+              "checked": true,
+              "listed": false,
+              "error": null
+            }
+          }
         }
       ]
     },
@@ -1550,7 +1578,35 @@
           "fetched_at": null,
           "status": "unavailable",
           "http_status": 500,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "note": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)",
+          "diagnosis": {
+            "checked_at": "2026-11-29T23:42:29.298Z",
+            "cause": "origin_server_error",
+            "http_status": 500,
+            "server_message": "Error 500: java.lang.NullPointerException",
+            "history": {
+              "requests": 24,
+              "first": "2026-11-29T17:06:03.706Z",
+              "last": "2026-11-29T23:42:29.296Z",
+              "ok": 0,
+              "waf": 2,
+              "statuses": [
+                500
+              ]
+            },
+            "alternate": {
+              "url": "https://contrataciondelsectorpublico.gob.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-59117a89-ef7d-41ab-b645-32a774bf8647",
+              "status": 500,
+              "server_message": "Error 500: java.lang.NullPointerException",
+              "ok": false
+            },
+            "official_page": {
+              "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D",
+              "checked": true,
+              "listed": false,
+              "error": null
+            }
+          }
         },
         {
           "id": "general-1163e1db40",
@@ -1571,7 +1627,35 @@
           "fetched_at": null,
           "status": "unavailable",
           "http_status": 500,
-          "note": "No disponible: HTTP 500 Internal Server Error"
+          "note": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)",
+          "diagnosis": {
+            "checked_at": "2026-11-29T23:42:28.890Z",
+            "cause": "origin_server_error",
+            "http_status": 500,
+            "server_message": "Error 500: java.lang.NullPointerException",
+            "history": {
+              "requests": 24,
+              "first": "2026-11-29T17:06:04.117Z",
+              "last": "2026-11-29T23:42:28.889Z",
+              "ok": 0,
+              "waf": 2,
+              "statuses": [
+                500
+              ]
+            },
+            "alternate": {
+              "url": "https://contrataciondelsectorpublico.gob.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-74b5dba2-109a-4178-911b-8d6c888707cb",
+              "status": 500,
+              "server_message": "Error 500: java.lang.NullPointerException",
+              "ok": false
+            },
+            "official_page": {
+              "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D",
+              "checked": true,
+              "listed": false,
+              "error": null
+            }
+          }
         }
       ]
     }

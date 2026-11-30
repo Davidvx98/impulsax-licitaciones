@@ -1,0 +1,170 @@
+# Actualización diaria de licitaciones (D-022).
+#
+# Todos los días a las 08:00 (hora peninsular) procesa las licitaciones publicadas el día
+# anterior, y los días que falten, con `pnpm run daily`:
+#   scrape → classify → download-documents → analyze → export → audit → merge.
+# - Si ninguna pasa el filtro amplio, no se llama a la IA y la ejecución acaba enseguida.
+# - Si hay candidatas, Claude Code en modo headless escribe los juicios y los análisis
+#   (Sonnet supervisa y los Haiku hacen los borradores; scraper/daily/prompts/). Usa
+#   herramientas restringidas y no tiene acceso a la red ni a git.
+# - Solo se publican las fechas cuyo audit pasa. El commit a master lo despliega Cloudflare Pages.
+# - La cabecera de la web muestra el resultado (data/processed/daily-status.json).
+#
+# Secretos (Settings → Secrets and variables → Actions), basta con uno:
+#   CLAUDE_CODE_OAUTH_TOKEN  token de la suscripción de Claude (`claude setup-token`)
+#   ANTHROPIC_API_KEY        clave de la API de Anthropic (pago por uso)
+# Sin ninguno de los dos, el job se detiene al principio con un error que lo explica y no toca
+# nada; la web sigue mostrando la última revisión real.
+# Variable opcional: DAILY_AI_MAX_USD, el gasto máximo por sesión de Claude (solo con clave de API).
+
+name: Actualización diaria de licitaciones
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+      timezone: 'Europe/Madrid'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Fecha de publicación que se procesa (AAAA-MM-DD). Vacío: ayer y los días pendientes.'
+        required: false
+        default: ''
+      max_dates:
+        description: 'Máximo de fechas en esta ejecución (1-10).'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+env:
+  MAX_BUDGET: '70000'
+  CLAUDE_CODE_VERSION: '2.1.332'
+
+jobs:
+  update:
+    name: Revisión diaria
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Código del repositorio
+        uses: actions/checkout@v7
+        with:
+          # Without stored credentials: the pipeline and the AI session cannot push.
+          persist-credentials: false
+
+      - name: pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: PyMuPDF en .venv
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check --quiet -r requirements.txt
+
+      - name: ¿Hay IA disponible?
+        id: ai
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "${CLAUDE_CODE_OAUTH_TOKEN}${ANTHROPIC_API_KEY}" ]; then
+            echo "flag=--ai" >> "$GITHUB_OUTPUT"
+          else
+            # A configuration error, not a data incident: stop before touching anything, so the
+            # web keeps its last real status (GitHub emails the owner about the failed job).
+            echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (o ANTHROPIC_API_KEY) en Settings → Secrets and variables → Actions. Sin IA no se pueden analizar ni publicar las licitaciones nuevas; no se ha tocado nada."
+            exit 1
+          fi
+
+      - name: Claude Code
+        if: steps.ai.outputs.flag == '--ai'
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      - name: Actualización diaria
+        id: daily
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DAILY_AI_MAX_USD: ${{ vars.DAILY_AI_MAX_USD }}
+          AI_FLAG: ${{ steps.ai.outputs.flag }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_MAX_DATES: ${{ inputs.max_dates }}
+        run: |
+          # Only the credential that exists (an empty variable could take precedence in the CLI).
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || unset CLAUDE_CODE_OAUTH_TOKEN
+          [ -n "$ANTHROPIC_API_KEY" ] || unset ANTHROPIC_API_KEY
+          args=("--max-budget=${MAX_BUDGET}" "${AI_FLAG}")
+          if [ -n "$INPUT_DATE" ]; then args+=("--date=${INPUT_DATE}"); fi
+          if [ -n "$INPUT_MAX_DATES" ]; then args+=("--max-dates=${INPUT_MAX_DATES}"); fi
+          pnpm run daily "${args[@]}"
+
+      # Second barrier against a misbehaving AI session (it reads untrusted documents):
+      # outside the data of the processed dates nothing may change. It runs from this file,
+      # which the run cannot modify.
+      - name: Comprobar que solo cambian los datos esperados
+        id: guard
+        if: always() && steps.daily.outcome != 'skipped'
+        env:
+          DATES: ${{ steps.daily.outputs.dates }}
+        run: |
+          allowed='^(data/processed/tenders\.json|data/processed/daily-status\.json)$'
+          for d in $DATES; do
+            if ! [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "::error::Fecha no válida en la salida: $d"; exit 1; fi
+            allowed="${allowed}|^data/processed/${d}/|^data/exports/${d}/|^docs/agent-reports/daily/${d}-(classify|analyze)\.md$"
+          done
+          changed=$(git status --porcelain=v1 --untracked-files=all | cut -c4- | sed -E 's/^"(.*)"$/\1/')
+          unexpected=$(printf '%s\n' "$changed" | grep -vE "$allowed" | grep -v '^$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::Han cambiado archivos fuera de los datos de las fechas procesadas; no se publica nada."
+            printf '%s\n' "$unexpected"
+            exit 1
+          fi
+          echo "Cambios dentro de lo esperado:"
+          printf '%s\n' "$changed"
+
+      - name: Publicar en master
+        if: always() && steps.guard.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_TITLE: ${{ steps.daily.outputs.commit_title }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # The text extracted from the PDFs and the rendered pages are regenerable and large:
+          # they stay out of the repository (the originals are linked with their sha256).
+          git add --all -- data/processed data/exports docs/agent-reports/daily \
+            ':(glob,exclude)data/processed/*/text/**' ':(glob,exclude)data/processed/*/render/**'
+          if git diff --cached --quiet; then
+            echo "Nada que publicar."
+            exit 0
+          fi
+          git commit --quiet -m "${COMMIT_TITLE:-Actualización diaria}" -m "Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase --quiet origin master
+          git push --quiet origin HEAD:master
+          echo "Publicado: $(git log -1 --format='%h %s')"
+
+      - name: Resultado
+        if: steps.daily.outcome == 'failure'
+        run: |
+          echo "::error::La actualización diaria tuvo incidencias (ver el resumen de la ejecución). Las fechas que fallaron no se han publicado y se reintentarán en la próxima ejecución."
+          exit 1

@@ -15,6 +15,36 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
+**2026-11-30, 01:10.** Petición del usuario: «Crea un cron a las 8 de la mañana (GitHub Actions) que haga una pasada de scraping todos los días y que aparezca en la cabecera; si no hay nada, que descanse; si hay, que añada las nuevas con todos sus datos» (D-022). Hecho y comprobado:
+- `.github/workflows/daily-update.yml`:
+  - `cron: '0 8 * * *'` con `timezone: Europe/Madrid`, más ejecución manual;
+  - lanza `pnpm run daily --max-budget=70000`;
+  - un guard rechaza cualquier cambio fuera de los datos de las fechas procesadas;
+  - el commit a `master`, con `github.token`, lo despliega Cloudflare.
+- `pnpm run daily` (`scraper/daily/`):
+  - procesa ayer y los días pendientes desde el 25/11, como mucho 3 por ejecución;
+  - si `classify` o `analyze` piden juicios, lanza Claude Code headless: Sonnet supervisa y los Haiku hacen los borradores, con herramientas restringidas;
+  - después pasa `merge` y escribe `data/processed/daily-status.json`.
+- `merge` (nuevo, último paso de `pipeline`) es el único que escribe `data/processed/tenders.json`: acumula las fechas cuyo `audit` pasó sobre ese mismo archivo, comprobado por sha256. `export` ya solo escribe el dataset de su fecha. La cabecera muestra el panel «Actualización automática diaria · 08:00».
+- Prueba real a las 01:03, con el CLI local y `--date=2026-11-29`:
+  - scrape: 0 candidatos y 1 en revisión (acuerdo marco de la UME);
+  - Claude: borrador Haiku y verificación Sonnet → `uncertain`. Un `git status` encadenado se denegó, así que los permisos funcionan;
+  - download: 2 documentos con HTTP 500 en los dos dominios;
+  - analyze: «sin documentos»;
+  - export y audit: 12 en OK y 1 aviso (no hay línea base);
+  - merge: 24/11 + 29/11.
+- Verificado: 280/280 tests, typecheck 0/0/0, build OK y cabecera sin desbordamiento a 320, 375, 768 y 1440 px.
+- Las reglas de permisos se probaron con el CLI 2.1.332:
+  - `Edit(./ruta/**)` cubre Write;
+  - las reglas `Write(...)` no se usan;
+  - los subagentes heredan las reglas.
+
+**Pendiente del usuario:**
+1. Crear en GitHub el secreto `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) o `ANTHROPIC_API_KEY`. Sin él, el job falla al principio y no toca nada.
+2. Opcional: lanzar a mano la primera ejecución desde *Actions*.
+
+El primer cron (01/12, 08:00) procesará el 27, el 28 y el 30/11, y el siguiente el 25, el 26 y el 01/12.
+
 **2026-11-30, 00:30.** Petición del usuario: «Súbelo a GitHub con un master, cambia el despliegue a pnpm y súbelo a Cloudflare Pages» (D-020). Hecho:
 - npm → pnpm 10.32.1, con las mismas versiones resueltas. Comprobado con pnpm: build OK, `tsc` + `astro check` 0/0/0 y 253/253 tests.
 - GitHub: <https://github.com/Davidvx98/impulsax-licitaciones>, repositorio privado; rama `master` (por defecto).
@@ -265,6 +295,40 @@ Historial de la sesión 4:
   - Se eligió Git y no la subida directa porque los demás proyectos de Pages del usuario usan Git, y Cloudflare no permite cambiar de subida directa a Git más adelante.
   - Despliegue manual de reserva: `pnpm run deploy` (build más `pnpm dlx wrangler@4.162.0 pages deploy`). wrangler no se añade como dependencia: solo hace falta para desplegar y arrastra el binario de `workerd`.
 
+- D-021 (2026-11-30 00:45, petición del usuario) **Incidencias de documentos explicadas en la ficha.**
+  - Cada documento con un problema lleva `problem` (contrato `DocumentProblemSchema`): qué ha pasado, por qué, qué se ha hecho y la fecha de la comprobación.
+  - Tipos: enlace roto en el origen, el origen no devuelve el archivo, acceso rechazado, error de red, mal ubicado por el órgano, subido dos veces y distinto del registro oficial.
+  - Para cada fallo, `download-documents` lee el mensaje del servidor (`HttpError.serverMessage`), reintenta en el otro dominio oficial y, si funciona, lo descarga de ahí; revisa si el documento figura en la página oficial del expediente (GET normal, sin navegador) y resume el historial de peticiones (`Db.httpHistory`, sin contar los rechazos del WAF como respuestas correctas).
+  - `export` redacta el texto con esos hechos (`documentProblem`).
+  - La ficha resumida muestra «N documentos con incidencias» (plegable, cabe en la tarjeta compacta), con un enlace al bloque «Incidencias con los documentos» de la sección 9. La metodología enumera los documentos no disponibles y su causa.
+- D-022 (2026-11-30 01:10, petición del usuario) **Actualización diaria automática y dataset acumulado.**
+  - **Cuándo.** GitHub Actions, `cron: '0 8 * * *'` con `timezone: Europe/Madrid`, compatible desde marzo de 2026, así que el cambio de hora no afecta. Corre en GitHub y no en el PC del usuario: la tarea de Windows (D-001) depende de que el equipo esté encendido.
+  - **Qué fechas.** Ayer (el día completo) y los días que falten: desde el 25/11, 10 días hacia atrás como mucho y 3 por ejecución, los más recientes primero.
+    - Si ninguna pasa el filtro, no se llama a la IA («descansa»).
+    - Tiempo total de 280 min: no empieza una fecha en los últimos 45 y ninguna sesión de Claude pasa de 120.
+  - **IA.** `claude -p` (CLI 2.1.332), Sonnet con esfuerzo high como supervisor y subagentes Haiku con esfuerzo high, con los prompts de `scraper/daily/prompts/`. Restricciones:
+    - `--permission-mode dontAsk`;
+    - solo `Edit` sobre `ai/` de la fecha y su informe en `docs/agent-reports/daily/`;
+    - solo el comando de validación del paso (y el de renderizado de páginas);
+    - sin WebFetch, WebSearch ni git; las credenciales de GitHub no se guardan (`persist-credentials: false`).
+
+    Los pasos del pipeline se ejecutan sin las credenciales de IA. Un guard del workflow rechaza cualquier cambio fuera de los datos de las fechas procesadas.
+  - **Credenciales.** Secreto `CLAUDE_CODE_OAUTH_TOKEN` (suscripción) o `ANTHROPIC_API_KEY` (pago por uso, con tope opcional en `DAILY_AI_MAX_USD`). Sin secreto, el job falla al principio sin tocar nada: es un error de configuración y no una incidencia de datos que deba salir en la web.
+  - **Publicación.**
+    - `export` escribe solo `data/processed/<fecha>/tenders.json`.
+    - `audit` lee ese archivo y guarda su sha256 en `quality-checks.json`.
+    - `merge` publica las fechas aceptadas (sin errores y con el mismo sha256) en `data/processed/tenders.json`. Con una sola fecha, el archivo es idéntico byte a byte.
+    - Un expediente repetido en varias fechas conserva la versión más reciente, y se anota en las limitaciones.
+    - Los contadores de auditoría se suman; las fuentes y las limitaciones llevan su fecha.
+  - **Contrato.**
+    - `meta.analysis_dates` (opcional, en orden creciente, termina en `analysis_date`);
+    - `selectionIssues` admite varias fechas;
+    - nuevo `DailyStatusSchema` para `data/processed/daily-status.json`.
+  - **Repositorio.** En el commit diario no entran `text/` ni `render/`, que son regenerables desde los originales con hash. Entran los JSON de la fecha y los juicios de IA, que sirven de auditoría y de reutilización si hay que reintentar.
+  - **Web.**
+    - Panel «Actualización automática diaria · 08:00» en la cabecera, con su estado: activa, última revisión y nuevas o «sin licitaciones nuevas», o con incidencias;
+    - la ficha de fechas analizadas muestra el rango;
+    - la metodología lista las fechas cubiertas.
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -272,16 +336,31 @@ Historial de la sesión 4:
 - H-002 `sindicacion_1044/PlataformasAgregadasSinMenores.atom` → 200 (unos 850 KB). `sindicacion_1143/contratosMenoresPerfilesContratantes.atom` → 200 (unos 1,15 MB).
 - H-003 Los ZIP mensuales existen: `…/licitacionesPerfilesContratanteCompleto3_202610.zip` → 200 application/zip, unos 194 MB. Las peticiones HEAD cortan la conexión, así que hay que usar GET con `Range`. Falta comprobar si ya está publicado el de 202611.
 
+- H-004 (30/11, 00:30) WAF de contrataciondelestado.es (F5, cookies `TS…`):
+  - Chrome headless con su User-Agent por defecto («HeadlessChrome») recibe «Request Rejected» incluso en la página del expediente; con el User-Agent de `scraper/config.ts` pasa.
+  - La página del expediente (`deeplink:detalle_licitacion`) se obtiene con un GET normal: 2 redirecciones con cookies y 115 KB de HTML con los enlaces a documentos. No hace falta navegador.
+  - En los contratos menores (1143), el XML solo enlaza los documentos adicionales y el del anuncio de adjudicación; el PDF del anuncio de licitación que muestra la página lo genera la plataforma y no viene en el XML.
+
 ## Problemas / bloqueos
 - P-001 (resuelto el 2026-11-29 a las 19:34; falta la revisión del frontend frente a SPEC §11 y el informe de F3) `npm run build` termina sin errores (1 página), `astro check` da 0 errores y 0 avisos en 82 archivos, `tsc --noEmit` sale limpio y hay 232/232 tests en verde. Antes: El build falla: C3 no llegó a escribir `src/styles/tokens.css`, `base.css` ni `components.css` (importados por `src/layouts/BaseLayout.astro`). `astro check` da 0 errores; el fallo es solo de módulos CSS ausentes. Hay que escribir las hojas de estilo (SPEC §11 › Estética) y revisar el frontend completo (V2/F2 nunca se ejecutaron).
 - P-002 (resuelto) `src/lib/records.ts` llevaba U+2028/U+2029 literales en las regex (TS1161). Corregido con escapes y test de ida y vuelta (`tests/lib/records.test.ts`).
 - P-004 (resuelto el 29/11 a las 23:03 con `scrape --offline`; los dos expedientes pasan a `presupuesto_superior` con la nota «Único lote sin importe propio…», con test en `tests/scraper/filters.test.ts`). Antes: `placsp-1044-20997798` (toponimia, 319.730,40 € sin IVA) y `-20997799` (soporte sanitario, 644.151,11 €) llevan la marca `unverifiable` solo porque su único lote, «L0», no trae importe en el XML. Ese lote es el expediente entero, así que por importe nunca entrarían. Propuesta: en `scraper/filters/select.ts`, un expediente con **un solo lote** sin importe toma el importe del expediente (→ `presupuesto_superior`). Exige volver a ejecutar scrape y classify (sin red). No se hace mientras haya supervisores K7 trabajando. Sus pliegos solo están en contratosdegalicia.gal (`licitacion?N=829643` / `N=829642`).
-- P-005 (no resoluble por nuestra parte; reintentado el 29/11 a las 23:40 en los dos dominios oficiales, `contrataciondelestado.es` y `contrataciondelsectorpublico.gob.es`: sigue con HTTP 500 en origen) `download-documents`: los 2 errores de WAF de la sesión 2 se resolvieron al reintentar (`error: 0`). Siguen con HTTP 500 del servidor tres documentos: el informe de necesidad de `placsp-1143-21000568` (su único documento) y dos anexos de `placsp-643-21009879` («Informe sobre consulta preliminares» y «Estudio Económico»). Reintentados a las 19:41 (run 75): siguen con HTTP 500, así que se dan por `not_available`.
+- P-005 (explicado en las fichas desde el 30/11 a las 00:45, D-021; sigue sin solución en el origen), **diagnóstico del 30/11 a las 00:30**: no es un bloqueo. Los 3 enlaces del XML devuelven `Error 500: java.lang.NullPointerException` del servidor de aplicaciones de PLACSP (cabecera `$WSEP`; el WAF F5 deja pasar la petición y pone sus cookies `TS…`). Pasa igual con curl, en los dos dominios oficiales y con un Chrome real con sesión (JSESSIONID y cookies del WAF). Además, ninguno de los 3 documentos figura en la página oficial del expediente: son referencias que siguen en el XML pero ya no apuntan a ningún archivo. **Puppeteer no lo resolvería.** Ver H-004. Antes: reintentado el 29/11 a las 23:40 en los dos dominios oficiales (`contrataciondelestado.es` y `contrataciondelsectorpublico.gob.es`), sigue con HTTP 500. `download-documents`: los 2 errores de WAF de la sesión 2 se resolvieron al reintentar (`error: 0`). Siguen con HTTP 500 del servidor tres documentos: el informe de necesidad de `placsp-1143-21000568` (su único documento) y dos anexos de `placsp-643-21009879` («Informe sobre consulta preliminares» y «Estudio Económico»). Reintentados a las 19:41 (run 75): siguen con HTTP 500, así que se dan por `not_available`.
 - P-006 (resuelto a las 19:41) `download-documents --keys=...` reescribía `documents.json` solo con las claves pedidas y se perdían los demás expedientes, que leen `analyze` y `export`. Ahora `mergeDocumentItems` (`scraper/documents.ts`) conserva el resultado anterior de los demás expedientes que siguen en la cola. Hay test en `tests/scraper/pipeline.test.ts` y `tsc` sale limpio. Comprobado en real: tras el reintento siguen los 19 expedientes y los 64 documentos.
 - P-007 (resuelto a las 19:52) `analyze` salía con código 1 por los expedientes sin ningún documento descargado, que nunca podrán tener análisis, y eso rompía `pipeline`. Nuevo estado `no_documents` en `AnalysisCheck` (`analyzer/analysis/analyze.ts`), que no bloquea. `export` añade a las limitaciones los expedientes cuyos documentos enlazados no se pudieron descargar. `tsc` sale limpio.
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-11-30 00:42-01:10 · Sesión 6 (Opus 5.5, VSCode; petición: cron diario a las 08:00 en GitHub Actions y aviso en la cabecera) · D-022.
+  - **Nuevos:** `scraper/daily/{core,datasets,run}.ts` con los prompts, los comandos `merge` y `daily`, el workflow `daily-update.yml`, el panel de `Header.astro`, `DailyStatusSchema` y `meta.analysis_dates`.
+  - **Cambios:** `export` escribe solo su fecha, `audit` lee el dataset de la fecha y guarda su sha256, y se añaden `formatDateRanges`, estadísticas y metodología con varias fechas.
+  - **Tests:** 22 nuevos en `tests/scraper/daily.test.ts`.
+  - **Coordinación:** con impulsax-b1 (incidencias de documentos, D-021) e impulsax-59 (maquetación), sin tocar archivos a la vez.
+  - **Prueba real** de `daily` para el 29/11 con Claude: 1 en revisión; quedan publicadas 2 fechas.
+  - **Resultado:** 280/280 tests, typecheck 0/0/0 y build OK.
+- 2026-11-30 00:35-00:50 · Sesión 4 (petición: explicar en la ficha los documentos mal subidos o con problemas) · D-021: el diagnóstico de los fallos queda en `documents.json` (mensaje del servidor, dominio alternativo, página oficial e historial de peticiones). `export` añade `problem` a cada documento con incidencias. La web muestra el aviso en la ficha resumida y el detalle en la sección 9. Hay 5 incidencias: 3 enlaces rotos (clubs ×2 y 21000568, «Error 500: java.lang.NullPointerException», mismo fallo en el otro dominio oficial y ausentes de la página oficial), 1 memoria mal ubicada y 1 subida dos veces (21021735). download-documents 150, export 153, audit 13/13 con 16/16 enlaces; build OK, astro check 0/0/0, tsc OK, 258/258 tests; comprobado en Chrome a 1440 y 390 px (avisos dentro de la tarjeta, enlace al bloque, sin desbordamiento). Coordinado con las sesiones de maquetación (impulsax-59) y del cron diario (impulsax-16) mediante reparto de archivos.
+- 2026-11-30 · Maquetación (sesión aparte, Opus): filtros en columna lateral sticky (≥64rem), contenedor de 120rem, fichas compactas en rejilla de 3 por fila con container queries (los datos clave en lista clave → valor y sin chips de fuente en la ficha plegada; la ficha abierta ocupa la fila entera), "Licitaciones" y "Pendientes de revisión" como acordeones (el segundo plegado), cabecera con 6 cifras en una fila, y corregidos los desbordes de las citas largas. build OK, tsc 0, astro check 0/0/0, 254/254 tests; sin desplazamiento horizontal de 320 a 2560 px. Archivos: index.astro, Filters.astro, ReviewSection.astro, BaseLayout.astro, explorer.ts, components.css y tokens.css.
+- 2026-11-30 00:30 · Sesión 4 (petición: «ver qué tipo de bloqueo es y si Puppeteer lo resolvería») · Diagnóstico de P-005 con curl y con Chrome real por CDP: `NullPointerException` del servidor en los 3 enlaces, también con sesión de navegador; los documentos no figuran en la página oficial. Puppeteer no aporta nada, y Chrome headless sin User-Agent de navegador lo bloquea el WAF (H-004). Sin cambios de código ni de datos.
 - 2026-11-29 23:30-23:50 · Sesión 4 (petición «resuelve todos los problemas antes de subir a git») · Resueltos los problemas abiertos de `QUALITY_REPORT.md` §6:
   - S-4 y la contradicción del tipo de contrato → `document_naming` (D-018);
   - R-2 → tipo `MEMORIA` (D-017);

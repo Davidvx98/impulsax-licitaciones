@@ -1,8 +1,8 @@
 /**
  * `pnpm run audit --date=YYYY-MM-DD [--no-links]`  (Phase 10, SPEC §17)
  *
- * Automatic quality checks of the final dataset (data/processed/tenders.json) against the
- * contract and against the ORIGINAL sources kept on disk:
+ * Automatic quality checks of the dataset of the date (data/processed/<date>/tenders.json,
+ * written by export) against the contract and against the ORIGINAL sources kept on disk:
  *  1. Contract (DatasetSchema) and selection rule (D-004) of every selected tender.
  *  2. Unique ids; no duplicated (file number, body) pairs between sections.
  *  3. Independent re-read of the raw XML (the stored page or ZIP member of each record):
@@ -21,7 +21,7 @@ import { DatasetSchema, formatSchemaError, selectionIssues, type Dataset, type T
 import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
 import { assertKnownFlags, getBool, requireDate } from './lib/args.ts';
 import { COMMAND_FLAGS } from './lib/flags.ts';
-import { writeJsonAtomic } from './lib/fs.ts';
+import { sha256, writeJsonAtomic } from './lib/fs.ts';
 import { HttpClient, HttpError } from './lib/http.ts';
 import type { CommandContext } from './main.ts';
 import { parseFeedPage } from './parsers/codice.ts';
@@ -157,9 +157,13 @@ export async function run(ctx: CommandContext): Promise<number> {
     checks.push(c);
   };
 
-  // 1. Contract
-  if (!existsSync(PATHS.tendersJson)) throw new Error('Falta data/processed/tenders.json: ejecuta antes pnpm run export');
-  const raw = JSON.parse(readFileSync(PATHS.tendersJson, 'utf8')) as unknown;
+  // 1. Contract (the per-date dataset; `merge` publishes it in data/processed/tenders.json
+  // only if this audit passes on exactly these bytes, see scraper/daily/datasets.ts).
+  const datasetFile = path.join(dir, 'tenders.json');
+  if (!existsSync(datasetFile)) throw new Error(`Falta ${toRepoRelative(datasetFile)}: ejecuta antes pnpm run export --date=${date}`);
+  const datasetText = readFileSync(datasetFile, 'utf8');
+  const datasetSha256 = sha256(datasetText);
+  const raw = JSON.parse(datasetText) as unknown;
   const parsed = DatasetSchema.safeParse(raw);
   add({ id: 'contrato', level: 'error', passed: parsed.success, detail: parsed.success ? 'tenders.json cumple src/lib/schema.ts' : formatSchemaError(parsed.error, 20) });
   if (!parsed.success) return finish();
@@ -317,6 +321,9 @@ export async function run(ctx: CommandContext): Promise<number> {
       analysis_date: date,
       generated_at: new Date().toISOString(),
       run_id: runId,
+      dataset: toRepoRelative(datasetFile),
+      /** sha256 of the dataset these checks were run on (scraper/daily/datasets.ts › acceptanceProblem). */
+      dataset_sha256: datasetSha256,
       summary: { checks: checks.length, passed: checks.filter((c) => c.passed).length, failed_errors: failedErrors.length, failed_warnings: failedWarnings.length },
       checks,
     });

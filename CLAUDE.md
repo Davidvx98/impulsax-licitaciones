@@ -40,7 +40,8 @@
 
 ## 5. Estructura y convenciones
 - Pipeline: `scraper/` (fuentes, parsers, filtros) → `analyzer/` (pdf, clasificación, administrativo, técnico, dificultad) → `data/processed/*.json` → la web lee `data/processed/tenders.json`.
-- Comandos: `pnpm run scrape | classify | download-documents | analyze | audit | export | dev | build | test | pipeline`, con `--date=YYYY-MM-DD` y `--max-budget=N` donde aplique. Deben ser idempotentes.
+- Comandos: `pnpm run scrape | classify | download-documents | analyze | audit | export | merge | daily | dev | build | test | pipeline`, con `--date=YYYY-MM-DD` y `--max-budget=N` donde aplique. Deben ser idempotentes.
+- `export` escribe solo `data/processed/<fecha>/tenders.json`. La web lee `data/processed/tenders.json`, que lo escribe únicamente `merge`, con las fechas cuyo `audit` pasó (D-022). La actualización diaria es `.github/workflows/daily-update.yml` (`pnpm run daily`, a las 08:00 de Madrid) y su estado está en `data/processed/daily-status.json`.
 - Código y comentarios en inglés; textos de la interfaz y documentación en español.
 - Tests con `node:test` o `vitest` (solo uno de los dos).
 - Nunca subas `.env`, credenciales ni tokens. En `.env.example` solo van nombres de variables.
