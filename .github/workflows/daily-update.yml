@@ -13,8 +13,7 @@
 #
 # Secreto (Settings → Secrets and variables → Actions → Secrets):
 #   GEMINI_API_KEY  clave de la API de Gemini (Google AI Studio → Get API key)
-# Sin él, el job se detiene al principio con un error que lo explica y no toca nada; la web
-# sigue mostrando la última revisión real.
+# La consulta de fuentes complementarias no necesita Gemini.
 # Variables opcionales (… → Variables): GEMINI_DRAFT_MODEL y GEMINI_VERIFY_MODEL, los modelos de
 # borrador y de verificación (por defecto, los de scraper/daily/gemini.ts).
 
@@ -34,6 +33,10 @@ on:
         description: 'Máximo de fechas en esta ejecución (1-10).'
         required: false
         default: '3'
+      sources_only:
+        description: 'Consultar únicamente las fuentes complementarias de la fecha.'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -54,6 +57,8 @@ jobs:
       - name: Código del repositorio
         uses: actions/checkout@v7
         with:
+          # A queued run uses the latest published data, not the revision that queued it.
+          ref: master
           # Without stored credentials: the pipeline and the AI session cannot push.
           persist-credentials: false
 
@@ -70,41 +75,46 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Python
+        if: inputs.sources_only != true
         uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
       - name: PyMuPDF en .venv
+        if: inputs.sources_only != true
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --disable-pip-version-check --quiet -r requirements.txt
 
-      - name: ¿Hay IA disponible?
-        id: ai
+      - name: Solo fuentes complementarias
+        id: sources
+        if: inputs.sources_only == true
+        continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_DATE: ${{ inputs.date }}
         run: |
-          if [ -n "${GEMINI_API_KEY}" ]; then
-            echo "flag=--ai" >> "$GITHUB_OUTPUT"
-          else
-            # A configuration error, not a data incident: stop before touching anything, so the
-            # web keeps its last real status (GitHub emails the owner about the failed job).
-            echo "::error::Falta el secreto GEMINI_API_KEY en Settings → Secrets and variables → Actions. Sin IA no se pueden analizar ni publicar las licitaciones nuevas; no se ha tocado nada."
-            exit 1
-          fi
+          target="${INPUT_DATE:-$(TZ=Europe/Madrid date -d yesterday +%F)}"
+          [[ "$target" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 64
+          echo "dates=$target" >> "$GITHUB_OUTPUT"
+          echo "commit_title=Fuentes complementarias de licitaciones ($target)" >> "$GITHUB_OUTPUT"
+          pnpm run source-check "--date=$target" "--max-budget=${MAX_BUDGET}"
 
       - name: Actualización diaria
         id: daily
+        if: inputs.sources_only != true
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_DRAFT_MODEL: ${{ vars.GEMINI_DRAFT_MODEL }}
           GEMINI_VERIFY_MODEL: ${{ vars.GEMINI_VERIFY_MODEL }}
-          AI_FLAG: ${{ steps.ai.outputs.flag }}
           INPUT_DATE: ${{ inputs.date }}
           INPUT_MAX_DATES: ${{ inputs.max_dates }}
         run: |
-          args=("--max-budget=${MAX_BUDGET}" "${AI_FLAG}" "--ai-provider=gemini")
+          args=("--max-budget=${MAX_BUDGET}" "--ai-provider=gemini")
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "::warning::Falta GEMINI_API_KEY. Se ejecutará la extracción, pero no podrá completarse la revisión que requiera IA."
+            args+=("--no-ai")
+          fi
           if [ -n "$INPUT_DATE" ]; then args+=("--date=${INPUT_DATE}"); fi
           if [ -n "$INPUT_MAX_DATES" ]; then args+=("--max-dates=${INPUT_MAX_DATES}"); fi
           pnpm run daily "${args[@]}"
@@ -114,14 +124,19 @@ jobs:
       # which the run cannot modify.
       - name: Comprobar que solo cambian los datos esperados
         id: guard
-        if: always() && steps.daily.outcome != 'skipped'
+        if: always() && (steps.daily.outcome == 'success' || steps.daily.outcome == 'failure' || steps.sources.outcome == 'success' || steps.sources.outcome == 'failure')
         env:
-          DATES: ${{ steps.daily.outputs.dates }}
+          DATES: ${{ steps.daily.outputs.dates || steps.sources.outputs.dates }}
+          SOURCES_ONLY: ${{ inputs.sources_only }}
         run: |
           allowed='^(data/processed/tenders\.json|data/processed/daily-status\.json)$'
           for d in $DATES; do
             if ! [[ "$d" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "::error::Fecha no válida en la salida: $d"; exit 1; fi
-            allowed="${allowed}|^data/processed/${d}/|^data/exports/${d}/|^docs/agent-reports/daily/${d}-(classify|analyze)\.md$"
+            if [ "$SOURCES_ONLY" = true ]; then
+              allowed="^data/processed/${d}/source-check\.json$"
+            else
+              allowed="${allowed}|^data/processed/${d}/|^data/exports/${d}/|^docs/agent-reports/daily/${d}-(classify|analyze)\.md$"
+            fi
           done
           changed=$(git status --porcelain=v1 --untracked-files=all | cut -c4- | sed -E 's/^"(.*)"$/\1/')
           unexpected=$(printf '%s\n' "$changed" | grep -vE "$allowed" | grep -v '^$' || true)
@@ -137,7 +152,7 @@ jobs:
         if: always() && steps.guard.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          COMMIT_TITLE: ${{ steps.daily.outputs.commit_title }}
+          COMMIT_TITLE: ${{ steps.daily.outputs.commit_title || steps.sources.outputs.commit_title }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -156,7 +171,7 @@ jobs:
           echo "Publicado: $(git log -1 --format='%h %s')"
 
       - name: Resultado
-        if: steps.daily.outcome == 'failure'
+        if: steps.daily.outcome == 'failure' || steps.sources.outcome == 'failure'
         run: |
           echo "::error::La actualización diaria tuvo incidencias (ver el resumen de la ejecución). Las fechas que fallaron no se han publicado y se reintentarán en la próxima ejecución."
           exit 1

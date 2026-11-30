@@ -205,7 +205,7 @@ export function euskadiPageSlice(items: readonly EuskadiNotice[], date: string, 
   return { onDate, more: items.length > 0 && page < totalPages && (oldest === null || oldest >= date) };
 }
 
-function ticSignal(record: Pick<ScrapedRecord, 'title' | 'project' | 'lots'>, ref: RelevanceReference): BlockedItem['tic_signal'] {
+export function ticSignal(record: Pick<ScrapedRecord, 'title' | 'project' | 'lots'>, ref: RelevanceReference): BlockedItem['tic_signal'] {
   const info = assessRelevance(record as ScrapedRecord, ref);
   if (info.cpv_hits.some((h) => h.tier !== 'exclude_hint')) return 'cpv';
   return hasPositiveSignal(info) ? 'palabra_clave' : 'ninguna';
@@ -516,11 +516,17 @@ async function euskadiItems(
     const k = euskadiNoticeKey(r.url);
     if (k !== null) placsp.set(k, { key: r.key, destination: destination(r.key), cpv: r.cpv, tic: r.tic });
   }
+  const notices = await readEuskadiNotices(date, http, o.offline);
+  return notices.map((n) => euskadiItem(n, ref, maxBudget, placsp));
+}
+
+export async function readEuskadiNotices(date: string, http: HttpClient, offline: boolean): Promise<EuskadiNotice[]> {
   const notices: EuskadiNotice[] = [];
   const MAX_PAGES = 200;
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const res = await http.get(euskadiPageUrl(date, page), { cache: 'revalidate', maxAgeMs: 6 * 3_600_000, offline: o.offline, headers: { Accept: 'application/json' }, timeoutMs: 60_000 });
-    const body = JSON.parse(res.body.toString('utf8')) as { totalPages?: unknown; items?: unknown };
+    const res = await http.get(euskadiPageUrl(date, page), { cache: 'revalidate', maxAgeMs: 6 * 3_600_000, offline, headers: { Accept: 'application/json' }, timeoutMs: 18_000, maxBytes: 4_000_000 });
+    const body = JSON.parse(res.body.toString('utf8')) as { totalItems?: unknown; totalPages?: unknown; items?: unknown };
+    if (page === 1 && body.totalItems === 0 && body.totalPages === 0 && body.items === undefined) return [];
     if (!Array.isArray(body.items) || typeof body.totalPages !== 'number') throw new Error(`Respuesta inesperada de la API de Euskadi en la página ${page}`);
     const slice = euskadiPageSlice(body.items as EuskadiNotice[], date, page, body.totalPages);
     notices.push(...slice.onDate);
@@ -528,7 +534,7 @@ async function euskadiItems(
     if (page === MAX_PAGES) throw new Error(`La API de Euskadi tiene más de ${MAX_PAGES} páginas hasta el ${date}: acota la fecha`);
   }
   const seen = new Set<number>();
-  return notices.filter((n) => !seen.has(n.id) && seen.add(n.id)).map((n) => euskadiItem(n, ref, maxBudget, placsp));
+  return notices.filter((n) => !seen.has(n.id) && seen.add(n.id));
 }
 
 /** Documents of the date that could not be obtained, with the official page of their file. */

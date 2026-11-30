@@ -26,7 +26,7 @@ import path from 'node:path';
 import { DailyStatusSchema, formatSchemaError, type DailyDateResult, type DailyStatus } from '../../src/lib/schema.ts';
 import { PATHS, ROOT_DIR, toRepoRelative } from '../config.ts';
 import { assertKnownFlags, getBool, getDate, getEnum, getInt, requireMaxBudget } from '../lib/args.ts';
-import { todayMadrid, toZonedDateTime } from '../lib/dates.ts';
+import { addDays, todayMadrid, toZonedDateTime } from '../lib/dates.ts';
 import { COMMAND_FLAGS } from '../lib/flags.ts';
 import { writeJsonAtomic } from '../lib/fs.ts';
 import type { Logger } from '../lib/log.ts';
@@ -225,6 +225,7 @@ async function processDate(date: string, maxBudget: number, ai: AiConfig, log: L
   };
   try {
     let code = runStep('scrape', date, maxBudget);
+    checkSupplemental(date, maxBudget, log);
     if (code !== 0) return fail(`scrape terminó con código ${code} (alguna fuente oficial falló)`);
     const classify = await stepWithAgent('classify', date, maxBudget, ai, log);
     if (classify !== null) return fail(classify);
@@ -241,6 +242,15 @@ async function processDate(date: string, maxBudget: number, ai: AiConfig, log: L
     return dateResult(date, loadDatedDataset(date));
   } catch (err) {
     return fail(`error inesperado: ${(err as Error).message}`);
+  }
+}
+
+function checkSupplemental(date: string, maxBudget: number, log: Logger): void {
+  try {
+    const code = runStep('source-check', date, maxBudget);
+    if (code !== 0) log.warn(`Fuentes complementarias de ${date}: consulta parcial. Ver source-check.json`);
+  } catch (error) {
+    log.warn(`Fuentes complementarias de ${date}: no se pudo ejecutar la consulta`, { error });
   }
 }
 
@@ -334,7 +344,9 @@ export async function run(ctx: CommandContext): Promise<number> {
   log.info('daily: plan', { today, dates, ai: ai.enabled, provider: ai.provider, models: ai.gemini?.models, trigger });
 
   const results: DailyDateResult[] = [];
-  const attemptedDates: string[] = [];
+  const supplementalDate = explicit ?? addDays(today, -1);
+  const attemptedDates = new Set([supplementalDate]);
+  checkSupplemental(supplementalDate, maxBudget, log);
   for (const date of dates) {
     // A date not started stays pending and is planned again in the next run.
     if (Date.now() > deadline - LAST_DATE_MARGIN_MS) {
@@ -343,7 +355,7 @@ export async function run(ctx: CommandContext): Promise<number> {
       results.push(dateResult(date, null, 'Fecha aplazada por falta de tiempo en esta ejecución'));
       continue;
     }
-    attemptedDates.push(date);
+    attemptedDates.add(date);
     results.push(await processDate(date, maxBudget, ai, log));
   }
 
@@ -357,7 +369,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   const status = nextStatus(readDailyStatus(), { startedAt, finishedAt: toZonedDateTime(new Date()), trigger, results: publishedResults });
   const parsed = DailyStatusSchema.parse(status);
   await writeJsonAtomic(DAILY_STATUS_PATH, parsed);
-  githubOutputs(parsed, attemptedDates);
+  githubOutputs(parsed, [...attemptedDates]);
   process.stdout.write(summaryMarkdown(parsed));
   log.info('daily: fin', { outcome: parsed.last_run?.outcome, results: publishedResults });
   const outcome = parsed.last_run?.outcome;

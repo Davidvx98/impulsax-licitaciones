@@ -16,6 +16,7 @@ export const COMMAND_FLAGS = {
   daily: ['date', 'max-budget', 'max-dates', 'ai', 'ai-provider', 'trigger', 'help'],
   'blocked-sources': ['date', 'max-budget', 'offline', 'help'],
   'review-capture': ['date', 'file', 'help'],
+  'source-check': ['date', 'max-budget', 'help'],
 } as const satisfies Record<string, readonly string[]>;
 
 export type CommandName = keyof typeof COMMAND_FLAGS;

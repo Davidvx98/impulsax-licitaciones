@@ -117,6 +117,13 @@ export const COMMANDS: readonly CommandSpec[] = [
     usage: '--date=AAAA-MM-DD --file=ruta-del-JSON',
     load: async () => (await import('./manual-captures.ts')).run,
   },
+  {
+    name: 'source-check',
+    phase: 1,
+    summary: 'Cruza las publicaciones directas de Galicia, Euskadi y Andalucía con los datos locales de PLACSP.',
+    usage: '--date=AAAA-MM-DD [--max-budget=N]',
+    load: async () => (await import('./source-check.ts')).run,
+  },
 ];
 
 /** Order of `pipeline` (SPEC §15). */
