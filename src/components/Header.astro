@@ -6,6 +6,9 @@
  * Daily update panel: what data/processed/daily-status.json says (written by `pnpm run daily`
  * in the GitHub Actions cron at 08:00, hora peninsular). It reports only what happened: never
  * run yet, last check with or without new tenders, or a failed run that will be retried.
+ *
+ * "Versión negra" toggle (D-024): aria-pressed button wired by src/scripts/theme.ts. Hidden
+ * without JavaScript (it could not switch anything), so the page stays light.
  */
 import type { DailyStatus } from '../lib/schema.ts';
 import { formatDateRanges, formatDateShort, formatDateTime } from '../lib/format.ts';
@@ -80,6 +83,10 @@ const panel = daily === null ? null : dailyPanel(daily);
       <div>
         <h1 class="brand__title">{title}</h1>
         <p class="brand__subtitle">{subtitle}</p>
+        <button type="button" class="theme-toggle js-only" data-theme-toggle aria-pressed="false">
+          <Icon name="moon" size={16} />
+          Versión negra
+        </button>
       </div>
     </div>
     {
@@ -112,11 +119,50 @@ const panel = daily === null ? null : dailyPanel(daily);
   }
 </header>
 
+<script>
+  import { initThemeToggle } from '../scripts/theme.ts';
+
+  initThemeToggle();
+</script>
+
 <style>
   .site-header__inner {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-4) var(--space-6);
+  }
+
+  /* Under the subtitle: the brand column has room there at every width (no extra header row). */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    margin-top: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--header-tile-border);
+    border-radius: var(--radius-pill);
+    background: var(--header-tile);
+    color: var(--header-text);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  }
+
+  .theme-toggle:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .theme-toggle[aria-pressed='true'] {
+    border-color: var(--header-text);
+    background: rgb(255 255 255 / 0.14);
+  }
+
+  .theme-toggle:focus-visible {
+    outline-color: var(--header-text);
   }
 
   .auto-update {

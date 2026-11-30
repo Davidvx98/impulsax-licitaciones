@@ -1,8 +1,10 @@
 /*
  * Design tokens of the explorer (SPEC §11 › Estética): very light grey background, white
  * cards, dark blue as corporate colour, soft borders, discreet shadows and semantic colours
- * for the difficulty levels. System fonts only (no external fonts). Light theme only: the
- * aesthetic is a requirement, so it does not change with the operating system theme (D-012).
+ * for the difficulty levels. System fonts only (no external fonts). Light is the default and
+ * does not follow the operating system theme, because the aesthetic is a requirement (D-012).
+ * The black version (D-024) is opt-in: the header toggle sets <html data-theme="dark"> and
+ * the block at the end of this file overrides the colour tokens (screen only, print stays light).
  *
  * Contrast (WCAG 2.2 AA), checked with the relative-luminance formula:
  * - text tokens ≥ 4.5:1 on --surface and --bg;
@@ -80,6 +82,7 @@
   --header-muted: #b9c9dd;
   --header-tile: rgb(255 255 255 / 0.06);
   --header-tile-border: rgb(255 255 255 / 0.14);
+  --header-edge: transparent;
 
   /* Semantic colours: ink (text) / bg / border */
   --ok: #17692e;
@@ -161,5 +164,101 @@
 @media (min-width: 110rem) {
   :root {
     --sidebar: 21rem;
+  }
+}
+
+/*
+ * Black version (D-024, user request). Same token names, so every component follows without
+ * changes. Same contrast targets as the light theme, checked against --surface, --surface-2 and
+ * each badge background (the difficulty inks also against the score-chip tint).
+ */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.45);
+
+    --bg: #08090b;
+    --surface: #111317;
+    --surface-2: #16191e;
+    --surface-3: #1e2228;
+    --border: #272c34;
+    --border-strong: #6a7483;
+    --text: #e6eaf0;
+    --text-muted: #9ea8b6;
+    --link: #86b6f2;
+    --link-hover: #b5d3f8;
+    --focus: #5c9cff;
+    --selection: #1f3f68;
+
+    --brand: #0d1f35;
+    --brand-strong: #08131f;
+    --brand-600: #2f6fbf;
+    --brand-700: #285fa6;
+    --brand-soft: #172840;
+    --brand-ink: #cfe0f6;
+    --on-brand: #ffffff;
+    --header-bg: linear-gradient(180deg, #000000 0%, #0c0e12 100%);
+    --header-text: #f2f5f9;
+    --header-muted: #9ea8b6;
+    --header-tile: rgb(255 255 255 / 0.04);
+    --header-tile-border: rgb(255 255 255 / 0.12);
+    --header-edge: #1e2228;
+
+    --ok: #5fcf80;
+    --ok-bg: #0e2416;
+    --ok-border: #22553a;
+    --warn: #e9b949;
+    --warn-bg: #2a200c;
+    --warn-border: #6a5220;
+    --danger: #ff8a80;
+    --danger-bg: #331412;
+    --danger-border: #7a2b25;
+    --info: #86b6f2;
+    --info-bg: #11213a;
+    --info-border: #2b4b78;
+    --neutral: #aeb7c3;
+    --neutral-bg: #1b1f25;
+    --neutral-border: #39414c;
+
+    --ai: #c4a3f3;
+    --ai-bg: #221833;
+    --ai-border: #4e3a73;
+    --calc: #5fcace;
+    --calc-bg: #0d2627;
+    --calc-border: #225759;
+
+    --g-price: #4f8fdf;
+    --g-tech: #2bb0ba;
+    --g-impr: #dda13a;
+    --g-other: #8390a3;
+    --track: #232830;
+
+    --diff-1: #3daa55;
+    --diff-2: #58b13f;
+    --diff-3: #78b52c;
+    --diff-4: #98b41f;
+    --diff-5: #b5ab16;
+    --diff-6: #cc9614;
+    --diff-7: #dd7c1c;
+    --diff-8: #e5622a;
+    --diff-9: #ea4d3d;
+    --diff-10: #e23b4b;
+    --diff-1-ink: #5cc874;
+    --diff-2-ink: #76cc5c;
+    --diff-3-ink: #95cf4a;
+    --diff-4-ink: #b2cd3c;
+    --diff-5-ink: #cfc236;
+    --diff-6-ink: #e5ad33;
+    --diff-7-ink: #f2953c;
+    --diff-8-ink: #f77f4c;
+    --diff-9-ink: #fb6f62;
+    --diff-10-ink: #f7606d;
+    --diff-none: #6b7584;
+    --diff-none-ink: #9ea8b6;
+    --seg-off: #262b33;
+    --tint: 18%;
   }
 }

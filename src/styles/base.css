@@ -15,6 +15,18 @@ html {
   scroll-padding-top: var(--space-4);
 }
 
+/*
+ * No visible scrollbars anywhere (user request): the page, the sticky filters column and the
+ * wide tables still scroll with the wheel, touch, keyboard and trackpad.
+ */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

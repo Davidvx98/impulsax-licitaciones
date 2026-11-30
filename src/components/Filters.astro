@@ -2,8 +2,8 @@
 /**
  * Search, filters and sorting (SPEC §11 › Barra de búsqueda y filtros). The controls work
  * instantly in the browser (src/scripts/explorer.ts + src/scripts/filter-core.ts); the
- * field names are shared through FIELD_NAMES. Without JavaScript the panel is hidden and
- * every card is shown in the default order.
+ * field names are shared through FIELD_NAMES. Embedded in the page, without a card frame.
+ * Without JavaScript the section is hidden and every card is shown in the default order.
  */
 import type { FilterOption, FilterOptions } from '../lib/filter-options.ts';
 import { formatEuros } from '../lib/format.ts';
@@ -38,7 +38,7 @@ const difficultySelects = [
   { name: N.administrative, label: 'Dificultad administrativa', options: options.administrative },
 ];
 ---
-<section class="panel filters js-only" aria-labelledby="filtros-titulo">
+<section class="filters js-only" aria-labelledby="filtros-titulo">
   <h2 id="filtros-titulo" class="sr-only">Buscar, filtrar y ordenar</h2>
   <form id="filtros" class="filters__form" role="search" aria-label="Buscar y filtrar licitaciones" novalidate>
     <div class="filters__top">

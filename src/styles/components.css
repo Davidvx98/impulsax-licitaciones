@@ -17,8 +17,10 @@
 
 /*
  * Search and filters on the left, results on the right (≥ 64rem). Below that the filters sit
- * above the results, full width. The side column is sticky and scrolls on its own when the
- * filters are taller than the window.
+ * above the results, full width. The side column is sticky and scrolls on its own (wheel,
+ * touch, keyboard; no visible scrollbar, see base.css) when the filters are taller than the
+ * window. Its inline padding, cancelled by the negative margin, keeps the focus outlines of the
+ * controls from being clipped by the scroll box.
  */
 .layout {
   display: grid;
@@ -48,10 +50,10 @@
   .layout__side > .filters {
     max-height: calc(100vh - 2 * var(--space-4));
     max-height: calc(100dvh - 2 * var(--space-4));
+    margin-inline: calc(-1 * var(--space-2));
+    padding: var(--space-1) var(--space-2) var(--space-2);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-gutter: stable;
   }
 }
 
@@ -121,6 +123,7 @@
 
 .site-header {
   padding-block: var(--space-6) var(--space-5);
+  border-bottom: 1px solid var(--header-edge);
   background: var(--header-bg);
   color: var(--header-text);
 }
@@ -222,8 +225,12 @@
 
 /* ═══ Search, filters and sorting (SPEC §11 › Barra de búsqueda y filtros) ════ */
 
+/*
+ * Embedded in the page (user request): no card, frame, shadow or boxed groups. Only the form
+ * controls keep their own border; groups are told apart by their heading and spacing.
+ */
 .filters {
-  border-top: 3px solid var(--brand-600);
+  min-width: 0;
 }
 
 .filters__form {
@@ -278,8 +285,7 @@
 }
 
 .filters__more {
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-3);
+  padding-top: var(--space-1);
 }
 
 .filters__more > summary {
@@ -302,7 +308,7 @@
 }
 
 .filters__more > summary:hover {
-  background: var(--surface-2);
+  background: var(--surface-3);
 }
 
 .filters__badge {
@@ -317,7 +323,7 @@
 .filters__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--space-3);
+  gap: var(--space-5) var(--space-6);
   margin-top: var(--space-3);
 }
 
@@ -325,14 +331,13 @@
   display: grid;
   align-content: start;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  padding: 0;
+  border: 0;
 }
 
 .fgroup > legend {
-  padding: 0 var(--space-1);
+  margin-bottom: var(--space-2);
+  padding: 0;
   color: var(--text-muted);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -357,8 +362,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border);
+  padding-top: var(--space-2);
 }
 
 .results-count {
@@ -366,32 +370,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Side column (≥ 64rem): one control per row, groups separated by a rule instead of boxes. */
+/* Side column (≥ 64rem): one control per row, groups one under another. */
 @media (min-width: 64rem) {
-  .filters {
-    padding: var(--space-4);
-  }
-
   .filters__form {
     gap: var(--space-3);
   }
 
   .filters__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-5);
     margin-top: var(--space-2);
   }
 
   .fgroup {
     gap: var(--space-2);
-    padding: var(--space-1) 0 var(--space-2);
-    border-width: 1px 0 0;
-    border-radius: 0;
-    background: none;
-  }
-
-  .fgroup > legend {
-    padding: 0 var(--space-2) 0 0;
   }
 }
 
