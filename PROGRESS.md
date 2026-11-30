@@ -39,9 +39,14 @@ FASE_ACTUAL: 11
   - las reglas `Write(...)` no se usan;
   - los subagentes heredan las reglas.
 
+- Subido a `master` en 96e53a0 (con D-021 y la maquetación de las otras sesiones), 8ef18f5 (sha256 con LF, `.gitattributes`) y d5502a7 (`.gitignore` de `text/` y `render/`).
+- GitHub muestra el workflow como `active`.
+- **Comprobado a las 01:13:** <https://impulsax-licitaciones.pages.dev> ya muestra el panel y las «Fechas analizadas».
+- **Todavía no se ha ejecutado en GitHub:** el clasificador de permisos no dejó lanzar la ejecución manual desde esta sesión.
+
 **Pendiente del usuario:**
 1. Crear en GitHub el secreto `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) o `ANTHROPIC_API_KEY`. Sin él, el job falla al principio y no toca nada.
-2. Opcional: lanzar a mano la primera ejecución desde *Actions*.
+2. Opcional: lanzar a mano la primera ejecución desde *Actions → Actualización diaria de licitaciones → Run workflow* para verla antes de las 08:00.
 
 El primer cron (01/12, 08:00) procesará el 27, el 28 y el 30/11, y el siguiente el 25, el 26 y el 01/12.
 
