@@ -4,18 +4,19 @@
 # anterior, y los días que falten, con `pnpm run daily`:
 #   scrape → classify → download-documents → analyze → export → audit → merge.
 # - Si ninguna pasa el filtro amplio, no se llama a la IA y la ejecución acaba enseguida.
-# - Si hay candidatas, Claude Code en modo headless escribe los juicios y los análisis
-#   (Sonnet supervisa y los Haiku hacen los borradores; scraper/daily/prompts/). Usa
-#   herramientas restringidas y no tiene acceso a la red ni a git.
+# - Si hay candidatas, la API de Gemini escribe los juicios y los análisis (D-023): un modelo
+#   hace los borradores y otro los verifica (scraper/daily/gemini-tasks.ts). Gemini no tiene
+#   herramientas: solo devuelve JSON, que el pipeline valida (esquema y citas literales)
+#   antes de guardar nada.
 # - Solo se publican las fechas cuyo audit pasa. El commit a master lo despliega Cloudflare Pages.
 # - La cabecera de la web muestra el resultado (data/processed/daily-status.json).
 #
-# Secretos (Settings → Secrets and variables → Actions), basta con uno:
-#   CLAUDE_CODE_OAUTH_TOKEN  token de la suscripción de Claude (`claude setup-token`)
-#   ANTHROPIC_API_KEY        clave de la API de Anthropic (pago por uso)
-# Sin ninguno de los dos, el job se detiene al principio con un error que lo explica y no toca
-# nada; la web sigue mostrando la última revisión real.
-# Variable opcional: DAILY_AI_MAX_USD, el gasto máximo por sesión de Claude (solo con clave de API).
+# Secreto (Settings → Secrets and variables → Actions → Secrets):
+#   GEMINI_API_KEY  clave de la API de Gemini (Google AI Studio → Get API key)
+# Sin él, el job se detiene al principio con un error que lo explica y no toca nada; la web
+# sigue mostrando la última revisión real.
+# Variables opcionales (… → Variables): GEMINI_DRAFT_MODEL y GEMINI_VERIFY_MODEL, los modelos de
+# borrador y de verificación (por defecto, los de scraper/daily/gemini.ts).
 
 name: Actualización diaria de licitaciones
 
@@ -43,7 +44,6 @@ concurrency:
 
 env:
   MAX_BUDGET: '70000'
-  CLAUDE_CODE_VERSION: '2.1.332'
 
 jobs:
   update:
@@ -82,42 +82,34 @@ jobs:
       - name: ¿Hay IA disponible?
         id: ai
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -n "${CLAUDE_CODE_OAUTH_TOKEN}${ANTHROPIC_API_KEY}" ]; then
+          if [ -n "${GEMINI_API_KEY}" ]; then
             echo "flag=--ai" >> "$GITHUB_OUTPUT"
           else
             # A configuration error, not a data incident: stop before touching anything, so the
             # web keeps its last real status (GitHub emails the owner about the failed job).
-            echo "::error::Falta el secreto CLAUDE_CODE_OAUTH_TOKEN (o ANTHROPIC_API_KEY) en Settings → Secrets and variables → Actions. Sin IA no se pueden analizar ni publicar las licitaciones nuevas; no se ha tocado nada."
+            echo "::error::Falta el secreto GEMINI_API_KEY en Settings → Secrets and variables → Actions. Sin IA no se pueden analizar ni publicar las licitaciones nuevas; no se ha tocado nada."
             exit 1
           fi
-
-      - name: Claude Code
-        if: steps.ai.outputs.flag == '--ai'
-        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
 
       - name: Actualización diaria
         id: daily
         continue-on-error: true
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DAILY_AI_MAX_USD: ${{ vars.DAILY_AI_MAX_USD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_DRAFT_MODEL: ${{ vars.GEMINI_DRAFT_MODEL }}
+          GEMINI_VERIFY_MODEL: ${{ vars.GEMINI_VERIFY_MODEL }}
           AI_FLAG: ${{ steps.ai.outputs.flag }}
           INPUT_DATE: ${{ inputs.date }}
           INPUT_MAX_DATES: ${{ inputs.max_dates }}
         run: |
-          # Only the credential that exists (an empty variable could take precedence in the CLI).
-          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || unset CLAUDE_CODE_OAUTH_TOKEN
-          [ -n "$ANTHROPIC_API_KEY" ] || unset ANTHROPIC_API_KEY
-          args=("--max-budget=${MAX_BUDGET}" "${AI_FLAG}")
+          args=("--max-budget=${MAX_BUDGET}" "${AI_FLAG}" "--ai-provider=gemini")
           if [ -n "$INPUT_DATE" ]; then args+=("--date=${INPUT_DATE}"); fi
           if [ -n "$INPUT_MAX_DATES" ]; then args+=("--max-dates=${INPUT_MAX_DATES}"); fi
           pnpm run daily "${args[@]}"
 
-      # Second barrier against a misbehaving AI session (it reads untrusted documents):
+      # Second barrier against a misbehaving step (the AI reads untrusted documents):
       # outside the data of the processed dates nothing may change. It runs from this file,
       # which the run cannot modify.
       - name: Comprobar que solo cambian los datos esperados

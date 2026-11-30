@@ -1,5 +1,5 @@
 /**
- * `pnpm run daily --max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--trigger=schedule|manual|local]`
+ * `pnpm run daily --max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--ai-provider=gemini|claude] [--trigger=schedule|manual|local]`
  * `pnpm run merge`
  *
  * Daily update, run by the GitHub Actions cron at 08:00 Europe/Madrid
@@ -8,9 +8,12 @@
  *     nothing is downloaded and the run ends as `up_to_date`.
  *  2. For each date runs the pipeline steps in their own processes: scrape → classify →
  *     download-documents → analyze → export → audit. When classify or analyze stop because
- *     AI judgments are missing (D-009), a headless Claude Code session writes them
- *     (prompts/classify.md, prompts/analyze.md: Sonnet supervises, Haiku drafts) with
- *     restricted tools, and the step is run again; it must then finish with code 0.
+ *     AI judgments are missing (D-009), the AI writes them and the step is run again; it must
+ *     then finish with code 0. Providers (--ai-provider):
+ *       - gemini (default, D-023): the Gemini API, called in-process (gemini-tasks.ts): a draft
+ *         model and a verification model, answers validated before anything is written;
+ *       - claude: a headless Claude Code session (prompts/classify.md, prompts/analyze.md:
+ *         Sonnet supervises, Haiku drafts) with restricted tools.
  *     A date with no candidate never calls the AI ("descansa").
  *  3. `merge` rebuilds data/processed/tenders.json from the accepted dates (datasets.ts).
  *  4. Writes data/processed/daily-status.json (header of the web) and, in GitHub Actions,
@@ -30,6 +33,8 @@ import type { Logger } from '../lib/log.ts';
 import type { CommandContext } from '../main.ts';
 import { dateResult, nextStatus, planDates, publicationResults, shortDate, summaryMarkdown } from './core.ts';
 import { acceptanceProblem, acceptedDates, loadDatedDataset, rebuildMainDataset } from './datasets.ts';
+import { DEFAULT_DRAFT_MODEL, DEFAULT_VERIFY_MODEL, GeminiClient, type GeminiLike } from './gemini.ts';
+import { geminiAnalyze, geminiClassify, type TaskOutcome } from './gemini-tasks.ts';
 
 export const DAILY_STATUS_PATH = path.join(PATHS.processed, 'daily-status.json');
 const MAIN_SCRIPT = path.join(ROOT_DIR, 'scraper', 'main.ts');
@@ -37,7 +42,7 @@ const PROMPTS_DIR = path.join(ROOT_DIR, 'scraper', 'daily', 'prompts');
 /** Model of the headless session (supervisor); the drafts go to Haiku subagents (CLAUDE.md §2). */
 export const AGENT_MODEL = 'claude-sonnet-5-5';
 const MINUTE_MS = 60_000;
-/** Longest a single Claude session may run. */
+/** Longest a single AI session (Claude) or task (Gemini) may run. */
 const AGENT_TIMEOUT_MS = 120 * MINUTE_MS;
 /**
  * Time budget of a whole run (the workflow job allows 330 min): no new date starts in its last
@@ -46,8 +51,10 @@ const AGENT_TIMEOUT_MS = 120 * MINUTE_MS;
  */
 const DEFAULT_TIME_BUDGET_MIN = 280;
 const LAST_DATE_MARGIN_MS = 45 * MINUTE_MS;
-const SECRET_ENV = ['CLAUDE_CODE_OAUTH_TOKEN', 'ANTHROPIC_API_KEY'] as const;
+const SECRET_ENV = ['CLAUDE_CODE_OAUTH_TOKEN', 'ANTHROPIC_API_KEY', 'GEMINI_API_KEY'] as const;
 const TRIGGERS = ['schedule', 'manual', 'local'] as const;
+export const AI_PROVIDERS = ['gemini', 'claude'] as const;
+export type AiProvider = (typeof AI_PROVIDERS)[number];
 
 export type AgentKind = 'classify' | 'analyze';
 
@@ -119,13 +126,19 @@ function runStep(step: string, date: string, maxBudget: number): number {
   return r.status ?? 1;
 }
 
-interface AiConfig {
+export interface AiConfig {
+  provider: AiProvider;
   enabled: boolean;
   /** Why it is disabled (shown in the status). */
   reason: string;
+  /** Claude: CLI binary and optional spend cap per session. */
   bin: string;
-  maxUsd?: string;
-  /** Epoch ms after which no Claude session may still be running. */
+  maxUsd?: string | undefined;
+  /** Gemini: client and models (draft, verification). */
+  gemini?: { client: GeminiLike; models: { draft: string; verify: string } };
+  /** Gemini: models checked once, lazily (no request at all on a date without candidates). */
+  ready?: Promise<string | null>;
+  /** Epoch ms after which no AI session or request may still be running. */
   deadline: number;
 }
 
@@ -150,17 +163,59 @@ function runAgent(kind: AgentKind, date: string, maxBudget: number, ai: AiConfig
   return r.status ?? -1;
 }
 
-/** Runs a step that may need AI judgments: on exit 1, the agent writes them and the step is run again. */
-function stepWithAgent(kind: AgentKind, date: string, maxBudget: number, ai: AiConfig, log: Logger): string | null {
+/** Checks once that the key works and both models exist; the error message, or null. */
+export function geminiReady(ai: AiConfig): Promise<string | null> {
+  const g = ai.gemini;
+  if (g === undefined) return Promise.resolve('Gemini no está configurado');
+  ai.ready ??= (async () => {
+    try {
+      for (const m of new Set([g.models.draft, g.models.verify])) await g.client.checkModel(m);
+      return null;
+    } catch (err) {
+      return (err as Error).message;
+    }
+  })();
+  return ai.ready;
+}
+
+/** Short Spanish description of a Gemini task that did not complete everything. */
+export function geminiOutcomeText(o: TaskOutcome): string {
+  if (o.stopped !== null) return `Gemini se detuvo: ${o.stopped}`;
+  const first = o.failed[0];
+  return `Gemini: ${o.verified}/${o.pending} verificados${first ? `; ${first.key}: ${first.problems[0] ?? 'sin detalle'}` : ''}`;
+}
+
+async function runGemini(kind: AgentKind, date: string, ai: AiConfig, log: Logger): Promise<string> {
+  const notReady = await geminiReady(ai);
+  if (notReady !== null) return `Gemini no disponible: ${notReady}`;
+  const g = ai.gemini!;
+  const options = { date, client: g.client, models: g.models, deadline: Math.min(ai.deadline, Date.now() + AGENT_TIMEOUT_MS), log };
+  try {
+    const outcome = kind === 'classify' ? await geminiClassify(options) : await geminiAnalyze(options);
+    return geminiOutcomeText(outcome);
+  } catch (err) {
+    log.error(`Gemini (${kind}) falló`, { error: err });
+    return `Gemini falló: ${(err as Error).message}`;
+  }
+}
+
+/** Runs a step that may need AI judgments: on exit 1, the AI writes them and the step is run again. */
+async function stepWithAgent(kind: AgentKind, date: string, maxBudget: number, ai: AiConfig, log: Logger): Promise<string | null> {
   const label = kind === 'classify' ? 'La revisión semántica' : 'El análisis de los pliegos';
   let code = runStep(kind, date, maxBudget);
   if (code === 0) return null;
   if (code !== 1) return `${kind} terminó con código ${code}`;
   if (!ai.enabled) return `${label} necesita los juicios de IA y la IA no está disponible (${ai.reason})`;
-  const agent = runAgent(kind, date, maxBudget, ai, log);
+  let detail: string;
+  if (ai.provider === 'gemini') {
+    detail = await runGemini(kind, date, ai, log);
+  } else {
+    const agent = runAgent(kind, date, maxBudget, ai, log);
+    detail = `Claude: ${agent === -1 ? 'no se pudo ejecutar o se agotó el tiempo' : `código ${agent}`}`;
+  }
   code = runStep(kind, date, maxBudget);
   if (code === 0) return null;
-  return `${label} con IA no quedó completa (Claude: ${agent === -1 ? 'no se pudo ejecutar o se agotó el tiempo' : `código ${agent}`}; ${kind}: código ${code})`;
+  return `${label} con IA no quedó completa (${detail}; ${kind}: código ${code})`;
 }
 
 async function processDate(date: string, maxBudget: number, ai: AiConfig, log: Logger): Promise<DailyDateResult> {
@@ -171,11 +226,11 @@ async function processDate(date: string, maxBudget: number, ai: AiConfig, log: L
   try {
     let code = runStep('scrape', date, maxBudget);
     if (code !== 0) return fail(`scrape terminó con código ${code} (alguna fuente oficial falló)`);
-    const classify = stepWithAgent('classify', date, maxBudget, ai, log);
+    const classify = await stepWithAgent('classify', date, maxBudget, ai, log);
     if (classify !== null) return fail(classify);
     code = runStep('download-documents', date, maxBudget);
     if (code !== 0) return fail(`download-documents terminó con código ${code}`);
-    const analyze = stepWithAgent('analyze', date, maxBudget, ai, log);
+    const analyze = await stepWithAgent('analyze', date, maxBudget, ai, log);
     if (analyze !== null) return fail(analyze);
     code = runStep('export', date, maxBudget);
     if (code !== 0) return fail(`export terminó con código ${code}`);
@@ -196,15 +251,33 @@ export function readDailyStatus(file: string = DAILY_STATUS_PATH): DailyStatus |
   return parsed.data;
 }
 
-function aiConfig(enabledFlag: boolean, env: NodeJS.ProcessEnv, deadline: number): AiConfig {
+/** Gemini models of the run: GEMINI_DRAFT_MODEL / GEMINI_VERIFY_MODEL, or the defaults. */
+export function geminiModels(env: NodeJS.ProcessEnv): { draft: string; verify: string } {
+  return { draft: env['GEMINI_DRAFT_MODEL']?.trim() || DEFAULT_DRAFT_MODEL, verify: env['GEMINI_VERIFY_MODEL']?.trim() || DEFAULT_VERIFY_MODEL };
+}
+
+export function aiConfig(provider: AiProvider, enabledFlag: boolean, env: NodeJS.ProcessEnv, deadline: number, log?: Logger): AiConfig {
   const bin = env['CLAUDE_BIN']?.trim() || 'claude';
   const maxUsd = env['DAILY_AI_MAX_USD']?.trim() || undefined;
+  const inCi = env['GITHUB_ACTIONS'] === 'true';
+  const base = { provider, bin, maxUsd, deadline };
   if (!enabledFlag) {
-    const inCi = env['GITHUB_ACTIONS'] === 'true';
-    const reason = inCi ? 'falta el secreto CLAUDE_CODE_OAUTH_TOKEN o ANTHROPIC_API_KEY en GitHub' : 'desactivada con --no-ai';
-    return { enabled: false, reason, bin, maxUsd, deadline };
+    const reason = inCi ? 'falta el secreto GEMINI_API_KEY en GitHub' : 'desactivada con --no-ai';
+    return { ...base, enabled: false, reason };
   }
-  return { enabled: true, reason: '', bin, maxUsd, deadline };
+  if (provider === 'gemini') {
+    const apiKey = env['GEMINI_API_KEY']?.trim() ?? '';
+    if (apiKey === '') return { ...base, enabled: false, reason: inCi ? 'falta el secreto GEMINI_API_KEY en GitHub' : 'falta la variable de entorno GEMINI_API_KEY' };
+    const client = new GeminiClient({
+      apiKey,
+      onRetry: ({ attempt, waitMs, reason }) => {
+        process.stdout.write(`  Gemini: reintento ${attempt} en ${Math.round(waitMs / 1000)} s (${reason})\n`);
+        log?.warn('gemini: reintento', { attempt, waitMs, reason });
+      },
+    });
+    return { ...base, enabled: true, reason: '', gemini: { client, models: geminiModels(env) } };
+  }
+  return { ...base, enabled: true, reason: '' };
 }
 
 function timeBudgetMs(env: NodeJS.ProcessEnv): number {
@@ -250,13 +323,15 @@ export async function run(ctx: CommandContext): Promise<number> {
   const trigger = getEnum(args, 'trigger', TRIGGERS) ?? triggerFrom(process.env);
   const start = Date.now();
   const deadline = start + timeBudgetMs(process.env);
-  const ai = aiConfig(getBool(args, 'ai', true), process.env, deadline);
+  const provider = getEnum(args, 'ai-provider', AI_PROVIDERS) ?? 'gemini';
+  const ai = aiConfig(provider, getBool(args, 'ai', true), process.env, deadline, log);
 
   const startedAt = toZonedDateTime(new Date(start));
   const today = todayMadrid();
   const dates = planDates({ today, processed: acceptedDates(), maxDates, explicit });
-  process.stdout.write(`daily ${today}: ${dates.length === 0 ? 'no hay fechas pendientes' : `fechas a procesar ${dates.join(', ')}`}${ai.enabled ? '' : ` · IA no disponible (${ai.reason})`}\n`);
-  log.info('daily: plan', { today, dates, ai: ai.enabled, trigger });
+  const aiText = !ai.enabled ? ` · IA no disponible (${ai.reason})` : ai.gemini ? ` · IA: Gemini (${ai.gemini.models.draft} → ${ai.gemini.models.verify})` : ' · IA: Claude Code';
+  process.stdout.write(`daily ${today}: ${dates.length === 0 ? 'no hay fechas pendientes' : `fechas a procesar ${dates.join(', ')}`}${aiText}\n`);
+  log.info('daily: plan', { today, dates, ai: ai.enabled, provider: ai.provider, models: ai.gemini?.models, trigger });
 
   const results: DailyDateResult[] = [];
   const attemptedDates: string[] = [];

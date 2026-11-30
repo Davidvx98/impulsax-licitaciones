@@ -19,8 +19,9 @@ FASE_ACTUAL: 11
 
 - [x] Preparados 18 documentos de cuatro expedientes de webs o aplicaciones. Se recalculó el SHA-256 de los 18 originales. El extractor obtuvo texto de 15 y dejó tres sin extracción. Los cuatro análisis siguen pendientes.
 - [x] Revisión con Terra 6.1 y Luna 6. Histórico protegido, cinco diagnósticos de documentos corregidos, auditorías del 24 y 29 repetidas. Pasaron las 289 pruebas, tipos y build. Huellas de los ocho archivos revisados en [el relevo del 30/11](docs/agent-reports/CODEX-DIARIO-2026-11-30.md).
-- [~] Reanudar `pnpm run daily --max-budget=70000 --max-dates=3` con Claude autenticado. A las 02:02 el CLI local informó de límite de uso hasta las 03:30, hora de Madrid. La pasada de las 08:00 utiliza las credenciales de GitHub Actions. Verificar su resultado por separado.
-- [!] **Cron de GitHub sin credenciales (comprobado el 30/11 a las 03:37).** El workflow está `active`, pero tiene 0 ejecuciones y el repositorio tiene 0 secretos de Actions (`gh api …/actions/secrets` → `total_count: 0`). Mientras no exista `CLAUDE_CODE_OAUTH_TOKEN` o `ANTHROPIC_API_KEY`, la pasada de las 08:00 se detendrá en el paso «¿Hay IA disponible?» sin tocar nada. Cuando exista el secreto, procesará el 25, 26 y 27/11, que son las fechas sin auditoría aprobada.
+- [~] Reanudar el diario del 25, 26 y 27/11. Ahora la IA del cron es Gemini (D-023). En local, sin clave de Gemini, hay que usar `--ai-provider=claude` con el CLI autenticado (`CLAUDE_BIN`).
+- [x] **La IA del cron pasa a ser la API de Gemini (D-023, 30/11 04:10, petición del usuario).** Se añadieron `scraper/daily/gemini.ts` (cliente REST sin SDK) y `scraper/daily/gemini-tasks.ts` (borrador → verificación → hasta 2 reparaciones; solo se guardan las respuestas que superan las mismas validaciones que `classify` y `analyze`). También los prompts `scraper/daily/prompts/gemini-*.md`, el flag `--ai-provider=gemini|claude` y el workflow con el secreto `GEMINI_API_KEY` en lugar de Claude. Verificado: 306/306 tests (17 nuevos en `tests/scraper/gemini.test.ts`, con fetch y cliente falsos), typecheck 0/0/0 y build OK. **Sin probar contra la API real:** falta la clave.
+- [!] **Cron sin secreto (comprobado el 30/11 a las 03:37).** El workflow está `active`, pero tiene 0 ejecuciones y 0 secretos de Actions. Mientras no exista `GEMINI_API_KEY`, la pasada de las 08:00 se detendrá en «¿Hay IA disponible?» sin tocar nada. Cuando exista, procesará el 25, 26 y 27/11, que son las fechas sin auditoría aprobada. La primera ejecución real es también la primera prueba contra la API de Gemini; los modelos por defecto (`gemini-3.5-flash-lite` y `gemini-3.8-flash`) se tomaron de la lista oficial del 30/11 y se comprueban al arrancar.
 
 **2026-11-30, 01:10.** Petición del usuario: «Crea un cron a las 8 de la mañana (GitHub Actions) que haga una pasada de scraping todos los días y que aparezca en la cabecera; si no hay nada, que descanse; si hay, que añada las nuevas con todos sus datos» (D-022). Hecho y comprobado:
 - `.github/workflows/daily-update.yml`:
@@ -52,7 +53,7 @@ FASE_ACTUAL: 11
 - **Todavía no se ha ejecutado en GitHub:** el clasificador de permisos no dejó lanzar la ejecución manual desde esta sesión.
 
 **Pendiente del usuario:**
-1. Crear en GitHub el secreto `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) o `ANTHROPIC_API_KEY`. Sin él, el job falla al principio y no toca nada.
+1. Crear en GitHub el secreto `GEMINI_API_KEY` (Google AI Studio → *Get API key*; `gh secret set GEMINI_API_KEY`). Sin él, el job falla al principio y no toca nada (D-023; sustituye a los secretos de Claude).
 2. Opcional: lanzar a mano la primera ejecución desde *Actions → Actualización diaria de licitaciones → Run workflow* para verla antes de las 08:00.
 
 La programación incluye el 30/11 a las 08:00 de Madrid. Las fechas de cada pasada dependen de qué datasets auditados estén en la rama predeterminada cuando arranque.
@@ -341,6 +342,12 @@ Historial de la sesión 4:
     - Panel «Actualización automática diaria · 08:00» en la cabecera, con su estado: activa, última revisión y nuevas o «sin licitaciones nuevas», o con incidencias;
     - la ficha de fechas analizadas muestra el rango;
     - la metodología lista las fechas cubiertas.
+- D-023 (2026-11-30 04:10, petición del usuario: «con IA usaremos la API de Gemini puesta en GitHub Actions») **La IA de la actualización diaria es la API de Gemini.** Sustituye en el cron a la sesión headless de Claude Code de D-022.
+  - **Cómo.** REST `generateContent` con `fetch`, sin SDK ni dependencias nuevas. Modo JSON y una sola vuelta por petición. La clave va solo en la cabecera `x-goog-api-key`. Se reintentan 429, 5xx, timeouts y errores de red con espera exponencial, jitter y el `retryDelay` del servidor; 400, 401, 403 y 404 detienen la tarea. Antes de la primera petición se comprueba que existen los dos modelos, y solo si alguna fecha necesita IA.
+  - **Dos fases, como la política de modelos.** Un modelo barato hace los borradores (`gemini-3.5-flash-lite`) y otro más capaz verifica contra el registro o los pliegos (`gemini-3.8-flash`). Los dos son estables según <https://aistudio.google.com/docs/models> (consultada el 30/11) y se cambian con las variables `GEMINI_DRAFT_MODEL` y `GEMINI_VERIFY_MODEL` sin tocar el código. La clasificación va en lotes de 10 y el análisis, por expediente.
+  - **Seguridad y veracidad.** Gemini no tiene herramientas: solo devuelve JSON. El pipeline fija `key`, `reviewer`, `model` (el `modelVersion` que devuelve la API) y `reviewed_at`, y valida con las mismas funciones que `classify` (`checkEvidence`) y `analyze` (`validateAnalysis`: esquema, `doc_id` y cita literal en su página). Los problemas vuelven al modelo hasta 2 veces y solo se escriben las respuestas válidas. Después, `classify` y `analyze` se vuelven a ejecutar y deciden. El guard del workflow sigue igual.
+  - **Documentos.** Se envía el texto extraído con sus marcas de página, hasta 2,4 M caracteres por expediente. Los PDF sin capa de texto van adjuntos, hasta 12 MB por petición, y lo que se lea en ellos se cita con `section`, sin `quote`. Las fórmulas que solo están en imagen dentro de un PDF con texto quedan en `pending_review`: Gemini no puede renderizar páginas.
+  - **Claude Code** sigue disponible en local con `--ai-provider=claude` (D-022, sin cambios).
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -363,6 +370,7 @@ Historial de la sesión 4:
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-11-30 04:10 · Sesión 7, continuación (petición: «con IA usaremos la API de Gemini puesta en GitHub Actions») · D-023: Gemini sustituye a Claude Code en el cron. Archivos nuevos: `gemini.ts`, `gemini-tasks.ts`, `prompts/gemini-*.md` y `tests/scraper/gemini.test.ts`. Cambiados: `run.ts`, `flags.ts`, `main.ts`, el workflow, README y `.env.example`. Verificado: 306/306 tests, typecheck 0/0/0 y build OK. Sin prueba contra la API real porque falta `GEMINI_API_KEY`.
 - 2026-11-30 03:35 · Sesión 7 (Opus 5.5, VSCode; petición: «haz git push y ¿el cron ya funciona?»). Se subió el trabajo local de Codex: código del diario, datos del 24 al 29/11 y el relevo. Antes se comprobó lo siguiente: 289/289 tests, typecheck 0/0/0, build OK y ningún secreto en el diff. Estado del cron: workflow `active`, 0 ejecuciones y 0 secretos de Actions, de modo que la pasada de las 08:00 fallará por falta de credenciales hasta que el usuario cree el secreto.
 - 2026-11-30 · Codex con Terra 6.1 y Luna 6. Extracciones locales 25–28/11 y auditoría del día 28. Registros del scraper en `data/processed/<fecha>/scrape-audit.json`. Relevo y versiones de código revisadas en `docs/agent-reports/CODEX-DIARIO-2026-11-30.md`.
 - 2026-11-30 00:42-01:10 · Sesión 6 (Opus 5.5, VSCode; petición: cron diario a las 08:00 en GitHub Actions y aviso en la cabecera) · D-022.

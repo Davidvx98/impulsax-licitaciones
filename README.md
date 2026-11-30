@@ -100,7 +100,7 @@ SPEC §13 y D-009: el pipeline no llama a ninguna API de IA. La revisión semán
 - Revisión semántica: `data/processed/<fecha>/ai/classification-draft/<key>.json` (ejecutor, Haiku) y `ai/classification/<key>.json` (supervisor, Sonnet). Las citas de evidencia deben aparecer literalmente en el título, el objeto, un lote o la etiqueta CPV.
 - Análisis de pliegos: `ai/analysis-draft/<key>.json` y `ai/analysis/<key>.json`, con los bloques del contrato. Cada cita con `doc_id` debe aparecer en la página indicada del texto extraído. Guía: `docs/analysis-guide.md`.
 - La web no necesita ninguna API: lee el JSON ya validado.
-- En la actualización diaria, esos mismos archivos los escribe una sesión de Claude Code lanzada por el workflow, con el mismo reparto Haiku/Sonnet. `classify` y `analyze` los validan igual (véase «Actualización diaria automática»).
+- En la actualización diaria, esos mismos archivos los escribe la API de Gemini (D-023): un modelo hace los borradores y otro los verifica. `classify` y `analyze` los validan igual (véase «Actualización diaria automática»).
 
 ### Actualización diaria automática
 
@@ -108,10 +108,13 @@ El workflow `.github/workflows/daily-update.yml` se ejecuta **todos los días a 
 
 1. **Qué fechas.** Ayer, que a las 08:00 ya está completo, y los días que hayan quedado pendientes: como mucho 3 por ejecución y 10 días hacia atrás, desde el 25/11/2026. Si no queda ninguna, termina sin descargar nada.
 2. **Por cada fecha:** `scrape → classify → download-documents → analyze → export → audit`. Si ninguna licitación pasa el filtro amplio, no se llama a la IA y la fecha acaba como «sin licitaciones nuevas».
-3. **IA, solo si hace falta.** Si `classify` o `analyze` se detienen porque faltan juicios, se lanza Claude Code en modo headless con `scraper/daily/prompts/classify.md` o `analyze.md`. Sonnet supervisa y los Haiku hacen los borradores, con las mismas barreras de citas literales. Las herramientas están limitadas:
-   - solo puede escribir los archivos de IA de esa fecha y su informe en `docs/agent-reports/daily/`;
-   - solo puede ejecutar el comando de validación del paso;
-   - no tiene red ni git.
+3. **IA, solo si hace falta.** Si `classify` o `analyze` se detienen porque faltan juicios, el pipeline llama a la API de Gemini (`scraper/daily/gemini-tasks.ts`, prompts en `scraper/daily/prompts/gemini-*.md`):
+   - un modelo hace los borradores (por defecto `gemini-3.5-flash-lite`) y otro los verifica contra el registro o los pliegos (por defecto `gemini-3.8-flash`);
+   - Gemini no tiene herramientas: solo devuelve JSON. El pipeline lo valida con las mismas comprobaciones que `classify` y `analyze` (esquema, citas literales en su página, `doc_id`) y le devuelve los problemas hasta dos veces;
+   - solo se guardan las respuestas válidas, en los archivos de IA de esa fecha, con un informe en `docs/agent-reports/daily/`;
+   - los PDF sin capa de texto se adjuntan tal cual. Lo que se lea en ellos se cita con `section`, sin `quote`.
+
+   En local se puede usar Claude Code en su lugar con `--ai-provider=claude`.
 
    Después, el workflow rechaza cualquier cambio fuera de los datos de las fechas procesadas.
 4. **Publicar.** `merge` publica solo las fechas que pasan `audit`. El commit a `master` dispara el despliegue de Cloudflare Pages. Se versionan los JSON de la fecha, pero no el texto extraído ni las páginas renderizadas, que son regenerables.
@@ -124,11 +127,9 @@ La cabecera de la web muestra el estado, leído de `data/processed/daily-status.
 
 Las estadísticas y la metodología indican las fechas cubiertas.
 
-**Credenciales.** En GitHub, *Settings → Secrets and variables → Actions*, hace falta uno de estos dos secretos:
-- `CLAUDE_CODE_OAUTH_TOKEN`: token de la suscripción de Claude, que se genera con `claude setup-token` y consume la cuota del plan;
-- `ANTHROPIC_API_KEY`: clave de la API, de pago por uso. Con clave se puede limitar el gasto por sesión con la variable `DAILY_AI_MAX_USD`.
+**Credenciales.** En GitHub, *Settings → Secrets and variables → Actions*, hace falta el secreto `GEMINI_API_KEY`, la clave de la API de Gemini que se crea en Google AI Studio (*Get API key*). Hay dos variables opcionales para cambiar de modelo sin tocar el código: `GEMINI_DRAFT_MODEL` y `GEMINI_VERIFY_MODEL`. Antes de procesar nada, el pipeline comprueba que la clave funciona y que los dos modelos existen.
 
-Sin ninguno, el job se detiene al principio con un error que lo explica y no toca nada. La web sigue mostrando la última revisión real y GitHub avisa por correo. En local, `pnpm run daily --no-ai` hace todo lo que no necesita IA y marca como fallidas las fechas que sí la necesitan.
+Sin el secreto, el job se detiene al principio con un error que lo explica y no toca nada. La web sigue mostrando la última revisión real y GitHub avisa por correo. En local, `pnpm run daily --no-ai` hace todo lo que no necesita IA y marca como fallidas las fechas que sí la necesitan.
 
 ### Contrato de datos
 
