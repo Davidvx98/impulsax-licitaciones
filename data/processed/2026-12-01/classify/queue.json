@@ -2,10 +2,10 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-03T09:52:10.833Z",
-  "run_id": 10,
+  "generated_at": "2026-12-04T15:50:41.540Z",
+  "run_id": 6,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 21,
+  "count": 22,
   "items": [
     {
       "key": "placsp-1044-14362776",
@@ -868,6 +868,40 @@
       "keyword_hits": [
         "\\bsistemas? informaticos?\\b (title)",
         "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21057414",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cCR2%2Bjjd46z10HRJw8TEnQ%3D%3D",
+      "folder_id": "2026/EA24/00003874E",
+      "contracting_body": "Jefatura de la Sección Económico Administrativa 24 de la Base Aérea de Morón",
+      "title": "2212/GRUAPO/INFRA/Obra de adecuación de acometidas en plataforma de estacionamiento de aeronaves de la Base Aérea de Málaga",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "45000000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "3",
+      "budget_without_tax": 9917.35,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)"
       ],
       "negative_hits": [],
       "hints": {

@@ -2,14 +2,14 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-03T09:52:10.833Z",
-  "run_id": 10,
+  "generated_at": "2026-12-04T15:50:41.540Z",
+  "run_id": 6,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 0,
-    "uncertain": 0,
-    "pending": 21,
+    "selected": 4,
+    "excluded": 5,
+    "uncertain": 3,
+    "pending": 10,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -20,13 +20,36 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-14362776",
+        "fits": "yes",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Suministro de programa informático de gestión documental, lo cual corresponde a la adquisición e implantación de software especializado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de programa informático de gestión documental para EUSKALDUNA JAUREGIA - PALACIO EUSKALDUNA, S.A."
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-14362776.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20606723",
@@ -34,13 +57,36 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20606723",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "datos",
+          "saas_integraciones"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Contratación de productos de la plataforma analítica Microsoft Fabric y Power BI Pro junto con servicios asociados para la Oficina del Dato.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación por un año de los productos de la Plataforma Analítica Microsoft Fabric y Power Bi Pro y Servicios sobre esta plataforma para la Oficina del Dato."
+          },
+          {
+            "field": "cpv:72268000",
+            "quote": "Servicios de suministro de «software»."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20606723.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20792223",
@@ -48,13 +94,28 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20792223",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es el asesoramiento técnico ambiental y la realización de auditorías para la certificación ISO y EMAS, sin relación con desarrollo tecnológico o software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Asesoramiento técnico ambiental en el Sistema de Gestión Ambiental de Ihobe, la red Ekoetxea, así como auditorías internas para la renovación de los certificados Emas e ISO 14001"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20792223.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20858268",
@@ -62,13 +123,28 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20858268",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Se trata de la digitalización de expedientes físicos de un archivo histórico, un servicio de archivo y digitalización documental sin desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Digitalización de expedientes del fondo del Archivo Histórico Provincial de Gipuzkoa"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20858268.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20858274",
@@ -76,13 +152,34 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20858274",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Servicios de apoyo informático para una aplicación específica (FISCALICEX), pero es necesario revisar los pliegos para confirmar si incluye mantenimiento de software o soporte genérico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios FISCALICEX para Tribunal Vasco de Cuentas Públicas (TVCP)"
+          },
+          {
+            "field": "cpv:72600000",
+            "quote": "Servicios de apoyo informático y de consultoría."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20858274.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20881411",
@@ -90,13 +187,37 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20881411",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Contrato de servicios enfocado específicamente en la actualización y el mantenimiento de la página web institucional.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de servicios para la actualización y mantenimiento de la página Web del Ayuntamiento de Ribera Alta"
+          },
+          {
+            "field": "cpv:72413000",
+            "quote": "Servicios de diseño de sitios web WWW."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20881411.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20928147",
@@ -104,13 +225,32 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20928147",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato consiste puramente en el arrendamiento de licencias de un software estadístico, sin incluir servicios de desarrollo, implantación o mantenimiento asociado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Arrendamiento de licencias Blaise"
+          },
+          {
+            "field": "cpv:48463000",
+            "quote": "Paquetes de software estadístico."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20928147.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-20963088",
@@ -118,13 +258,34 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20963088",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Incluye la gestión y alimentación de contenidos de un sitio web, tareas habituales de mantenimiento y actualización web.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Gestión y alimentación de la web de la Red Vasca de Información Europea, REVIE"
+          },
+          {
+            "field": "cpv:72400000",
+            "quote": "Servicios de Internet."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-20963088.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21030530",
@@ -133,25 +294,59 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21030530",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un contrato de obras para la construcción y ampliación de infraestructuras educativas (colegios e institutos), por lo que no es de carácter tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Crecimiento de la red de infraestructuras educativas de la Comunidad de Madrid mediante 3 lotes. lote 1: “ampliación del CEIPSO Nuestra Señora del Rosario en Valdemoro”. lote 2: “construcción de gimnasio y edificio destinado a nuevas aulas en el IES Cortes de Cádiz en El Molar”. lote 3: “construcción de CEIP (linea 4) en el sector “AR Nuevo Tres Cantos”"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21030530.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21036888",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-21036888",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título remite al pliego de cláusulas administrativas particulares sin ofrecer detalles en el texto, por lo que es necesario consultar el documento oficial para determinar su naturaleza.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Veure Plec de Clàusules Administratives Particulars"
+          },
+          {
+            "field": "cpv:73110000",
+            "quote": "Servicios de investigación."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:40:56+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21036888.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21038324",
@@ -291,13 +486,59 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21041501",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título 'Sistema informatico' es sumamente genérico y no aporta información suficiente para determinar si se trata de suministro de hardware, licenciamiento o un desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informatico"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:50:41+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21041501.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21057414",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21057414",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Se trata de obras de adecuación de acometidas en una plataforma de aeronaves de una base aérea, una actuación puramente física de obra civil ajena a las TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "2212/GRUAPO/INFRA/Obra de adecuación de acometidas en plataforma de estacionamiento de aeronaves de la Base Aérea de Málaga"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:50:41+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21057414.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     }
   ]
 }

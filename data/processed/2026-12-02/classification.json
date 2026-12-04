@@ -2,14 +2,14 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-02",
   "max_budget": 70000,
-  "generated_at": "2026-12-03T10:17:44.258Z",
-  "run_id": 14,
+  "generated_at": "2026-12-04T15:55:51.544Z",
+  "run_id": 10,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
+    "selected": 1,
     "excluded": 0,
-    "uncertain": 0,
-    "pending": 15,
+    "uncertain": 4,
+    "pending": 10,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -153,13 +153,38 @@
       "key": "placsp-1044-21048304",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21048304",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "saas_integraciones",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato incluye la implantación, parametrización y mantenimiento de un software de gestión de nóminas y SaaS, lo cual encaja en servicios de software e integraciones.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contractació per la implantació, parametrització i manteniment de'un programari per a la gestió de nòmines i seguretat social, amb portal de l'empleat, allotjament en modalitat SaaS, migració de dades, formació i suport a l'Ajuntament de la Garriga."
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:55:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-21048304.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21049351",
@@ -167,13 +192,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21049351",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título es demasiado genérico y el presupuesto exiguo, por lo que no es posible determinar si se trata de software, hardware u otro suministro informático sin leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:55:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1143-21049351.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21049431",
@@ -181,13 +221,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21049431",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título 'Sistema informático' no ofrece detalles suficientes para discernir si el objeto principal es software o hardware.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:55:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1143-21049431.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21049556",
@@ -195,13 +250,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21049556",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "La descripción del título es genérica y requiere consultar la documentación para conocer el verdadero objeto del contrato.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:55:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1143-21049556.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21049720",
@@ -209,13 +279,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21049720",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título genérico no permite confirmar si se trata de desarrollo, software o soporte técnico fuera de objeto.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-04T16:55:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1143-21049720.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     }
   ]
 }
