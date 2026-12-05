@@ -1,0 +1,942 @@
+{
+  "key": "placsp-1044-20635680",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-05T17:50:39+01:00",
+  "changes": "Corregidas las citas y campos señalados por la validación: 1) En what.accessibility se acotó la cita en la página 7 del PPT para no verse afectada por el texto de firma embebido. 2) En money.guarantees y solvency.guarantees se corrigió el texto de la cita de la página 20 ('cuantía será igual...') que cruzaba desde la página 19. 3) En deadline (deadline_iso, date, time, timezone) se pasó a not_specified sin citar erróneamente el PCAP para datos que solo constan en el XML oficial, anotándolo en note. 4) En criteria.declared_total se corrigió a not_specified (null) y se actualizó points_check, ya que el PCAP remite al cuadro de características y el Anexo IX solo recoge 51 puntos de criterios por fórmulas. 5) Se ajustaron las citas de abnormal_low, vat_rate y difficulty.workload para cumplir estrictamente el rango de 5 a 25 palabras.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "desarrollo_web",
+    "software",
+    "datos"
+  ],
+  "subcategories": [
+    "aplicaciones_web"
+  ],
+  "documents_read": [
+    "legal-c077bdc4c7",
+    "technical-58e73a7743"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios para la migración de la información histórica de Lotus Notes/Domino (expedientes, registros de entrada y salida, metadatos y ficheros adjuntos) y el desarrollo e implantación de una plataforma web autónoma instalada en infraestructura municipal para su consulta, incluyendo el mantenimiento durante cuatro años.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "SERVICIO DE MIGRACIÓN DE LA INFORMACIÓN HISTÓRICA DE LOTUS NOTES/DOMINO Y DESARROLLO E IMPLANTACIÓN DE UNA PLATAFORMA WEB PARA SU CONSULTA"
+        },
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "1. Antecedentes y finalidad",
+          "quote": "La finalidad de la contratación es preservar y poner a disposición del Ayuntamiento toda la información histórica incluida en el alcance, mediante una solución web autónoma instalada en infraestructura municipal"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Análisis técnico y funcional de las bases de datos Lotus Notes/Domino (BD1.nsf y BD2.nsf)",
+        "Inventario completo de documentos, formularios, vistas, campos, relaciones y ficheros adjuntos",
+        "Diseño del modelo de datos de destino, arquitectura y mapeo de información",
+        "Desarrollo o configuración de la plataforma web de consulta y de los procedimientos repetibles de extracción, transformación y carga (ETL)",
+        "Ejecución de migraciones piloto y definitiva, con conciliación y tratamiento de excepciones",
+        "Pruebas funcionales, de seguridad, rendimiento, integridad y recuperación",
+        "Formación del personal y transferencia de conocimiento",
+        "Mantenimiento de la plataforma durante cuatro años"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "2. Objeto del contrato",
+          "quote": "Constituye el objeto del contrato la prestación integral de los servicios de análisis, inventario, extracción, transformación, migración, verificación, desarrollo o configuración, implantación, documentación, formación y puesta en producción necesarios"
+        },
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "correspondiente a la migración, implantación y cuatro años de mantenimiento"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Permitir consultar la información histórica mediante navegador web sin instalar componentes específicos",
+        "Navegación jerárquica por categorías y tipos de expediente",
+        "Búsqueda general y filtros combinables por número de expediente o registro, tipo y categoría, asunto, rango de fechas, interesado, estado y unidad administrativa",
+        "Consulta estructurada de la ficha de expedientes, metadatos, relaciones y registros históricos de entrada y salida",
+        "Visualización o descarga de documentos y ficheros adjuntos conservando su asociación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "9. Plataforma web de consulta",
+          "quote": "La información migrada se pondrá a disposición mediante una aplicación web accesible desde los navegadores corporativos actuales, sin necesidad de instalar componentes específicos en los puestos de usuario"
+        },
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "9.1. Navegación",
+          "quote": "La plataforma deberá permitir navegación jerárquica por categorías y tipos de expediente"
+        },
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "9.2. Búsqueda y filtrado",
+          "quote": "La aplicación deberá disponer de búsqueda general y filtros combinables"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Solución web autónoma instalada en infraestructura local / on-premise del Ayuntamiento",
+        "Sin dependencia operativa de Lotus Notes/Domino una vez aceptada la migración",
+        "Sin licencias comerciales recurrentes obligatorias para su explotación ordinaria"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "1. Antecedentes y finalidad",
+          "quote": "mediante una solución web autónoma instalada en infraestructura municipal, de forma que pueda retirarse definitivamente el actual servidor Lotus Notes/Domino"
+        },
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "11. Licenciamiento, apertura e independencia",
+          "quote": "La explotación ordinaria de la solución no deberá requerir la adquisición, suscripción o renovación de licencias comerciales obligatorias"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Plan de proyecto y planificación definitiva",
+        "Documento de análisis e inventario de Lotus Notes/Domino e inventario de bases DB1.nsf y DB2.nsf",
+        "Modelo de datos de destino y mapeo origen-destino",
+        "Código fuente desarrollado, scripts y utilidades de extracción, transformación, carga y despliegue",
+        "Plataforma web instalada y configurada en infraestructura municipal",
+        "Informes de migración definitiva, conciliación, integridad y de excepciones e incidencias",
+        "Plan de pruebas y evidencias de resultados",
+        "Manual de administración y manual de usuario",
+        "Documentación de seguridad y procedimiento de copias de seguridad y restauración",
+        "Acta o documento de transferencia de conocimiento y formación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "21. Documentación y entregables",
+          "quote": "La adjudicataria deberá entregar, como mínimo, los siguientes documentos y materiales, actualizados conforme a la solución finalmente implantada"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración opcional con el sistema corporativo de identidad del Ayuntamiento si es susceptible de ello y no introduce licenciamiento adicional obligatorio"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "12. Autenticación, autorización y perfiles",
+          "quote": "Si el Ayuntamiento dispone de un sistema corporativo de identidad susceptible de integración, se analizará su utilización siempre que no introduzca licenciamiento adicional obligatorio no previsto"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento de la plataforma durante un periodo de cuatro años incluido en la oferta económica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "33.000,00 € sin IVA, correspondiente a la migración, implantación y cuatro años de mantenimiento"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Formación para los usuarios y administradores designados por el Ayuntamiento sobre uso de la plataforma, búsquedas, consulta de documentos, administración básica, gestión de usuarios, permisos, copias de seguridad y diagnóstico básico de incidencias"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "22. Formación y transferencia de conocimiento",
+          "quote": "El adjudicatario realizará la formación necesaria para los usuarios y administradores designados por el Ayuntamiento."
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "La interfaz web deberá diseñarse siguiendo criterios de usabilidad, claridad y consistencia, atendiendo los requisitos de accesibilidad exigibles al sector público y adaptándose razonablemente a diferentes tamaños de pantalla y resoluciones"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "20. Accesibilidad y usabilidad",
+          "quote": "La interfaz web deberá diseñarse siguiendo criterios de usabilidad, claridad y consistencia."
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Diseño compatible con las obligaciones de seguridad aplicables al sistema municipal y con el Esquema Nacional de Seguridad (ENS)",
+        "Medidas relativas a autenticación, autorización, gestión de sesiones, protección de comunicaciones, mínimo privilegio, registro de actividad, gestión de errores, actualización de componentes, copias de seguridad, restauración y protección frente a vulnerabilidades web",
+        "Registro de actividad y auditoría de accesos y operaciones relevantes"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "13. Seguridad, ENS y protección de datos",
+          "quote": "La solución deberá diseñarse, implantarse y documentarse de forma compatible con las obligaciones de seguridad aplicables al sistema municipal y con el Esquema Nacional de Seguridad (ENS)"
+        },
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "14. Registro de actividad y auditoría",
+          "quote": "La aplicación deberá registrar los accesos y operaciones relevantes que determine el Ayuntamiento"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Compromiso de adscripción de medios personales con la titulación y experiencia exigidas, incluyendo un profesional adscrito con nivel de euskera acreditado"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 49,
+          "section": "ANEXO IV.- MODELO DE DECLARACIÓN DE COMPROMISO DE ADSCRIPCIÓN DE MEDIOS",
+          "quote": "Compromiso de adscripción de medios personales:"
+        },
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "Competencia en euskera del profesional adscrito al contrato"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 33000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "precio máximo de licitación: 33.000,00 € sin IVA"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 6930,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "Concepto Precio (sin IVA) IVA (21%) TOTAL"
+        }
+      ],
+      "note": "Calculado como el 21% de 33.000,00 €."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "Concepto Precio (sin IVA) IVA (21%) TOTAL"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 39930,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "Concepto Precio (sin IVA) IVA (21%) TOTAL"
+        }
+      ],
+      "note": "Calculado como 33.000,00 € más 21% de IVA (6.930,00 €)."
+    },
+    "estimated_value": {
+      "value": 39600,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "4.- Valor estimado del contrato",
+          "quote": "El valor estimado del contrato, calculado conforme al artículo 101 de la LCSP y recogido en"
+        }
+      ],
+      "note": "El PCAP remite al cuadro de características; el importe de 39.600,00 € figura en el registro oficial XML de PLACSP."
+    },
+    "duration": {
+      "value": {
+        "text": "4 años (incluyendo el mantenimiento)",
+        "months": 48
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "correspondiente a la migración, implantación y cuatro años de mantenimiento. La oferta se"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "7.- Plazo y lugar de ejecución del servicio"
+        }
+      ]
+    },
+    "extensions": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "7.- Plazo y lugar de ejecución del servicio"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "El pago del servicio se efectuará una vez sea entregado y recibido de conformidad, previa presentación de facturas o documento equivalente, certificaciones si son entregas parciales y acta de recepción cuando proceda",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "44.- Abonos al contratista",
+          "quote": "El pago del servicio se efectuará una vez sea entregado y recibido de conformidad, previa presentación de facturas o documento equivalente"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Podrán efectuarse recepciones parciales sobre aquellas partes del contrato susceptibles de ser utilizadas de forma independiente y abonos a cuenta por operaciones preparatorias.",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "44.- Abonos al contratista",
+          "quote": "La contratista tendrá derecho a percibir abonos a cuenta por el importe de las operaciones preparatorias de la ejecución del contrato"
+        },
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "46.1.- Recepción y liquidación",
+          "quote": "Así mismo, podrán efectuarse recepciones parciales sobre aquellas partes del contrato susceptibles de ser utilizadas de forma independiente."
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Abonos a cuenta por operaciones preparatorias",
+        "Pago a la entrega y recepción de conformidad del servicio"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "44.- Abonos al contratista",
+          "quote": "El pago del servicio se efectuará una vez sea entregado y recibido de conformidad, previa presentación de facturas"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva igual al 5 por 100 del importe del precio final ofertado, excluido el IVA.",
+        "definitive": "5 % del precio final ofertado (IVA excluido)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 20,
+          "section": "33.3.- Garantía definitiva",
+          "quote": "cuantía será igual al 5 por 100 del importe del precio final ofertado por la licitadora, excluido el Impuesto sobre el Valor Añadido."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "27.- Criterios de adjudicación"
+        }
+      ],
+      "note": "El pliego remite al apartado 19 del cuadro de características para la totalidad de criterios y ponderaciones. En el Anexo IX figuran detallados únicamente los criterios evaluables mediante fórmulas, que suman 51 puntos (oferta económica: 31, euskera: hasta 15, igualdad: 5)."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 31,
+        "kind": "price",
+        "how_calculated": "Puntuación = 31 × {(PML – PO) / (PML – POMV)}. La oferta que iguale el precio máximo de licitación obtendrá 0 puntos.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-c077bdc4c7",
+            "doc_type": "PCAP",
+            "page": 56,
+            "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+            "quote": "Valoración: hasta 31 puntos. Puntuación = 31 × {(PML – PO) / (PML – POMV)}. La oferta que iguale el precio máximo de licitación obtendrá 0 puntos."
+          }
+        ]
+      },
+      {
+        "name": "Competencia en euskera del profesional adscrito al contrato",
+        "max_points": 15,
+        "kind": "automatic",
+        "how_calculated": "B2 o equivalente: 0 puntos; C1 o equivalente: 10 puntos; C2 o equivalente: 15 puntos.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-c077bdc4c7",
+            "doc_type": "PCAP",
+            "page": 56,
+            "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+            "quote": "El profesional adscrito que trabaje con la aplicación en euskera o con sus usuarios deberá acreditar, como mínimo, el nivel B2."
+          }
+        ]
+      },
+      {
+        "name": "Igualdad de mujeres y hombres",
+        "max_points": 5,
+        "kind": "automatic",
+        "how_calculated": "Se valorará con 5 puntos el compromiso de formar a la plantilla que ejecute el contrato con un mínimo de 5 horas anuales de formación en materia de igualdad de mujeres y hombres.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-c077bdc4c7",
+            "doc_type": "PCAP",
+            "page": 57,
+            "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+            "quote": "Se valorará con 5 puntos el compromiso de formar a la plantilla que ejecute el contrato con un mínimo de 5 horas anuales de formación"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 51,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Puntuación = 31 × {(PML – PO) / (PML – POMV)}",
+        "formula_normalized": "P = 31 * (PML - PO) / (PML - POMV)",
+        "variables": [
+          {
+            "symbol": "PML",
+            "meaning": "Precio máximo de licitación"
+          },
+          {
+            "symbol": "PO",
+            "meaning": "Precio ofertado"
+          },
+          {
+            "symbol": "POMV",
+            "meaning": "Precio de la oferta más ventajosa o baja"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+          "quote": "Valoración: hasta 31 puntos. Puntuación = 31 × {(PML – PO) / (PML – POMV)}."
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "los parámetros objetivos, en virtud de los cuales se entenderá que la proposición no puede ser cumplida por ser considerada anormalmente baja.",
+        "legal_reference": "Artículo 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Se remite a los parámetros objetivos del cuadro de características y al procedimiento general del artículo 149 de la LCSP para ofertas anormalmente bajas.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Requerimiento de justificación y desgloses detallados conforme al artículo 149 de la LCSP."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "30.- Ofertas con valores anormalmente bajos",
+          "quote": "los parámetros objetivos, en virtud de los cuales se entenderá que la proposición no puede ser cumplida por ser considerada anormalmente baja."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "16.- Presentación de proposiciones"
+        }
+      ],
+      "note": "El PCAP remite al anuncio de licitación publicado en el perfil de contratante. El XML oficial de PLACSP indica 2026-10-21 23:59:00."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "16.- Presentación de proposiciones"
+        }
+      ],
+      "note": "Remitido al anuncio de licitación en el perfil de contratante."
+    },
+    "time": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "16.- Presentación de proposiciones"
+        }
+      ],
+      "note": "Remitido al anuncio de licitación en el perfil de contratante."
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "16.- Presentación de proposiciones"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Plataforma de licitación electrónica www.contratacion.euskadi.eus",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "16.- Presentación de proposiciones",
+          "quote": "Las proposiciones se presentarán a través de la plataforma de licitación electrónica www.contratacion.euskadi.eus en el plazo señalado en el anuncio de licitación"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://www.contratacion.euskadi.eus/inicio/",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 42,
+          "section": "ANEXO I.- INSTRUCCIONES PARA LA LICITACIÓN ELECTRÓNICA",
+          "quote": "Para utilizar el sistema deberá accederse al portal: https://www.contratacion.euskadi.eus/inicio/"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Electrónica a través de la plataforma contratacion.euskadi.eus en tres sobres o archivos electrónicos (Documentación administrativa, Juicios de valor, Oferta económica y fórmulas).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "18.- Contenido de las proposiciones",
+          "quote": "Las proposiciones se presentarán en los sobres o archivos electrónicos que se indican en las cláusulas siguientes, por la licitadora o persona que ostente"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre UNO: Documentación administrativa (DEUC, compromiso de UTE en su caso, adscripción de medios, declaración de grupo empresarial, código de conducta, confidencialidad)",
+        "Sobre DOS: Documentación a valorar conforme a un juicio de valor (si procede)",
+        "Sobre TRES: Oferta económica y documentación evaluable mediante fórmulas (Anexo IX)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "18.- Contenido de las proposiciones",
+          "quote": "Las proposiciones se presentarán en los sobres o archivos electrónicos que se indican en las cláusulas siguientes, por la licitadora o persona que ostente"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Acreditación de la solvencia económica y financiera por los medios previstos en los artículos 87 y 90 de la LCSP y especificados en el cuadro de características.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "33.2.- Presentación de la documentación justificativa",
+          "quote": "Acreditación de su solvencia económica, financiera y técnica o profesional por alguno de los medios previstos en los artículos 87 y 90 de la LCSP"
+        }
+      ]
+    },
+    "technical": {
+      "value": "Acreditación de la solvencia técnica o profesional por los medios previstos en la LCSP y detallados en el cuadro de características.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "33.2.- Presentación de la documentación justificativa",
+          "quote": "Acreditación de su solvencia económica, financiera y técnica o profesional por alguno de los medios previstos en los artículos 87 y 90 de la LCSP"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "33.2.- Presentación de la documentación justificativa"
+        }
+      ],
+      "note": "Se remite genéricamente a los artículos 87 y 90 de la LCSP y al cuadro de características no disponible en el texto principal."
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "33.2.- Presentación de la documentación justificativa"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "19.- Sobre o Archivo electrónico nº UNO"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 31,
+          "section": "38.2.8.- Condiciones respecto del personal"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Estar dado de alta y disponer certificación vigente en el Registro de Licitadores y Empresas Clasificadas de Euskadi o en el ROLECE, o en su defecto habilitación temporal para licitación electrónica.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 42,
+          "section": "ANEXO I.- INSTRUCCIONES PARA LA LICITACIÓN ELECTRÓNICA",
+          "quote": "Estar dado de alta y disponer certificación vigente en el Registro de Licitadores y Empresas Clasificadas de Euskadi."
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "La solución deberá diseñarse, implantarse y documentarse de forma compatible con las obligaciones de seguridad aplicables al sistema municipal y con el Esquema Nacional de Seguridad (ENS).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-58e73a7743",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "13. Seguridad, ENS y protección de datos",
+          "quote": "La solución deberá diseñarse, implantarse y documentarse de forma compatible con las obligaciones de seguridad aplicables al sistema municipal y con el Esquema Nacional de Seguridad (ENS)"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": "Garantía definitiva del 5% del precio final ofertado (IVA excluido).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c077bdc4c7",
+          "doc_type": "PCAP",
+          "page": 20,
+          "section": "33.3.- Garantía definitiva",
+          "quote": "cuantía será igual al 5 por 100 del importe del precio final ofertado por la licitadora, excluido el Impuesto sobre el Valor Añadido."
+        }
+      ]
+    },
+    "exclusion_risks": []
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 5.6,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 4,
+      "label": "Fácil"
+    },
+    "global": {
+      "score": 5.2,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Requiere la extracción, transformación y migración de información compleja desde bases de datos Lotus Notes/Domino (más de 12 años de antigüedad, ficheros NSF, adjuntos y metadatos) hacia una nueva plataforma web local con requisitos estrictos de integridad, conciliación y compatibilidad con el ENS.",
+        "references": [
+          {
+            "doc_id": "technical-58e73a7743",
+            "doc_type": "PPT",
+            "page": 1,
+            "section": "1. Antecedentes y finalidad",
+            "quote": "El Ayuntamiento dispone de un sistema de información basado en Lotus Notes/Domino que ha sido utilizado durante más de doce años"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 4,
+        "justification": "Contrato administrativo estándar con tramitación electrónica a través de la plataforma de Euskadi, DEUC, garantía definitiva del 5% y cumplimiento de códigos de conducta e integridad.",
+        "references": [
+          {
+            "doc_id": "legal-c077bdc4c7",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "16.- Presentación de proposiciones",
+            "quote": "Las proposiciones se presentarán a través de la plataforma de licitación electrónica www.contratacion.euskadi.eus en el plazo señalado en el anuncio de licitación"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Despliegue on-premise en infraestructura municipal con integración opcional al sistema de identidad corporativo.",
+        "references": [
+          {
+            "doc_id": "technical-58e73a7743",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "10. Arquitectura y despliegue",
+            "quote": "La solución deberá desplegarse íntegramente en infraestructura local/on-premise del Ayuntamiento. No se admitirá una dependencia obligatoria de servicios cloud externos"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Incluye análisis, inventario, desarrollo de procesos ETL, migración piloto, migración definitiva, pruebas, documentación, formación y un periodo de mantenimiento de cuatro años.",
+        "references": [
+          {
+            "doc_id": "technical-58e73a7743",
+            "doc_type": "PPT",
+            "page": 1,
+            "section": "2. Objeto del contrato",
+            "quote": "Constituye el objeto del contrato la prestación integral de los servicios de análisis, inventario, extracción, transformación, migración, verificación, desarrollo o configuración, implantación, documentación, formación y puesta en producción necesarios"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Plazo de presentación ajustado a la fecha límite oficial, con un proyecto estructurado en hitos mínimos detallados en el pliego técnico.",
+        "references": [
+          {
+            "doc_id": "technical-58e73a7743",
+            "doc_type": "PPT",
+            "page": 9,
+            "section": "25. Plazo y planificación",
+            "quote": "El plazo máximo de ejecución se establecerá en el Pliego de Cláusulas Administrativas Particulares. La oferta técnica deberá incluir una planificación detallada"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Preparación de oferta en tres sobres electrónicos, oferta económica con fórmula específica, acreditación de perfil en euskera y compromiso de formación en igualdad.",
+        "references": [
+          {
+            "doc_id": "legal-c077bdc4c7",
+            "doc_type": "PCAP",
+            "page": 56,
+            "section": "ANEXO IX.- MODELO DE OFERTA ECONÓMICA",
+            "quote": "SERVICIO DE MIGRACIÓN DE LA INFORMACIÓN HISTÓRICA DE LOTUS NOTES/DOMINO Y DESARROLLO E IMPLANTACIÓN DE UNA PLATAFORMA WEB PARA SU CONSULTA"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "El presupuesto base de licitación sin IVA es de 33.000,00 € y el valor estimado es de 39.600,00 €.",
+    "La suma de los puntos de los criterios evaluables mediante fórmulas detallados en el Anexo IX es 51 puntos (31 económica + 15 euskera + 5 igualdad), mientras que el declared_total del pliego queda como not_specified ya que remite al cuadro de características.",
+    "El contrato abarca la migración de Lotus Notes/Domino a una plataforma web local y el mantenimiento durante 4 años."
+  ]
+}

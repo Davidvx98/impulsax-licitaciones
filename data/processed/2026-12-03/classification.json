@@ -2,14 +2,14 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-03",
   "max_budget": 70000,
-  "generated_at": "2026-12-04T16:16:04.042Z",
-  "run_id": 14,
+  "generated_at": "2026-12-05T16:45:19.206Z",
+  "run_id": 13,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 0,
-    "uncertain": 0,
-    "pending": 18,
+    "selected": 4,
+    "excluded": 12,
+    "uncertain": 2,
+    "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -20,13 +20,34 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20635680",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "software",
+          "datos"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato incluye el desarrollo e implantación de una plataforma web para la consulta de información histórica, lo que constituye un proyecto de desarrollo web y software a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de migración de la información histórica de lotus notes/domino y desarrollo e implantación de una plataforma web para su consulta"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20635680.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20635740",
@@ -34,13 +55,32 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20635740",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato se centra en el diseño, maquetación e impresión de revistas y materiales de comunicación, tratándose de un servicio gráfico editorial sin relación con el desarrollo web o de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20635740.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20858268",
@@ -48,13 +88,28 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20858268",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto del contrato es la digitalización de expedientes de un archivo histórico, un proceso documental físico o archivístico que no implica desarrollo de software ni servicios TIC de valor analítico principal.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Digitalización de expedientes del fondo del Archivo Histórico Provincial de Gipuzkoa"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20858268.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20963288",
@@ -62,13 +117,32 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20963288",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata exclusivamente del mantenimiento o renovación de licencias de software (SolmicroERP), sin aportación de servicios de desarrollo, implantación o evolución.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Mantenimiento licencias SolmicroERP_URA_2027_2029"
+          },
+          {
+            "field": "cpv:48440000",
+            "quote": "Paquetes de software de análisis financiero y contabilidad."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20963288.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-20972060",
@@ -76,61 +150,149 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20972060",
+        "fits": "uncertain",
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título menciona servicios de consultoría especializada para el desarrollo de un programa digital, pero no detalla si incluye desarrollo de software real o si se trata de consultoría estratégica genérica.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación de los servicios de consultoría especializada para el desarrollo del programa Bidasoa Digitala para la Agencia de Desarrollo del Bidasoa, S.A. (Bidasoa activa - Bidasoa bizirik)."
+          },
+          {
+            "field": "cpv:72000000",
+            "quote": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20972060.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21045253",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21045253",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "software"
+        ],
+        "subcategories": [
+          "cms",
+          "aplicaciones_web",
+          "accesibilidad"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato cubre explícitamente el diseño, desarrollo, implantación y despliegue de una plataforma web institucional con CMS, integraciones y migraciones.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Disseny, desenvolupament, implantació i posada en funcionament d'una nova plataforma web institucional moderna, accessible, escalable, multidioma i orientada a l'usuari, per a la comunicació i difusió de l'activitat científica de l'HMRIB. Inclou discovery, arquitectura de la informació, disseny UX/UI, desenvolupament del CMS, continguts, migració, integracions, formació i suport postllançament."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21045253.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21055287",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055287",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato tiene como objeto principal el suministro de licencias de cursos de idiomas asociadas a una plataforma, encuadrándose como adquisición de licencias sin servicios de desarrollo propios.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de Licencias de cursos de idiomas y servicios asociados para la Plataforma de Aprendizaje Permanente del Portal HIRU.EUS, 2027"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055287.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055311",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055311",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la renovación de licencias de una plataforma de ciberseguridad, un suministro directo de software y mantenimiento del fabricante sin desarrollo asociado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contractació per al subministrament per a la renovació de les llicències de la plataforma de ciberseguretat Cynet 360 AutoXDR."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055311.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055323",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055323",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es la redacción de una estrategia industrial y un plan de acción territorial mediante consultoría estratégica y de negocio, sin corresponder a desarrollo web, de software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei de redacció de l’estratègia industrial compartida (Horitzó 2030) i el Pla d’Acció 2027-2028 de la demarcació de Lleida mitjançant la prestació dels serveis professionals necessaris per realitzar la diagnosi col·laborativa i l’estudi de viabilitat tècnica i econòmica de la disponibilitat d’una estratègia industrial pròpia del territori, i definir de forma col·laborativa, segons la metodologia de l’Agenda Compartida, una estratègia industrial a 2030 (eixos, objectius i línies d’acció), la seva cartera de projectes i actuacions i el full de ruta d’implementació, en forma de Plans d’acció bianuals."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055323.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055365",
@@ -138,37 +300,90 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055365",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato consiste en el suministro y mantenimiento integral de carretillas elevadoras y apiladoras, maquinaria industrial y de elevación que no pertenece al ámbito tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro y mantenimiento integral de carretillas elevadoras y apiladoras para las instalaciones de Metro de Madrid"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Se corrige el motivo de exclusión de hardware a no_tic, al tratarse de maquinaria industrial y vehículos de carga y no de equipamiento informático."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055365.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055376",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21055376",
+        "fits": "yes",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato tiene por objeto la contratación de un software de gestión documental para PRL, encajando claramente en la categoría de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L'objecte és la contractació d’un software de gestió documental (plataforma) que permeti gestionar tota la documentació en matèria de PRL"
+          },
+          {
+            "field": "cpv:72212311",
+            "quote": "Servicios de desarrollo de software de gestión de documentos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055376.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21055377",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055377",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la renovación y nueva suscripción de licencias de software AEC para diseño y modelado, sin servicios de desarrollo o mantenimiento asociados.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L'objecte del contracte és la renovació i nova subscripció de llicències AEC per tal de dibuixar, modelar i mesurar els projectes"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055377.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055396",
@@ -176,73 +391,175 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055396",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto principal del contrato es la impartición de acciones formativas ocupacionales, comerciales y sanitarias, sin constituir un contrato de desarrollo o servicios tecnológicos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L’objecte de la present licitació es la impartició d’accions formatives que s’executaran durant el2027 per Promoció Econòmica de Sabadell, SL"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055396.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055420",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-21055420",
+        "fits": "uncertain",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento y soporte de un producto comercial (EasyVista). Es necesario comprobar en los pliegos si se trata de soporte/suscripción del fabricante o partner oficial (excluido) o de servicios reales de mantenimiento de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Mantenimiento y soporte del producto Easyvista Service Manager / Service Apps"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Cambiado a uncertain y eliminada la subcategoría mantenimiento_evolutivo: el registro no detalla si se trata de soporte/licenciamiento del fabricante o de mantenimiento con desarrollo/configuración."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055420.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21055483",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055483",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato consiste puramente en el suministro de licencias de Autodesk, sin incluir servicios asociados de desarrollo o mantenimiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de Suministro de Licencias Autodesk."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055483.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055517",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055517",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El objeto es el suministro e instalación de robots y equipos auxiliars físicos para la docencia, tratándose de un contrato de hardware y equipamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Subministrament i instal·lació de robots i equips auxiliars per a la docència de la Facultat d’Informàtica de Barcelona (FIB)"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055517.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
     },
     {
       "key": "placsp-1044-21055524",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21055524",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato contempla servicios de alojamiento, mantenimiento, soporte y mejora continua de un sistema de información de laboratorio basado en una aplicación específica.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei informàtic LIMS_L'objecte d'aquesta contractació són els serveis d'allotjament, de manteniment i suport en la resolució d'incidències funcionals, de millora contínua"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055524.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21055539",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21055539",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Consiste en la preparación material y digitalización (escaneo/introducción de datos) de documentación física para una aplicación existente, sin implicar desarrollo ni mantenimiento de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de preparación material y digitalización de documentación para la aplicación ayudas-IFBS."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:45:19+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055539.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
     }
   ]
 }

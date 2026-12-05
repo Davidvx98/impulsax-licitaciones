@@ -2,14 +2,14 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-02",
   "max_budget": 70000,
-  "generated_at": "2026-12-04T15:55:51.544Z",
-  "run_id": 10,
+  "generated_at": "2026-12-05T16:11:52.129Z",
+  "run_id": 6,
   "accept_drafts": false,
   "counts": {
-    "selected": 1,
-    "excluded": 0,
-    "uncertain": 4,
-    "pending": 10,
+    "selected": 2,
+    "excluded": 7,
+    "uncertain": 6,
+    "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -21,13 +21,28 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20615592",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto la creación de contenidos formativos y recursos audiovisuales para un curso, sin implicar desarrollo de software o plataformas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Siguiendo las líneas metodológicas del Currículo Básico para la Euskaldunización de Personas Adultas (HEOC) y del Marco de Referencia Europeo (MCER), crear un curso de nivel B2 y sus recursos audiovisuales para su publicación en la plataforma INGURA y puesta a disposición de los usuarios INGURA."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20615592.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20651417",
@@ -36,13 +51,28 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20651417",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El objeto es el suministro e instalación de analizadores de cloro e instrumentación física para redes de agua, no tratándose de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Los trabajos de sustitución de analizadores de cloro de la Red de distribución de ATL contempla dos prestaciones vinculadas: - Prestación del suministro: analizadores de cloro tipo amperométrico, así como los elementos eléctricos y de automatización, los materiales fungibles y las piezas auxiliares."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20651417.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
     },
     {
       "key": "placsp-1044-20881411",
@@ -50,13 +80,33 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-20881411",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Servicio de actualización y mantenimiento de la página web municipal, tratándose de tareas directas de desarrollo y mantenimiento web.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de servicios para la actualización y mantenimiento de la página Web del Ayuntamiento de Ribera Alta"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20881411.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20943764",
@@ -64,13 +114,31 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20943764",
+        "fits": "uncertain",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Soporte y mantenimiento de la plataforma de producción radiofónica Dalet Galaxy. Es necesario revisar los pliegos para determinar si comprende desarrollo correctivo/evolutivo o si se reduce a soporte de fabricante/licenciamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de soporte y mantenimiento de la plataforma DALET GALAXY de los sistemas de producción de contenidos radiofónicos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Cambiado a uncertain: al tratarse de soporte de un software comercial de terceros (Dalet Galaxy), se requiere verificar en pliegos si hay desarrollo o es mero soporte del fabricante."
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20943764.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20963088",
@@ -78,13 +146,30 @@
       "review_flags": [
         "rectification_on_date"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20963088",
+        "fits": "uncertain",
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El objeto es la gestión y alimentación de contenidos de una web institucional. Es necesario consultar los pliegos para discernir si incluye desarrollo y mantenimiento web o únicamente tareas editoriales.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Gestión y alimentación de la web de la Red Vasca de Información Europea, REVIE"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Cambiado a uncertain: la gestión y alimentación de contenidos puede ser puramente editorial sin desarrollo técnico; debe comprobarse el pliego."
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20963088.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-20997507",
@@ -93,61 +178,136 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997507",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Suministro de material médico-quirúrgico fungible para oftalmología, sin relación alguna con el sector TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de Material Fungible para Vitrectomía Sencilla y Combinada para el Hospital Universitario de Getafe."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Corregido exclusion_reason de hardware a no_tic al ser material sanitario fungible."
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-20997507.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21048177",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21048177",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Servicio de mantenimiento preventivo y correctivo de servidores y sistemas de CPD, correspondiente a infraestructura IT fuera del objeto de desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei de manteniment preventiu programat i correctiu dels equips servidors i del programari dels CPD de Logaritme"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-21048177.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
     },
     {
       "key": "placsp-1044-21048221",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21048221",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Consultoría estratégica para la elaboración del plan de un instituto de investigación, sin componente tecnológico ni de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "FGS-2026-0001: Contratación, por la Fundación Pública Gallega de Investigación Biomédica Galicia Sur, de un servicio de consultaría especializada para la realización del Plan Estratégico 2027-2031 del Instituto de Investigación Sanitaria Galicia Sur"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-21048221.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21048233",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21048233",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suscripción bajo modalidad SaaS para el uso y nuevas versiones de un producto software comercial de terceros (OPINAT), sin desarrollo a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei SAAS per l'ús il·limitat de la plataforma i noves versions i millores del producte software OPINAT, del Consorci Sanitari Integral"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Cambiado a no con licencias_sin_servicios: el objeto principal es la suscripción/licenciamiento SaaS de un producto de software comercial existente."
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-21048233.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21048235",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21048235",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Suministro de una plataforma elevadora autopropulsada para trabajos de poda y jardinería, maquinaria física no tecnológica.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L'objecte del contracte és el subministrament d'una plataforma elevadora autopropulsada nova, destinada a la realització de treballs d'esporga, poda i manteniment de l'arbrat municipal en altura."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:11:51+01:00",
+        "changes": "Corregido exclusion_reason de hardware a no_tic al tratarse de maquinaria de arboricultura y poda."
+      },
+      "judgment_file": "data/processed/2026-12-02/ai/classification/placsp-1044-21048235.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21048304",
