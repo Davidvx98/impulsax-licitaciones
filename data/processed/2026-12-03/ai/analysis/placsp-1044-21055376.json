@@ -1,0 +1,952 @@
+{
+  "key": "placsp-1044-21055376",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-06T17:31:30+01:00",
+  "changes": "Corregidas citas y páginas que fallaban en la validación: ajustada cita sin elisiones en mandatory_technologies; corregida página a 44 en deliverables; corregida errata literal ('aos' por 'als') en staffing; corregida página a 6 en vat_rate; ajustados campos de fecha y hora en deadline a not_specified al no figurar explícitos en los pliegos (solo plazo genérico de 10 días naturales); corregida cita y página (22) en required_documentation; acortada la cita de solvency.technical para ceñirse a la página 7; corregida página a 22 en bid_preparation; y añadido document_naming con la denominación del procedimiento en el PCAP.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "saas_integraciones"
+  ],
+  "subcategories": [
+    "digitalizacion",
+    "api"
+  ],
+  "documents_read": [
+    "legal-842d1ba251",
+    "technical-fc903c5e15"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios para la contratación de un software de gestión documental (plataforma) que permita gestionar toda la documentación en materia de prevención de riesgos laborales (PRL) y Coordinación de Actividades Empresariales (CAE) para Aigües de Reus, incluyendo el desarrollo de una API para conectar la plataforma con el ERP SAP y un servicio de gestión y validación documental.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "A. Objecte",
+          "quote": "L’objecte principal de la licitació, és la contractació d’un software de gestió documental (plataforma) que permeti gestionar tota la documentació en matèria de PRL"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro e implantación de una plataforma de software de gestión documental para PRL y CAE",
+        "Implementación de una API para conectar la plataforma con el ERP SAP",
+        "Prestación de un servicio de gestión y validación documental de los contratistas",
+        "Migración de datos desde el aplicativo actual al nuevo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "A. Objecte",
+          "quote": "D’una banda la implementació d’una API (interfície de programació d’aplicacions) per connectar la plataforma amb l’ERP"
+        },
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "INSTAL·LACIÓ, CONFIGURACIÓ I POSADA EN SERVEI DE LA PLATAFORMA",
+          "quote": "La migració des de l’aplicatiu actual al nou (parametrització, alta empreses, alta contractes, migració documentació"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Personalización de la plataforma con el logo de Aigües de Reus",
+        "Preconfiguración de solicitud documental según normativa vigente y adaptación de requisitos propios",
+        "Configuración según la estructura de Aigües de Reus (sociedades, centros, zonas)",
+        "Gestión de contratos y control de la cadena de subcontractación",
+        "Solicitud de documentos por tipo de servicio, centro, rol, trabajador, vehículo y equipo de trabajo",
+        "Envío de documentos de información y acuse de lectura, con distribución automática de nuevas versiones",
+        "Pujada conjunta de documentos comunes en diferentes centros y gestión del estado de la documentación",
+        "Sistema de preaviso de caducidades y avisos en caso de invalidación",
+        "Gestión de usuarios internos con diferentes perfiles y permisos",
+        "Validación de documentación por Aigües de Reus o por un tercero",
+        "Validación automática de RNT, TC2, ITA, certificados de hacienda y seguridad social",
+        "Elaboración de informes e indicadores de cumplimiento",
+        "API para interconexión con SAP ERP para verificar estado de documentación (OK / NO OK) con hasta 10.000 peticiones/semana"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "Personalització de la plataforma amb el logo d’Aigües de Reus"
+        },
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "API Interconnexió amb SAP ERP: S’ha de disposar d’una API que permeti connectar la plataforma"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Plataforma de software en la nube / SaaS",
+        "API de interconexión con SAP ERP"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "A. Objecte",
+          "quote": "D’una banda la implementació d’una API (interfície de programació d’aplicacions) per connectar la plataforma amb l’ERP"
+        },
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "S’ha de disposar d’una API que permeti connectar la plataforma de gestió documental amb SAP ERP"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Plataforma de gestió documental operativa",
+        "API de connexió amb SAP",
+        "Servei de gestió i validació documental"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 44,
+          "section": "ANNEX 2: MODEL DE PROPOSICIÓ ECONÒMICA I DE MILLORES",
+          "quote": "Servei software/plataforma i API"
+        },
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 44,
+          "section": "ANNEX 2: MODEL DE PROPOSICIÓ ECONÒMICA I DE MILLORES",
+          "quote": "Servei validació documentació"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración mediante API con el ERP SAP de Aigües de Reus"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "A. Objecte",
+          "quote": "implementació d’una API (interfície de programació d’aplicacions) per connectar la plataforma amb l’ERP"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Manteniment correctiu i gestió d'incidències",
+        "Incorporació de millores evolutives del software",
+        "Garantia de integritat de la informació"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "Manteniment correctiu i gestió d'incidències"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Formació sempre disponible als usuaris d’Aigües de Reus sobre el funcionament de la plataforma en un termini màxim d’un mes"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "Formació sempre disponible als usuaris d’Aigües de Reus sobre el funcionament de la plataforma"
+        },
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "INSTAL·LACIÓ, CONFIGURACIÓ I POSADA EN SERVEI DE LA PLATAFORMA",
+          "quote": "L’adjudicatari haurà de fer la formació necessària als treballadors d’Aigües de Reus que hagin de fer ús de l’aplicatiu en un termini màxim d’un mes."
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Plataforma multiidioma, com a mínim català i castellà"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.2 Requisits tècnics mínims que ha de complir la plataforma",
+          "quote": "Plataforma multi idioma i com a mínim català i castellà"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Compliment de la Llei orgànica 3/2018, de protecció de dades personals i garantia dels drets digitals",
+        "Compliment del Reglament (UE) 2016/679 (RGPD)",
+        "Mesures de seguretat necessàries per assegurar la confidencialitat, secret i integritat de les dades de caràcter personal"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 31,
+          "section": "3.3 Altres obligacions de l’empresa contractista",
+          "quote": "Complir amb tot el que estableix la Llei orgànica 3/2018, de 5 de desembre, de protecció de dades personals"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Servei d'atenció als usuaris d’Aigües de Reus per a consultes vinculades amb l'ús de la plataforma, per telèfon i on-line",
+        "Persona de contacte responsable del servei per resoldre possibles dubtes"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+          "quote": "Servei d'atenció als usuaris d’Aigües de Reus per a consultes vinculades"
+        },
+        {
+          "doc_id": "technical-fc903c5e15",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "PERSONA DE CONTACTE RESPONSABLE DEL SERVEI",
+          "quote": "A l’inici del servei, l’adjudicatari haurà de comunicar a Aigües de Reus qui serà la persona de contacte"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 58917.31,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "B3. Valor estimat del contracte i mètode aplicat per al seu càlcul",
+          "quote": "el valor estimat del contracte ascendeix a 58.917,31 € (cinquanta-vuit mil nou cents"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 12372.64,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "B2. Pressupost base de licitació",
+          "quote": "El pressupost base de licitació ascendeix a la quantitat de 71.289,95 € (setanta-un mil dos-cents vuitanta-nou euros), IVA inclòs."
+        }
+      ],
+      "note": "Calculado como la diferencia entre el presupuesto con IVA (71.289,95 €) y sin IVA (58.917,31 €)."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "B2. Pressupost base de licitació",
+          "quote": "58.917,31 € 71.289,95 €"
+        }
+      ],
+      "note": "Tipo general de IVA deducido de la proporción entre importe con y sin IVA (71.289,95 / 58.917,31 = 1,21)."
+    },
+    "budget_with_tax": {
+      "value": 71289.95,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "B2. Pressupost base de licitació",
+          "quote": "El pressupost base de licitació ascendeix a la quantitat de 71.289,95 € (setanta-un mil dos-cents"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 58917.31,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "B3. Valor estimat del contracte i mètode aplicat per al seu càlcul",
+          "quote": "el valor estimat del contracte ascendeix a 58.917,31 € (cinquanta-vuit mil nou cents"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Tres (3) anys a comptar des de la seva formalització",
+        "months": 36
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "D. Termini de durada del contracte i altres terminis parcials",
+          "quote": "Termini de durada inicial: Tres (3) anys a comptar des de la seva formalització."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "L’accés a la plataforma i resta de serveis contractats serà efectiva al dia següent de la formalització del contracte, i l’inici de la implementació de la API de connexió a SAP, com a màxim, set dies després de l’esmentada formalització, que haurà de quedar completament operativa en el termini màxim d’ un mes."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "D. Termini de durada del contracte i altres terminis parcials",
+          "quote": "L’accés a la plataforma i resta de serveis contractats serà efectiva al dia següent de la formalització del contracte"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "No",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "D. Termini de durada del contracte i altres terminis parcials",
+          "quote": "Possibilitat de pròrrogues i termini: No"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Abonament mensual mitjançant certificació mensual prèvia conformitat i factura electrònica, en un termini màxim de pagament de 60 dies des de la presentació.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 30,
+          "section": "3.1 Abonaments a l’empresa contractista",
+          "quote": "L’empresa adjudicatària emetrà una certificació mensual, on es reflectirà la identificació dels serveis"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Certificacions mensuals",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 30,
+          "section": "3.1 Abonaments a l’empresa contractista",
+          "quote": "L’empresa adjudicatària emetrà una certificació mensual"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Certificacions mensuals per serveis prestats el mes anterior"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 30,
+          "section": "3.1 Abonaments a l’empresa contractista",
+          "quote": "L’empresa adjudicatària emetrà una certificació mensual, on es reflectirà la identificació dels serveis"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No s'exigeix ni garantia provisional ni garantia definitiva.",
+        "provisional": "No",
+        "definitive": "No"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "K. Garantia provisional",
+          "quote": "No es requereix segons l’establert a l’article 159.4 b) de la llei 9/2017"
+        },
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "L. Garantia definitiva",
+          "quote": "No es requereix segons l’establert a l’article 159.6 de la llei 9/2017"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "H. Criteris d’adjudicació",
+          "quote": "TOTAL 100 punts"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Oferta econòmica",
+        "max_points": 90,
+        "kind": "price",
+        "how_calculated": "Es valorarà una baixa respecte al preu base de licitació anual mitjançant fórmula.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 8,
+            "section": "H. Criteris d’adjudicació",
+            "quote": "1. Oferta econòmica: Fins a 90 punts, total de la prima oferta;"
+          }
+        ]
+      },
+      {
+        "name": "Millores del servei",
+        "max_points": 10,
+        "kind": "improvements",
+        "how_calculated": "Punts per cada funció addicional o augment d'empreses ofertes (mòdul control d'accessos 2p, mòdul homologació proveïdors 2p, recursos il·limitats 3p, augment empreses fins a 3p).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 8,
+            "section": "H. Criteris d’adjudicació",
+            "quote": "2. Millores del servei: Fins a 10 punts"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "PE = 90 × [1 − (Ov − Om) / IL]",
+        "formula_normalized": "PE = 90 * (1 - (Ov - Om) / IL)",
+        "variables": [
+          {
+            "symbol": "PE",
+            "meaning": "Puntuació econòmica"
+          },
+          {
+            "symbol": "IL",
+            "meaning": "Preu base licitació (58.917,31 € IVA exclòs)"
+          },
+          {
+            "symbol": "Ov",
+            "meaning": "Oferta que es valora"
+          },
+          {
+            "symbol": "Om",
+            "meaning": "Millor oferta (oferta més baixa pels tres anys IVA exclòs)"
+          }
+        ],
+        "rounding": "not_specified"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "H. Criteris d’adjudicació",
+          "quote": "PE = Puntuació econòmica IL = Preu base licitació (58.917,31 € IVA exclòs)"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Doble criteri: econòmic (segons nombre de licitadors, baixes superiors a 25 o 20 unitats percentuals o mitjana aritmètica) i no econòmic (puntuació de millores superior a la mitjana més desviació absoluta).",
+        "legal_reference": "Article 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Se establece un doble filtro de anormalidad combinando la baja económica con un umbral superior en la puntuación técnica/de mejoras respecto a la media.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Requeriment de justificació per escrit en un termini de 5 dies hàbils."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "I. Criteris per a la determinació de l’existència d’ofertes presumptament anormals",
+          "quote": "Segons l’establert a l’article 149 de la LCSP 9/2017, quan s’utilitzin una pluralitat de criteris"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "1.9 Presentació de proposicions",
+          "quote": "Les ofertes es presentaran, dins del termini de deu (10) dies naturals des de la publicació del anunci"
+        }
+      ],
+      "note": "El pliego indica un plazo de 10 días naturales desde la publicación del anuncio en el perfil de contratante. La fecha exacta (2026-12-18 14:00:00) consta en el XML de la licitación."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "1.9 Presentació de proposicions"
+        }
+      ],
+      "note": "El pliego no fija una fecha concreta de cierre, remitiendo a los 10 días naturales tras la publicación."
+    },
+    "time": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "1.9 Presentació de proposicions"
+        }
+      ],
+      "note": "La hora no se especifica en los pliegos; consta en el XML de la licitación."
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": []
+    },
+    "submission_platform": {
+      "value": "Plataforma de Serveis de Contractació Pública (Eina de Sobre Digital)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "1.9.1. Sobre digital",
+          "quote": "Un cop accedeixin a través d’aquest enllaç a l’eina web de sobre Digital"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contractaciopublica.gencat.cat/ecofin_pscp/AppJava/cap.pscp?reqCode=viewDetail&idCap=12628397&cap=Reus%20Serveis%20Municipals,%20S.A",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "1.7 Tramitació de l’expedient i procediment d’adjudicació",
+          "quote": "https://contractaciopublica.gencat.cat/ecofin_pscp/AppJava/cap.pscp?reqCode=viewDetail&idCap=1"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procediment obert simplificat sumari (article 159.6 LCSP)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "F. Tramitació de l’expedient i procediment d’adjudicació",
+          "quote": "Procediment d’adjudicació: Obert simplificat sumari, d’acord a l’article 159.6 de la LCSP"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre únic digital",
+        "Declaració responsable (Annex 1)",
+        "Declaració de submissió als jutjats i tribunals espanyols (per a empreses estrangeres)",
+        "Oferta de criteris automàtics - oferta econòmica i millores (Annex 2)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 22,
+          "section": "1.9.2. Contingut del sobre únic",
+          "quote": "en un sobre únic digital, dins del termini de deu (10) dies naturals, que inclourà:"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "D’acord amb l’article 159.6 b) de la LCSP s’eximeix als licitadors d’acreditar la solvència econòmica i financera.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G.1 Solvència econòmica i financera",
+          "quote": "D’acord amb l’article 159.6 b) de la LCSP s’eximeix als licitadors d’acreditar la solvència econòmica i financera."
+        }
+      ]
+    },
+    "technical": {
+      "value": "D’acord amb l’article 159.6 b) de la LCSP s’eximeix als licitadors d’acreditar la solvència tècnica o professional.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G.2 Solvència tècnica i professional",
+          "quote": "D’acord amb l’article 159.6 b) de la LCSP s’eximeix als licitadors d’acreditar la solvència tècnica"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G. Solvència i classificació empresarial"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G. Solvència i classificació empresarial"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G. Solvència i classificació empresarial"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "G. Solvència i classificació empresarial"
+        }
+      ]
+    },
+    "registries": {
+      "value": [
+        "Inscripció en el Registre Electrònic d’Empreses Licitadores (RELI) o en el ROLECE (opcional per evitar aportar documentació general)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "1.18.2 Requeriment de documentació previ a l’adjudicació",
+          "quote": "Empreses inscrites en el Registre Electrònic d’Empreses Licitadores (RELI) o en el Registre Oficial de Licitadors"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "M. Condicions especials d’execució"
+        }
+      ],
+      "note": "El PCAP menciona ISO 27001 como condición especial de ejecución opcional (junto con ISO 9001 o EMAS), pero no menciona expresamente el ENS."
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "K. Garantia provisional"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Condició especial d’execució (ISO 9001, EMAS o ISO 27001)",
+        "why": "L'adjudicatari haurà d'acreditar disposar d'un Sistema de Gestió de la Qualitat (EMAS, ISO 9001 o equivalent) o de Seguretat de la Informació (ISO 27001) en el termini de 7 dies hàbils previ a l'adjudicació.",
+        "sources": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 11,
+            "section": "M. Condicions especials d’execució",
+            "quote": "L’empresa adjudicatària haurà de complir almenys amb una de les condicions especials d’execució establertes a continuació"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 3.8,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 2.3,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 3.4,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 4,
+        "justification": "Implantación de software estandarizado de gestión documental (CAE/PRL) con integración mediante API estándar con SAP. No requiere desarrollos complejos a medida.",
+        "references": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "A. Objecte",
+            "quote": "L’objecte principal de la licitació, és la contractació d’un software de gestió documental (plataforma)"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "Se exime de solvencia económica y técnica por ser un procedimiento abierto simplificado sumari (art. 159.6 LCSP).",
+        "references": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "G. Solvència i classificació empresarial",
+            "quote": "D’acord amb l’article 159.6 b) de la LCSP s’eximeix als licitadors d’acreditar la solvència econòmica i financera."
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Requiere una API para conectar la plataforma con SAP ERP con un límite de hasta 10.000 peticiones semanales.",
+        "references": [
+          {
+            "doc_id": "technical-fc903c5e15",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "2.3 Requisits funcionals que ha de complir la plataforma",
+            "quote": "S’ha de disposar d’una API que permeti connectar la plataforma de gestió documental amb SAP ERP"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Contrato de 3 años de duración que incluye plataforma, soporte, migración y gestión documental para hasta 250 empresas y 3000 recursos.",
+        "references": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "D. Termini de durada del contracte i altres terminis parcials",
+            "quote": "Termini de durada inicial: Tres (3) anys a comptar des de la seva formalització."
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de implantación de 1 mes desde la formalización para poner operativa la plataforma, migrar datos y realizar formaciones.",
+        "references": [
+          {
+            "doc_id": "technical-fc903c5e15",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "INSTAL·LACIÓ, CONFIGURACIÓ I POSADA EN SERVEI DE LA PLATAFORMA",
+            "quote": "La plataforma haurà d’entrar en funcionament en el termini màxim d’un mes des de la data de formalització"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Presentación mediante sobre único digital con declaración responsable y proposición económica y de mejoras.",
+        "references": [
+          {
+            "doc_id": "legal-842d1ba251",
+            "doc_type": "PCAP",
+            "page": 22,
+            "section": "1.9.2. Contingut del sobre únic",
+            "quote": "en un sobre únic digital, dins del termini de deu (10) dies naturals, que inclourà:"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "document_naming": [
+    {
+      "field": "procedure",
+      "in_documents": "Obert simplificat sumari",
+      "sources": [
+        {
+          "doc_id": "legal-842d1ba251",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "F. Tramitació de l’expedient i procediment d’adjudicació",
+          "quote": "Procediment d’adjudicació: Obert simplificat sumari, d’acord a l’article 159.6 de la LCSP"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "El expediente incluye el PCAP y el PPT completos. No se requiere garantía provisional ni definitiva por aplicación del artículo 159.6 de la LCSP (procedimiento abierto simplificado sumari).",
+    "El pliego no fija fecha y hora concretas de entrega en su articulado, remitiendo a los 10 días naturales desde la publicación del anuncio; la fecha y hora oficiales registradas en el XML son 2026-12-18 14:00:00."
+  ]
+}

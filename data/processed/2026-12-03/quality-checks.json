@@ -1,0 +1,112 @@
+{
+  "analysis_date": "2026-12-03",
+  "generated_at": "2026-12-06T16:39:20.728Z",
+  "run_id": 16,
+  "dataset": "data/processed/2026-12-03/tenders.json",
+  "dataset_sha256": "9ef37f7b8cb25e9cd8c090f24eef8956d9b2c664b90d58a152eda991bdbc85e4",
+  "summary": {
+    "checks": 14,
+    "passed": 12,
+    "failed_errors": 0,
+    "failed_warnings": 2
+  },
+  "checks": [
+    {
+      "id": "contrato",
+      "level": "error",
+      "passed": true,
+      "detail": "tenders.json cumple src/lib/schema.ts"
+    },
+    {
+      "id": "fecha_analizada",
+      "level": "error",
+      "passed": true,
+      "detail": "meta.analysis_date = 2026-12-03"
+    },
+    {
+      "id": "regla_seleccion",
+      "level": "error",
+      "passed": true,
+      "detail": "3 seleccionadas: publicación inicial = 2026-12-03 y presupuesto sin IVA verificado < 70000",
+      "items": []
+    },
+    {
+      "id": "duplicados",
+      "level": "error",
+      "passed": true,
+      "detail": "Ningún par (expediente, órgano) repetido entre secciones",
+      "items": []
+    },
+    {
+      "id": "contraste_xml_original",
+      "level": "error",
+      "passed": true,
+      "detail": "5 de 5 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "items": []
+    },
+    {
+      "id": "trazabilidad_excluidas",
+      "level": "error",
+      "passed": true,
+      "detail": "13 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "items": []
+    },
+    {
+      "id": "suma_puntos",
+      "level": "warning",
+      "passed": true,
+      "detail": "La suma de los criterios coincide con el total declarado en el pliego",
+      "items": []
+    },
+    {
+      "id": "formula_precio",
+      "level": "warning",
+      "passed": true,
+      "detail": "4 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "items": []
+    },
+    {
+      "id": "baja_temeraria",
+      "level": "warning",
+      "passed": true,
+      "detail": "Criterio de anormalidad buscado en los pliegos (verificado o no especificado)",
+      "items": []
+    },
+    {
+      "id": "baremo_seleccionadas",
+      "level": "warning",
+      "passed": false,
+      "detail": "Todas las seleccionadas tienen baremo extraído de los pliegos",
+      "items": [
+        "placsp-1044-21055524"
+      ]
+    },
+    {
+      "id": "cierres",
+      "level": "warning",
+      "passed": true,
+      "detail": "Cada seleccionada tiene cierre con fecha, hora y zona, posterior a la publicación",
+      "items": []
+    },
+    {
+      "id": "enlaces",
+      "level": "warning",
+      "passed": true,
+      "detail": "14 de 14 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "items": []
+    },
+    {
+      "id": "credenciales",
+      "level": "error",
+      "passed": true,
+      "detail": "Sin claves, tokens ni .env en los archivos del repositorio",
+      "items": []
+    },
+    {
+      "id": "falsos_negativos",
+      "level": "warning",
+      "passed": false,
+      "detail": "No hay línea base independiente para esta fecha"
+    }
+  ]
+}
