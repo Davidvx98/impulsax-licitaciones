@@ -2,12 +2,12 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-04T15:50:41.540Z",
+  "generated_at": "2026-12-07T20:32:32.991Z",
   "run_id": 6,
   "accept_drafts": false,
   "counts": {
     "selected": 4,
-    "excluded": 5,
+    "excluded": 6,
     "uncertain": 3,
     "pending": 10,
     "invalid": 0
@@ -538,6 +538,39 @@
       },
       "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21057414.json",
       "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21066737",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21066737",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El contrato consiste en el suministro de un servidor físico de altas prestaciones, un equipo informático, sin incluir desarrollo de software ni servicios de programación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de un servidor de altas prestaciones para procesamiento y analisis de datos"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-07T21:32:32+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21066737.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
       "problems": []
     }
   ]

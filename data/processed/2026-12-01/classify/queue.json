@@ -2,10 +2,10 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-04T15:50:41.540Z",
+  "generated_at": "2026-12-07T20:32:32.991Z",
   "run_id": 6,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 22,
+  "count": 23,
   "items": [
     {
       "key": "placsp-1044-14362776",
@@ -907,6 +907,40 @@
       "hints": {
         "categories": [
           "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21066737",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=le%2F7METbvihWhbmkna2nXQ%3D%3D",
+      "folder_id": "010-2026/898",
+      "contracting_body": "Fundación para la Investigación Biomédica del Hospital Clínico San Carlos",
+      "title": "Suministro de un servidor de altas prestaciones para procesamiento y analisis de datos",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 30000,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\banalisis (de )?(grandes )?datos\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos"
         ],
         "subcategories": []
       }
