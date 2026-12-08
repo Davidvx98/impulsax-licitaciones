@@ -2,14 +2,14 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-07T20:32:32.991Z",
+  "generated_at": "2026-12-08T19:20:04.946Z",
   "run_id": 6,
   "accept_drafts": false,
   "counts": {
-    "selected": 4,
-    "excluded": 6,
-    "uncertain": 3,
-    "pending": 10,
+    "selected": 6,
+    "excluded": 12,
+    "uncertain": 5,
+    "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -352,13 +352,28 @@
       "key": "placsp-1044-21038324",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038324",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es únicamente la renovación de suscripciones de software de Microsoft, sin incluir servicios de desarrollo, consultoría o mantenimiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovación de la suscripción del software Microsoft Open Value para la Plataforma Tecnológica Corporativa de Metro Bilbao"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038324.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21038328",
@@ -366,49 +381,121 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038328",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la renovación de licencias de software y soporte de distintos fabricantes para diversas plataformas corporativas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovación de licencias de software, mantenimiento y servicios de soporte del Parlamento Vasco"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038328.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21038376",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21038376",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "cms",
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Contrato centrado en el soporte y mantenimiento de la plataforma de formación basada en Moodle.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "serv soporte y mantenimiento de plataforma de formación moodle"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038376.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21038396",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038396",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato tiene por objeto principal el servicio de suscripciones de licencias y soporte de Qumulo para la gestión de almacenamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Aquest contracte té per objecte el servei de subscripcions de llicències i suport de Qumulo de l’Institut Cartogràfic i Geològic de Catalunya, que permeten gestionar l’emmagatzematge de grans volums d’informació no estructurada per a les cadenes de producció de l’ICGC a través d’una plataforma, d’acord amb les indicacions establerts en el plec de prescripcions tècniques."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038396.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     },
     {
       "key": "placsp-1044-21038408",
       "section": "candidate",
       "review_flags": [],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1044-21038408",
+        "fits": "yes",
+        "categories": [
+          "datos",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Servicio de mantenimiento de niveles de un sistema de explotación de datos y de un plugin de representación geográfica.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L'objecte d'aquest contracte és la contractació del servei de manteniment de nivells 1 i 2 del sistema d'explotació de dades i el nivell 3 del plugin Galigeo de representació geogràfica de dades per al període comprès entre l'1 de gener i el 31 de desembre de 2027, ambdós inclosos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038408.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1044-21038415",
@@ -416,13 +503,28 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038415",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es la consultoría y asesoría en innovación, estudios de viabilidad y planes de negocio para proyectos, sin implicar desarrollo de software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "L’objecte del contracte son els serveis de consultoria i assessoria en innovació pel desenvolupament dels projectes innovadors de la xarxa XWHIN (Women’s Health Innovation Network) (2025 XARDI00009), coordinada per la Fundació Institut de Recerca de l’Hospital de la Santa Creu i Sant Pau (IR-Sant Pau)."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038415.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21038466",
@@ -430,13 +532,28 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038466",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Servicios de soporte, operación y mantenimiento del modelo de servicio al puesto de trabajo, infraestructura de usuario y soporte general, fuera del desarrollo o software especializado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Serveis de suport, manteniment i resolució de l’actual model de servei al lloc de treball de l'Ajuntament de Barcelona, per tal de mantenir operatius de forma contínua aquests serveis i ser prestats amb la màxima qualitat, amb mesures de contractació pública sostenible."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038466.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
     },
     {
       "key": "placsp-1044-21038554",
@@ -444,13 +561,28 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21038554",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Obras de remodelación, automatización e integración en sistemas físicos e industriales de minicentrales eléctricas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Obras de remodelación, automatización, digitalización e integración en el sistema de telecontrol de los sistemas de control de las minicentrales eléctricas de Canal de Isabel II, S.A., M.P."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1044-21038554.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1143-21041099",
@@ -458,13 +590,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21041099",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Título genérico que no especifica el alcance exacto de los sistemas informáticos, requiriendo revisión de pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "sistemas informaticos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21041099.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21041240",
@@ -472,13 +619,28 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21041240",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Título demasiado genérico que impide determinar si corresponde a hardware, suministros o desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-08T20:20:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21041240.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21041501",

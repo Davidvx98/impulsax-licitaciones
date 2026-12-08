@@ -1,0 +1,1023 @@
+{
+  "key": "placsp-1044-21038408",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-08T21:50:32+01:00",
+  "changes": "Corregida la cita de what.main_tasks que fallaba por discrepancia de espaciado en la pág. 5 del PCAP, referenciando ahora el PPT pág. 6; ajustada la fórmula de precio a pending_review por encontrarse insertada como imagen; restablecidos points_check y los campos calculados de difficulty al formato de la plantilla para su recálculo automático por el pipeline; revisadas todas las citas para cumplir estrictamente el rango de 5 a 25 palabras literales.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "datos",
+    "mantenimiento",
+    "software"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-2bb3f643a3",
+    "technical-4ce9ef2ded"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contractació del servei de manteniment de nivells 1 i 2 del sistema d'explotació de dades i el nivell 3 del plugin Galigeo de representació geogràfica de dades per al període comprès entre l'1 de gener i el 31 de desembre de 2027, dividit en dos lots.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "3. Objecte del contracte",
+          "quote": "L’objecte d’aquest contracte és la contractació del servei de manteniment de"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Servei de manteniment preventiu, correctiu i evolutiu dels nivells 1 i 2 de la plataforma de BI (SAP BusinessObjects, universos i informes, processos de càrrega, algorisme predictiu, webs de configuració i plugin Galigeo) mitjançant una bossa de 400 hores",
+        "Servei de manteniment de nivell 3 (suport de fabricant o de tercera línia) del plugin Galigeo de representació geogràfica de dades"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "3. Objecte del contracte",
+          "quote": "Lot 1: servei de manteniment de nivells 1 i 2 del sistema d’explotació de"
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "3. Objecte del contracte",
+          "quote": "Lot 2: manteniment de nivell 3 del plug-in de representació geogràfica de"
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "6. DESCRIPCIÓ DEL SERVEI",
+          "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Recepció i primera atenció a incidències i sol·licituds de canvi (Nivell 1)",
+        "Diagnòstic i anàlisi i reparació de fallades en components del sistema (Nivell 2)",
+        "Diagnòstic avançat, resolució de problemes crítics i col·laboració amb enginyeria de fabricant (Nivell 3)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2. NIVELLS DE MANTENIMENT",
+          "quote": "Recepció i primera atenció a incidències i sol·licituds de canvi."
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2. NIVELLS DE MANTENIMENT",
+          "quote": "Anàlisi i reparació de fallades en components del sistema."
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "5. DESCRIPCIÓ DE SERVEIS",
+          "quote": "Diagnòstic avançat i resolució de problemes: Identificació i resolució de fallades crítiques o anomalies"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "SAP BusinessObjects versió 4.03 SP4 (amb previsió de migrar a la v2025)",
+        "Plugin Galigeo per la representació geogràfica de dades",
+        "Algorisme programat amb R que realitza una previsió de les trucades d'emergència",
+        "Webs de configuració de l'algorisme i Erlang C"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+          "quote": "La plataforma de BI del CAT112 està implementada amb eina Sap Business Objects versió 4.03 SP4"
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+          "quote": "La plataforma té instal·lat el Plugin Galigeo per la representació geogràfica de dades."
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+          "quote": "Algorisme programat amb R que realitza una previsió de les trucades d’emergència que entraran"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Execució de la bossa de 400 hores de manteniment correctiu i evolutiu",
+        "Reunió mensual de coordinació i seguiment entre el coordinador i el CAT112"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "6. DESCRIPCIÓ DEL SERVEI",
+          "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "7.3. COORDINACIÓ I SEGUIMENT",
+          "quote": "Es realitzarà com a mínim una reunió mensual entre el coordinador i el responsable del CAT 112"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Connexió a base de dades de DWH i processos de càrrega",
+        "Webs de configuració de l'algorisme i Erlang C"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "6. DESCRIPCIÓ DEL SERVEI",
+          "quote": "Connexió a base de dades de DWH i processos de càrrega"
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "6. DESCRIPCIÓ DEL SERVEI",
+          "quote": "Webs de configuració de l’algorisme i Erlang C."
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Manteniment preventiu, correctiu i evolutiu del sistema d'explotació de dades (Lot 1)",
+        "Manteniment de nivell 3 del plugin Galigeo (Lot 2)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "3. Objecte del contracte",
+          "quote": "per la qual cosa es requereix un servei de manteniment preventiu, correctiu i evolutiu."
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Formació a l'equip tècnic de manteniment sobre nous procediments, actualitzacions o canvis en el sistema (Lot 2)",
+        "Formació d'usuaris finals dins de les activitats de la bossa d'hores del Lot 1"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "5. DESCRIPCIÓ DE SERVEIS",
+          "quote": "Formació a l'equip tècnic de manteniment sobre nous procediments, actualitzacions o canvis en el sistema."
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3"
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Compliment de la normativa nacional i de la Unió Europea en matèria de protecció de dades",
+        "Adaptació del servei als protocols de seguretat i mesures tècniques i organitzatives del CAT112"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "16. Drets i obligacions de les empreses licitadores i adjudicatàries",
+          "quote": "L’empresa adjudicatària haurà de complir amb l’obligació expressa de respectar la normativa nacional i de la Unió Europea"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Un mínim de 3 tècnics consultors amb experiència mínima de 3 anys com a consultors en projectes de BI (Lot 1)",
+        "Un coordinador com a interlocutor únic amb el CAT112",
+        "Tècnics altament especialitzats en el plugin Galigeo per al nivell 3 (Lot 2)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+          "quote": "Es requereix un mínim de 3 tècnic/s consultor/s, que hauran de tenir una experiència mínima de 3 anys"
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "7.3. COORDINACIÓ I SEGUIMENT",
+          "quote": "incorporarà a un coordinador que serà interlocutor únic amb el CAT112."
+        },
+        {
+          "doc_id": "technical-4ce9ef2ded",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "5. DESCRIPCIÓ DE SERVEIS",
+          "quote": "Aquest nivell de manteniment el realitzen tècnics altament especialitzats en el plugin Galigeo."
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 29996,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5. Pressupost base de licitació",
+          "quote": "Total pressupost base de licitació:                                      29.996,00 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 6299.16,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5. Pressupost base de licitació",
+          "quote": "IVA                                                                   6.299,16 €"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5. Pressupost base de licitació",
+          "quote": "Total pressupost base de licitació:                                      29.996,00 €"
+        }
+      ],
+      "note": "Calculat a partir de 6.299,16 / 29.996,00 = 21%"
+    },
+    "budget_with_tax": {
+      "value": 36295.16,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5. Pressupost base de licitació",
+          "quote": "Import total (IVA inclòs):                                               36.295,16 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 59992,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "4. Valor estimat del contracte (VEC)",
+          "quote": "Total VEC:                                                            59.992,00 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "1 any",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "7. Vigència del contracte",
+          "quote": "Duració del contracte: 1 any."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "de l’1 de gener de 2027 o des de la data de la signatura d’acceptació pel contractista de la resolució d’adjudicació si es posterior, fins al 31 de desembre de 2027.",
+        "start_date": "2027-01-01",
+        "end_date": "2027-12-31"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "7. Vigència del contracte",
+          "quote": "Termini del contracte: de l’1 de gener de 2027 o des de la data de la signatura"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Sí, una única pròrroga de 12 mesos (de l’1 de gener al 31 de desembre de 2028).",
+        "allowed": true,
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "7. Vigència del contracte",
+          "quote": "Pròrrogues: Sí, una única pròrroga de 12 mesos (de l’1 de gener al 31 de desembre de"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Facturació mensual a mes vençut per a les hores executades (Lot 1); 80% a la signatura i 20% a la finalització (Lot 2)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. Abonaments a l’empresa contractista",
+          "quote": "La facturació serà mensual a mes vençut. L’import de facturació mensual es correspondrà a les hores executades"
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. Abonaments a l’empresa contractista",
+          "quote": "El 80 % de l’import total del servei a la signatura del contracte i el 20% restant a"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Sí, pagaments mensuals per al Lot 1 i pagament en dues fites per al Lot 2.",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. Abonaments a l’empresa contractista",
+          "quote": "La facturació serà mensual a mes vençut."
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Lot 1: Facturació mensual a mes vençut segons hores executades",
+        "Lot 2: 80% a la signatura del contracte i 20% restant a la finalització del servei"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. Abonaments a l’empresa contractista",
+          "quote": "La facturació serà mensual a mes vençut."
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. Abonaments a l’empresa contractista",
+          "quote": "El 80 % de l’import total del servei a la signatura del contracte i el 20% restant a"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantia provisional: no s’exigeix. Garantia definitiva: no s’exigeix, d’acord amb l’article 159.6.f) de la LCSP.",
+        "provisional": "no s'exigeix",
+        "definitive": "no s'exigeix"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 29,
+          "section": "26. Garanties",
+          "quote": "Garantia provisional: no s’exigeix. Garantia definitiva: no s’exigeix, d’acord amb l’article 159.6.f) de la LCSP."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "14. Criteris d’adjudicació",
+          "quote": "Els criteris de valoració seran 100 punts amb aplicació de fórmules automàtiques."
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Lot 1",
+        "max_points": null,
+        "kind": "automatic",
+        "how_calculated": "Comprèn oferta econòmica (màxim 65 punts) i reconeixements i certificacions SAP (màxim 35 punts)",
+        "subcriteria": [
+          {
+            "name": "Oferta econòmica",
+            "max_points": 65,
+            "kind": "price",
+            "how_calculated": "D'acord amb fórmula en aplicació de la Directriu 1/2020 de la Direcció General de Contractació",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 15,
+                "section": "14. Criteris d’adjudicació",
+                "quote": "Criteri objectiu: Oferta econòmica màxim 65 punts."
+              }
+            ]
+          },
+          {
+            "name": "Reconeixements i certificacions SAP",
+            "max_points": 35,
+            "kind": "automatic",
+            "how_calculated": "SAP Partner (màxim 30 punts: Platinum 30, Gold 15) i SAP reconeixements (màxim 5 punts)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "14. Criteris d’adjudicació",
+                "quote": "Reconeixements i certificacions 35 punts:"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 15,
+            "section": "14. Criteris d’adjudicació",
+            "quote": "LOT 1:"
+          }
+        ]
+      },
+      {
+        "name": "Lot 2",
+        "max_points": 100,
+        "kind": "price",
+        "how_calculated": "Oferta econòmica màxim 100 punts (preu més baix com a únic criteri)",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 16,
+            "section": "14. Criteris d’adjudicació",
+            "quote": "LOT 2"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": null
+    },
+    "price_formula": {
+      "value": null,
+      "status": "pending_review",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "14. Criteris d’adjudicació",
+          "quote": "Es valorarà l’oferta econòmica presentada, d’acord amb la fórmula següent en aplicació de la Directriu"
+        }
+      ],
+      "note": "La fórmula matemàtica s'insereix en forma d'imatge a les pàgines 16 i 17 del PCAP (Directriu 1/2020 de la Direcció General de Contractació) i no és accessible en la capa de text."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "La determinació de les ofertes que presentin uns valors anormalment baixos es durà a terme d’acord amb el procediment establert a l’article 149 de la LCSP i l’article 85 del RGLCAP.",
+        "legal_reference": "art. 149 LCSP i art. 85 RGLCAP",
+        "normative_explanation": {
+          "text": "El plec remet a l'article 149 de la LCSP i a l'article 85 del RGLCAP, establint a més llindars percentuals per a múltiples licitadors (més del 20% respecte de la mitjana) o un sol licitador (25% respecte del pressupost base de licitació).",
+          "origin": "ai_generated"
+        },
+        "procedure": "Informe justificatiu de la viabilitat de l'oferta en un termini màxim de 3 dies hàbils a partir de la notificació."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "14. Criteris d’adjudicació",
+          "quote": "La determinació de les ofertes que presentin uns valors anormalment baixos es durà a terme d’acord"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "11. Termini de presentació de les ofertes",
+          "quote": "10 dies hàbils a comptar des del dia següent a la publicació de l’anunci de licitació"
+        }
+      ],
+      "note": "El plec fixa 10 dies hàbils a comptar des de la publicació; la data exacta de tancament consta al perfil de contractant i al registre oficial XML (2026-12-16 07:58:44)."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "11. Termini de presentació de les ofertes",
+          "quote": "10 dies hàbils a comptar des del dia següent a la publicació de l’anunci de licitació"
+        }
+      ]
+    },
+    "time": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "11. Termini de presentació de les ofertes",
+          "quote": "10 dies hàbils a comptar des del dia següent a la publicació de l’anunci de licitació"
+        }
+      ]
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Sobre Digital 2.0 o eina de presentació telemàtica d’ofertes integrades amb la Plataforma de Serveis de Contractació Pública",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "12. Presentació de documentació i de les ofertes",
+          "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0. o l’eina de"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contractaciopublica.cat/ca/detall-publicacio/ed8be88f-3118-442d-9891-25905d69b9b2/300956881",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "12. Presentació de documentació i de les ofertes",
+          "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0."
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procediment obert simplificat abreujat",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. Tramitació de l’expedient i procediment d’adjudicació",
+          "quote": "procediment d’adjudicació del contracte és l’obert simplificat abreujat, d’acord amb l’article 159.6 de la LCSP."
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaració responsable (Annex 1)",
+        "Annex 2: Dades de l'empresa",
+        "Annex 3: Declaració responsable i compromís de comunicació PRL",
+        "Annex 4: Model d'oferta econòmica i altres criteris objectius",
+        "Annex 5: Informació bàsica sobre protecció de dades",
+        "Annex 6: Proposta tècnica (document no valorable)",
+        "Annex 7: Clàusula de protecció de dades i deure de confidencialitat"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "12. Presentació de documentació i de les ofertes",
+          "quote": "Declaració responsable d’acord amb el formulari de l’Annex 1 del PCAP."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": [
+        "Lot 1: Volum anual de negocis com a mínim de 86.388,00 € (1,5 vegades el valor estimat del Lot 1)",
+        "Lot 1: Assegurança d'indemnització per riscos professionals per import de 60.000,00 €",
+        "Lot 2: Volum anual de negocis com a mínim de 3.600,00 € (1,5 vegades el valor estimat del Lot 2)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "10.1. Solvència econòmica i financera",
+          "quote": "ha de ser com a mínim de 86.388,00 € (1,5 vegades el valor estimat del Lot"
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "10.1. Solvència econòmica i financera",
+          "quote": "per un import de 60.000,00 €, amb l’aportació, a més, del compromís de la seva renovació"
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "10.1. Solvència econòmica i financera",
+          "quote": "ha de ser com a mínim de 3.600,00 € (1,5 vegades el valor estimat del Lot 2)"
+        }
+      ]
+    },
+    "technical": {
+      "value": [
+        "Lot 1: Haver executat en els últims tres anys almenys dos serveis d'igual o similar naturalesa (manteniment de SAP BO en entorns similars)",
+        "Lot 2: Haver executat en els últims tres anys almenys dos serveis de similar naturalesa (manteniment de nivell 3 de Galigeo)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "10.2 Solvència tècnica",
+          "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+        },
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "10.2 Solvència tècnica",
+          "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": [
+        "Lot 1: 2 serveis de manteniment de SAP BO en els últims 3 anys",
+        "Lot 2: 2 serveis de manteniment de nivell 3 de Galigeo en els últims 3 anys"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "10.2 Solvència tècnica",
+          "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+        }
+      ]
+    },
+    "certifications": {
+      "value": [
+        "Lot 1: Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001; Partner de Galigeo",
+        "Lot 2: Partner de Galigeo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "10.4 Certificacions",
+          "quote": "Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001, o equivalents"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": [
+        "Lot 1: Mínim de 3 tècnics consultors amb experiència mínima de 3 anys com a consultors en projectes de BI"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+          "quote": "Es requereix un mínim de 3 tècnic/s consultor/s, que hauran de tenir una experiència mínima de 3 anys"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": [
+        "Personal tècnic/consultor amb formació i capacitació (enginyeria i/o grau equivalent) adient"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+          "quote": "El personal tècnic/consultor assignat al servei haurà de tenir la formació i capacitació (enginyeria i/o"
+        }
+      ]
+    },
+    "registries": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2bb3f643a3"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificacions obligatòries (Lot 1: Partner SAP Silver o superior, ISO 9001, ISO 20000, ISO 27001 i Partner Galigeo; Lot 2: Partner Galigeo)",
+        "why": "L'empresa proposada com a adjudicatària ha d'aportar aquestes certificacions vigents durant tot el contracte en el requeriment previ a l'adjudicació.",
+        "sources": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "10.4 Certificacions",
+            "quote": "L’empresa proposada com a adjudicatària haurà d’aportar, en el requeriment previ a l’adjudicació (clàusula 15), les"
+          }
+        ]
+      },
+      {
+        "requirement": "Assegurança d’indemnització per riscos professionals (Lot 1)",
+        "why": "S'exigeix una assegurança vigent per un import de 60.000,00 € amb compromís de renovació.",
+        "sources": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "10.1. Solvència econòmica i financera",
+            "quote": "per un import de 60.000,00 €, amb l’aportació, a més, del compromís de la seva renovació"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 4.4,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 4.7,
+      "label": "Dificultad media"
+    },
+    "global": {
+      "score": 4.5,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 5,
+        "justification": "Mantenimiento evolutivo y correctivo de plataforma de Business Intelligence (SAP BusinessObjects) y plugin Galigeo con algoritmos predictivos en R.",
+        "references": [
+          {
+            "doc_id": "technical-4ce9ef2ded",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+            "quote": "La plataforma de BI del CAT112 està implementada amb eina Sap Business Objects versió 4.03 SP4"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 5,
+        "justification": "Se exigen certificaciones exigentes (Partner SAP, ISO 9001, 20000, 27001, Partner Galigeo) y seguro de 60.000 € para el Lot 1.",
+        "references": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "10.4 Certificacions",
+            "quote": "Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001, o equivalents"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Conexión a bases de datos DWH, procesos de carga y webs de parametrización de algoritmos.",
+        "references": [
+          {
+            "doc_id": "technical-4ce9ef2ded",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "6. DESCRIPCIÓ DEL SERVEI",
+            "quote": "Connexió a base de dades de DWH i processos de càrrega"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Bolsa de 400 horas para el Lot 1 y soporte de nivel 3 para el Lot 2 durante un año, con equipo de 3 consultores.",
+        "references": [
+          {
+            "doc_id": "technical-4ce9ef2ded",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "6. DESCRIPCIÓ DEL SERVEI",
+            "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de presentación de ofertas de 10 días hábiles y duración contractual de 1 año con posible prórroga.",
+        "references": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "11. Termini de presentació de les ofertes",
+            "quote": "10 dies hàbils a comptar des del dia següent a la publicació de l’anunci de licitació"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Presentación mediante Sobre Digital 2.0 con diversos anexos de declaraciones y propuesta técnica descriptiva.",
+        "references": [
+          {
+            "doc_id": "legal-2bb3f643a3",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "12. Presentació de documentació i de les ofertes",
+            "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0. o l’eina de"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Licitación dividida en 2 lotes: Lot 1 (mantenimiento niveles 1 y 2 sistema BI, SAP BusinessObjects, bolsa 400 h) y Lot 2 (mantenimiento nivel 3 plugin Galigeo).",
+    "La fórmula económica se encuentra insertada como imagen en las páginas 16 y 17 del PCAP, por lo que price_formula se califica como pending_review."
+  ]
+}

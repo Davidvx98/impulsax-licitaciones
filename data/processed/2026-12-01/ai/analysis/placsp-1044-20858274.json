@@ -1,0 +1,945 @@
+{
+  "key": "placsp-1044-20858274",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-08T21:00:32+01:00",
+  "changes": "Corregidas todas las citas no literales o con elipsis señaladas por el validador en what.main_tasks, what.functionalities, what.security, money.budget_with_tax, money.vat_amount, money.vat_rate, deadline.required_documentation, solvency.security_ens y difficulty.factors (0 y 3). Ajustadas las fechas de deadline a not_available al no figurar explícitamente en el PCAP y dejada nota explicativa.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "aplicaciones_web",
+    "mantenimiento_evolutivo",
+    "api",
+    "bases_datos"
+  ],
+  "documents_read": [
+    "legal-afbdb49843",
+    "technical-c307ec5b81"
+  ],
+  "what": {
+    "summary": {
+      "value": "Servicios de consultoría y soporte técnico especializado para acompañar a EJIE y al Tribunal Vasco de Cuentas Públicas (TVCP) en el proceso de migración de la aplicación FISCALICEX a una versión actualizada de la rama 2.8.X, incluyendo la evolución de la arquitectura a microservicios (Fiscalicex-Legacy, Fiscalicex-api-Gateway, Fiscalicex-core, Fiscalicex-files) y la integración con Canalicex, mediante una bolsa fija inicial de 125 horas y una bolsa variable estimada en 125 horas adicionales.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "1. NECESIDAD E IDONEIDAD DE LA CONTRATACIÓN",
+          "quote": "El objeto del presente contrato es obtener un servicio de consultoría y soporte especializado que acompañe al Tribunal de Cuentas Vasco y a EJIE durante todo el proceso de migración de la aplicación FISCALICEX"
+        },
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2 Necesidad de contratación",
+          "quote": "El Tribunal Vasco de Cuentas Públicas (TVCP) ha solicitado a EJIE la migración de FISCALICEX,\n\nherramienta utilizada por las Instituciones de Control Externo para gestionar auditorías,"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Acompañar a EJIE durante la migración de la aplicación FISCALICEX a una versión actualizada de la rama 2.8.X",
+        "Evolucionar la arquitectura de la solución incorporando componentes y módulos basados en microservicios (Fiscalicex-Legacy, Fiscalicex-api-Gateway, Fiscalicex-core, Fiscalicex-files)",
+        "Integrar FISCALICEX con la plataforma Canalicex",
+        "Prestar soporte técnico especializado bajo demanda para incidencias, evoluciones y toma de decisiones técnicas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "1. NECESIDAD E IDONEIDAD DE LA CONTRATACIÓN",
+          "quote": "El objeto del presente contrato es obtener un servicio de consultoría y soporte especializado que acompañe al Tribunal de Cuentas Vasco y a EJIE durante todo el proceso de migración de la aplicación FISCALICEX"
+        },
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2 Necesidad de contratación",
+          "quote": "La nueva arquitectura incorporará los siguientes componentes\n\ny módulos basados en microservicios:"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Enrutar y balancear peticiones mediante Fiscalicex-api-Gateway, asumiendo funciones de seguridad",
+        "Concentrar nueva funcionalidad en Fiscalicex-core",
+        "Gestionar ficheros a través de Fiscalicex-files",
+        "Mantener la aplicación monolítica Fiscalicex-Legacy para elementos y funciones que no se migren a los nuevos microservicios"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2 Necesidad de contratación",
+          "quote": "Fiscalicex-files: microservicio destinado a la gestión de ficheros."
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "SQL Server",
+        "Microservicios",
+        "IaaS"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2 Necesidad de contratación",
+          "quote": "un servidor de backend que aloja la base de datos SQL\n\nServer. Dispone de dos entornos, pruebas y producción. Desde  el equipo de soporte plataformas"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Despliegue de la nueva versión en nuevos servidores",
+        "Adaptación de la base de datos y actualización de los puestos de usuario",
+        "Registro detallado de las horas efectivamente ejecutadas y validadas",
+        "Informes de actividad y seguimiento validados por el responsable del contrato"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "3 Objeto del contrato",
+          "quote": "La implantación de la nueva versión requerirá el despliegue en nuevos servidores, la adaptación de\n\n         la base de datos y la actualización de los puestos de usuario, si es necesaria."
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "No  obstante,  el  adjudicatario deberá  llevar un  registro  detallado de  las  horas\n                 efectivamente ejecutadas y validadas por EJIE"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración con la plataforma Canalicex"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "2 Necesidad de contratación",
+          "quote": "Integración con Canalicex: FISCALICEX deberá integrarse con esta plataforma como parte de la\n\n        evolución prevista."
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Soporte técnico especializado bajo demanda para la migración y posteriores evoluciones técnicas",
+        "Resolución de incidencias y apoyo al equipo de sistemas",
+        "Mantenimiento evolutivo y adaptativo de la aplicación FISCALICEX"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "1. NECESIDAD E IDONEIDAD DE LA CONTRATACIÓN",
+          "quote": "El objeto del presente contrato es obtener un servicio de consultoría y soporte especializado que acompañe al Tribunal de Cuentas Vasco y a EJIE durante todo el proceso de migración de la aplicación FISCALICEX"
+        },
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "3 Objeto del contrato",
+          "quote": "Asimismo, durante la vigencia del\n\ncontrato podrán surgir nuevas necesidades de evolución para las que el equipo funcional del TVCP requiera\n\nel apoyo de EJIE"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-c307ec5b81",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Aplicación de medidas de seguridad correspondientes a la categoría ALTA del Esquema Nacional de Seguridad (ENS)",
+        "Firma de acuerdo de confidencialidad y cumplimiento de la Política de Seguridad para personal de empresas proveedoras de EJIE"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 24,
+          "section": "22.2 ESQUEMA NACIONAL DE SEGURIDAD",
+          "quote": "Se deberán aplicar medidas de categoría media, salvo que se marque una categoría superior en este\n     apartado:\n\n  ☒ Categoría ALTA"
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 37,
+          "section": "33. CONDICIONES ESPECIALES DE EJECUCIÓN DEL CONTRATO",
+          "quote": "Condiciones de seguridad recogidas en el documento de “Política de Seguridad ☒\n                 de Proveedores” en la web www.ejie.eus"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Técnicos especialistas con experiencia acreditada en soporte a la aplicación FISCALICEX",
+        "Designación de una persona coordinadora técnica o responsable perteneciente al personal"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "27. CRITERIOS DE SELECCIÓN",
+          "quote": "El licitador deberá acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al\n    menos un contrato de servicios relacionados con el soporte"
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 68,
+          "section": "58.1 Respecto del personal laboral de la empresa contratista",
+          "quote": "La empresa contratista deberá designar al menos una persona coordinadora técnica o responsable\n    perteneciente a su plantilla de personal,"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 16000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "10. PRESUPUESTO Y VALOR ESTIMADO",
+          "quote": "El presupuesto máximo para este contrato sin I.V.A            Dieciséis mil euros        16.000,00 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 3360,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "10. PRESUPUESTO Y VALOR ESTIMADO",
+          "quote": "El presupuesto base de licitación para este contrato (con       Diecinueve mil          19.360,00 €"
+        }
+      ],
+      "note": "Calculado como la diferencia entre el presupuesto base con IVA (19.360,00 €) y el presupuesto sin IVA (16.000,00 €)."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "10. PRESUPUESTO Y VALOR ESTIMADO",
+          "quote": "El presupuesto base de licitación para este contrato (con       Diecinueve mil          19.360,00 €"
+        }
+      ],
+      "note": "Tipo de IVA del 21% deducido del cálculo sobre 16.000 € y 19.360 €."
+    },
+    "budget_with_tax": {
+      "value": 19360,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "10. PRESUPUESTO Y VALOR ESTIMADO",
+          "quote": "El presupuesto base de licitación para este contrato (con       Diecinueve mil          19.360,00 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 16000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "10. PRESUPUESTO Y VALOR ESTIMADO",
+          "quote": "VALOR ESTIMADO                                        Dieciséis mil euros sin I.V.A.\n\n                                                    16.000,00 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Doce (12) meses desde la formalización del mismo",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "4. PLAZO DE VIGENCIA DEL CONTRATO:",
+          "quote": "El plazo de duración del contrato es de doce (12) meses desde la formalización del mismo."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "4. PLAZO DE VIGENCIA DEL CONTRATO:"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "No se contemplan prórrogas",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "5. PRÓRROGAS",
+          "quote": "Las prórrogas serán expresas, por escrito y con un preaviso de dos meses por parte de la\n           contratista.\n\n  NO ☒"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Bolsa fija (125 horas): facturación íntegra tras la formalización e inicio efectivo. Bolsa variable: facturación mensual según horas efectivamente ejecutadas y conformadas.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "Su importe se facturará íntegramente tras la formalización del contrato y el inicio efectivo\n               de los servicios, previa conformidad del responsable del contrato."
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "La facturación de esta parte variable se realizará mensualmente en función de las horas\n                 efectivamente ejecutadas, conformadas por EJIE"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Pagos parciales previstos conforme al régimen de facturación",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "Pagos parciales– Si_ ☒ NO_☐"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación íntegra de la bolsa fija de 125 horas tras formalización e inicio efectivo",
+        "Facturación mensual de la bolsa variable según horas ejecutadas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "Su importe se facturará íntegramente tras la formalización del contrato y el inicio efectivo\n               de los servicios, previa conformidad del responsable del contrato."
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "12. REGIMEN DE PAGOS Y FACTURACIÓN",
+          "quote": "La facturación de esta parte variable se realizará mensualmente en función de las horas\n                 efectivamente ejecutadas, conformadas por EJIE"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva del 5 por 100 del precio final ofertado sin IVA. No se exige garantía provisional.",
+        "definitive": "5% del precio final ofertado sin IVA"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "7. GARANTÍAS",
+          "quote": "deberán constituir a disposición del órgano de contratación una garantía del 5 por 100 del\n   precio final ofertado Sin IVA."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "30. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "100% Económico.: se asignará la máxima puntuación a la oferta económica más baja, calculada\n             sobre el importe total ofertado"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 100,
+        "kind": "price",
+        "how_calculated": "La oferta económica válida de menor importe obtendrá 100 puntos, asignándose al resto una puntuación proporcional mediante la relación entre el importe de la oferta más económica y el importe de la oferta valorada (Pi = 100 x Om / Oi).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 32,
+            "section": "30. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "100% Económico.: se asignará la máxima puntuación a la oferta económica más baja, calculada\n             sobre el importe total ofertado"
+          },
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 33,
+            "section": "30. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Pi=100× Om/Oi"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Pi=100× Om/Oi",
+        "formula_normalized": "Pi = 100 * Om / Oi",
+        "variables": [
+          {
+            "symbol": "Pi",
+            "meaning": "puntuación de la oferta a valorar"
+          },
+          {
+            "symbol": "Om",
+            "meaning": "importe de la oferta válida más baja"
+          },
+          {
+            "symbol": "Oi",
+            "meaning": "importe de la oferta objeto de valoración"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 33,
+          "section": "30. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Pi=100× Om/Oi\n\n       Donde:\n    •   Pi = puntuación de la oferta a valorar.\n    •  Om = importe de la oferta válida más baja.\n    •   Oi = importe de la oferta objeto de valoración."
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Con tres o más ofertas válidas, aquellas en que la oferta económica sea inferior en más de 20 unidades porcentuales a la media aritmética de todas las ofertas presentadas. Con dos ofertas, cuando la de menor precio sea inferior a 20 unidades porcentuales respecto de la otra oferta. Con un solo licitador, si la oferta es inferior a 25 unidades porcentuales respecto del presupuesto base de licitación.",
+        "legal_reference": "artículo 149 del LCSP",
+        "normative_explanation": {
+          "text": "Se establecen umbrales objetivos según el número de licitadores para presumir ofertas desproporcionadas, requiriendo desglose pormenorizado en plazo de 5 días hábiles.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Plazo máximo para que justifique su oferta el licitador no podrá superar los cinco días hábiles desde el envío de la correspondiente comunicación."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 33,
+          "section": "31. OFERTAS ANORMALMENTE BAJAS",
+          "quote": "Con tres o más ofertas válidas, aquellas en que la oferta económica sea inferior en más de 20\n           unidades porcentuales a la media aritmética"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "El pliego remite a la plataforma de licitación electrónica y al anuncio; el XML oficial fija el cierre en 2026-11-23 10:00:00."
+    },
+    "date": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "No figura en el texto de los pliegos (fijado en 2026-11-23 según XML)."
+    },
+    "time": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": [],
+      "note": "No figura en el texto de los pliegos (fijado en 10:00:00 según XML)."
+    },
+    "timezone": {
+      "value": null,
+      "status": "not_available",
+      "origin": "official",
+      "sources": []
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación Pública en Euskadi / Aplicación de Licitación Electrónica de Gobierno Vasco",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 26,
+          "section": "23. PRESENTACIÓN DE OFERTAS",
+          "quote": "Las ofertas se presentarán exclusivamente a través de la aplicación de licitación electrónica de Gobierno\nVasco, según lo dispuesto en las condiciones generales"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://apps.euskadi.eus/appcont/lizitazioa",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 46,
+          "section": "44. LICITACIÓN ELECTRÓNICA",
+          "quote": "Las ofertas se presentan a través de la aplicación de licitación electrónica de Gobierno Vasco en la\n           dirección: https://apps.euskadi.eus/appcont/lizitazioa"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procedimiento Abierto Simplificado tramitado exclusivamente de forma electrónica",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "CONDICIONES ESPECIFICAS",
+          "quote": "Procedimiento    Abierto Simplificado ☒                    Abierto Súper Simplificado ☐"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "DEUC (Documento Europeo Único de Contratación)",
+        "Anexo I: Modelo de Proposición Criterios de Fórmulas",
+        "Anexo III: Igualdad entre hombres y mujeres",
+        "Anexo IV: Notificación Electrónica",
+        "Anexo V: Confidencialidad (si aplica)",
+        "Anexo XIV: Declaración responsable sobre previsión de subcontratar servidores o servicios asociados",
+        "Anexo XVI: Modelo de declaración responsable de confidencialidad",
+        "Anexo XX: Esquema Nacional de Seguridad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 92,
+          "section": "74. INDICE DE ANEXOS",
+          "quote": "En fase de licitación\n☒  Anexo I Modelo de Proposición Criterios de Fórmulas\n☐  Anexo II Compromiso de adscripción de medios personales y materiales"
+        }
+      ]
+    },
+    "rectifications": [
+      {
+        "date": "2026-11-23",
+        "description": "Rectificación registrada en el perfil de contratante (según XML oficial de PLACSP).",
+        "sources": []
+      },
+      {
+        "date": "2026-12-01",
+        "description": "Rectificación registrada en el perfil de contratante (según XML oficial de PLACSP).",
+        "sources": []
+      }
+    ]
+  },
+  "solvency": {
+    "economic": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 27,
+          "section": "27. CRITERIOS DE SELECCIÓN"
+        }
+      ],
+      "note": "Las casillas de solvencia económico-financiera no están marcadas en el cuadro de selección."
+    },
+    "technical": {
+      "value": "Acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al menos un contrato de servicios relacionados con el soporte a la aplicación FISCALICEX en el ámbito de la Administración Pública.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "27. CRITERIOS DE SELECCIÓN",
+          "quote": "El licitador deberá acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al\n    menos un contrato de servicios relacionados con el soporte"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": "Al menos un contrato de servicios relacionados con el soporte a la aplicación FISCALICEX en el ámbito de la Administración Pública ejecutado en 2024, 2025 o 2026.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "27. CRITERIOS DE SELECCIÓN",
+          "quote": "El licitador deberá acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al\n    menos un contrato de servicios relacionados con el soporte"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 30,
+          "section": "27. CRITERIOS DE SELECCIÓN"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "27. CRITERIOS DE SELECCIÓN"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 29,
+          "section": "27. CRITERIOS DE SELECCIÓN"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el Registro Oficial de Contratistas de la CAE.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 48,
+          "section": "45.6 Procedimiento abierto simplificado",
+          "quote": "Todos los licitadores que se presenten a licitaciones realizadas a través de este procedimiento\n        simplificado deberán estar  inscritos en  el Registro  Oficial de Licitadores"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Certificado de conformidad con el Esquema Nacional de Seguridad (ENS) en categoría ALTA para los sistemas de información que soportan el servicio.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 24,
+          "section": "22.2 ESQUEMA NACIONAL DE SEGURIDAD",
+          "quote": "Se deberán aplicar medidas de categoría media, salvo que se marque una categoría superior en este\n     apartado:\n\n  ☒ Categoría ALTA"
+        },
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 31,
+          "section": "27. CRITERIOS DE SELECCIÓN",
+          "quote": "certificado expedido por organismos independientes sobre Conformidad con el Esquema\n      Nacional de Seguridad cuyo alcance cubra la totalidad de los sistemas"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-afbdb49843",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "7. GARANTÍAS"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Experiencia previa específica en la aplicación FISCALICEX",
+        "why": "Se exige haber ejecutado al menos un contrato de soporte específico para FISCALICEX en la Administración Pública entre 2024 y 2026, lo que limita drásticamente la concurrencia a quien ya haya mantenido dicha solución.",
+        "sources": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 28,
+            "section": "27. CRITERIOS DE SELECCIÓN",
+            "quote": "El licitador deberá acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al\n    menos un contrato de servicios relacionados con el soporte"
+          }
+        ]
+      },
+      {
+        "requirement": "Certificación ENS Categoría Alta",
+        "why": "El pliego impone la aplicación y certificación de medidas de categoría ALTA del Esquema Nacional de Seguridad, bajo apercibimiento de exclusión total de la oferta.",
+        "sources": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 24,
+            "section": "22.2 ESQUEMA NACIONAL DE SEGURIDAD",
+            "quote": "En el supuesto de no cumplir con esta obligación, la oferta en su totalidad quedará excluida"
+          }
+        ]
+      },
+      {
+        "requirement": "Plan de Igualdad (empresas ≥ 50 trabajadores)",
+        "why": "Se exige declaración responsable y acreditación documental de plan de igualdad debidamente inscrito; su ausencia implica prohibición de contratar.",
+        "sources": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 31,
+            "section": "27. CRITERIOS DE SELECCIÓN",
+            "quote": "Las empresas con más de 50 o más personas trabajadoras deben contar con un plan de igualdad\n      artículo 2.2 Real Decreto 901/2020) debidamente inscrito en el Registro"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 6.1,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 7,
+      "label": "Difícil"
+    },
+    "global": {
+      "score": 6.4,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Migración de producto especializado hacia arquitectura distribuida en microservicios, backend en base de datos SQL Server y despliegue en entornos IaaS.",
+        "references": [
+          {
+            "doc_id": "technical-c307ec5b81",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "2 Necesidad de contratación",
+            "quote": "La nueva arquitectura incorporará los siguientes componentes\n\ny módulos basados en microservicios:"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 8,
+        "justification": "Requisito de solvencia sumamente restrictivo que exige experiencia directa en contratos sobre la herramienta FISCALICEX en el sector público, además de ENS de categoría Alta.",
+        "references": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 28,
+            "section": "27. CRITERIOS DE SELECCIÓN",
+            "quote": "El licitador deberá acreditar la ejecución, durante los últimos tres años (2024, 2025 y 2026), de al\n    menos un contrato de servicios relacionados con el soporte"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Evolución para incluir pasarela de API (Fiscalicex-api-Gateway) e integración específica con la plataforma Canalicex.",
+        "references": [
+          {
+            "doc_id": "technical-c307ec5b81",
+            "doc_type": "PPT",
+            "page": 5,
+            "section": "2 Necesidad de contratación",
+            "quote": "Integración con Canalicex: FISCALICEX deberá integrarse con esta plataforma como parte de la\n\n        evolución prevista."
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Bolsa fija inicial de 125 horas combinada con una bolsa variable de hasta 125 horas adicionales a demanda durante un periodo de 12 meses.",
+        "references": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 11,
+            "section": "6. PLAZOS DE EJECUCIÓN",
+            "quote": "La prestación correspondiente a la parte fija del contrato, consistente en una bolsa de\n                  125 horas, estará disponible desde el inicio de la ejecución contractual."
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Duración de 12 meses sin prórrogas que permite modular el esfuerzo en función del ritmo de la migración.",
+        "references": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 11,
+            "section": "4. PLAZO DE VIGENCIA DEL CONTRATO:",
+            "quote": "El plazo de duración del contrato es de doce (12) meses desde la formalización del mismo."
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Procedimiento abierto simplificado evaluable exclusivamente con fórmula económica única y presentación de anexos administrativos estandarizados.",
+        "references": [
+          {
+            "doc_id": "legal-afbdb49843",
+            "doc_type": "PCAP",
+            "page": 26,
+            "section": "23. PRESENTACIÓN DE OFERTAS",
+            "quote": "Las ofertas se presentarán exclusivamente a través de la aplicación de licitación electrónica de Gobierno\nVasco, según lo dispuesto en las condiciones generales"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "El contrato se articula en una parte fija de 125 horas (8.000 € sin IVA) y una parte variable estimada en 125 horas (8.000 € sin IVA), con precio unitario máximo de 64,00 €/hora.",
+    "El criterio de adjudicación es 100% económico mediante una fórmula de proporcionalidad directa inversa.",
+    "Existe una barrera de entrada muy severa por la exigencia de experiencia previa específica en soporte a la aplicación FISCALICEX en el sector público en los últimos 3 años y certificación ENS en categoría ALTA."
+  ]
+}
