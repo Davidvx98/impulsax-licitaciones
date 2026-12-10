@@ -1,0 +1,992 @@
+{
+  "key": "placsp-643-21035367",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-10T01:02:14+01:00",
+  "changes": "Corregidas citas con elipsis y longitud no reglamentaria en criterios de adjudicación, facturación, mantenimiento y valor estimado. Actualizada la fuente de la fórmula del precio al pliego modelo de suministros. Incorporado el bloque document_naming para registrar las discrepancias de procedimiento y tipo de contrato.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "saas_integraciones"
+  ],
+  "subcategories": [
+    "aplicaciones_web",
+    "erp",
+    "crm",
+    "api"
+  ],
+  "documents_read": [
+    "legal-45d655a52c",
+    "technical-167286eba2",
+    "additional-ba1fe175cc",
+    "additional-b83069f5a6",
+    "additional-5b12141f10",
+    "additional-ec56691e34"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contratación de una herramienta informática (contrato mixto de suministro y servicio) en modalidad SaaS de pago por uso para la gestión de las personas usuarias, orientación, intermediación laboral, formación y proyectos de la Agencia Local de Promoción Económica y Empleo del Ayuntamiento de Gijón, incluyendo 20 licencias, migración de datos, implantación, mantenimiento y soporte técnico.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1.1 OBJETO DEL CONTRATO",
+          "quote": "La puesta a disposición del Ayuntamiento de Gijón de una herramienta web de gestión, en modalidad de pago por uso, adaptada a las características y programas desarrollados"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Análisis de los requisitos necesarios de prestación del servicio",
+        "Adaptación del software propuesto en estrecha colaboración con el Servicio de Informática y el Departamento de Orientación Laboral",
+        "Migración de datos a fecha de firma del contrato a la nueva aplicación",
+        "Puesta en marcha del servicio",
+        "Formación al equipo técnico usuario de la aplicación (20 licencias)",
+        "Asistencia telefónica semanal para resolución de dudas y problemas",
+        "Mantenimiento necesario de la aplicación a lo largo de toda la prestación del servicio"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1.2. Alcance del contrato",
+          "quote": "El presente contrato abarcará las siguientes actuaciones: 1) Análisis de los requisitos necesarios de prestación del servicio"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Módulo del Departamento de Orientación Laboral: registro de personas usuarias, datos personales, formación, experiencia profesional, intervenciones, autorización LOPD y etiquetado de intereses",
+        "Calendario de citas, gestión de citas on-line y registro de actuaciones",
+        "Módulo del Departamento de Intermediación Laboral: registro y auto-registro de empresas colaboradoras y ofertas de empleo, prácticas no laborales y sondeos automatizados",
+        "Módulo del Departamento de Formación: creación de cursos, publicaciones, gestión de inscripciones, asistencia, producción automática de diplomas e informes configurables",
+        "Módulo general: gestión de roles, generación de ficheros XML para el SEPE, envíos masivos de emails, editor de consultas y estadísticas",
+        "Parte pública de difusión orientada a empresas y personas usuarias con información de servicios y ofertas activas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2.5. Requisitos funcionales del software",
+          "quote": "La aplicación debe contener las siguientes funcionalidades: Módulo del Departamento de Orientación Laboral"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Tecnología Web basada en aplicación de gestión web accesible vía Internet en modalidad SaaS",
+        "Compatibilidad con las tres últimas versiones de los principales navegadores del mercado",
+        "Cumplimiento de criterios de accesibilidad WCAG 2.1 AA con lenguaje inclusivo",
+        "Conexión suficiente para al menos 90 personas simultáneamente"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2.1. Requisitos generales",
+          "quote": "Tecnología Web: La solución informática que se proponga deberá estar basada en una aplicación de gestión web accesible vía Internet en la modalidad SaaS"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Herramienta informática web operativa para 20 licencias en modalidad SaaS",
+        "Migración de todos los datos e información de usuarios y empresas desde la herramienta anterior",
+        "Manual de uso actualizado cada tres meses",
+        "Manual de administración, manual de usuario y manual de informes y reporting",
+        "Diplomas automáticos, informes estadísticos y ficheros XML reglamentarios para el SEPE"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1.1. Objeto del contrato",
+          "quote": "La aplicación deberá cargar inicialmente toda la información que en este momento ya se gestiona en la Agencia de Colocación"
+        },
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "5. DOCUMENTACIÓN",
+          "quote": "Manual de administración: con los procedimientos de administración, los accesos, los permisos"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Conexión con el servidor de correo electrónico del Ayuntamiento de Gijón/Xixón (SMTP) para envíos masivos",
+        "Generación de ficheros XML para su envío al SEPE"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 10,
+          "section": "2.6. Requisitos de integración con otros sistemas",
+          "quote": "la herramienta debe permitir la realización de envíos usando el servidor de correo electrónico del Ayuntamiento de Gijón/Xixón de manera que se puedan enviar correos electrónicos de forma masiva"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento necesario de la aplicación a lo largo de toda la prestación del servicio",
+        "Instalación de todos los parches o mejoras del producto que puedan surgir durante la vigencia del contrato",
+        "Actualizaciones automatizadas sin paradas de servicio (o de 16:00 a 20:00 horas si no es posible)",
+        "Entorno alternativo de pruebas independiente del entorno productivo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "1.2. Alcance del contrato",
+          "quote": "Mantenimiento necesario de la aplicación a lo largo de toda la prestación del servicio. Estará incluido dentro del mantenimiento de la aplicación"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Plan formativo inicial teórico-práctico telemático, con una sesión presencial de al menos 5 horas en las instalaciones de la Agencia",
+        "Formación específica a administradores, supervisores y técnicos (mínimo 10 horas) con evaluación a cada asistente",
+        "Formación de reciclaje anual de hasta 6 horas de duración presencial"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "4. FORMACIÓN Y APOYO CONTINUO",
+          "quote": "Se deberá diseñar un Plan formativo inicial teórico-práctica telemático, a excepción de una sesión presencial de al menos 5 horas"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Cumplimiento de los criterios de accesibilidad WCAG 2.1 AA con lenguaje inclusivo en todos los textos e iconografía coherente"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "CCP",
+          "quote": "Los trabajos realizados deberán cumplir los criterios de accesibilidad WCAG 2.1 AA con lenguaje inclusivo en todos los textos e iconografía coherente."
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Máxima seguridad física y lógica posible, adaptada al Esquema Nacional de Seguridad (ENS) categoría básica",
+        "Fichero de trazas o trazabilidad de transacciones con conservación mínima de tres meses",
+        "Sujeción estricta al Reglamento General de Protección de Datos (RGPD) y LOPDGDD"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "6.1. Certificación/declaración de conformidad con el Esquema Nacional de Seguridad (ENS)",
+          "quote": "estar en condiciones de exhibir la correspondiente declaración de conformidad con el Real Decreto 3/2010, de categoría BÁSICA"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "1 persona con titulación universitaria con al menos dos años de experiencia profesional en el desarrollo de software",
+        "1 titulado medio o superior, de la rama de las ciencias sociales y jurídicas, con experiencia mínima de dos años en funciones relacionadas con la orientación y/o prospección empresarial"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "16. MEDIOS QUE SE EXIGEN ADSCRIBIR A LA EJECUCIÓN DEL CONTRATO",
+          "quote": "1 persona con titulación universitaria con al menos dos años de experiencia profesional en el desarrollo de software."
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 35850,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "ANEXO: MEMORIA ECONÓMICA",
+          "quote": "IMPORTE TOTAL CONTRATO SIN IVA 35.850,00 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 7528.5,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "4.2 PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Importe del IVA incluido al 21% 7.528,50 €"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "4.2 PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "43.378,50 euros, IVA incluido al 21%"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 43378.5,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "4.2 PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "43.378,50 euros, IVA incluido al 21%"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 59750,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "ANEXO: MEMORIA ECONÓMICA",
+          "quote": "costes derivados de eventuales prorrogas del contrato, éste será 59.750,00 €, que se obtiene de multiplicar el coste anual"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "3 años desde la formalización",
+        "months": 36
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "6.1 PLAZO DE DURACIÓN",
+          "quote": "El plazo de duración del contrato es de 3 años desde la formalización."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "3 años desde la formalización, con un plazo de implantación de tres meses"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "6.1 PLAZO DE DURACIÓN",
+          "quote": "El plazo de duración del contrato es de 3 años desde la formalización."
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Hasta 2 prórrogas adicionales de 12 meses cada una",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "6.1 PLAZO DE DURACIÓN",
+          "quote": "El contrato podrá ser objeto de hasta 2 prórrogas adicionales de 12 meses cada una"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Pago mensual tras la implantación o hito único para la implantación, previa presentación de factura electrónica a través de FACe",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "5.3 RÉGIMEN DE FACTURACIÓN",
+          "quote": "Se establecen los siguientes hitos de facturación: (1) Una única factura por los trabajos para la implantación de las licencias:"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Sí, factura única de implantación y facturación mensual posterior",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "5.3 RÉGIMEN DE FACTURACIÓN",
+          "quote": "Se establecen los siguientes hitos de facturación: (1) Una única factura por los trabajos para la implantación de las licencias:"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Factura única inicial por los trabajos de implantación de las licencias",
+        "Facturación mensual durante los restantes meses de duración del contrato calculada multiplicando el número de licencias por el precio anual dividido entre doce"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "5.3 RÉGIMEN DE FACTURACIÓN",
+          "quote": "(1) Una única factura por los trabajos para la implantación de las licencias: Se facturarán los trabajos correspondientes al análisis previo,"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Se exime a los licitadores de garantía definitiva conforme al artículo 159.6 f) de la LCSP",
+        "provisional": "No se exige",
+        "definitive": "Eximida (Art. 159.6 f) LCSP)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "18. GARANTÍAS",
+          "quote": "Se exime a los licitadores conforme al artículo 159.6 f) de la LCSP"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+          "quote": "Total criterios objetivos 100"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Precio licencia / año",
+        "max_points": 60,
+        "kind": "price",
+        "how_calculated": "A la oferta económica sin IVA de cuantía mínima entre todas las admitidas se le atribuirá la valoración máxima otorgada a la oferta económica. Las ofertas que no realicen baja sobre el tipo de licitación obtendrán cero puntos. El resto de las ofertas económicas que realicen baja sobre el tipo de licitación serán valoradas de forma inversamente proporcional.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+            "quote": "PRECIO LICENCIA/AÑO A la oferta económica sin IVA de cuantía mínima entre todas las admitidas se le atribuirá la valoración máxima"
+          }
+        ]
+      },
+      {
+        "name": "Recursos humanos adscritos al proyecto",
+        "max_points": 10,
+        "kind": "experience",
+        "how_calculated": "Se asignará un punto por cada año de experiencia por encima del mínimo exigido en el apartado de medios personales adscritos. Los periodos inferiores al año, se valorarán por trimestres, asignándole una puntuación de 0,25 por trimestre.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+            "quote": "Recursos humanos adscritos al proyecto (hasta 10 puntos). Se asignará un punto por cada año de experiencia por encima del mínimo exigido"
+          }
+        ]
+      },
+      {
+        "name": "Incremento del número de licencias ofertadas",
+        "max_points": 15,
+        "kind": "improvements",
+        "how_calculated": "Se asignará un punto adicional por cada licencia ofertada por encima de las 20 exigidas en el objeto del contrato.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+            "quote": "Incremento del número de licencias ofertadas (hasta 15 puntos). Se asignará un punto adicional por cada licencia ofertada por encima de las 20"
+          }
+        ]
+      },
+      {
+        "name": "Inclusión de servicios de comunicación a través de mensaje SMS",
+        "max_points": 15,
+        "kind": "improvements",
+        "how_calculated": "Se asignará un punto por cada paquete de 1.000 mensajes sms que se oferte.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+            "quote": "Inclusión de servicios de comunicación a través de mensaje SMS (hasta 15 puntos). Se asignará un punto por cada paquete de 1.000 mensajes"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Vi = (Omin/Oi) x (Valoración máxima otorgada a la oferta económica en el CCP)",
+        "formula_normalized": "Vi = (Omin / Oi) * 60",
+        "variables": [
+          {
+            "symbol": "Vi",
+            "meaning": "Puntuación atribuida a la oferta económica del licitador i"
+          },
+          {
+            "symbol": "Oi",
+            "meaning": "Oferta económica de licitador i, a valorar"
+          },
+          {
+            "symbol": "Omin",
+            "meaning": "Oferta económica de cuantía mínima entre todas las admitidas"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-5b12141f10",
+          "doc_type": "ANEXO",
+          "page": 11,
+          "section": "Cláusula 11.- CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Vi = (Omin/Oi) x (Valoración máxima otorgada a la oferta económica en el CCP)"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Para la obtención de ofertas anormales, de acuerdo con lo establecido en el artículo 149.2.b LCSP 9/2017, se considerará la oferta en su conjunto. Además de los parámetros establecidos a continuación en función del número de ofertas admitidas, en todo caso se considerará desproporcionada la oferta cuyo precio sea inferior en más del 25% respecto al tipo máximo y que simultáneamente la puntuación que le correspondiera obtener en el conjunto de criterios cualitativos previstos sea superior al 10 por cien de los puntos atribuidos...",
+        "legal_reference": "Artículo 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Se establecen umbrales específicos según el número de licitadores (1, 2, o 3 o más licitadores) basados en desviaciones porcentuales sobre la media o sobre la otra oferta, así como criterios combinados con la puntuación técnica.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Se concede un plazo de cinco días hábiles para justificar la viabilidad de la oferta."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS / OFERTAS ANORMALMENTE BAJAS",
+          "quote": "Para la obtención de ofertas anormales, de acuerdo con lo establecido en el artículo 149.2.b LCSP 9/2017, se considerará la oferta en su conjunto."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-18T17:00:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "3.3 PLAZO DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "terminará a las 17:00 horas del UNDÉCIMO (11) día hábil posterior al día de la publicación"
+        }
+      ]
+    },
+    "date": {
+      "value": "2026-12-18",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "3.3 PLAZO DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "terminará a las 17:00 horas del UNDÉCIMO (11) día hábil posterior"
+        }
+      ]
+    },
+    "time": {
+      "value": "17:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "3.3 PLAZO DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "terminará a las 17:00 horas del UNDÉCIMO (11) día hábil"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [],
+      "note": "Zona horaria inferida por defecto para licitaciones en España."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación Electrónica del Ayuntamiento de Gijón/Xixón",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2.3 PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "PLATAFORMA DE CONTRATACIÓN ELECTRÓNICA DEL AYUNTAMIENTO DE GIJÓN/XIXÓN"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://sedeelectronica.gijon.es/contratacion",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2.3 PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "https://sedeelectronica.gijon.es/contratacion"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Abierto simplificado sumario conforme al artículo 159.6 de la LCSP, presentación únicamente por medios electrónicos en sobre o archivo electrónico único.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "3.1 PROCEDIMIENTO DE CONTRATACIÓN",
+          "quote": "Abierto simplificado sumario conforme al artículo 159.6 de la LCSP."
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Modelo de proposición económica y declaración responsable según anexo",
+        "DNI o documento equivalente del apoderado",
+        "Poder bastante inscrito en el Registro Mercantil",
+        "Escritura de constitución o modificación inscrita",
+        "Formulario DEUC",
+        "Declaración responsable sobre subcontratación de servidores y servicios asociados",
+        "Curriculum vitae acreditados con titulación, vida laboral, contratos o certificados en caso de ofertar al criterio de recursos humanos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "13. SOBRES EN LOS QUE DEBE APORTARSE LA DOCUMENTACIÓN",
+          "quote": "SOBRE O ARCHIVO ELECTRÓNICO ÚNICO 1) Modelo de proposición económica y declaración responsable según ANEXO"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Se exime a los licitadores conforme al artículo 159.6 de la LCSP.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. SOLVENCIA",
+          "quote": "Se exime a los licitadores conforme al artículo 159.6 de la LCSP"
+        }
+      ]
+    },
+    "technical": {
+      "value": "Se exime a los licitadores conforme al artículo 159.6 de la LCSP.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. SOLVENCIA",
+          "quote": "Se exime a los licitadores conforme al artículo 159.6 de la LCSP"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. SOLVENCIA"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. SOLVENCIA"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": "Se exige adscribir obligatoriamente a la ejecución del contrato: 1 persona con titulación universitaria y 2 años de experiencia en desarrollo de software; 1 titulado medio/superior en ciencias sociales y jurídicas con 2 años de experiencia en orientación o prospección.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "16. MEDIOS QUE SE EXIGEN ADSCRIBIR A LA EJECUCIÓN DEL CONTRATO",
+          "quote": "1 persona con titulación universitaria con al menos dos años de experiencia profesional en el desarrollo de software."
+        }
+      ]
+    },
+    "qualifications": {
+      "value": [
+        "Titulación universitaria con al menos dos años de experiencia profesional en desarrollo de software",
+        "Titulado medio o superior de la rama de ciencias sociales y jurídicas con experiencia mínima de dos años en orientación y/o prospección empresarial"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "16. MEDIOS QUE SE EXIGEN ADSCRIBIR A LA EJECUCIÓN DEL CONTRATO",
+          "quote": "1 persona con titulación universitaria con al menos dos años de experiencia profesional en el desarrollo de software."
+        }
+      ]
+    },
+    "registries": {
+      "value": "Inscripción obligatoria en el ROLECE o haber presentado la solicitud de inscripción en fecha anterior al fin del plazo de presentación de ofertas.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "13. SOBRES EN LOS QUE DEBE APORTARSE LA DOCUMENTACIÓN",
+          "quote": "En caso de no estar inscrito en el ROLECE, además de lo anterior: acuse de recibo de la solicitud de inscripción en el ROLECE"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Cumplimiento del Esquema Nacional de Seguridad (ENS) de categoría básica, exhibiendo la correspondiente declaración de conformidad con el RD 3/2010.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-167286eba2",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "6.1. Certificación/declaración de conformidad con el Esquema Nacional de Seguridad (ENS)",
+          "quote": "estar en condiciones de exhibir la correspondiente declaración de conformidad con el Real Decreto 3/2010, de categoría BÁSICA"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "18. GARANTÍAS"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Inscripción en el ROLECE",
+        "why": "Es obligatoria la inscripción en el ROLECE (o justificante de haber solicitado la inscripción antes del fin de plazo) como requisito de participación en el procedimiento simplificado sumario.",
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "13. SOBRES EN LOS QUE DEBE APORTARSE LA DOCUMENTACIÓN",
+            "quote": "En caso de no estar inscrito en el ROLECE, además de lo anterior: acuse de recibo de la solicitud de inscripción"
+          }
+        ]
+      },
+      {
+        "requirement": "Adscripción obligatoria de medios personales específicos",
+        "why": "Se exige obligatoriamente adscribir un perfil técnico de desarrollo de software y un perfil de ciencias sociales y jurídicas, acreditando su experiencia mediante contratos y vida laboral.",
+        "sources": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 8,
+            "section": "16. MEDIOS QUE SE EXIGEN ADSCRIBIR A LA EJECUCIÓN DEL CONTRATO",
+            "quote": "1 persona con titulación universitaria con al menos dos años de experiencia profesional en el desarrollo de software."
+          }
+        ]
+      },
+      {
+        "requirement": "Conformidad con el Esquema Nacional de Seguridad (ENS)",
+        "why": "El proveedor debe estar en condiciones de exhibir la declaración de conformidad con el ENS de categoría básica.",
+        "sources": [
+          {
+            "doc_id": "technical-167286eba2",
+            "doc_type": "PPT",
+            "page": 16,
+            "section": "6.1. Certificación/declaración de conformidad con el Esquema Nacional de Seguridad (ENS)",
+            "quote": "estar en condiciones de exhibir la correspondiente declaración de conformidad con el Real Decreto 3/2010, de categoría BÁSICA"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 4.4,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 3.3,
+      "label": "Fácil"
+    },
+    "global": {
+      "score": 4.1,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 5,
+        "justification": "Contrato mixto que incluye la puesta a disposición de una herramienta SaaS, migración compleja de datos estructurados (ficheros CSV detallados), integración con SMTP del Ayuntamiento y cumplimiento de ENS básico y accesibilidad WCAG 2.1 AA.",
+        "references": [
+          {
+            "doc_id": "technical-167286eba2",
+            "doc_type": "PPT",
+            "page": 3,
+            "section": "1.1. Objeto del contrato",
+            "quote": "La aplicación deberá cargar inicialmente toda la información que en este momento ya se gestiona en la Agencia de Colocación"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 3,
+        "justification": "Se exime de solvencia financiera y técnica por el art. 159.6 LCSP, pero se exige adscripción obligatoria de perfiles concretos con acreditación estricta (vida laboral, contratos y títulos) y declaración responsable de servidores.",
+        "references": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "10. SOLVENCIA",
+            "quote": "Se exime a los licitadores conforme al artículo 159.6 de la LCSP"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Requiere integración con el servidor de correo corporativo SMTP del Ayuntamiento y exportación/importación masiva de datos mediante estructuras CSV definidas.",
+        "references": [
+          {
+            "doc_id": "technical-167286eba2",
+            "doc_type": "PPT",
+            "page": 10,
+            "section": "2.6. Requisitos de integración con otros sistemas",
+            "quote": "la herramienta debe permitir la realización de envíos usando el servidor de correo electrónico del Ayuntamiento de Gijón/Xixón"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Duración inicial de 3 años prorrogables hasta 5 años, con implantación estructurada en 7 fases estrictas con hitos parciales de hasta 3 meses y plazos límite cortos.",
+        "references": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 4,
+            "section": "6.1 PLAZO DE DURACIÓN",
+            "quote": "La implantación de la herramienta deberá realizarse en el plazo máximo de 3 meses desde la fecha de formalización"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de presentación de ofertas de 11 días hábiles conforme al procedimiento abierto simplificado sumario.",
+        "references": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 2,
+            "section": "3.3 PLAZO DE PRESENTACIÓN DE PROPOSICIONES",
+            "quote": "terminará a las 17:00 horas del UNDÉCIMO (11) día hábil posterior al día de la publicación"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Exige preparar oferta económica, propuesta técnica detallada para criterios de recursos humanos, licencias adicionales y paquetes de SMS, junto con múltiples declaraciones responsables.",
+        "references": [
+          {
+            "doc_id": "legal-45d655a52c",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "17. CRITERIOS DE VALORACIÓN DE LAS OFERTAS",
+            "quote": "CRITERIOS OBJETIVOS (CRITERIOS VALORABLES MEDIANTE CIFRAS O PORCENTAJES)"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "document_naming": [
+    {
+      "field": "procedure",
+      "in_documents": "Abierto simplificado sumario conforme al artículo 159.6 de la LCSP.",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "3.1 PROCEDIMIENTO DE CONTRATACIÓN",
+          "quote": "Abierto simplificado sumario conforme al artículo 159.6 de la LCSP."
+        }
+      ]
+    },
+    {
+      "field": "contract_type",
+      "in_documents": "CONTRATO MIXTO de suministro y Servicio",
+      "sources": [
+        {
+          "doc_id": "legal-45d655a52c",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1.2 NATURALEZA DEL CONTRATO",
+          "quote": "La naturaleza del contrato: CONTRATO MIXTO de suministro y Servicio"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "El contrato está calificado como contrato mixto de suministro y servicio, siendo la prestación principal la de suministro (modalidad SaaS / alquiler de herramienta informática), rigiéndose por las normas del contrato de suministro.",
+    "Se exime de garantía definitiva y de requisitos de solvencia económica y técnica en virtud del artículo 159.6 de la LCSP (procedimiento abierto simplificado sumario)."
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "key": "placsp-643-21044581",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-10T01:36:34+01:00",
+  "changes": "Se corrigieron las 14 citas literales que fallaron en la validación automática debido a saltos de línea con marcas de agua o encabezados intercalados (resumen del objeto, interfaz SOAP/REST, perfiles de personal, facturación mensual, garantía definitiva, puntuación total de 100 puntos, fórmula de anormalidad, presentación en PLACSP, declaración responsable del Anexo I, exención de solvencia económica y técnica, y requisito ENS en PPT). Asimismo, se ajustó la cita de exclusión del ROLECE para ceñirla a menos de 25 palabras y se adaptó document_naming para que in_documents coincida exactamente en mayúsculas y minúsculas con la cita de la cláusula 2ª.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "desarrollo_web",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "aplicaciones_web",
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-b684fd1717",
+    "technical-ca0b460b4f",
+    "general-406b09c399",
+    "general-f85995042f"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios para la actualización, mantenimiento técnico y gestión continuada de los portales web del Patronato Municipal de Turismo de Castellón de la Plana (castellonturismo.org y castellonconventionbureau.org), incluyendo la gestión de contenidos, SEO técnico y de contenidos, hosting y servidores, gestión del correo corporativo, soporte técnico prioritario, así como actuaciones sobre la aplicación móvil del Convention Bureau y producción de material audiovisual y tours virtuales 360º.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1ª.- OBJETO DEL CONTRATO, NATURALEZA, CODIFICACIÓN Y NECESIDADES A SATISFACER",
+          "quote": "El presente contrato tiene como objeto la contratación del servicio de actualización, mantenimiento"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Actualización y renovación de castellonturismo.org y castellonconventionbureau.org",
+        "Actualización, mantenimiento y QR de la aplicación móvil del Castellón Convention Bureau",
+        "Gestión y edición de contenidos (noticias, agenda, actividades, fichas, páginas de campaña)",
+        "Captación, edición, publicación, actualización y mantenimiento de vídeos con recorridos virtuales 360º, vídeos promocionales y minisites",
+        "SEO técnico y de contenidos",
+        "Hosting y servidores, copias de seguridad y gestión del correo corporativo del Convention Bureau",
+        "Soporte técnico prioritario y resolución de incidencias"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1ª.- OBJETO DEL CONTRATO, NATURALEZA, CODIFICACIÓN Y NECESIDADES A SATISFACER",
+          "quote": "El objeto comprende principalmente los siguientes servicios:"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión de contenidos, agenda, fichas de recursos y eventos turísticos/MICE",
+        "Visualización y navegación adaptada a dispositivos móviles, tabletas y escritorios",
+        "Generación y mantenimiento de códigos QR individualizados para eventos",
+        "Minisites para eventos y recorridos virtuales 360º integrados en las webs",
+        "Acceso web, IMAP y SMTP para buzones de correo corporativo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3. DESCRIPCIÓN FUNCIONAL DEL SERVICIO",
+          "quote": "La empresa adjudicataria prestará, de manera integral y coordinada, los servicios de actualización, mantenimiento preventivo, correctivo y evolutivo"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT"
+        }
+      ],
+      "note": "Los pliegos no imponen tecnologías o frameworks específicos, si bien mencionan CMS, gestores de contenidos y estándares web."
+    },
+    "deliverables": {
+      "value": [
+        "Informes mensuales de seguimiento, reuniones trimestrales con acta y memoria anual",
+        "Inventario de material audiovisual y tours virtuales 360º con entrega de originales y archivos finales",
+        "Auditoría SEO inicial y plan de actuaciones prioritarias",
+        "Pruebas trimestrales de restauración de copias de seguridad",
+        "Plan de arranque e inventario de activos",
+        "Documentación técnica y accesos al finalizar el contrato para migración o continuidad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "3.11.- ORGANIZACIÓN, CONTROL Y SEGUIMIENTO",
+          "quote": "Seguimiento: 1 informe mensual, 1 reunión trimestral con acta y 1 memoria anual"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración o sincronización con redes sociales y otros recursos digitales",
+        "Integración técnica de vídeos y recorridos virtuales 360º en los portales web",
+        "Interfaz basada en estándares de comunicación por servicios web (SOAP o REST) para consulta de datos por el Ayuntamiento y publicación en Open Data"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "3.2.- ACTUALIZACIÓN Y MANTENIMIENTO DE castellonconventionbureau.org",
+          "quote": "Integración o sincronización con redes sociales y otros recursos digitales cuando resulte viable"
+        },
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 29,
+          "section": "31ª.- TRANSPARENCIA",
+          "quote": "Se deberá ofrecer una interfaz basada en estándares de comunicación por Servicios Web, como son SOAP"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento preventivo, correctivo y evolutivo de los portales web y aplicación móvil",
+        "Actualización ordinaria de gestores de contenidos, temas y extensiones en 30 días y parches críticos de seguridad en 72 horas",
+        "Hosting, servidores, dominios, certificados TLS/SSL y copias de seguridad diarias conservadas durante 30 días"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3. DESCRIPCIÓN FUNCIONAL DEL SERVICIO",
+          "quote": "servicios de actualización, mantenimiento preventivo, correctivo y evolutivo, alojamiento, seguridad"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Revisión de accesibilidad conforme a WCAG 2.1 AA y normativa aplicable",
+        "Comprobaciones periódicas y subsanación de deficiencias detectadas en los portales"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1.- ACTUALIZACIÓN Y MANTENIMIENTO DE CASTELLONTURISMO.ORG",
+          "quote": "Revisión de accesibilidad conforme a WCAG 2.1 AA y normativa aplicable"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del Esquema Nacional de Seguridad (ENS) en el nivel exigible",
+        "Escaneo de malware al menos 2 veces al día y conservación de registros de seguridad durante 90 días",
+        "Aplicación de parches críticos de seguridad en 72 horas",
+        "Autenticación multifactor en cuentas de administración y gestión de privilegios mínimos",
+        "Seguro de responsabilidad civil con capital mínimo de 600.000 €"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3.8.- SEGURIDAD Y MONITORIZACIÓN",
+          "quote": "Escaneo de malware al menos 2 veces al día; conservación de registros de eventos de seguridad"
+        },
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 22,
+          "section": "20ª.- OBLIGACIONES DEL CONTRATISTA",
+          "quote": "se exigirá un capital mínimo de 600.000 € por siniestro y anualidad"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Director de proyecto / Consultor digital (Área 4)",
+        "Desarrollador web / Técnico de sistemas (Área 3)",
+        "Gestor de contenidos / Soporte técnico (Área 4)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "7. PRESUPUESTO DEL CONTRATO",
+          "quote": "Se estima una dedicación anual de 405 horas de trabajo, distribuida entre tres perfiles profesionales:"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 39000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "duración inicial del contrato de tres años, por importe de 39.000,00 euros, IVA excluido"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 8190,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "correspondiendo 39.000,00 € a la base imponible y 8.190,00 € al IVA (21 %)"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "correspondiendo 39.000,00 € a la base imponible y 8.190,00 € al IVA (21 %)"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 47190,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "presupuesto base de licitación de 47.190,00 €, IVA incluido"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 59800,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "el valor estimado total del contrato asciende a CINCUENTA Y NUEVE MIL OCHOCIENTOS EUROS (59.800,00 €), IVA excluido"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Treinta y seis (36) meses",
+        "months": 36
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "6ª.- PLAZO DURACIÓN Y LUGAR DE EJECUCIÓN",
+          "quote": "El contrato tendrá una duración inicial de treinta y seis (36) meses desde su formalización"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "6ª.- PLAZO DURACIÓN Y LUGAR DE EJECUCIÓN"
+        }
+      ],
+      "note": "Se indica que la duración es desde la formalización sin perjuicio de la fecha de inicio efectivo que se determine en el expediente."
+    },
+    "extensions": {
+      "value": {
+        "text": "Posible prórroga de un período adicional de doce (12) meses",
+        "allowed": true,
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "la posibilidad de una prórroga por un período adicional de doce (12) meses"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Abono mediante facturación mensual por los servicios efectivamente prestados, previa conformidad del responsable del contrato. La facturación mensual se calculará dividiendo el precio anual adjudicado entre doce.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "El abono se realizará mediante facturación mensual por los servicios efectivamente prestados, previa"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación mensual por los servicios efectivamente prestados",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "El abono se realizará mediante facturación mensual por los servicios efectivamente prestados, previa"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación mensual dividiendo el precio anual adjudicado entre doce mensualidades"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "con los ajustes que procedan en la última factura de cada anualidad."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía provisional ni garantía definitiva de acuerdo con el artículo 159.6.f) de la LCSP.",
+        "provisional": "No se exige",
+        "definitive": "No se exige"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5ª.- GARANTÍAS DE LA CONTRATACIÓN",
+          "quote": "De acuerdo con lo previsto en el artículo 159.6.f) de la LCSP no se requerirá constitución de garantía"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "10ª.- CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO",
+          "quote": "con una puntuación máxima de 100 puntos:"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 40,
+        "kind": "price",
+        "how_calculated": "Se valorará con 40 puntos la oferta económica con mayor baja porcentual. El resto de ofertas se puntúan linealmente: VEi = Bi · [ 40 / Bmax ].",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "10ª.- CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO",
+            "quote": "1. Oferta económica 40 puntos"
+          },
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "CRITERIO 1 – OFERTA ECONÓMICA (40 PUNTOS)",
+            "quote": "VEi = Bi · [ 40 / Bmax ]"
+          }
+        ]
+      },
+      {
+        "name": "Tours virtuales 360º adicionales",
+        "max_points": 30,
+        "kind": "improvements",
+        "how_calculated": "Se asignarán 7,5 puntos por cada tour virtual 360º adicional ofertado, hasta un máximo de 30 puntos por cuatro unidades adicionales.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "10ª.- CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO",
+            "quote": "2. Tours virtuales 360º adicionales 30 puntos"
+          },
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 13,
+            "section": "CRITERIO 2 – TOURS VIRTUALES 360º ADICIONALES (30 PUNTOS)",
+            "quote": "Se asignarán 7,5 puntos por cada tour virtual 360º adicional ofertado, hasta un máximo de 30 puntos"
+          }
+        ]
+      },
+      {
+        "name": "Vídeos con dron adicionales",
+        "max_points": 30,
+        "kind": "improvements",
+        "how_calculated": "Se asignarán 7,5 puntos por cada vídeo con dron adicional ofertado, hasta un máximo de 30 puntos por cuatro unidades adicionales.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 12,
+            "section": "10ª.- CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO",
+            "quote": "3. Vídeos con dron adicionales 30 puntos"
+          },
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "CRITERIO 3 – VÍDEOS CON DRON ADICIONALES (30 PUNTOS)",
+            "quote": "Se asignarán 7,5 puntos por cada vídeo con dron adicional ofertado, hasta un máximo de 30 puntos"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "VEi = Bi · [ 40 / Bmax ]",
+        "formula_normalized": "VEi = Bi * (40 / Bmax)",
+        "variables": [
+          {
+            "symbol": "VEi",
+            "meaning": "valoración de cada oferta"
+          },
+          {
+            "symbol": "Bi",
+            "meaning": "baja porcentual de cada oferta"
+          },
+          {
+            "symbol": "Bmax",
+            "meaning": "máxima baja porcentual admitida"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "CRITERIO 1 – OFERTA ECONÓMICA (40 PUNTOS)",
+          "quote": "VEi = Bi · [ 40 / Bmax ]"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "anormalmente baja aquella oferta cuya baja sea superior a 15 unidades porcentuales.",
+        "legal_reference": "Artículo 149.2 de la LCSP",
+        "normative_explanation": {
+          "text": "Se establecen umbrales específicos según el número de licitadores (media más 7 puntos con 4 o más licitadores, o superior a 15% con menos de 4) conforme al artículo 149.2 LCSP, otorgando un plazo de 3 días hábiles para justificar la viabilidad de la oferta.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Requerimiento de justificación por la Unidad Técnica en el plazo de 3 días hábiles para desglosar y justificar razonadamente el bajo nivel de los precios."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "10.2.- Ofertas con valores anormales",
+          "quote": "anormalmente baja aquella oferta cuya baja sea superior a 15 unidades porcentuales."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-17T23:59:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "8.3.- Plazo de presentación de proposiciones",
+          "quote": "El plazo de presentación de proposiciones será de 10 días hábiles a contar desde el siguiente a la publicación del anuncio de licitación en la PLACSP."
+        }
+      ]
+    },
+    "date": {
+      "value": "2026-12-17",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "8.3.- Plazo de presentación de proposiciones"
+        }
+      ]
+    },
+    "time": {
+      "value": "23:59:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "8.2.- Lugar y forma de presentación"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "8.2.- Lugar y forma de presentación",
+          "quote": "Los licitadores presentarán sus proposiciones a través de la herramienta de preparación y presentación de ofertas de la Plataforma de Contratación del Sector Público"
+        }
+      ],
+      "note": "Hora oficial española según XML y normativa aplicable."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público (PLACSP)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "8.2.- Lugar y forma de presentación",
+          "quote": "Los licitadores presentarán sus proposiciones a través de la herramienta de preparación y presentación de ofertas de la Plataforma de Contratación del Sector Público"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "8.2.- Lugar y forma de presentación",
+          "quote": "https://contrataciondelestado.es"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Electrónico a través de la PLACSP, en un único sobre o archivo electrónico que incluye declaración responsable, acreditación de inscripción en registro y la propuesta (oferta económica y mejoras de tours y vídeos)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "8.2.- Lugar y forma de presentación",
+          "quote": "herramienta de preparación y presentación de ofertas de la Plataforma de Contratación del Sector Público"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración del representante del licitador conforme al Anexo I",
+        "Documentación acreditativa de la inscripción en el ROLECE o en el Registro de Licitadores de la Comunitat Valenciana (o justificante de solicitud)",
+        "Propuesta: oferta económica (porcentaje de baja), oferta de tours virtuales 360º adicionales y oferta de vídeos con dron adicionales"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "8.5.- Contenido de las proposiciones",
+          "quote": "1º.- Declaración del representante del licitador conforme al Anexo I del presente pliego."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "De conformidad con el artículo 159.6.b) de la LCSP, se exime a los licitadores de la acreditación de la solvencia económica y financiera y técnica o profesional.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO",
+          "quote": "De conformidad con el artículo 159.6. b) se exime a los licitadores de la acreditación de la solvencia"
+        }
+      ]
+    },
+    "technical": {
+      "value": "Eximido conforme al artículo 159.6.b) de la LCSP (procedimiento abierto simplificado abreviado).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO",
+          "quote": "De conformidad con el artículo 159.6. b) se exime a los licitadores de la acreditación de la solvencia"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO"
+        }
+      ]
+    },
+    "registries": {
+      "value": [
+        "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el Registro de Licitadores de la Comunitat Valenciana en la fecha final de presentación de ofertas (o justificante de haber presentado la solicitud con anterioridad)."
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "7ª.- APTITUD PARA CONTRATAR",
+          "quote": "Inscripción del licitador en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público, o cuando proceda, en virtud de lo establecido en el apartado 2 del artículo 96 en el Registro Oficial de la correspondiente Comunidad Autónoma"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Cumplimiento del Esquema Nacional de Seguridad (ENS) en el nivel exigible al servicio.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ca0b460b4f",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "10. SEGURIDAD,CONFIDENCIALIDAD Y PROTECCIÓN DE DATOS (RGPD/LOPDGDD)",
+          "quote": "Cumplimiento del Esquema Nacional de Seguridad, en la categoría aplicable."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "5ª.- GARANTÍAS DE LA CONTRATACIÓN"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Inscripción en el ROLECE o Registro de Licitadores de la Comunitat Valenciana",
+        "why": "Es requisito indispensable estar inscrito o haber presentado solicitud antes de la fecha final de presentación de ofertas.",
+        "sources": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "7ª.- APTITUD PARA CONTRATAR",
+            "quote": "Inscripción del licitador en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público,"
+          }
+        ]
+      },
+      {
+        "requirement": "Seguro de Responsabilidad Civil",
+        "why": "Obligación de suscribir y mantener una póliza con un capital mínimo de 600.000 € por siniestro y anualidad, incluyendo RC Profesional, General, Subsidiaria, Patronal y Cruzada.",
+        "sources": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 22,
+            "section": "20ª.- OBLIGACIONES DEL CONTRATISTA",
+            "quote": "se exigirá un capital mínimo de 600.000 € por siniestro y anualidad"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 3.9,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 2.3,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 3.4,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 4,
+        "justification": "Mantenimiento y actualización estándar de portales web y app móvil, gestión de contenidos, SEO, hosting y producción audiovisual/360º, sin requerir desarrollos tecnológicos complejos desde cero.",
+        "references": [
+          {
+            "doc_id": "technical-ca0b460b4f",
+            "doc_type": "PPT",
+            "page": 2,
+            "section": "3. DESCRIPCIÓN FUNCIONAL DEL SERVICIO"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "Procedimiento abierto simplificado abreviado donde se exime de acreditar solvencia económica y técnica. Solo se requiere inscripción en ROLECE/Registro de Licitadores y declaración responsable.",
+        "references": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 18,
+            "section": "14ª.- REQUERIMIENTO DE DOCUMENTACIÓN PREVIO A LA ADJUDICACIÓN DEL CONTRATO",
+            "quote": "De conformidad con el artículo 159.6. b) se exime a los licitadores de la acreditación de la solvencia"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Integraciones estándar con redes sociales, mapas y pasarela de datos vía servicios web (SOAP/REST) para Open Data.",
+        "references": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 29,
+            "section": "31ª.- TRANSPARENCIA"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Contrato de 36 meses de duración con dedicación anual estimada de 405 horas distribuidas entre 3 perfiles profesionales, además de mantenimiento continuo y producción de contenidos/audiovisuales.",
+        "references": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 4,
+            "section": "3ª.- VALOR ESTIMADO Y PRESUPUESTO BASE DE LICITACIÓN"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Plazo de presentación estándar de 10 días hábiles y ejecución plurianual estable de 3 años.",
+        "references": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "8.3.- Plazo de presentación de proposiciones"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Presentación electrónica única en PLACSP con declaración responsable y proposición basada en oferta económica y criterios cuantificables mediante fórmulas (tours y vídeos adicionales).",
+        "references": [
+          {
+            "doc_id": "legal-b684fd1717",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "8.5.- Contenido de las proposiciones"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "document_naming": [
+    {
+      "field": "procedure",
+      "in_documents": "procedimiento abierto simplificado abreviado",
+      "sources": [
+        {
+          "doc_id": "legal-b684fd1717",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2ª.- PROCEDIMIENTO DE SELECCIÓN Y ADJUDICACIÓN DEL CONTRATO",
+          "quote": "La adjudicación del presente contrato se lleva a cabo mediante procedimiento abierto simplificado abreviado"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "El expediente corresponde al servicio de actualización, mantenimiento y gestión de los portales web del Patronato Municipal de Turismo de Castellón.",
+    "El presupuesto base de licitación es de 39.000,00 € sin IVA (47.190,00 € con IVA al 21%) para los 36 meses de duración inicial.",
+    "El valor estimado asciende a 59.800,00 € sin IVA, teniendo en cuenta la duración inicial, una prórroga de 12 meses y una modificación prevista del 20%."
+  ]
+}

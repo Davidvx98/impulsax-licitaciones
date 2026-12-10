@@ -1,0 +1,820 @@
+{
+  "key": "placsp-643-21044948",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-10T01:52:33+01:00",
+  "changes": "Corregidas las citas de what.security (trasladada a página 18), money.estimated_value (ajustada a página 2) y criteria.items (ajustada a página 1) para evitar discrepancias causadas por marcas de agua intercaladas en el texto extraído del PCAP. Modificado declared_total y max_points a null (not_specified) al no establecer el pliego una baremación numérica por puntos.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-c9e1c0564d",
+    "technical-7501848268",
+    "general-58101ff456",
+    "general-1c6c3446e1"
+  ],
+  "what": {
+    "summary": {
+      "value": "Servicio de mantenimiento de la aplicación informática (software) de la gestión integrada del cementerio municipal del Ayuntamiento de San Sebastián de los Reyes, incluyendo mantenimiento evolutivo, correctivo, soporte técnico y adaptación normativa.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1.- Objeto del contrato",
+          "quote": "El objeto del contrato es el servicio de mantenimiento de la aplicación informática (software) para la gestión integrada del cementerio municipal."
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Mantenimiento correctivo de la aplicación para la resolución de errores y fallos",
+        "Mantenimiento evolutivo mediante la incorporación de correcciones, mejoras y nuevas versiones",
+        "Adaptación de las aplicaciones a la normativa legal vigente en cada momento",
+        "Soporte técnico y resolución de consultas sobre operativa y explotación del programa"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1 OBJETO DEL CONTRATO",
+          "quote": "mantenimiento y soporte técnico con acuerdo de nivel de servicio (soporte técnico y resolución de incidencias, mantenimiento adaptativo -actualización de versiones- y preventivo)"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2 CONDICIONES CONTRACTUALES",
+          "quote": "Mantenimiento evolutivo: Todas las correcciones y mejoras (incluidas nuevas versiones) que la empresa adjudicataria introduzca"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión integral del cementerio municipal a través del aplicativo de la entidad BACANTI INVERSIONES Y SERVICIOS, S.L.",
+        "Sistema para el escalado y comunicación de las consultas e incidencias (ticketing)",
+        "Supervisión periódica de la explotación de las aplicaciones con edición de informes de anomalías"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1 OBJETO DEL CONTRATO",
+          "quote": "utiliza la una aplicación de gestión de los servicios funerarios del Ayuntamiento de San Sebastián de los Reyes"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2 CONDICIONES CONTRACTUALES",
+          "quote": "Sistema para el escalado y comunicación de las consultas e incidencias (ticketing)."
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Aplicativo de BACANTI INVERSIONES Y SERVICIOS, S.L. (propietaria en exclusiva del código fuente)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1.- Objeto del contrato",
+          "quote": "el mantenimiento del software corresponde a la empresa que lo desarrolla, BACANTI SERVICIOS FUNERARIOS INFORMÁTICOS, S.L."
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1 OBJETO DEL CONTRATO",
+          "quote": "El aplicativo de BACANTI INVERSIONES Y SERVICIOS, S.L. utilizado por el Ayuntamiento"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Informes periódicos de anomalías observadas en la explotación",
+        "Nuevas versiones y actualizaciones de la aplicación",
+        "Certificados de funcionamiento o recomendaciones ante cambios de versión del software de base"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2 CONDICIONES CONTRACTUALES",
+          "quote": "Supervisión periódica de la explotación de las aplicaciones, con edición de informe de las anomalías observadas."
+        }
+      ]
+    },
+    "integrations": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento evolutivo (correcciones y mejoras, incluidas nuevas versiones)",
+        "Mantenimiento correctivo (resolución de incidencias y errores de funcionamiento)",
+        "Mantenimiento preventivo y soporte técnico continuo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "1 OBJETO DEL CONTRATO",
+          "quote": "mantenimiento y soporte técnico con acuerdo de nivel de servicio (soporte técnico y resolución de incidencias, mantenimiento adaptativo -actualización de versiones- y preventivo)"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento de la normativa vigente en materia de protección de datos de carácter personal (RGPD y LOPDGDD)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "Primera.- cláusula de deber de confidencialidad",
+          "quote": "cumplirán con lo establecido en el Art. 5 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Personal técnico especializado adscrito por la empresa adjudicataria para la atención telefónica, conexión remota y asistencia presencial"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2 CONDICIONES CONTRACTUALES",
+          "quote": "Atención telefónica, conexión remota a servidores y presencial cuando sea necesaria."
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 4312,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "2.- Presupuesto base de licitación y precio del contrato. Revisión de precios.",
+          "quote": "El presupuesto base de licitación asciende a 4.312 € y un IVA repercutido 905,52 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 905.52,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "2.- Presupuesto base de licitación y precio del contrato. Revisión de precios.",
+          "quote": "El presupuesto base de licitación asciende a 4.312 € y un IVA repercutido 905,52 €"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 36,
+          "section": "Anexo V Estudio Económico-financiero",
+          "quote": "Presupuesto base 21% IVA Total anual"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 5217.52,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "2.- Presupuesto base de licitación y precio del contrato. Revisión de precios.",
+          "quote": "que hace un total de 5.217,52 para 2 años de contrato"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 11211.2,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2.- Presupuesto base de licitación y precio del contrato. Revisión de precios.",
+          "quote": "Prórroga 2 años 6.036,80 € TOTAL VALOR ESTIMADO 11.211,20 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Dos años",
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- Plazo de ejecución. Prórroga.",
+          "quote": "El contrato tendrá una duración de dos años a contar desde el 28 de febrero de 2027"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Dos años a contar desde el 28 de febrero de 2027 o desde la fecha de formalización del contrato",
+        "start_date": "2027-02-28"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- Plazo de ejecución. Prórroga.",
+          "quote": "El contrato tendrá una duración de dos años a contar desde el 28 de febrero de 2027 o desde la fecha de formalización del contrato"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Cabe la posibilidad de prórroga por otros dos años, en prórrogas anuales, sin que la duración total del contrato supere los 4 años, incluidas las prórrogas.",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- Plazo de ejecución. Prórroga.",
+          "quote": "Cabe la posibilidad de prórroga por otros dos años, en prórrogas anuales, sin que la duración total del contrato supere los 4 años, incluidas las prórrogas."
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "La Administración tendrá la obligación de abonar el precio dentro de los treinta días siguientes a la fecha de aprobación de los documentos que acrediten la conformidad con los servicios prestados, mediante factura electrónica a través de FACe.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "20.1 Abonos al contratista.",
+          "quote": "La Administración tendrá la obligación de abonar el precio dentro de los treinta días siguientes a la fecha de aprobación de los documentos"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Abonos conforme a la ejecución periódica de los servicios prestados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "20.1 Abonos al contratista.",
+          "quote": "El contratista tiene derecho al abono, con arreglo a los precios convenidos, de los servicios que realmente ejecute"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva del 5% del precio de adjudicación, excluido el IVA. No se exige garantía provisional.",
+        "provisional": "No se exige",
+        "definitive": "5% del precio de adjudicación, excluido el IVA"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "11.- Garantías.",
+          "quote": "Provisional: No se exige. Definitiva: 5% del precio de adjudicación, excluido el IVA."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d"
+        }
+      ],
+      "note": "El pliego no declara una puntuación total de baremo numérico; establece como único criterio de adjudicación el precio del contrato en procedimiento negociado sin publicidad."
+    },
+    "items": [
+      {
+        "name": "Precio del Contrato",
+        "max_points": null,
+        "kind": "price",
+        "how_calculated": "Oferta económica con el mejor precio posible obtenido durante el proceso de negociación dentro de los márgenes del mercado.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 1,
+            "section": "Encabezamiento",
+            "quote": "PROCEDIMIENTO CON NEGOCIACIÓN (NEGOCIADO SIN PUBLICIDAD) OFERTA: ÚNICO CRITERIO DE ADJUDICACIÓN"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 0,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "8.- Criterios de negociación y adjudicación del contrato."
+        }
+      ],
+      "note": "El pliego indica que el único criterio es el precio, sin establecer una fórmula matemática, regulándose la fijación del precio a través del proceso de negociación."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Cuando el único criterio a considerar sea el precio, se entenderá que la mejor oferta es la que incorpora el precio más bajo, sin perjuicio de la aplicación de criterios para la determinación de ofertas anormalmente bajas.",
+        "legal_reference": "Art. 149 LCSP",
+        "procedure": "Se aplicarán los criterios de apreciación de ofertas anormalmente bajas previstos en la legislación de contratos del sector público."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "16.- Adjudicación del contrato.",
+          "quote": "aplicación de criterios para la determinación de ofertas anormalmente bajas."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-14T19:00:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "12.- Plazo de presentación de proposiciones",
+          "quote": "El día que se cumplan DIEZ DÍAS naturales (ART 164.2 LCSP) contados a partir del día siguiente"
+        }
+      ],
+      "note": "Fecha límite fijada en el XML oficial de la PLACSP (2026-12-14 19:00:00)."
+    },
+    "date": {
+      "value": "2026-12-14",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "12.- Plazo de presentación de proposiciones"
+        }
+      ]
+    },
+    "time": {
+      "value": "19:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "12.- Plazo de presentación de proposiciones"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "Forma y contenido de las proposiciones.",
+          "quote": "La presentación se realizará exclusivamente de forma electrónica, a través de la Herramienta de Preparación y Presentación de ofertas"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "Forma y contenido de las proposiciones.",
+          "quote": "presentación de ofertas electrónicas en la siguiente dirección web:https://contrataciondelestado.es/wps/portal/empresas."
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procedimiento negociado sin publicidad",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "PROCEDIMIENTO CON NEGOCIACIÓN (NEGOCIADO SIN PUBLICIDAD)",
+          "quote": "PROCEDIMIENTO CON NEGOCIACIÓN (NEGOCIADO SIN PUBLICIDAD)"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "SOBRE nº 1: Documentación administrativa (Declaración responsable conforme al Anexo I)",
+        "SOBRE nº 2: Criterios valorables en cifras o porcentajes y proposición económica junto con la oferta técnica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "SOBRE Nº 1: \"DOCUMENTACIÓN ADMINISTRATIVA\"",
+          "quote": "La documentación administrativa se presentará conforme modelo de declaración responsable prevista en el anexo I de este pliego."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Volumen anual de negocios referido al mejor ejercicio dentro de los tres últimos disponibles por un importe igual o superior a 4.204,20 €.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "5.- Solvencia económica, financiera y técnica o profesional.",
+          "quote": "Volumen anual de negocios referido al mejor ejercicio dentro de los tres últimos disponibles en función de las fechas de constitución"
+        }
+      ]
+    },
+    "technical": {
+      "value": "Relación de los principales servicios o suministros prestados en los últimos tres años de naturaleza similar, acreditando en el año de mayor ejecución un importe anual acumulado de al menos 1.961,96 €.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "5.- Solvencia económica, financiera y técnica o profesional.",
+          "quote": "Criterio de selección: Deberá acreditarse, en  el año de mayor ejecución, un importe anual acumulado de al menos 1.961,96 €."
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": "Relación de los principales servicios prestados en los últimos tres años relacionados con el objeto del contrato.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "5.- Solvencia económica, financiera y técnica o profesional.",
+          "quote": "Una relación de los principales servicios/suministros prestados en los últimos tres años relacionados con servicios objeto del contrato"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Capacidad de obrar y estar en posesión de las condiciones mínimas de solvencia.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "Justificación de la clasificación y solvencia económica y técnica.",
+          "quote": "para celebrar contratos con el sector público los empresarios deberán acreditar estar en posesión de las condiciones mínimas de solvencia"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-7501848268",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-c9e1c0564d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "exclusion_risks": []
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 1.9,
+      "label": "Muy fácil"
+    },
+    "administrative": {
+      "score": 2,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 2,
+      "label": "Muy fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 2,
+        "justification": "Mantenimiento evolutivo y correctivo sobre una aplicación específica ya instalada cuyo código fuente pertenece en exclusiva al adjudicatario (Bacanti Servicios Funerarios Informáticos, S.L.).",
+        "references": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 1,
+            "section": "1.- Objeto del contrato",
+            "quote": "el mantenimiento del software corresponde a la empresa que lo desarrolla, BACANTI SERVICIOS FUNERARIOS INFORMÁTICOS, S.L."
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "Requisitos de solvencia económica y técnica muy bajos (volumen de negocio de 4.204,20 € y experiencia en el año de mayor ejecución de 1.961,96 €).",
+        "references": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 32,
+            "section": "5.- Solvencia económica, financiera y técnica o profesional.",
+            "quote": "Volumen anual de negocios referido al mejor ejercicio dentro de los tres últimos disponibles en función de las fechas de constitución"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 1,
+        "justification": "No se exigen integraciones complejas con terceros sistemas más allá del mantenimiento del propio aplicativo.",
+        "references": [
+          {
+            "doc_id": "technical-7501848268",
+            "doc_type": "PPT",
+            "page": 3,
+            "section": "1 OBJETO DEL CONTRATO",
+            "quote": "mantenimiento y soporte técnico con acuerdo de nivel de servicio (soporte técnico y resolución de incidencias, mantenimiento adaptativo -actualización de versiones- y preventivo)"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 2,
+        "justification": "Contrato de servicios de mantenimiento por importe reducido (4.312 € sin IVA) para 2 años.",
+        "references": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 1,
+            "section": "2.- Presupuesto base de licitación y precio del contrato. Revisión de precios.",
+            "quote": "El presupuesto base de licitación asciende a 4.312 € y un IVA repercutido 905,52 €"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Plazo estándar de presentación de ofertas y duración plurianual de dos años.",
+        "references": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 3,
+            "section": "6.- Plazo de ejecución. Prórroga.",
+            "quote": "El contrato tendrá una duración de dos años a contar desde el 28 de febrero de 2027"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 2,
+        "justification": "Procedimiento negociado sin publicidad orientado al proveedor titular de la aplicación, con documentación administrativa estándar y dos sobres electrónicos.",
+        "references": [
+          {
+            "doc_id": "legal-c9e1c0564d",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "Forma y contenido de las proposiciones.",
+            "quote": "La presentación se realizará exclusivamente de forma electrónica, a través de la Herramienta de Preparación y Presentación de ofertas"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "El contrato se tramita por procedimiento negociado sin publicidad al amparo del artículo 168 a) 2º de la LCSP, dado que la propietaria en exclusiva del código fuente y única empresa especializada es BACANTI SERVICIOS FUNERARIOS INFORMÁTICOS, S.L."
+  ]
+}

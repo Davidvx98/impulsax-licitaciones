@@ -1,0 +1,85 @@
+{
+  "schema": "impulsax-source-check/1",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-10T01:58:04+01:00",
+  "max_budget": 70000,
+  "limitation": "Cruce con extracciones locales disponibles. Una fila sin coincidencia requiere verificar expediente, fecha, objeto y presupuesto antes de incorporarla.",
+  "sources": [
+    {
+      "id": "galicia",
+      "url": "https://www.contratosdegalicia.gal/rss/ultimas-publicacions.rss",
+      "status": "ok",
+      "note": "Ventana observada: 2026-11-26 a 2026-12-09. Fecha del RSS, a cotejar como anuncio inicial.",
+      "items": []
+    },
+    {
+      "id": "euskadi",
+      "url": "https://opendata.euskadi.eus/api-procurements/?api=procurements",
+      "status": "ok",
+      "note": "Anuncios clasificados por la fecha de primera publicación de la API. El CPV requiere comprobar la ficha.",
+      "items": [
+        {
+          "source": "euskadi",
+          "id": "exposakisap2026001997",
+          "expediente": "2026/01997",
+          "title": "Servicio de limpieza de la Red de Salud Mental de Bizkaia (RSMB)",
+          "body": "Red de Salud Mental de Bizkaia (Impulsora)",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/exposakisap2026001997/es_doc/index.html",
+          "publication": "2026-12-08",
+          "date_kind": "initial",
+          "phase": "Abierto / Plazo de presentación",
+          "deadline": null,
+          "budget_without_tax": 2322001.88,
+          "reported_amount": null,
+          "cpv": [],
+          "placsp_key": null,
+          "signal": "ninguna",
+          "review": false
+        },
+        {
+          "source": "euskadi",
+          "id": "expjaso768427",
+          "expediente": "SE/14/26",
+          "title": "Redacción del Proyecto de Ejecución y Dirección Facultativa de las obras de ampliación del IES ZUBIRI-MANTEO BHI de Donostia (Gipuzkoa)",
+          "body": "Educación",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso768427/es_doc/index.html",
+          "publication": "2026-12-08",
+          "date_kind": "initial",
+          "phase": "Abierto / Plazo de presentación",
+          "deadline": null,
+          "budget_without_tax": 500000,
+          "reported_amount": null,
+          "cpv": [],
+          "placsp_key": null,
+          "signal": "ninguna",
+          "review": false
+        },
+        {
+          "source": "euskadi",
+          "id": "expjaso769379",
+          "expediente": "3345",
+          "title": "Servicio de mantenimiento de los sistemas seguridad electrónica del Consorcio de Aguas de Bilbao Bizkaia",
+          "body": "Consorcio de Aguas Bilbao Bizkaia",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso769379/es_doc/index.html",
+          "publication": "2026-12-08",
+          "date_kind": "initial",
+          "phase": "Abierto / Plazo de presentación",
+          "deadline": null,
+          "budget_without_tax": 331500,
+          "reported_amount": null,
+          "cpv": [],
+          "placsp_key": null,
+          "signal": "ninguna",
+          "review": false
+        }
+      ]
+    },
+    {
+      "id": "andalucia",
+      "url": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc-front-publico/perfiles-licitaciones/licitaciones-publicadas",
+      "status": "ok",
+      "note": "Contratos menores que el portal sigue mostrando como publicados, con anuncio inicial y plazo de ofertas. La consulta histórica puede omitir expedientes ya resueltos.",
+      "items": []
+    }
+  ]
+}

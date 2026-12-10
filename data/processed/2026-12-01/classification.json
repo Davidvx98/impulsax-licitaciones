@@ -2,13 +2,13 @@
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-01",
   "max_budget": 70000,
-  "generated_at": "2026-12-08T19:20:04.946Z",
+  "generated_at": "2026-12-09T23:26:04.485Z",
   "run_id": 6,
   "accept_drafts": false,
   "counts": {
-    "selected": 6,
-    "excluded": 12,
-    "uncertain": 5,
+    "selected": 9,
+    "excluded": 30,
+    "uncertain": 8,
     "pending": 0,
     "invalid": 0
   },
@@ -733,6 +733,700 @@
       },
       "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-1143-21066737.json",
       "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20905972",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20905972",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "El contrato tiene por objeto el asesoramiento en el uso de la aplicación contable SICALWIN, tratándose de consultoría funcional o soporte de usuario sin desarrollo ni mantenimiento informático.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato para la prestación del servicio de asesoramiento de la aplicación contable SICALWIN por procedimiento abierto simplificado y tramitación ordinaria y anticipada."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-20905972.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20934434",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20934434",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El contrato es un suministro de equipamiento TIC dividido en sistemas de respaldo físico de datos, seguridad perimetral y licencias estándar, sin tareas de desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de equipamiento TIC para el Ayuntamiento de Marchena, financiado por el Programa Sevilla Digital (2024), de la Excma. Diputación Provincial de Sevilla, con 3 lotes"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-20934434.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20935240",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20935240",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es la renovación de licencias de un software comercial (NetIQ Identity Manager) junto a su mantenimiento de fabricante, sin desarrollo ni integración a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de renovación de licencias NETIQ IDENTITY MANAGER (IDM) y su servicio de mantenimiento.Clave de expediente: 2026R640022"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-20935240.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20967867",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20967867",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Servicio de asesoría y actualización legal sobre normativa medioambiental y seguridad industrial, ajeno al desarrollo o prestación TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio especializado de actualización y gestión de requisitos legales en materia medioambiental y seguridad industrial para IBERMUTUA"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-20967867.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008505",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21008505",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Asistencia técnica orientada al mantenimiento de aplicaciones informáticas operativas críticas, constituyendo trabajo directo sobre software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Asistencia técnica para el mantenimiento de aplicaciones operativas críticas del Ejército del Aire y del Espacio"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21008505.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027134",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027134",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Alquiler de maquinaria y equipos industriales (plataformas elevadoras y grupos electrógenos), sin relación con el ámbito tecnológico ni de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de suministro en régimen de alquiler sin operador de plataformas elevadoras móviles de personal (pemp) y grupos electrógenos para las instalaciones de Sadeco"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Corregido el motivo de exclusión a no_tic, al tratarse de maquinaria industrial y no de hardware informático."
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21027134.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035097",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21035097",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Servicio para la implantación y mantenimiento de un sistema de software integral de gestión de actividades e instalaciones deportivas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema de gestión tecnológica integral de actividades e instalaciones deportivas municipales de Xirivella"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035097.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035155",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21035155",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato contempla explícitamente el desarrollo y el mantenimiento de las aplicaciones informáticas municipales.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Desarrollo y mantenimiento de aplicaciones informáticas del Ayuntamiento de la Villa de Breña Alta"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035155.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035189",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035189",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Se trata de consultoría legal y regulatoria en materia ambiental, de seguridad y hostelería, sin labores de programación ni desarrollo informático.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de actualización y asesoramiento sobre requisitos legales de aplicación y otros requisitos en materia de medio ambiente, seguridad industrial, hostelería y restauración por el sistema multisite en Paradores de Turismo de España, S.M.E., S.A."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035189.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035197",
+      "section": "review",
+      "review_flags": [
+        "ambiguous_amount"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035197",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El expediente corresponde a la cesión de uso de un espacio físico inmueble, completamente desvinculado de la tecnología y el desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Cesión temporal de uso del espacio UB1116SD con 16,76 m2"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:24:36+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035197.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035221",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035221",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El contrato consiste principalmente en el suministro e instalación de equipos físicos de seguridad y videovigilancia, por lo que se clasifica como hardware.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro e instalación de equipos de seguridad en varios edificios de la Universidad Miguel Hernández de Elche: ampliación del sistema CCTV del campus de Altea, sistema de alarma vía radio en la biblioteca Puig Campana, sustitución de videoporteros para integración en Hikcentral, y apertura mediante aplicación APP UMH de puertas en los edificios Alcudia, Altamira y Concepción Aleixandre"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035221.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035241",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035241",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto principal es la catalogación, el tratamiento documental físico y la digitalización de un archivo histórico, tareas que no constituyen desarrollo ni servicios de software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Catalogación, tratamiento documental y digitalización del archivo personal de Pedro Rico conservado en el Archivo Histórico Nacional"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035241.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035366",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21035366",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Se trata de la actualización de un sistema de medición y análisis de redes, lo que apunta al mantenimiento o evolución de software analítico, pero requiere revisar pliegos para confirmar el alcance exacto.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de actualización de un sistema de medición y análisis de redes de radiocomunicaciones para Istec"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035366.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035367",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21035367",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Al licitarse como suministro de una herramienta informática, no es posible confirmar solo con el título si se trata de la compra de licencias comerciales (COTS/SaaS) o de una implantación con desarrollo a medida; ante la duda, procede calificarlo como incierto hasta revisar los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación de una herramienta informática para la gestión de las personas usuarias de la Agencia Local de Promoción Económica y Empleo del Ayuntamiento de Gijón, por procedimiento simplificado abreviado, con varios criterios de adjudicación"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Cambiado el encaje de 'yes' a 'uncertain': al ser un suministro de herramienta informática, se debe verificar en pliegos si se trata de adquisición de licencias estándar sin desarrollo o de software a medida/implantación."
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035367.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035401",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035401",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato tiene por objeto el mantenimiento de licencias de software y garantía hardware para equipos de red específicos (FortiGate y FortiAnalyzer), sin implicar desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento licencias software y garantía hardware para dos FortiGate 1101E y un FortiAnalyzer VM de la Unidad de Informática de la Universidad Politécnica de Cartagena"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035401.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035416",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035416",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato corresponde a un servicio de auditoría interna y externa de un sistema de gestión ambiental, ajeno al ámbito tecnológico o de desarrollo web, software e IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de auditoria interna y externa del sistema de gestión ambiental en las playas del término municipal de Llucmajor"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035416.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035447",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035447",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Se trata de un contrato mixto de servicios auxiliares de biblioteca, limpieza y mantenimiento general, que incluye soporte o mantenimiento informático básico fuera del ámbito de desarrollo de software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios auxiliares bibliotecarios y mantenimiento informático, servicios generales de limpieza y mantenimiento del edificio de la Biblioteca Rafael Azcona y los puntos de lectura adscritos a ella y servicios auxiliares sala Artefábrica"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035447.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035458",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21035458",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El servicio de apoyo y asistencia a la unidad informática puede abarcar mantenimiento de aplicaciones o soporte genérico de sistemas; se requiere revisar los pliegos para determinar si incluye desarrollo o evolución de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de apoyo y asistencia a la unidad informática de Gestalba"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035458.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035494",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035494",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto del contrato es el suministro de certificados SSL plurianuales, tratándose de la adquisición de certificados de seguridad y no de un servicio de desarrollo o implantación de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de certificados SSL APBA plurianual 2027-2030."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035494.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035504",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035504",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El contrato es una adquisición de un equipo médico/veterinario de radiología digital (hardware), a pesar de incluir un ordenador portátil y software compatible integrado para su funcionamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Adquisición equipo de radiología digital directa compuesto por un panel detector digital directo wifi y un ordenador portátil con software compatible para el diagnóstico de patologías que requieran el uso de métodos de radiografía digital directa para ser utilizado por la Sección Técnica Veterinaria en los caballos administrados por el Servicio Cinológico y Remonta de la Guardia Civil."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:25:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035504.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035558",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035558",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto la redacción de proyectos de obras de alumbrado público y pavimentación, sin relación con el desarrollo web, software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de servicios para la redacción de proyectos:ejecución de alumbrado público en el Cabezo Mancebo y Aplicación de pavimento de resinas y revestimientos en el parque de la Glorieta Alfonso XIII"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:26:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035558.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035634",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035634",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es el suministro e instalación de mobiliario (mesas, sillería), tratándose de un contrato no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo marco para el suministro, montaje e instalación de diverso mobiliario para la Universidad Carlos III de Madrid."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:26:04+01:00",
+        "changes": "Corregido exclusion_reason de hardware a no_tic, ya que el suministro de mobiliario no es hardware informático."
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035634.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21035666",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21035666",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto principal es el soporte técnico, mantenimiento y actualización de licencias de software comercial de Oracle, encajando en la exclusión de licencias sin servicios de desarrollo o implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Soporte técnico, mantenimiento y actualización de seis licencias Oracle WebCenter Sites"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:26:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21035666.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21079624",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21079624",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato consiste en el suministro directo de licencias de software, sin incluir servicios de desarrollo, implantación o mantenimiento evolutivo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de licencias ManageEngine ServiceDesk Plus Multi-Language Professional"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-10T00:26:04+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-01/ai/classification/placsp-643-21079624.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
       "problems": []
     }
   ]

@@ -1,0 +1,1001 @@
+{
+  "key": "placsp-643-21035097",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-10T00:45:43+01:00",
+  "changes": "Corregidas citas textuales en what.summary, what.main_tasks, what.mandatory_technologies, what.security, money.duration, money.execution_period, money.extensions, criteria.price_formula y exclusion_risks para asegurar que sean literales, de entre 5 y 25 palabras exactas, y aparezcan de forma limpia en el texto extraído.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "aplicaciones_web",
+    "bases_datos",
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-d1cf78c7cd",
+    "technical-374fd4a6a1",
+    "general-24c0aac665",
+    "general-a3dbe11df8",
+    "general-473c59310c",
+    "general-10d8fa33e4"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato administrativo mixto de suministro y servicios para la implantación y mantenimiento de un sistema de gestión tecnológica integral de actividades e instalaciones deportivas municipales de Xirivella (Exp. 3072864R). Incluye el suministro de software en modalidad SaaS con licencia ilimitada, plataforma web responsive, migración de datos desde el sistema actual (Firebird), asistencia técnica, hosting, copias de seguridad en servidor virtual, mantenimiento evolutivo, correctivo y adaptativo, así como la integración con el hardware existente y pasarelas de pago durante 4 años.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "1.- OBJETO",
+          "quote": "El objeto del contrato es el suministro y servicio de mantenimiento del sistema de gestión tecnológica integral de"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro de una licencia para uso ilimitado y sin restricciones de un sistema de gestión de actividades e instalaciones municipales en modalidad Cloud",
+        "Implantación, parametrización, configuración y puesta en marcha del software adaptado a las necesidades del Ayuntamiento",
+        "Migración de todos los datos de los aplicativos municipales actuales, especialmente del sistema actual Firebird",
+        "Prestación de servicios de hosting dedicado y copias de seguridad en servidor virtual",
+        "Mantenimiento correctivo, perfectivo, adaptativo y evolutivo del software y asistencia técnica de hardware asociado"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "2ª. SUMINISTRO Y SERVICIOS OBJETO DEL CONTRATO",
+          "quote": "Adquisición de una licencia para uso ilimitado y sin restricciones de un sistema de gestión de actividades e instalaciones municipales"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2ª. SUMINISTRO Y SERVICIOS OBJETO DEL CONTRATO",
+          "quote": "Mantenimiento correctivo, perfectivo y adaptativo del software, desde su implantación hasta la finalización del contrato."
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2ª. SUMINISTRO Y SERVICIOS OBJETO DEL CONTRATO",
+          "quote": "Servicios de implantación y puesta en marcha, formación y el mantenimiento del aplicativo anual, así como la migración"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión centralizada y digitalizada de reservas de espacios deportivos municipales e instalaciones en vía pública",
+        "Inscripción y pago a actividades, cursos, escuelas deportivas y eventos (como carreras populares)",
+        "Control de accesos a instalaciones y eventos mediante integración con tornos, portillos, barreras y lectores (proximidad, QR)",
+        "Módulo de usuarios con diferenciación entre personal municipal (gestores y administradores con MFA) y ciudadanía (anónimos y registrados)",
+        "Gestión económica, domiciliaciones bancarias (SEPA XML Cuaderno 19.14), pasarelas de pago, TPV y compatibilidad con VeriFactu",
+        "Módulo de envíos masivos por SMS (GSM) y herramientas de encuestas de satisfacción"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "1- Requisitos funcionales",
+          "quote": "La cobertura funcional de la aplicación deberá ser, como mínimo:"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "1.2 Gestión de reservas",
+          "quote": "La gestión de reservas y alquileres de espacios municipales debe contemplar la configuración de los distintos recintos municipales"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "1.5- Control de accesos",
+          "quote": "La aplicación debe tener un control de accesos a instalaciones y/o eventos, permitiendo la integración con un control de accesos por tornos"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Modalidad Cloud / SaaS accesible mediante navegador web",
+        "Compatibilidad con las dos últimas versiones estables de Microsoft Edge, Google Chrome, Mozilla Firefox y Safari",
+        "Sistema de autenticación con doble factor (MFA) para cuentas administrativas y personal municipal",
+        "Protocolo HTTPS obligatorio con TLS 1.2 como mínimo y compatibilidad con TLS 1.3"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3ª. DESCRIPCIÓN DEL SERVICIO",
+          "quote": "La solución se prestará en modalidad SaaS, accesible íntegramente mediante navegador web, sin instalación de componentes en los puestos municipales"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "6- Requisitos de la aplicación",
+          "quote": "El sistema debe tener independencia del entorno tecnológico (Windows, Linux, iOS,...), así como poder ejecutarse a través de las dos últimas versiones estables"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "6- Requisitos de la aplicación",
+          "quote": "Para servidores Web, la comunicación debe poder realizarse por un canal seguro SSL, comunicación HTTPS, siempre utilizando certificados reconocidos."
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Sistema de gestión tecnológica integral implantado y operativo",
+        "Plan de implantación y Diagrama de Gantt detallado con las fases y recursos",
+        "Migración completa de los datos del sistema actual (Firebird 4.0, más de 150 tablas, 4.6 millones de accesos y 240,000 recibos)",
+        "Manual actualizado de uso y sesiones formativas presenciales o telemáticas para los diferentes roles de usuarios",
+        "Copias de seguridad periódicas y entrega final de bases de datos y documentación de traspaso a la extinción del contrato"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "7- Migración de datos del sistema actual y previsión de devolución del servicio.",
+          "quote": "El adjudicatario deberá disponer de herramientas y procedimientos para el proceso de migración de datos"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 22,
+          "section": "11- Formación continua y asistencia técnica.",
+          "quote": "La plataforma debe contemplar un manual actualizado de uso, que será de fácil acceso por el personal."
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "5ª. DURACIÓN DEL CONTRATO.",
+          "quote": "debiendo realizarse todos los trabajos de instalación, implantación, formación, puesta en marcha y migración"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración con aplicaciones y sistemas externos contratados o propios del Ayuntamiento mediante catálogo de servicio Web",
+        "Interconexión del sistema con el hardware disponible en el Servicio Municipal de Deportes (impresora de tarjetas, tablets de información y firma, tornos, portillos, lectores de proximidad y código QR)",
+        "Integración con pasarelas de pago y/o TPV virtual o de sobremesa, incluyendo Bizum y formato VERI-FACTU",
+        "Intercambio de ficheros bancarios con entidades (Cuaderno 19.14 SEPA XML, Cuaderno 60 y Cuaderno C58)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2ª. SUMINISTRO Y SERVICIOS OBJETO DEL CONTRATO",
+          "quote": "Interconexión del sistema con los diferentes hardware disponibles en el Servicio Municipal de Deportes"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "4- Integración con otros sistemas.",
+          "quote": "El sistema estará dotado de herramientas de integración mediante catálogo de servicio Web que permita"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "5- Comunicaciones Bancarias y gestión económica.",
+          "quote": "Emisión de ficheros de adeudos directos (domiciliaciones): Cuaderno 19.14 SEPA XML"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento correctivo, perfectivo, adaptativo y evolutivo del software desde la implantación hasta la finalización del contrato",
+        "Adaptaciones necesarias por cambios normativos y legislativos de ámbito nacional, autonómico o local",
+        "Mantenimiento preventivo y predictivo de la plataforma Cloud y soporte técnico de los elementos de hardware asociados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2ª. SUMINISTRO Y SERVICIOS OBJETO DEL CONTRATO",
+          "quote": "Mantenimiento correctivo, perfectivo y adaptativo del software, desde su implantación hasta la finalización del contrato."
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 20,
+          "section": "8- Tareas de mantenimiento de los sistemas (niveles de servicio).",
+          "quote": "Los tipos de mantenimiento a considerar por parte de la empresa adjudicataria son los siguientes"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Sesiones formativas presenciales o telemáticas adaptadas por roles para que todo el personal adquiera la destreza necesaria",
+        "Posibilidad de grabar las formaciones para su visualización posterior por el personal municipal",
+        "Disponibilidad de un manual actualizado de uso de fácil acceso"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 22,
+          "section": "11- Formación continua y asistencia técnica.",
+          "quote": "La empresa adjudicataria organizará una serie de sesiones formativas con la duración necesaria para que el personal adquiera la destreza necesaria para el uso de la aplicación"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Aplicación accesible vía web compatible con múltiples navegadores y sistemas operativos",
+        "Aplicación de pautas correspondientes al nivel de accesibilidad AA según las pautas WAI indicadas por el W3C",
+        "Minimización de limitaciones por razón de discapacidad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "6- Requisitos de la aplicación",
+          "quote": "se deberán aplicar todas las pautas correspondientes al nivel de accesibilidad AA."
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del Esquema Nacional de Seguridad (ENS) en categoría Media o superior durante toda la vigencia contractual",
+        "Certificado de conformidad con el ENS emitido por empresa especializada y homologada para el servicio Cloud, desarrollo, actualización y mantenimiento",
+        "Medidas técnicas y organizativas para garantizar la confidencialidad, integridad y disponibilidad, incluyendo copias de seguridad diarias y cifrado avanzado"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA",
+          "quote": "El sistema de información utilizado para la prestación del servicio deberá disponer, antes de la puesta en producción"
+        },
+        {
+          "doc_id": "technical-374fd4a6a1",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3ª. DESCRIPCIÓN DEL SERVICIO.",
+          "quote": "Hosting dedicado, cumpliendo ENS nivel Alto."
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Personal titulado y cualificado para la correcta prestación de los servicios",
+        "Designación por el contratista de al menos un coordinador técnico o responsable integrado en su plantilla como interlocutor",
+        "Disponibilidad de personal o acuerdo empresarial en la provincia de Valencia para la asistencia y mantenimiento de los elementos de hardware"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA",
+          "quote": "la empresa deberá aportar documentación que acredite disponer de personal en la provincia de valencia para dichas actuaciones."
+        },
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 28,
+          "section": "16.1.2. Personal del servicio",
+          "quote": "La empresa contratista deberá designar al menos un coordinador técnico o responsable, integrado en su propia plantilla"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 25000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "7. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Presupuesto Base de Licitación TOTAL (IVA excluido): 25.000,00 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 5250,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "7. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "IVA: 21 % 5.250,00 €"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "7. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "IVA: 21 % 5.250,00 €"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 30250,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "7. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "PRESUPUESTO BASE DE LICITACIÓN TOTAL: 4 años 30.250,00 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 30000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "9. VALOR ESTIMADO",
+          "quote": "Valor Estimado del contrato (IVA no incluido): 30.000,00 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "4 años, desde el 2 de enero de 2027 o, desde el día siguiente al de la formalización del contrato hasta el 1 de enero de 2031",
+        "months": 48
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "11. DURACIÓN /PLAZO DE EJECUCIÓN Y PRÓRROGAS",
+          "quote": "4 años, desde el 2 de enero de 2027 o, desde el día siguiente al de la formalización del contrato"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Desde el 2 de enero de 2027 hasta el 1 de enero de 2031",
+        "start_date": "2027-01-02",
+        "end_date": "2031-01-01"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "11. DURACIÓN /PLAZO DE EJECUCIÓN Y PRÓRROGAS",
+          "quote": "4 años, desde el 2 de enero de 2027 o, desde el día siguiente al de la formalización del contrato"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "No se contemplan prórrogas",
+        "allowed": false,
+        "months": 0
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "9. VALOR ESTIMADO",
+          "quote": "Prórrogas posibles (de un año de duración cada una): 0,00 €"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Facturación mensual para el mantenimiento y cuotas, y un único pago a su finalización para las prestaciones de migración-implantación",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "19. FACTURACIÓN",
+          "quote": "Mensual"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Se admite facturación mensual y pagos parciales según la naturaleza de las prestaciones",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "19. FACTURACIÓN",
+          "quote": "Mensual"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación mensual de cuotas de hosting, backup y mantenimiento",
+        "Pago único a la finalización de las prestaciones de migración-implantación",
+        "Facturación a su realización y previa aceptación de presupuesto para tareas o repuestos de reparación de hardware"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "19. FACTURACIÓN",
+          "quote": "Mensual"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "De conformidad con lo señalado en el artículo 159.6 de la LCSP, no procede la constitución de garantía provisional ni definitiva.",
+        "provisional": "No se exige",
+        "definitive": "No se exige"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "4ª. GARANTÍA PROVISIONAL Y GARANTÍA DEFINITIVA",
+          "quote": "De conformidad con los señalado en el artículo 159.6 de la LCSP, no procede la constitución de garantía provisional ni definitiva."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "15. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Criterio núm 1: Puntuación máxima: 55 puntos."
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Criterio núm 1: Oferta económica",
+        "max_points": 55,
+        "kind": "price",
+        "how_calculated": "Se dará la mejor puntuación a la mejor oferta económica presentada (sin IVA), en relación al presupuesto base de licitación, mediante fórmula proporcional inversa.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "15. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Criterio núm 1: Puntuación máxima: 55 puntos."
+          }
+        ]
+      },
+      {
+        "name": "Criterio núm 2: Reducción del plazo de migración-implantación",
+        "max_points": 45,
+        "kind": "automatic",
+        "how_calculated": "Reducción del plazo de migración-implantación establecido en el Pliego Técnico: 15 puntos por reducir 1 semana (23 días), 30 puntos por reducir 2 semanas (16 días), 45 puntos por reducir 3 semanas (9 días).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "15. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Criterio núm 2: Reducción de plazo Puntuación máxima: 45 puntos."
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "P = (Omax / O) * p",
+        "formula_normalized": "P = (Omax / O) * p",
+        "variables": [
+          {
+            "symbol": "P",
+            "meaning": "Puntuación"
+          },
+          {
+            "symbol": "O",
+            "meaning": "Importe de la oferta a valorar"
+          },
+          {
+            "symbol": "Omax",
+            "meaning": "Importe de la oferta más baja"
+          },
+          {
+            "symbol": "p",
+            "meaning": "Puntuación máxima de este apartado"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "15. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Se dará la mejor puntuación a la mejor oferta económica presentada (sin IVA), en relación al presupuesto base de licitación, aplicándose la siguiente fórmula:"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Cuando se incluyan otros criterios de adjudicación distintos de la mejor oferta económica: 1. Si concurre un solo licitador, se considerará anormalmente baja cuando cumpla: a) Baja de al menos el 25% del presupuesto base de licitación. b) Puntuación en el resto de criterios superior al 90%. 2. Si concurren dos empresas, baja de al menos el 20% y puntuación total superior en más de un 15%. 3. Si concurren tres o más empresas, puntuación superior en más de un 15% a la puntuación media.",
+        "legal_reference": "Artículo 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Se establecen umbrales específicos de apreciación de ofertas anormalmente bajas basados en combinaciones de baja económica y puntuación técnica/automática, conforme al artículo 149 de la LCSP.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Tramitación prevista en el artículo 149 de la LCSP requiriendo justificación de la viabilidad de la oferta."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "8.3. Ofertas con valores anormales o desproporcionados",
+          "quote": "Cuando se incluyan otros criterios de adjudicación distintos de la mejor oferta económica. En estos casos, se presumirán incursas en valores anormales o desproporcionados"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-16T23:59:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "6.4.2. Plazo de presentación",
+          "quote": "Las proposiciones se presentarán en el plazo indicado en el apartado 14 del CCP, a contar desde el día siguiente a la publicación"
+        }
+      ],
+      "note": "Fecha y hora extraídas del XML oficial de PLACSP contrastadas con el plazo de 10 días hábiles desde la publicación el 2026-12-01."
+    },
+    "date": {
+      "value": "2026-12-16",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "6.4.2. Plazo de presentación",
+          "quote": "Las proposiciones se presentarán en el plazo indicado en el apartado 14 del CCP, a contar desde el día siguiente a la publicación"
+        }
+      ]
+    },
+    "time": {
+      "value": "23:59:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "6.4.2. Plazo de presentación",
+          "quote": "Las proposiciones se presentarán en el plazo indicado en el apartado 14 del CCP, a contar desde el día siguiente a la publicación"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "6.4.2. Plazo de presentación",
+          "quote": "Las proposiciones se presentarán en el plazo indicado en el apartado 14 del CCP, a contar desde el día siguiente a la publicación"
+        }
+      ],
+      "note": "Zona horaria oficial de España peninsular."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "6.3.1. Archivo electrónico de oferta y documentación"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "6.4.2. Plazo de presentación"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Electrónica mediante un único archivo electrónico a través de la Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "6.3.1. Archivo electrónico de oferta y documentación"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración responsable de acuerdo con Modelo DEUC del Ayuntamiento de Xirivella",
+        "Inscripción en el ROLECE junto con Anexo V o Anexo VI",
+        "Anexo II (Declaración responsable cumplimiento requisitos LCSP)",
+        "Anexo III (Compromiso adscripción de medios)",
+        "Documentación acreditativa de disponer personal en la provincia de Valencia o declaración responsable",
+        "Certificación ENS categoría media o equivalente",
+        "Diagrama de Gantt y Plan de Implantación",
+        "Anexo I (Modelo de proposición y oferta económica)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "13. DOCUMENTOS DE PROPOSICIONES"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "No se necesita de conformidad con lo dispuesto en el art. 159.6 b) de la LCSP",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+        }
+      ]
+    },
+    "technical": {
+      "value": "No se necesita de conformidad con lo dispuesto en el art. 159.6 b) de la LCSP",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": []
+    },
+    "certifications": {
+      "value": "Certificado de conformidad con el Esquema Nacional de Seguridad (ENS) en categoría Media o superior para el servicio Cloud, desarrollo, actualización y mantenimiento",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": "Acreditación de disponer de personal en la provincia de Valencia o acuerdo empresarial con empresa en la provincia para el mantenimiento del hardware",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": []
+    },
+    "registries": {
+      "value": "Inscripción en el ROLECE",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "13. DOCUMENTOS DE PROPOSICIONES"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Certificación de conformidad con el Esquema Nacional de Seguridad (ENS) categoría Media o superior",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": "Seguro de responsabilidad civil profesional o equivalente con capital mínimo asegurado de 300.000 €",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-d1cf78c7cd",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "24. OTRAS CONDICIONES DEL CONTRATO"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificación ENS categoría Media o superior",
+        "why": "La no disposición de este certificado implicará la exclusión del licitador.",
+        "sources": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA",
+            "quote": "La no disposición de este certificado implicará la exclusión del licitador."
+          }
+        ]
+      },
+      {
+        "requirement": "Disponer de personal o acuerdo empresarial en la provincia de Valencia",
+        "why": "Exigencia obligatoria para garantizar la asistencia y mantenimiento de los elementos de hardware.",
+        "sources": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA",
+            "quote": "la empresa deberá aportar documentación que acredite disponer de personal en la provincia de valencia para dichas actuaciones."
+          }
+        ]
+      },
+      {
+        "requirement": "Seguro de Responsabilidad Civil",
+        "why": "Capital mínimo asegurado de 300.000 € que cubra daños derivados de errores profesionales, fallos de software y pérdida de datos.",
+        "sources": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 10,
+            "section": "24. OTRAS CONDICIONES DEL CONTRATO",
+            "quote": "Seguro de responsabilidad civil profesional o equivalente, que cubra los daños y perjuicios derivados de la ejecución del contrato,"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 5.2,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 4.7,
+      "label": "Dificultad media"
+    },
+    "global": {
+      "score": 5.1,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 6,
+        "justification": "Requiere la migración compleja de un volumen importante de datos históricos desde Firebird 4.0, integración con pasarelas de pago, VeriFactu y hardware físico existente (tornos, lectores, impresoras).",
+        "references": [
+          {
+            "doc_id": "technical-374fd4a6a1",
+            "doc_type": "PPT",
+            "page": 18,
+            "section": "7- Migración de datos del sistema actual"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 5,
+        "justification": "Aunque se exime de solvencia económica y técnica por el art. 159.6 b) LCSP, se exigen requisitos estrictos de habilitación como el ENS categoría Media y seguro de RC de 300.000 €.",
+        "references": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "12. REQUISITOS ESPECIALES Y SOLVENCIA"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Integración con pasarelas bancarias, TPV, sistema municipal, VeriFactu y múltiples dispositivos físicos de control de accesos.",
+        "references": [
+          {
+            "doc_id": "technical-374fd4a6a1",
+            "doc_type": "PPT",
+            "page": 14,
+            "section": "4- Integración con otros sistemas"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Contrato de 4 años de duración que combina suministro SaaS, migración inicial y mantenimiento evolutivo continuado.",
+        "references": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "11. DURACIÓN /PLAZO DE EJECUCIÓN Y PRÓRROGAS"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Plazo de presentación de 10 días hábiles y plazo de migración e implantación inicial de 30 días naturales (reduccionible mediante criterios de adjudicación).",
+        "references": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "14. PLAZO DE PRESENTACIÓN"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Exige la aportación en la oferta de declaración responsable DEUC, anexos específicos, compromiso de adscripción de medios, acreditación de personal provincial y Diagrama de Gantt.",
+        "references": [
+          {
+            "doc_id": "legal-d1cf78c7cd",
+            "doc_type": "PCAP",
+            "page": 6,
+            "section": "13. DOCUMENTOS DE PROPOSICIONES"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Contrato mixto de suministro y servicios sujeto al procedimiento abierto simplificado abreviado (art. 159.6 LCSP).",
+    "Se exige certificación ENS categoría media o superior tanto para el servicio cloud como para el desarrollo, actualización y mantenimiento."
+  ]
+}

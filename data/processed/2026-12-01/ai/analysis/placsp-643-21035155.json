@@ -1,0 +1,946 @@
+{
+  "key": "placsp-643-21035155",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-10T00:51:28+01:00",
+  "changes": "Corregidas las 4 citas observadas en la validación: en what.staffing y solvency.min_staff se ajusta la cita a «cualificación mínima de Técnico Superior en Administración de Sistemas» en technical-f90241cd7e (pág. 1); en money.partial_payments se traslada la cita a la pág. 20 («trabajadores adscritos al servicio que deberá aportarse con la factura mensual.») de legal-3da5006892; en solvency.qualifications se acorta la cita a las 6 palabras contiguas en línea «Técnico Superior en Administración de Sistemas».",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-3da5006892",
+    "technical-f90241cd7e",
+    "general-7933abe1b3",
+    "general-ad5c47e7f6",
+    "general-c84584f239",
+    "general-c28fe8da94",
+    "general-bcb0cc52bb"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicio para el desarrollo y mantenimiento de aplicaciones informáticas del Ayuntamiento de la Villa de Breña Alta, estructurado en un solo lote y reservado a Centros Especiales de Empleo de iniciativa social. Incluye programación a medida, mantenimiento de aplicaciones web y antiguas, diseño de sitios web, administración de bases de datos y servidores, así como la adscripción de personal técnico especializado.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1) OBJETO DEL CONTRATO",
+          "quote": "El objeto del contrato al que se refiere el presente pliego, es el contrato de servicio de"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Desarrollo de aplicaciones en lenguaje Delphi, Lazarus y PHP",
+        "Programación de aplicaciones a medida, tanto de gestión administrativa como de administración de sistemas",
+        "Mantenimiento de aplicaciones antiguas en entorno xBase (Clipper, dBase)",
+        "Diseño y creación de sitios web del Ayuntamiento utilizando PHP7, JavaScript, HTML5, CSS",
+        "Administración de bases de datos Firebird, MySQL, MaríaDB, PostgreSQL y Oracle",
+        "Instalación, configuración y administración de servidores Linux (Debian) y servicios web"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Desarrollo de Aplicaciones en lenguaje Delphi, Lazarus y PHP."
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Programación de Aplicaciones a medida, tanto de Gestión Administrativa como de Administración de Sistemas"
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Mantenimiento de aplicaciones antiguas en entorno xBase (Clipper, dBase)"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión administrativa y de administración de sistemas mediante aplicaciones a medida",
+        "Integración de APIs mediante programación de conectores para aplicaciones propias con terceros",
+        "Cumplimiento de criterios de validación W3C y accesibilidad en sitios web"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Programación de Aplicaciones a medida, tanto de Gestión Administrativa como de Administración de Sistemas"
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Integración de APIs mediante programación de conectores, para aplicaciones propias con terceros"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Delphi",
+        "Lazarus",
+        "PHP",
+        "xBase (Clipper, dBase)",
+        "Harbour / xHarbour",
+        "PHP7",
+        "JavaScript",
+        "HTML5",
+        "CSS",
+        "Firebird",
+        "MySQL",
+        "MaríaDB",
+        "PostgreSQL",
+        "Oracle",
+        "Linux (Debian)",
+        "Apache web server",
+        "SAMBA",
+        "DNS",
+        "FTP",
+        "VMWare",
+        "Mikrotik"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Desarrollo de Aplicaciones en lenguaje Delphi, Lazarus y PHP."
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Mantenimiento de aplicaciones antiguas en entorno xBase (Clipper, dBase), usando para ello el compilador Hardbour / xHarbourd."
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Desarrollo y mantenimiento de aplicaciones informáticas municipales",
+        "Diseño y creación de sitios web del Ayuntamiento",
+        "Servicios de programación, configuración, administración de servidores y bases de datos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1) OBJETO DEL CONTRATO",
+          "quote": "es el contrato de servicio de desarrollo y mantenimiento de aplicaciones informáticas del Ayuntamiento de la Villa de Breña"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración de APIs mediante programación de conectores para aplicaciones propias con terceros",
+        "Programación de aplicaciones integradas con las API de Mikrotik"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Integración de APIs mediante programación de conectores, para aplicaciones propias con terceros, según requerimientos del ayuntamiento."
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Trabajo con redes, switchs, enrutadores. (conocimientos en Mikrotik.). Programación de aplicaciones integradas con las API de Mikrotik."
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento de las aplicaciones actuales y desarrollo de nuevas necesidades",
+        "Mantenimiento de aplicaciones antiguas en entorno xBase (Clipper, dBase)",
+        "Servicio de mantenimiento de sistemas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1) OBJETO DEL CONTRATO",
+          "quote": "50324100-3: Servicio de mantenimiento de sistemas."
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Mantenimiento de aplicaciones antiguas en entorno xBase (Clipper, dBase)"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 1,
+          "section": "1) OBJETO DEL CONTRATO"
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Los sitios web creados deberán cumplir los criterios de validación W3C y accesibilidad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+          "quote": "Dichas páginas deberán cumplir los criterios de validación W3C y accesibilidad."
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento de la normativa nacional y de la Unión Europea en materia de protección de datos",
+        "Instalación, configuración y administración de servidores y sistemas seguros"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. NATURALEZA DEL CONTRATO",
+          "quote": "Quedando sometidos en todo caso, a la normativa nacional y de la Unión Europea en materia de protección de datos."
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Una persona con la cualificación mínima de Técnico Superior en Administración de Sistemas Informáticos, que prestará el servicio a jornada completa",
+        "Personal con experiencia de al menos tres años en los últimos 5 años en los servicios indicados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "CUARTA.- ORGANIZACIÓN DEL SERVICIO.",
+          "quote": "cualificación mínima de Técnico Superior en Administración de Sistemas"
+        },
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "CUARTA.- ORGANIZACIÓN DEL SERVICIO.",
+          "quote": "el personal deberá acreditar una experiencia en los servicios indicados en la cláusula tercera de estos pliegos, de al menos tres años en los últimos 5 años"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 26992.33,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y CRÉDITO",
+          "quote": "El presupuesto base de licitación es de un importe neto de 26.992,33€, el importe del IGIC de 1.889,46€, siendo el presupuesto base de licitación total de 28.881,79€"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 1889.46,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y CRÉDITO",
+          "quote": "el importe del IGIC de 1.889,46€, siendo el presupuesto base de licitación total de 28.881,79€"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 7,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y CRÉDITO",
+          "quote": "El IGIC a soportar por la Administración, al tipo impositivo 7%, vigente al tiempo de la licitación, asciende a 1.889,46€."
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 28881.79,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y CRÉDITO",
+          "quote": "siendo el presupuesto base de licitación total de 28.881,79€, que será el límite máximo de gasto"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 53984.66,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6.- PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y CRÉDITO",
+          "quote": "el valor estimado del contrato, atendiendo la duración del contrato y la eventual prórroga, asciende a la cantidad de 53.984,66€ IGIC excluido"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Un año",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "5. DURACIÓN DEL CONTRATO.",
+          "quote": "El plazo de realización de servicio será de un año, contado a partir del día siguiente a la fecha de la formalización del correspondiente contrato"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Un año, contado a partir del día siguiente a la fecha de la formalización del correspondiente contrato (recepción de adjudicación) o la fecha de inicio prevista en el mismo."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "5. DURACIÓN DEL CONTRATO.",
+          "quote": "El plazo de realización de servicio será de un año, contado a partir del día siguiente a la fecha de la formalización del correspondiente contrato (recepción de adjudicación) o la fecha de inicio prevista en el mismo."
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Prórroga por una anualidad, sin que la duración total, incluida la prórroga, exceda de dos años",
+        "allowed": true,
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "5. DURACIÓN DEL CONTRATO.",
+          "quote": "Dicho plazo podrá ser objeto de prórroga, por una anualidad, sin que la duración total del mismo, incluida su prórroga exceda de los DOS AÑOS (2) años"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Previa presentación por el contratista de la factura, y conformidad en la prestación realizada en el periodo de que se trate. Abono dentro de los treinta días siguientes a la fecha de los documentos que acrediten la conformidad.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 24,
+          "section": "27.- ABONO DEL PRECIO",
+          "quote": "El contratista tendrá derecho al abono del precio el cual se realizará previa presentación por el contratista de la factura, y conformidad en la prestación realizada"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación mensual con aportación de justificantes y TC2 del personal adscrito.",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 20,
+          "section": "18. OBLIGACIONES DEL CONTRATISTA.",
+          "quote": "trabajadores adscritos al servicio que deberá aportarse con la factura mensual."
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación mensual por periodos vencidos previa conformidad de los servicios realizados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 24,
+          "section": "27.- ABONO DEL PRECIO",
+          "quote": "El contratista tendrá derecho al abono del precio el cual se realizará previa presentación por el contratista de la factura, y conformidad en la prestación realizada"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se requiere garantía provisional ni definitiva por tratarse de un contrato reservado y procedimiento abierto simplificado sumario.",
+        "provisional": "No se requiere",
+        "definitive": "No se requiere"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "9. GARANTÍAS EXIGIBLES.",
+          "quote": "De conformidad con lo dispuesto en el artículo 106 de la LCSP, no procede la constitución de la garantía provisional."
+        },
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "9. GARANTÍAS EXIGIBLES.",
+          "quote": "De conformidad con lo previsto en la DA 4ª y el artículo 159.6. f) de la LCSP, no se requiere la constitución de garantía definitiva."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "13. CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO.",
+          "quote": "1 BAJA ECONÓMICA 100"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "BAJA ECONÓMICA",
+        "max_points": 100,
+        "kind": "price",
+        "how_calculated": "V = 100 x (Diferencia oferta a valorar) / (Diferencia mejor oferta). Siendo Diferencia oferta a valorar = (Importe máximo de licitación) – (oferta a valorar) y Diferencia mejor oferta = (Importe máximo de licitación) – (mejor oferta).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 9,
+            "section": "13. CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO.",
+            "quote": "V = 100 x (Diferencia oferta a valorar) / (Diferencia mejor oferta)"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "V = 100 x (Diferencia oferta a valorar) / (Diferencia mejor oferta)",
+        "formula_normalized": "V = 100 * ((ImporteMax - Ofertado) / (ImporteMax - MejorOferta))",
+        "variables": [
+          {
+            "symbol": "V",
+            "meaning": "puntuación obtenida por la oferta a valorar"
+          },
+          {
+            "symbol": "Diferencia oferta a valorar",
+            "meaning": "(Importe máximo de licitación) – (oferta a valorar)"
+          },
+          {
+            "symbol": "Diferencia mejor oferta",
+            "meaning": "(Importe máximo de licitación) – (mejor oferta)"
+          }
+        ],
+        "rounding": "Se redondeará al segundo decimal"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "13. CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO.",
+          "quote": "V = 100 x (Diferencia oferta a valorar) / (Diferencia mejor oferta)"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "1.- Cuando, concurriendo un solo licitador, sea inferior al presupuesto base de licitación en más de 25 unidades porcentuales. 2. Cuando concurran dos licitadores, la que sea inferior en más de 20 unidades porcentuales a la otra oferta. 3. Cuando concurran tres licitadores, las que sean inferiores en más de 15 unidades porcentuales a la media aritmética de las ofertas presentadas. [...] 4. Cuando concurran cuatro o más licitadores, las que sean inferiores en más de 15 unidades porcentuales a la media aritmética de las ofertas presentadas.",
+        "legal_reference": "Artículo 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Se establecen umbrales basados en el número de licitadores concurrentes para identificar ofertas anormalmente bajas conforme a los criterios del artículo 149 de la LCSP.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Trámite de audiencia por anormalidad con plazo máximo de 5 días hábiles para justificar la oferta."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 10,
+          "section": "13. CRITERIOS PARA LA ADJUDICACIÓN DEL CONTRATO.",
+          "quote": "De conformidad con lo dispuesto en el artículo 149 de la LCSP, se considerará que la baja económica está incursa en valor anormalmente bajo en los siguientes supuestos"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-16T23:59:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "El plazo para presentar proposiciones, de conformidad con el artículo 159.6.a) de la LCSP, será de diez días hábiles, contados a partir del siguiente a la publicación del anuncio de licitación el perfil de contratante."
+        }
+      ]
+    },
+    "date": {
+      "value": "2026-12-16",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "El plazo para presentar proposiciones, de conformidad con el artículo 159.6.a) de la LCSP, será de diez días hábiles"
+        }
+      ]
+    },
+    "time": {
+      "value": "23:59:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "El plazo para presentar proposiciones, de conformidad con el artículo 159.6.a) de la LCSP, será de diez días hábiles"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "UTC",
+      "status": "verified",
+      "origin": "computed",
+      "sources": []
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "presentándose únicamente las proposiciones, a través de la Plataforma de Contratación del Sector Público"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "https://contrataciondelestado.es/wps/portal/plataforma"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procedimiento abierto simplificado sumario",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "7.- PROCEDIMIENTO DE ADJUDICACIÓN Y CRITERIOS DE ADJUDICACIÓN",
+          "quote": "El presente contrato se adjudicará mediante procedimiento abierto simplificado sumario conforme al artículo 159.6 de la LCSP"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración responsable de cumplimiento de requisitos previos (Anexo II)",
+        "Proposición económica y criterios de adjudicación evaluables automáticamente (Anexo I)",
+        "Declaración responsable de no estar incurso en prohibición de contratar (Anexo III)",
+        "Compromiso de constitución en unión temporal de empresas, si procede (Anexo IV)",
+        "Declaración responsable de cumplimiento de normativa de protección de datos (Anexo V)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "11. CONTENIDO DE LAS PROPOSICIONES",
+          "quote": "La oferta se presentará en un único sobre o archivo electrónico, de conformidad con el artículo 159. 6. c) de la LCSP."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Se exime al licitador de acreditar la solvencia económica al tratarse de un procedimiento abierto simplificado sumario (art. 159.6.b de la LCSP).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "8.4.-",
+          "quote": "De conformidad con lo previsto en el artículo 159.6. b) de la LCSP, los licitadores están exentos de la acreditar la solvencia económica, financiera, técnica o profesional."
+        }
+      ]
+    },
+    "technical": {
+      "value": "Se exime al licitador de acreditar la solvencia técnica al tratarse de un procedimiento abierto simplificado sumario (art. 159.6.b de la LCSP).",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "8.4.-",
+          "quote": "De conformidad con lo previsto en el artículo 159.6. b) de la LCSP, los licitadores están exentos de la acreditar la solvencia económica, financiera, técnica o profesional."
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "8.4.-"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "8.4.-"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": [
+        "Una persona con la cualificación mínima de Técnico Superior en Administración de Sistemas Informáticos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "CUARTA.- ORGANIZACIÓN DEL SERVICIO.",
+          "quote": "cualificación mínima de Técnico Superior en Administración de Sistemas"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": [
+        "Técnico Superior en Administración de Sistemas Informáticos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-f90241cd7e",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "CUARTA.- ORGANIZACIÓN DEL SERVICIO.",
+          "quote": "Técnico Superior en Administración de Sistemas"
+        }
+      ]
+    },
+    "registries": {
+      "value": [
+        "Calificación e inscripción en los Registros Administrativos de Centros Especiales de Empleo de iniciativa social"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "8.7.- Habilitación profesional o empresarial",
+          "quote": "los Centros Especiales de Empleo de iniciativa social deberán acreditar su capacidad o habilitación específica para este contrato mediante la calificación e inscripción en los Registros Administrativos de Centros Especiales de Empleo de iniciativa social"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. NATURALEZA DEL CONTRATO"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-3da5006892",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "9. GARANTÍAS EXIGIBLES."
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Reserva de contrato a Centros Especiales de Empleo de iniciativa social",
+        "why": "Solo pueden concurrir Centros Especiales de Empleo de iniciativa social debidamente calificados e inscritos, excluyendo al resto de empresas del mercado ordinario.",
+        "sources": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 4,
+            "section": "8.1",
+            "quote": "SOLO PODRÁN CONTRATAR EL PRESENTE SERVICIO LOS CENTROS ESPECIALES DE EMPLEO DE INICIATIVA SOCIAL"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 4.6,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 3,
+      "label": "Fácil"
+    },
+    "global": {
+      "score": 4.2,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 5,
+        "justification": "Implica desarrollo y mantenimiento en múltiples entornos y tecnologías diversas (Delphi, Lazarus, PHP, xBase/Clipper, bases de datos Firebird, MySQL, Oracle, servidores Debian, etc.), requiriendo adscribir un técnico a jornada completa.",
+        "references": [
+          {
+            "doc_id": "technical-f90241cd7e",
+            "doc_type": "PPT",
+            "page": 1,
+            "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+            "quote": "Desarrollo de Aplicaciones en lenguaje Delphi, Lazarus y PHP."
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 3,
+        "justification": "Procedimiento abierto simplificado sumario con exención de acreditación de solvencia económica y técnica, aunque limitado exclusivamente a Centros Especiales de Empleo de iniciativa social.",
+        "references": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "8.4.-",
+            "quote": "De conformidad con lo previsto en el artículo 159.6. b) de la LCSP, los licitadores están exentos de la acreditar la solvencia económica, financiera, técnica o profesional."
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 4,
+        "justification": "Se requiere integración de APIs mediante programación de conectores para aplicaciones propias con terceros y con dispositivos de red Mikrotik.",
+        "references": [
+          {
+            "doc_id": "technical-f90241cd7e",
+            "doc_type": "PPT",
+            "page": 1,
+            "section": "TERCERA.-SERVICIO OBJETO DEL CONTRATO",
+            "quote": "Integración de APIs mediante programación de conectores, para aplicaciones propias con terceros, según requerimientos del ayuntamiento."
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Contrato de un año de duración prorrogable por otro, con un volumen presupuestario moderado (26.992,33 € sin IVA) y dedicación a jornada completa de un técnico superior.",
+        "references": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 3,
+            "section": "5. DURACIÓN DEL CONTRATO.",
+            "quote": "El plazo de realización de servicio será de un año"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de presentación de ofertas estándar de 10 días hábiles y ejecución continuada durante un año.",
+        "references": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "10. PRESENTACIÓN DE PROPOSICIONES",
+            "quote": "El plazo para presentar proposiciones, de conformidad con el artículo 159.6.a) de la LCSP, será de diez días hábiles"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Presentación en archivo electrónico único mediante declaraciones responsables y oferta económica conforme a anexos sencillos.",
+        "references": [
+          {
+            "doc_id": "legal-3da5006892",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "11. CONTENIDO DE LAS PROPOSICIONES",
+            "quote": "La oferta se presentará en un único sobre o archivo electrónico"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "document_naming": [],
+  "notes": [
+    "El contrato está reservado exclusivamente a Centros Especiales de Empleo de iniciativa social conforme a la Disposición Adicional 4ª de la LCSP."
+  ]
+}

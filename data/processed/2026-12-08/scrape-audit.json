@@ -1,0 +1,244 @@
+{
+  "schema": "impulsax-scrape/1",
+  "analysis_date": "2026-12-08",
+  "max_budget": 70000,
+  "budget_basis": "sin_iva",
+  "timezone": "Europe/Madrid",
+  "generated_at": "2026-12-10T00:58:03.375Z",
+  "run_id": 17,
+  "command": "scrape",
+  "started_at": "2026-12-10T00:58:00.913Z",
+  "finished_at": "2026-12-10T00:58:03.375Z",
+  "params": {
+    "source": "auto",
+    "use_zip": true,
+    "feeds": [
+      "643",
+      "1044",
+      "1143"
+    ],
+    "max_pages": 400,
+    "day_start": "2026-12-07T23:00:00.000Z"
+  },
+  "reference": {
+    "cpv": "data/reference/cpv.json (version 1, 923 códigos)",
+    "keywords": "data/reference/keywords.json (version 1, 397 positivos, 138 negativos)"
+  },
+  "rule": {
+    "publication": "SOURCES.md §12.2: inicial = min(IssueDate de DOC_CN en medios «perfil»); si no hay, min(IssueDate de DOC_CN en cualquier medio). Rectificación = DOC_CN fechado D con inicial < D.",
+    "candidate": "Publicación inicial = D, señal TIC (CPV core/related o palabra clave positiva), presupuesto sin IVA del XML > 0 y < max_budget, sin flags de revisión.",
+    "review": "Rectificaciones de D, contratos menores con anuncio de licitación, lotes < max_budget en expedientes mayores, importes ambiguos (0, ausentes, no numéricos o suma de lotes ≥ límite) y expedientes mayores con lotes sin importe (no verificables desde el XML).",
+    "discarded": {
+      "sin_senal_tic": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "solo_cpv_exclusion": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+      "presupuesto_superior": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "anulada": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)"
+    }
+  },
+  "totals": {
+    "candidates": 0,
+    "review": 0,
+    "discarded": 0,
+    "review_flags": {},
+    "discard_reasons": {}
+  },
+  "feeds": [
+    {
+      "feed": "643",
+      "label": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
+      "head_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+      "mode": "zip+http",
+      "status": "ok",
+      "error": null,
+      "consulted_at": "2026-12-10T00:58:00.914Z",
+      "zips": [
+        {
+          "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202612.zip",
+          "path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202612@20261210.zip",
+          "sha256": "b1b15f5d41748a10eab60bba391d22d6adc31ba65a12ed4aac8781b9f00243b5",
+          "bytes": 559307,
+          "fromCache": true,
+          "members": 1
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+          "name": "licitacionesPerfilesContratanteCompleto3.atom",
+          "origin": "http",
+          "is_head": true,
+          "sha256": "7a68cb8cb8773430107c17151da967add5caf4f339292b6ba1575bb376bc4415",
+          "bytes": 5874953,
+          "raw_path": "data/raw/placsp/643/pages/7a68cb8cb877_licitacionesPerfilesContratanteCompleto3.atom",
+          "zip_url": null,
+          "zip_member": null,
+          "fetched_at": "2026-12-09T21:57:59.977Z",
+          "from_cache": true,
+          "entries": 194,
+          "tombstones": 0,
+          "min_updated": "2026-12-07T13:10:51.817+01:00",
+          "max_updated": "2026-12-07T19:57:06.908+01:00",
+          "next": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261209_211303.atom"
+        }
+      ],
+      "newest_entry": "2026-12-07T19:57:06.908+01:00",
+      "oldest_entry_read": "2026-12-07T13:10:51.817+01:00",
+      "counts": {
+        "pages": 1,
+        "entries_read": 194,
+        "entries_in_window": 0,
+        "unique_in_window": 0,
+        "duplicate_versions": 0,
+        "tombstones": 0,
+        "entry_errors": 0,
+        "initial_profile_on_date": 0,
+        "initial_other_medium_on_date": 0,
+        "any_cn_on_date": 0,
+        "rectifications_on_date": 0,
+        "profile_differs_on_date": 0,
+        "candidates": 0,
+        "review": 0,
+        "discarded": 0
+      },
+      "entry_errors": []
+    },
+    {
+      "feed": "1044",
+      "label": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
+      "head_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+      "mode": "zip+http",
+      "status": "ok",
+      "error": null,
+      "consulted_at": "2026-12-10T00:58:02.396Z",
+      "zips": [
+        {
+          "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
+          "path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202612@20261210.zip",
+          "sha256": "236f42fce31935fb844b8476d97c59031c11320b8ca9b48ead8e7f33c2b8253a",
+          "bytes": 2696502,
+          "fromCache": true,
+          "members": 11
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+          "name": "PlataformasAgregadasSinMenores.atom",
+          "origin": "http",
+          "is_head": true,
+          "sha256": "c8b7c9ce1cfc653c0639fc3d981609ea55d23fd3dbc437467b5ba2bd73da72d9",
+          "bytes": 2531111,
+          "raw_path": "data/raw/placsp/1044/pages/c8b7c9ce1cfc_PlataformasAgregadasSinMenores.atom",
+          "zip_url": null,
+          "zip_member": null,
+          "fetched_at": "2026-12-09T23:19:42.502Z",
+          "from_cache": true,
+          "entries": 216,
+          "tombstones": 111,
+          "min_updated": "2026-12-03T15:41:47.550+01:00",
+          "max_updated": "2026-12-07T19:12:53.055+01:00",
+          "next": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261204_030036.atom"
+        }
+      ],
+      "newest_entry": "2026-12-07T19:12:53.055+01:00",
+      "oldest_entry_read": "2026-12-03T15:41:47.550+01:00",
+      "counts": {
+        "pages": 1,
+        "entries_read": 216,
+        "entries_in_window": 0,
+        "unique_in_window": 0,
+        "duplicate_versions": 0,
+        "tombstones": 111,
+        "entry_errors": 0,
+        "initial_profile_on_date": 0,
+        "initial_other_medium_on_date": 0,
+        "any_cn_on_date": 0,
+        "rectifications_on_date": 0,
+        "profile_differs_on_date": 0,
+        "candidates": 0,
+        "review": 0,
+        "discarded": 0
+      },
+      "entry_errors": []
+    },
+    {
+      "feed": "1143",
+      "label": "PLACSP · contratos menores (sindicación 1143)",
+      "head_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+      "mode": "zip+http",
+      "status": "ok",
+      "error": null,
+      "consulted_at": "2026-12-10T00:58:02.820Z",
+      "zips": [
+        {
+          "url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip",
+          "path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202612@20261210.zip",
+          "sha256": "b33a34108f2b943cb4f15ec6824ffba0f35f8428da76cdafea2855644aab83b3",
+          "bytes": 8257907,
+          "fromCache": true,
+          "members": 31
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+          "name": "contratosMenoresPerfilesContratantes.atom",
+          "origin": "http",
+          "is_head": true,
+          "sha256": "89ac52152387cef8cb3e7650ccc4b16e5e65e53f7b50b94004c3eed195540437",
+          "bytes": 4475904,
+          "raw_path": "data/raw/placsp/1143/pages/89ac52152387_contratosMenoresPerfilesContratantes.atom",
+          "zip_url": null,
+          "zip_member": null,
+          "fetched_at": "2026-12-09T23:21:57.365Z",
+          "from_cache": true,
+          "entries": 446,
+          "tombstones": 2,
+          "min_updated": "2026-12-07T11:41:27.104+01:00",
+          "max_updated": "2026-12-08T23:03:18.501+01:00",
+          "next": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261208_030434.atom"
+        }
+      ],
+      "newest_entry": "2026-12-08T23:03:18.501+01:00",
+      "oldest_entry_read": "2026-12-07T11:41:27.104+01:00",
+      "counts": {
+        "pages": 1,
+        "entries_read": 446,
+        "entries_in_window": 96,
+        "unique_in_window": 96,
+        "duplicate_versions": 0,
+        "tombstones": 2,
+        "entry_errors": 0,
+        "initial_profile_on_date": 0,
+        "initial_other_medium_on_date": 0,
+        "any_cn_on_date": 0,
+        "rectifications_on_date": 0,
+        "profile_differs_on_date": 0,
+        "candidates": 0,
+        "review": 0,
+        "discarded": 0
+      },
+      "entry_errors": []
+    }
+  ],
+  "http": {
+    "network": 0,
+    "cacheHits": 3,
+    "revalidated": 3,
+    "errors": 0,
+    "retries": 0,
+    "bytesDownloaded": 0
+  },
+  "coverage_limitations": [
+    "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+    "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+    "La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+    "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+    "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+    "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+    "Feed 643: entrada más reciente leída 2026-12-07T19:57:06.908+01:00; datos hasta la consulta del 2026-12-10T00:58:00.914Z.",
+    "Feed 1044: entrada más reciente leída 2026-12-07T19:12:53.055+01:00; datos hasta la consulta del 2026-12-10T00:58:02.396Z.",
+    "Feed 1143: entrada más reciente leída 2026-12-08T23:03:18.501+01:00; datos hasta la consulta del 2026-12-10T00:58:02.820Z."
+  ],
+  "errors": []
+}
