@@ -7,30 +7,31 @@
   },
   "enabled_since": "2026-11-30",
   "last_run": {
-    "started_at": "2026-12-09T22:56:26+01:00",
-    "finished_at": "2026-12-10T01:58:05+01:00",
+    "started_at": "2026-12-11T00:42:29+01:00",
+    "finished_at": "2026-12-11T02:57:00+01:00",
     "trigger": "schedule",
-    "outcome": "partial",
+    "outcome": "failed",
     "dates": [
-      {
-        "date": "2026-12-01",
-        "outcome": "failed",
-        "selected": 0,
-        "review": 0,
-        "message": "El análisis de los pliegos con IA no quedó completa (Gemini: 6/6 verificados; analyze: código 1)"
-      },
       {
         "date": "2026-12-02",
         "outcome": "failed",
         "selected": 0,
         "review": 0,
-        "message": "El análisis de los pliegos con IA no quedó completa (Gemini: 4/6 verificados; placsp-1044-21048304: Gemini: HTTP 429 (límite de uso de la API): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g; analyze: código 1)"
+        "message": "El análisis de los pliegos con IA no quedó completa (Gemini: 0/2 verificados; placsp-1044-21048304: Gemini: HTTP 429 (límite de uso de la API): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g; analyze: código 1)"
       },
       {
-        "date": "2026-12-08",
-        "outcome": "none",
+        "date": "2026-12-09",
+        "outcome": "failed",
         "selected": 0,
-        "review": 0
+        "review": 0,
+        "message": "El análisis de los pliegos con IA no quedó completa (Gemini: 4/7 verificados; placsp-643-21088499: Gemini: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; analyze: código 1)"
+      },
+      {
+        "date": "2026-12-10",
+        "outcome": "failed",
+        "selected": 0,
+        "review": 0,
+        "message": "La revisión semántica con IA no quedó completa (Gemini: 0/26 verificados; placsp-643-20957492: Gemini: HTTP 429 (límite de uso de la API): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/g; classify: código 1)"
       }
     ]
   },

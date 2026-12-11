@@ -1,0 +1,1064 @@
+{
+  "key": "placsp-643-21017860",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-11T01:46:20+01:00",
+  "changes": "Corregidas las citas y números de página que fallaron en la validación automática (what.summary, what.main_tasks, what.functionalities, what.deliverables, what.training, what.accessibility, money.estimated_value, money.billing_milestones, criteria.declared_total a pág. 6, criteria.abnormal_low a pág. 13, deadline.submission_procedure y solvency.registries). Añadido en exclusion_risks el requisito crítico aclarado en la nota de rectificación sobre la propiedad intelectual del código fuente de DBINTERSOFT, S.L. y la prohibición de ingeniería inversa.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-2b737b2c0f",
+    "technical-d107cb2489",
+    "additional-bf452bae5e",
+    "additional-385734ecdb",
+    "additional-a89d829624"
+  ],
+  "what": {
+    "summary": {
+      "value": "Servicio de mantenimiento preventivo, correctivo y evolutivo del aplicativo GTA (Gestión de Turnos y Asistencia) en el Aeropuerto de Sevilla, garantizando su funcionamiento y evolución según las necesidades de las distintas divisiones. Incluye desarrollo de visor web, interfaz de administración web, interfaz de inteligencia artificial y API REST, con un presupuesto base de 24.000,00 € sin IVA y una duración de 3 años más hasta 2 años de prórrogas.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "1. OBJETO DEL CONTRATO",
+          "quote": "Título del expediente: Mantenimiento de Aplicativo GTA en el Aeropuerto de Sevilla"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "1. OBJETO Y DURACIÓN DEL SERVICIO.",
+          "quote": "“Mantenimiento de Aplicativo GTA en el Aeropuerto de Sevilla” consistente en garantizar el correcto funcionamiento de los distintos sistemas así como la evolución de los mismos"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Mantenimiento preventivo, correctivo, de mejora y legal de la aplicación GTA",
+        "Revisión periódica de la infraestructura de soporte (base de datos Oracle y agente GTA)",
+        "Resolución de incidencias en cliente y servidores",
+        "Desarrollo evolutivo para visor web, interfaz web de administración, interfaz IA y API REST",
+        "Custodia y buena conservación de instalaciones, equipos y documentación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+          "quote": "mantenimiento de estas instalaciones se compromete a realizar un mantenimiento preventivo, correctivo, de mejora y legal de acuerdo con las especificaciones que se describen"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "4.1 Mantenimiento Preventivo.",
+          "quote": "Revisión del estado de la infraestructura que da soporte a la aplicación: base de datos y agente GTA."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "4.2 Mantenimiento Correctivo.",
+          "quote": "La Empresa Adjudicataria asumirá el mantenimiento correctivo de la infraestructura GTA, tanto en la parte cliente como en la de servidores"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 14,
+          "section": "4.3 Mantenimiento Evolutivo.",
+          "quote": "Se propone la creación de una interfaz web para usuarios VISOR, integrada en el ecosistema de GTA y accesible mediante un navegador web corporativo."
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Automatización integral de cuadrantes y calendarios laborales para personal a turnos",
+        "Cálculo y control de bolsas de horas mensuales y anuales, permisos y formación",
+        "Asignación de servicios, bajas médicas y cambios de turno según convenio de Aena",
+        "Visor web corporativo con diseño adaptable para consulta de cuadrantes, servicios, solicitudes de cambios y permisos",
+        "Interfaz web de administración unificada para gestión de usuarios, roles, permisos y parámetros",
+        "Interfaz IA para consultas y preparación de solicitudes en lenguaje natural escrito",
+        "Interfaz REST desacoplada para exposición de servicios mediante APIs estándar"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+          "quote": "La aplicación GTA automatiza lo máximo posible todo lo relacionado con los calendarios laborales de las personas que trabajan a turnos."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "4.3.1 Funcionalidades Propuestas para el Visor Web.",
+          "quote": "El mantenimiento evolutivo incluirá como mínimo las siguientes opciones que actualmente se encuentran disponibles para los usuarios con perfil VISOR"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "4.3.2 Acceso Web Para Administración del Sistema.",
+          "quote": "El adjudicatario desarrollará e implantará una interfaz web de administración del sistema que reunirá en un único entorno la gestión de usuarios, roles, permisos"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 15,
+          "section": "4.3.3 Interfaz IA.",
+          "quote": "diseño, desarrollo e implantación de un interfaz IA que permita mejorar la interacción con los usuarios mediante el uso de lenguaje natural escrito."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+          "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Plataforma .NET de Microsoft",
+        "Base de datos Oracle (tablas relacionales, procedimientos almacenados y drivers)",
+        ".NET Remoting para la comunicación cliente-servidor",
+        "Servicios Windows",
+        "Tecnología REST / APIs web"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+          "quote": "GTA es una aplicación distribuida desarrollada bajo la plataforma .NET de Microsoft."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+          "quote": "La comunicación entre las 2 capas se realiza mediante un mecanismo denominado Remoting, propio de la plataforma .NET de Microsoft"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "2.1 Base de Datos Oracle",
+          "quote": "Es el componente que almacena físicamente todos los datos del sistema en tablas relacionales."
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Informe Inicial del estado de las instalaciones antes del inicio del servicio",
+        "Relación nominal de personas y vehículos para tarjetas de identificación y permisos",
+        "Plan de preventivos con distribución de la prestación de servicios en el tiempo",
+        "Informe de prestación del servicio realizado tras cada actuación preventiva o correctiva",
+        "Bolsa de 70 horas de desarrollo evolutivo para visor web, administración, IA y API REST"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+          "quote": "Elaboración de un Informe Inicial del estado de las instalaciones."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+          "quote": "Presentación de una relación nominal de personas y vehículos destinados a la prestación del presente servicio, a fin de expedir las correspondientes tarjetas de identificación"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "6. SEGUIMIENTO DE LA PRESTACIÓN DE LOS SERVICIOS.",
+          "quote": "La empresa adjudicataria hará entrega, tras cada actuación de mantenimiento preventivo o correctivo"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 41,
+          "section": "ANEXO II. ESTUDIO ECONÓMICO.",
+          "quote": "Bolsa de 70 horas – Evolutivo GTA. 30€/hora"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Base de datos Oracle de Aena",
+        "Herramienta corporativa Venus (DWP) para la gestión del mantenimiento e incidencias",
+        "Interfaz REST para integración con aplicaciones y servicios externos autorizados"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "2.1 Base de Datos Oracle",
+          "quote": "Es el componente que almacena físicamente todos los datos del sistema en tablas relacionales."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "6. SEGUIMIENTO DE LA PRESTACIÓN DE LOS SERVICIOS.",
+          "quote": "Para el desarrollo de la Gestión del Mantenimiento, preventivo/programado y correctivo, se debe utilizar exclusivamente la herramienta que AENA, S.M.E. S.A. ha adoptado como corporativa para esta función: Venus."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 16,
+          "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+          "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento preventivo mensual de infraestructura, base de datos y agente GTA",
+        "Mantenimiento correctivo en horario de 9:00 a 18:00 (lunes a viernes) con tiempos de resolución máximos de 2h (críticas/urgentes) y 4h (normales)",
+        "Mantenimiento evolutivo de 70 horas para desarrollo de nuevas interfaces y servicios"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+          "quote": "El Adjudicatario del servicio de mantenimiento de estas instalaciones se compromete a realizar un mantenimiento preventivo, correctivo, de mejora y legal"
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 10,
+          "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+          "quote": "El servicio de mantenimiento se prestará de 9:00 a 18:00 horas (8 horas) en horario regular de lunes a viernes laborables."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 12,
+          "section": "4.1 Mantenimiento Preventivo.",
+          "quote": "Se realizará un seguimiento periódico del funcionamiento de la aplicación y sus servicios, para detectar cualquier tipo de problema por caída del servicio"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Instrucción adecuada a los medios humanos en el mantenimiento específico de las instalaciones",
+        "Formación operativa en seguridad en plataforma (safety), seguridad en recintos aeroportuarios (security) y otros hasta 20 horas por persona y año",
+        "Formación en cultura aeroportuaria, diversidad e igualdad con periodicidad de 5 años"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 20,
+          "section": "7.1. Calidad en Formación.",
+          "quote": "debiendo la Empresa Adjudicataria instruir adecuadamente a sus medios humanos en el mantenimiento específico de las instalaciones propias del Aeropuerto."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 20,
+          "section": "7.1. Calidad en Formación.",
+          "quote": "Otros hasta una duración máxima de 20 horas por persona y año (calidad, medioambiente, etc.)."
+        },
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 28,
+          "section": "12.1 DIVERSIDAD Y CULTURA AEROPORTUARIA.",
+          "quote": "El adjudicatario se obliga expresamente a impartir a su personal adscrito a la actividad objeto de este pliego"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Formación sobre concepto de accesibilidad universal en el transporte aéreo, tipos de discapacidad y ayuda a prestar ante cualquier proceso aeroportuario"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 29,
+          "section": "12.1 DIVERSIDAD Y CULTURA AEROPORTUARIA.",
+          "quote": "Concepto de accesibilidad universal en el transporte aéreo. Descripción de tipos de discapacidad, así como ayuda a prestar ante cualquier proceso aeroportuario."
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del Programa Nacional de Seguridad para la Aviación Civil (PNS), normativas de seguridad en plataforma y recinto",
+        "Obligaciones específicas de ciberseguridad y seguridad de la información para medios TIC de Aena y propios (Anexo XX)",
+        "Evaluación de idoneidad y verificación de antecedentes del personal con acceso a sistemas críticos TIC"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 73,
+          "section": "ANEXO VI- SEGURIDAD OPERACIONAL",
+          "quote": "El adjudicatario del contrato es el responsable del cumplimiento de los estándares de seguridad operacional"
+        },
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 116,
+          "section": "ANEXO XX CIBERSEGURIDAD y de SEGURIDAD EN LA INFORMACION",
+          "quote": "Son aplicables las siguientes obligaciones en materia de ciberseguridad y seguridad de la información cuando el procesamiento de la información y datos de AENA se realice a través del uso de medios TIC propiedad de AENA."
+        },
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 133,
+          "section": "Obligaciones relativas a la evaluación de idoneidad del personal",
+          "quote": "Las personas con derechos de administrador o con acceso sin supervisión e ilimitado a los sistemas críticos de tecnología de la información"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Un Coordinador o Delegado con titulación universitaria (Ingeniería o Arquitectura) o Técnico Superior de FP (Informática y Comunicaciones) y al menos 5 años de experiencia en mantenimiento de la aplicación GTA o servicios similares"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+          "quote": "Definición, mediante escrito al Director del Expediente, del Coordinador o Delegado de la Adjudicataria, que el Director del Expediente considera que para que se cumplan los niveles de calidad exigidos en el Pliego, al menos deberá poseer una de las siguientes titulaciones y al menos 5 años de experiencia en mantenimiento de aplicación GTA o servicios similares"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 24000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Presupuesto base de licitación (sin impuestos): 24.000,00 €"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 5040,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+        }
+      ],
+      "note": "Calculado como 29.040,00 € - 24.000,00 € = 5.040,00 €."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+        }
+      ],
+      "note": "Deducido de 29.040,00 / 24.000,00 = 1,21 (21 %)."
+    },
+    "budget_with_tax": {
+      "value": 29040,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 40000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "prórrogas, así como la totalidad de las modificaciones previstas y en su caso, los costes derivados de la aplicación de la normativa laboral vigente): 40.000,00 €"
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "3 Año(s)",
+        "months": 36
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+          "quote": "Duración del contrato: 3 Año(s)"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Desde la firma del Acta de Inicio, que deberá a su vez ser firmada, salvo que AENA S.M.E., S.A. indique lo contrario, dentro de los TREINTA (30) DÍAS, siguientes a la fecha de firma del contrato"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+          "quote": "Fecha de inicio del cómputo del plazo de ejecución: Desde la firma del Acta de Inicio, que deberá a su vez ser firmada, salvo que AENA S.M.E., S.A. indique lo contrario, dentro de los TREINTA (30) DÍAS, siguientes a la fecha de firma del contrato"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Prórroga 1: 1 Año(s), Prórroga 2: 1 Año(s). Plazo total máximo de 5 años.",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+          "quote": "Plazo total (plazo de ejecución incluyendo las prórrogas previstas legalmente): 5 Año(s)"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Transferencia bancaria previa facturación electrónica a través de FACe dentro de los treinta (30) días naturales siguientes a la fecha de prestación de los servicios o recepción de factura.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 39,
+          "section": "CLÁUSULA 35.- RÉGIMEN DE PAGOS",
+          "quote": "AENA tendrá la obligación de abonar el precio dentro de los treinta (30) días naturales siguientes a la fecha de prestación de los servicios"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Se abonarán mensualmente según relación valorada mensual.",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 26,
+          "section": "10. SISTEMA DE ABONO.",
+          "quote": "Se abonarán mensualmente según relación valorada mensual."
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Certificación fija mensual",
+        "Certificación variable mensual en función de las horas de desarrollo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-d107cb2489",
+          "doc_type": "PPT",
+          "page": 26,
+          "section": "10. SISTEMA DE ABONO.",
+          "quote": "Certificación variable, en función de las horas de desarrollo. Se abonarán mensualmente según relación valorada mensual."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía provisional ni definitiva.",
+        "provisional": "No se exige",
+        "definitive": "No se exige"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "11. IMPORTE DE LAS GARANTÍAS",
+          "quote": "No se exige garantía provisional ni definitiva."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 6,
+          "section": "16. DOCUMENTACIÓN TÉCNICA A PRESENTAR",
+          "quote": "La selección del adjudicatario se realizará de acuerdo con la documentación exigida en el apartado “criterios de exclusión” y la oferta económica más ventajosa."
+        }
+      ],
+      "note": "Criterio único de adjudicación según el PCAP y el XML (100 % precio)."
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 100,
+        "kind": "price",
+        "how_calculated": "Aena seleccionará como adjudicatario al licitador que realice la oferta más ventajosa en función de aspectos económicos.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-2b737b2c0f",
+            "doc_type": "PCAP",
+            "page": 36,
+            "section": "CLÁUSULA 32.- PROCESO DE EVALUACIÓN DE OFERTAS",
+            "quote": "Aena seleccionará como adjudicatario al licitador que, en su conjunto realice la oferta más ventajosa en función de aspectos económicos."
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 63,
+          "section": "ANEXO III: CRITERIOS DE ADJUDICACIÓN OBJETIVOS"
+        }
+      ],
+      "note": "El pliego deja el Anexo III como 'NO APLICABLE' y se limita a indicar que se adjudicará al licitador con la oferta económica más ventajosa."
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "OEx < (1 - 0,3) * MCO, siendo OEx la oferta económica del licitador “X”.",
+        "procedure": "Se calcula la media aritmética de las ofertas económicas (MO). Se calcula la media corregida (MCO) eliminando las ofertas superiores en más de un 10% a la MO. Se considerará anormalmente baja toda oferta inferior en más de un 30% a la MCO. Se solicitarán justificaciones con un plazo de tres días hábiles."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "CLÁUSULA 9.- PROCEDIMIENTO DE ADJUDICACIÓN",
+          "quote": "OEx < (1 - 0,3) * MCO, siendo OEx la oferta económica del licitador “X”."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-15T12:00:00+01:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-385734ecdb",
+          "doc_type": "RECTIFICACION",
+          "page": 1,
+          "section": "2. Ampliación del plazo de presentación de ofertas",
+          "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+        }
+      ]
+    },
+    "date": {
+      "value": "2026-12-15",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-385734ecdb",
+          "doc_type": "RECTIFICACION",
+          "page": 1,
+          "section": "2. Ampliación del plazo de presentación de ofertas",
+          "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+        }
+      ]
+    },
+    "time": {
+      "value": "12:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "additional-385734ecdb",
+          "doc_type": "RECTIFICACION",
+          "page": 1,
+          "section": "2. Ampliación del plazo de presentación de ofertas",
+          "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+          "quote": "El lugar de prestación del contrato es: Aeropuerto de Sevilla"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Plataforma de licitación electrónica ELICITA de Aena",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6. MEDIOS DE COMUNICACIÓN CON LOS LICITADORES",
+          "quote": "presentar sus proposiciones u ofertas por medios exclusivamente electrónicos, a través de la plataforma electrónica ELICITA de AENA"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://elicita.aena.es/SLE_Internet",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 3,
+          "section": "6. MEDIOS DE COMUNICACIÓN CON LOS LICITADORES",
+          "quote": "https://elicita.aena.es/SLE_Internet"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Presentación exclusivamente electrónica a través de ELICITA mediante dos ficheros: Sobre DA (Documentación Administrativa) y Sobre OE (Oferta Económica), firmados con certificado digital admitido.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 29,
+          "section": "E.1. Ficheros que componen la oferta del licitador",
+          "quote": "la proposición de un licitador deberá estar compuesta por dos ficheros, que son los siguientes: Documentación Administrativa (DA) y Oferta Económica (OE)."
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre DA: Declaración responsable conforme al Anexo I",
+        "Sobre DA: Declaración responsable de cumplimiento íntegro del PCP, PPT y de la oferta presentada (Anexo XXI / Anexo XXIV)",
+        "Sobre DA: Declaración de confidencialidad de datos y documentos (Anexo XIX)",
+        "Sobre OE: Modelo de proposición económica debidamente cumplimentado (Anexo II)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "15. CRITERIOS DE EXCLUSIÓN DE LICITADORES",
+          "quote": "Declaración Responsable de Cumplimiento íntegro de las cláusulas del PCP, PPT y de la Oferta presentada incluida en el Anexo XXIV de este pliego."
+        },
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "b) Contenido del “Sobre DA. Sobre de Documentación Administrativa”",
+          "quote": "Los licitadores deberán aportar una declaración responsable que se ajustará al modelo del Anexo I del presente Pliego"
+        },
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 34,
+          "section": "G. “SOBRE OE. SOBRE DE OFERTA ECONÓMICA”",
+          "quote": "En el “Sobre OE: Sobre de Oferta Económica” debe incluirse el fichero que contenga la oferta económica"
+        }
+      ]
+    },
+    "rectifications": [
+      {
+        "date": "2026-12-09",
+        "description": "Ampliación del plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 horas, y aclaración fundamental sobre la titularidad del código fuente de GTA (perteneciente a DBINTERSOFT, S.L., sin autorización de ingeniería inversa).",
+        "sources": [
+          {
+            "doc_id": "additional-385734ecdb",
+            "doc_type": "RECTIFICACION",
+            "page": 1,
+            "section": "NOTA ACLARATORIA EXPTE. SVQ 63/2026",
+            "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+          }
+        ]
+      }
+    ]
+  },
+  "solvency": {
+    "economic": {
+      "value": "No procede",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "12. SOLVENCIA ECONÓMICA Y FINANCIERA",
+          "quote": "No procede"
+        }
+      ]
+    },
+    "technical": {
+      "value": "No procede",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL",
+          "quote": "No procede"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+        }
+      ],
+      "note": "El pliego indica expresamente 'No procede' en solvencia técnica previa, aunque el PPT requiere experiencia al Coordinador tras la adjudicación."
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el registro de la correspondiente Comunidad Autónoma.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 33,
+          "section": "h)",
+          "quote": "De acuerdo a lo establecido en el artículo 159.4.a. de la LCSP, los licitadores interesados en el presente procedimiento de licitación deberán estar inscritos"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 125,
+          "section": "10. Estándares de seguridad"
+        }
+      ],
+      "note": "El pliego menciona que se procurará el cumplimiento de ISO 27001 y ENS (RD 311/2022), pero no lo exige como requisito de solvencia para participar."
+    },
+    "guarantees": {
+      "value": "No se exige garantía provisional ni definitiva.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-2b737b2c0f",
+          "doc_type": "PCAP",
+          "page": 5,
+          "section": "11. IMPORTE DE LAS GARANTÍAS",
+          "quote": "No se exige garantía provisional ni definitiva."
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Disponibilidad del código fuente de GTA y derechos de modificación sin recurrir a ingeniería inversa",
+        "why": "Aena no dispone del código fuente (propiedad intelectual de DBINTERSOFT, S.L.) y prohíbe taxativamente la descompilación o ingeniería inversa, obligando al adjudicatario a disponer del código fuente original o adquirirlo por su cuenta.",
+        "sources": [
+          {
+            "doc_id": "additional-385734ecdb",
+            "doc_type": "RECTIFICACION",
+            "page": 1,
+            "section": "1. Código fuente del aplicativo GTA",
+            "quote": "el adjudicatario deberá disponer del código fuente o adquirirlo por su cuenta, así como de la documentación técnica, los derechos de modificación y el entorno de compilación"
+          }
+        ]
+      },
+      {
+        "requirement": "Aportación de la Declaración Responsable de Cumplimiento íntegro de cláusulas (Anexo XXI / XXIV)",
+        "why": "La falta de aportación de esta declaración responsable en el sobre DA constituye causa expresa de exclusión de los licitadores.",
+        "sources": [
+          {
+            "doc_id": "legal-2b737b2c0f",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "15. CRITERIOS DE EXCLUSIÓN DE LICITADORES",
+            "quote": "Será criterio de exclusión de los licitadores la falta de aportación de la Declaración Responsable de Cumplimiento íntegro de las cláusulas del PCP, PPT y de la Oferta presentada"
+          }
+        ]
+      },
+      {
+        "requirement": "Inclusión de la oferta económica en sobre erróneo",
+        "why": "La inclusión del fichero OE en cualquier sobre distinto al sobre electrónico específico es motivo de exclusión automática por vulneración del secreto de las proposiciones.",
+        "sources": [
+          {
+            "doc_id": "legal-2b737b2c0f",
+            "doc_type": "PCAP",
+            "page": 35,
+            "section": "IMPORTANTE",
+            "quote": "La inclusión del fichero de oferta económica “OE” en un sobre electrónico distinto al definido como “Sobre OE: Sobre de Oferta Económica” será motivo de exclusión de la oferta"
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 6.8,
+      "label": "Difícil"
+    },
+    "administrative": {
+      "score": 2.3,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 5.5,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 9,
+        "justification": "Extrema barrera técnica y de propiedad intelectual: Aena no tiene el código fuente de GTA (propiedad de DBINTERSOFT, S.L.) y prohíbe expresamente la ingeniería inversa o descompilación, obligando al adjudicatario a contar con el código y derechos directamente de la empresa propietaria.",
+        "references": [
+          {
+            "doc_id": "additional-385734ecdb",
+            "doc_type": "RECTIFICACION",
+            "page": 1,
+            "section": "1. Código fuente del aplicativo GTA",
+            "quote": "Aena no dispone del código fuente del aplicativo GTA, cuya propiedad intelectual pertenece a DBINTERSOFT, S.L., no tratándose de un software libre."
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "No se exige solvencia económica ni técnica previa, ni garantías provisionales o definitivas. Procedimiento abierto simplificado sumario.",
+        "references": [
+          {
+            "doc_id": "legal-2b737b2c0f",
+            "doc_type": "PCAP",
+            "page": 5,
+            "section": "12. SOLVENCIA ECONÓMICA Y FINANCIERA",
+            "quote": "No procede"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Integración con bases de datos Oracle, desarrollo de servicios REST, integración con la plataforma Venus (DWP) y estricto cumplimiento del marco de ciberseguridad aeroportuaria.",
+        "references": [
+          {
+            "doc_id": "technical-d107cb2489",
+            "doc_type": "PPT",
+            "page": 16,
+            "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+            "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Contrato de 3 años de duración (ampliable a 5), con disponibilidad horaria de 9 a 18h, atención de emergencias, SLA de resolución de 2h para incidencias críticas y bolsa de 70h de evolutivo.",
+        "references": [
+          {
+            "doc_id": "technical-d107cb2489",
+            "doc_type": "PPT",
+            "page": 10,
+            "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+            "quote": "El servicio de mantenimiento se prestará de 9:00 a 18:00 horas (8 horas) en horario regular de lunes a viernes laborables."
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de presentación ampliado hasta el 15 de diciembre de 2026. Inicio en los 30 días posteriores a la formalización tras la firma del acta.",
+        "references": [
+          {
+            "doc_id": "additional-385734ecdb",
+            "doc_type": "RECTIFICACION",
+            "page": 1,
+            "section": "2. Ampliación del plazo de presentación de ofertas",
+            "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Preparación de oferta muy simplificada: solo declaración responsable administrativa y oferta económica (baremos objetivos al 100% precio).",
+        "references": [
+          {
+            "doc_id": "legal-2b737b2c0f",
+            "doc_type": "PCAP",
+            "page": 29,
+            "section": "E.1. Ficheros que componen la oferta del licitador",
+            "quote": "la proposición de un licitador deberá estar compuesta por dos ficheros, que son los siguientes: Documentación Administrativa (DA) y Oferta Económica (OE)."
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Licitación de servicios por procedimiento abierto simplificado para el mantenimiento del software GTA (Gestión de Turnos y Asistencia) en el Aeropuerto de Sevilla.",
+    "Presupuesto base de licitación: 24.000,00 € sin IVA (29.040,00 € con 21% IVA). Valor estimado: 40.000,00 € contemplando las dos posibles prórrogas de 1 año cada una.",
+    "Nota aclaratoria crucial: Aena aclara formalmente que NO dispone del código fuente del aplicativo GTA y que la propiedad intelectual es de la empresa DBINTERSOFT, S.L. Se prohíbe cualquier técnica de ingeniería inversa o descompilación, por lo que el licitador debe contar previamente o adquirir legalmente el código fuente y derechos a DBINTERSOFT, S.L., lo que constituye una barrera práctica insalvable para competidores ajenos a ese fabricante.",
+    "Criterio de adjudicación único: Precio (100 puntos). El pliego no incluye fórmula matemática en el Anexo III ('No aplicable') y remite a la oferta económica más ventajosa.",
+    "Se contempla una bolsa de 70 horas de desarrollo evolutivo para la implantación de un visor web, administración web, interfaz de inteligencia artificial en lenguaje natural y APIs REST."
+  ]
+}

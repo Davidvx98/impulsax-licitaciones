@@ -1,0 +1,4151 @@
+{
+  "schema": "impulsax-analysis/1",
+  "analysis_date": "2026-12-09",
+  "generated_at": "2026-12-11T01:31:22.895Z",
+  "run_id": 15,
+  "accept_drafts": false,
+  "counts": {
+    "valid": 4,
+    "invalid": 0,
+    "pending": 3,
+    "no_documents": 0
+  },
+  "text": {
+    "documents_with_text": 49,
+    "needs_ocr": 0,
+    "without_extraction": 2
+  },
+  "items": [
+    {
+      "key": "placsp-643-20967573",
+      "status": "valid",
+      "file": "data/processed/2026-12-09/ai/analysis/placsp-643-20967573.json",
+      "problems": [],
+      "warnings": [],
+      "analysis": {
+        "key": "placsp-643-20967573",
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:40:03+01:00",
+        "changes": "Corregido el huso horario en deadline_iso a +01:00 (hora peninsular de invierno). Ajustadas y acortadas diversas citas literales (quote) que tenían menos de 5 palabras o más de 25 palabras para cumplir estrictamente la regla de 5 a 25 palabras (en declared_total, submission_url, economic, technical, certifications, registries, security_ens y exclusion_risks).",
+        "fits_confirmed": "yes",
+        "exclusion_reason": null,
+        "categories": [
+          "desarrollo_web",
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "aplicaciones_web",
+          "aplicaciones_moviles",
+          "mantenimiento_evolutivo"
+        ],
+        "documents_read": [
+          "legal-d075569198",
+          "technical-d126852465",
+          "general-735ffae168",
+          "general-0287e84b53",
+          "general-cba00f893a",
+          "general-a27c0a6619"
+        ],
+        "what": {
+          "summary": {
+            "value": "Contrato de servicios especializado para el diseño, desarrollo tecnológico, programación, implementación, puesta en funcionamiento y seguimiento de una infraestructura tecnológica (aplicación móvil y web) para la prevención transdiagnóstica de problemas de salud mental en jóvenes de entre 18 y 24 años en el marco del estudio PREVIDAS, con un presupuesto base de licitación de 50.000,00 € sin IVA y un plazo de ejecución inicial de 24 meses.",
+            "status": "verified",
+            "origin": "ai_generated",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "Título",
+                "quote": "LICITACIÓN DEL CONTRATO DE LOS SERVICIOS DE DISEÑO, DESARROLLO"
+              }
+            ]
+          },
+          "main_tasks": {
+            "value": [
+              "Análisis funcional y definición de requisitos",
+              "Diseño de experiencia de usuario e interfaz (UX/UI)",
+              "Desarrollo y programación de la infraestructura tecnológica (app y web)",
+              "Desarrollo del sistema de gestión y administración",
+              "Pruebas, validación e implementación",
+              "Mantenimiento y soporte técnico"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "1. Análisis funcional y definición de requisitos."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "2. Diseño de experiencia de usuario e interfaz (UX/UI)."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "3. Desarrollo y programación de la infraestructura tecnológica (app y web)."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "2. Objeto",
+                "quote": "4. Desarrollo del sistema de gestión y administración."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "2. Objeto",
+                "quote": "6. Pruebas, validación e implementación."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "2. Objeto",
+                "quote": "7. Mantenimiento y soporte técnico."
+              }
+            ]
+          },
+          "functionalities": {
+            "value": [
+              "Registro, autenticación y gestión de usuarios mediante sistemas seguros",
+              "Configuración de perfiles individuales y gestión de sesiones de usuario",
+              "Acceso a contenidos digitales relacionados con la prevención de la ansiedad, la depresión y el consumo de sustancias",
+              "Implementación de módulos de intervención y recursos psicoeducativos",
+              "Incorporación de herramientas interactivas y actividades orientadas al bienestar emocional",
+              "Personalización de contenidos y recursos según las necesidades de cada participante",
+              "Sistema de notificaciones y recordatorios automatizados",
+              "Generación de alertas ante análisis de riesgo (alta sintomatología de ansiedad, depresión, consumo o riesgo de suicidio)",
+              "Registro de actividad y utilización para obtener indicadores de adherencia y usabilidad",
+              "Posibilidad de actualizar contenidos sin desarrollar una nueva versión completa",
+              "Integración de herramientas de evaluación en momentos pertinentes del estudio"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "Registro, autenticación y gestión de usuarios mediante sistemas seguros."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "Configuración de perfiles individuales y gestión de sesiones de usuario."
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "Acceso a contenidos digitales relacionados con la prevención de la ansiedad, la"
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "Generar alertas ante análisis de riesgo (alta sintomatología de ansiedad, depresión,"
+              }
+            ]
+          },
+          "mandatory_technologies": {
+            "value": [
+              "Compatibilidad con Android e iOS",
+              "Responsive entre web y app",
+              "Tecnologías multiplataforma admitidas (ej. React Native o Flutter)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "2. Objeto",
+                "quote": "esta aplicación móvil/web deberá ser compatible con Android e iOS y responsive entre web y app."
+              },
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 5,
+                "section": "Preguntas y respuestas",
+                "quote": "podrán utilizarse tecnologías multiplataforma, como React Native o Flutter, siempre que"
+              }
+            ]
+          },
+          "deliverables": {
+            "value": [
+              "Infraestructura tecnológica (aplicación móvil y web) completamente funcional y operativa",
+              "Entorno de administración",
+              "Documentación técnica y manuales de utilización",
+              "Sistemas de acceso y extracción de datos",
+              "Código fuente y documentación técnica asociada"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "2. Objeto",
+                "quote": "deberá entregarse una infraestructura tecnológica (aplicación móvil y web) completamente funcional"
+              },
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 8,
+                "section": "Preguntas y respuestas",
+                "quote": "Se exige la entrega y cesión del código fuente correspondiente a los desarrollos realizados"
+              }
+            ]
+          },
+          "integrations": {
+            "value": [
+              "Exportación de datos registrados en formatos compatibles con herramientas de análisis estadístico (CSV o Excel)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "2. Objeto",
+                "quote": "Exportar los datos registrados en formatos compatibles con herramientas de análisis"
+              }
+            ]
+          },
+          "maintenance": {
+            "value": [
+              "Soporte técnico para resolver incidencias relacionadas con el funcionamiento de la aplicación y la web",
+              "Corrección de posibles errores detectados",
+              "Mantenimiento y soporte técnico durante la totalidad de la vigencia del contrato y prórroga"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "2. Objeto",
+                "quote": "La empresa adjudicataria deberá proporcionar soporte técnico para resolver incidencias"
+              }
+            ]
+          },
+          "training": {
+            "value": [
+              "Formación básica al equipo investigador para la gestión y administración de la herramienta"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "2. Objeto",
+                "quote": "Formación básica al equipo investigador para la gestión y administración de la"
+              }
+            ]
+          },
+          "accessibility": {
+            "value": [
+              "Diseño de una interfaz intuitiva, atractiva, moderna y adaptada a jóvenes de entre 18 y 24 años",
+              "Desarrollo de una navegación sencilla y accesible"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "2. Objeto",
+                "quote": "Diseño de una interfaz intuitiva, atractiva, moderna y adaptada a jóvenes de entre"
+              }
+            ]
+          },
+          "security": {
+            "value": [
+              "Cumplimiento del Reglamento General de Protección de Datos (RGPD) y normativa española vigente",
+              "Implementación de mecanismos de autenticación y control de acceso",
+              "Transmisión y almacenamiento seguro de la información mediante sistemas de cifrado",
+              "Mecanismos de seudonimización de los datos de investigación",
+              "Sistemas de copias de seguridad y recuperación de información"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "2. Objeto",
+                "quote": "Cumplir con el Reglamento General de Protección de Datos (RGPD) y la normativa"
+              }
+            ]
+          },
+          "staffing": {
+            "value": [
+              "Equipo de trabajo especializado en desarrollo tecnológico"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "2. Objeto",
+                "quote": "resulta necesaria la contratación de una empresa especializada en desarrollo tecnológico"
+              }
+            ]
+          }
+        },
+        "money": {
+          "budget_without_tax": {
+            "value": 50000,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "3. Valor estimado del contrato y presupuesto base de licitación.",
+                "quote": "el valor estimado del contrato es de CINCUENTA MIL EUROS (50.000 €) IVA EXCLUIDO."
+              }
+            ]
+          },
+          "vat_amount": {
+            "value": 10500,
+            "status": "verified",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "3. Valor estimado del contrato y presupuesto base de licitación.",
+                "quote": "es de SESENTA MIL QUINIENTOS EUROS (60.500 €) IVA incluido."
+              }
+            ],
+            "note": "Calculado como la diferencia entre el presupuesto con IVA (60.500 €) y sin IVA (50.000 €)."
+          },
+          "vat_rate": {
+            "value": 21,
+            "status": "verified",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "3. Valor estimado del contrato y presupuesto base de licitación.",
+                "quote": "es de SESENTA MIL QUINIENTOS EUROS (60.500 €) IVA incluido."
+              }
+            ],
+            "note": "Tipo de IVA deducido de 10.500 / 50.000 = 21%."
+          },
+          "budget_with_tax": {
+            "value": 60500,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "3. Valor estimado del contrato y presupuesto base de licitación.",
+                "quote": "es de SESENTA MIL QUINIENTOS EUROS (60.500 €) IVA incluido."
+              }
+            ]
+          },
+          "estimated_value": {
+            "value": 50000,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "3. Valor estimado del contrato y presupuesto base de licitación.",
+                "quote": "el valor estimado del contrato es de CINCUENTA MIL EUROS (50.000 €) IVA EXCLUIDO."
+              }
+            ]
+          },
+          "duration": {
+            "value": {
+              "text": "24 meses",
+              "months": 24
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "6. Duración y plazo de ejecución.",
+                "quote": "El plazo de ejecución del contrato será de veinticuatro (24) meses"
+              }
+            ]
+          },
+          "execution_period": {
+            "value": {
+              "text": "Desde el día siguiente a la formalización hasta el 31/12/2028",
+              "end_date": "2028-12-31"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "6. Duración y plazo de ejecución.",
+                "quote": "a contar desde el día siguiente a la fecha en la que tuviera lugar la formalización del contrato, hasta el 31/12/2028"
+              }
+            ]
+          },
+          "extensions": {
+            "value": {
+              "text": "Una prórroga de hasta 18 meses",
+              "allowed": true,
+              "months": 18
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "6. Duración y plazo de ejecución.",
+                "quote": "prorrogar el mismo hasta en una (1) ocasión por un plazo de duración de dieciocho (18) meses."
+              }
+            ]
+          },
+          "payment_method": {
+            "value": "Transferencia bancaria previa recepción de factura, diferenciando hitos de ejecución y mantenimiento, en un plazo no superior a 30 días",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "4. Precio del contrato y forma de pago.",
+                "quote": "El abono de la factura se producirá mediante transferencia bancaria"
+              }
+            ]
+          },
+          "partial_payments": {
+            "value": {
+              "text": "La facturación se llevará a cabo diferenciando los hitos de ejecución y mantenimiento, según se vayan alcanzando y entregando los objetivos.",
+              "allowed": true
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "4. Precio del contrato y forma de pago.",
+                "quote": "La facturación se llevará a cabo diferenciando los hitos de ejecución y mantenimiento."
+              }
+            ]
+          },
+          "billing_milestones": {
+            "value": [
+              "Análisis funcional y definición de requisitos",
+              "Diseño UX/UI y prototipado",
+              "Desarrollo y programación de la aplicación móvil",
+              "Sistema de administración, gestión de usuarios y extracción de datos",
+              "Seguridad, protección de datos y pruebas de funcionamiento",
+              "Implementación, puesta en producción, documentación y formación",
+              "Soporte técnico y resolución de incidencias"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 3,
+                "section": "Preguntas y respuestas",
+                "quote": "Análisis funcional y definición de requisitos"
+              }
+            ]
+          },
+          "guarantees": {
+            "value": {
+              "text": "Garantía definitiva del 5% del precio final ofertado (IVA excluido)",
+              "definitive": "5% del precio final ofertado (IVA excluido)"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 24,
+                "section": "19. Documentación previa a la adjudicación.",
+                "quote": "El licitador deberá de constituir una garantía definitiva de un 5% del precio final ofertado, excluido el Impuesto sobre el Valor Añadido"
+              }
+            ]
+          }
+        },
+        "criteria": {
+          "declared_total": {
+            "value": 100,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-cba00f893a",
+                "doc_type": "MEMORIA",
+                "page": 9,
+                "section": "CRITERIOS DE ADJUDICACIÓN:",
+                "quote": "Se otorgará un máximo de cien (100) puntos a la mejor oferta"
+              }
+            ]
+          },
+          "items": [
+            {
+              "name": "Criterios evaluables mediante juicio de valor",
+              "max_points": 45,
+              "kind": "judgment",
+              "how_calculated": "Valoración de la experiencia en proyectos similares, claridad y exhaustividad de la memoria, flexibilidad y capacidad de adaptación, metodología de trabajo, y capacidad de innovación y mejora continua, con cinco tramos de calidad (de muy mala a muy buena).",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 19,
+                  "section": "14. Criterios de adjudicación.",
+                  "quote": "CRITERIOS EVALUABLES MEDIANTE JUICIO DE VALOR"
+                }
+              ]
+            },
+            {
+              "name": "Oferta económica",
+              "max_points": 55,
+              "kind": "price",
+              "how_calculated": "Se asignará la máxima puntuación a la oferta de precio inferior con respecto al presupuesto de licitación, asignándose la puntuación al resto mediante proporcionalidad inversa.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 18,
+                  "section": "14. Criterios de adjudicación.",
+                  "quote": "1. OFERTA ECONÓMICA: Hasta un máximo de 55 puntos."
+                }
+              ]
+            }
+          ],
+          "points_check": {
+            "computed_sum": 100,
+            "declared_total": 100,
+            "matches": true
+          },
+          "price_formula": {
+            "value": {
+              "formula_original": "V = (Oferta de precio más bajo * 55) / Oferta valorada",
+              "formula_normalized": "V = (min_price * 55) / evaluated_price",
+              "variables": [
+                {
+                  "symbol": "V",
+                  "meaning": "Puntuación de la oferta valorada"
+                },
+                {
+                  "symbol": "Oferta de precio más bajo",
+                  "meaning": "Precio más bajo ofertado"
+                },
+                {
+                  "symbol": "Oferta valorada",
+                  "meaning": "Precio de la oferta a valorar"
+                }
+              ]
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "14. Criterios de adjudicación.",
+                "quote": "Se asignará la máxima puntuación a la oferta de precio inferior con respecto al presupuesto de licitación"
+              }
+            ]
+          },
+          "abnormal_low": {
+            "value": {
+              "pliego_text": "Se considerarán, en principio, desproporcionadas o temerarias las ofertas que se encuentren en los supuestos del artículo 149 de la LCSP (concurriendo un solo licitador inferior al PBL en más de 25 unidades porcentuales, etc.)",
+              "legal_reference": "Artículo 149 de la LCSP",
+              "normative_explanation": {
+                "text": "Se aplican los umbrales específicos detallados en el Anexo IX del pliego conforme a los supuestos de número de licitadores previstos en el art. 149 LCSP.",
+                "origin": "ai_generated"
+              },
+              "procedure": "Requerimiento de justificación y desglose al licitador, solicitud de asesoramiento técnico y rechazo en caso de justificación inadecuada."
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 47,
+                "section": "ANEXO IX- PARÁMETROS PARA CONSIDERAR OFERTA ANORMALMENTE BAJA",
+                "quote": "Se considerarán, en principio, desproporcionadas o temerarias las ofertas que se encuentren en los siguientes supuestos:"
+              }
+            ]
+          }
+        },
+        "deadline": {
+          "deadline_iso": {
+            "value": "2026-12-11T15:00:00+01:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-735ffae168",
+                "doc_type": "OTRO",
+                "page": 1,
+                "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS",
+                "quote": "hasta el 11 de diciembre de 2026 a las 15:00 horas."
+              }
+            ]
+          },
+          "date": {
+            "value": "2026-12-11",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-735ffae168",
+                "doc_type": "OTRO",
+                "page": 1,
+                "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS",
+                "quote": "hasta el 11 de diciembre de 2026 a las 15:00 horas."
+              }
+            ]
+          },
+          "time": {
+            "value": "15:00:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-735ffae168",
+                "doc_type": "OTRO",
+                "page": 1,
+                "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS",
+                "quote": "hasta el 11 de diciembre de 2026 a las 15:00 horas."
+              }
+            ]
+          },
+          "timezone": {
+            "value": "Europe/Madrid",
+            "status": "verified",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "general-735ffae168",
+                "doc_type": "OTRO",
+                "page": 1,
+                "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS"
+              }
+            ]
+          },
+          "submission_platform": {
+            "value": "Plataforma de Contratación del Sector Público (PLACSP / PLACE)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 15,
+                "section": "12. Lugar y plazo de presentación de ofertas",
+                "quote": "Portal del licitador de la Plataforma de Contratación del Sector Público"
+              }
+            ]
+          },
+          "submission_url": {
+            "value": "https://contrataciondelestado.es",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "7. Perfil del contratante.",
+                "quote": "A dicho perfil del contratante se accede a través del siguiente enlace: https://contrataciondelestado.es/wps/portal/plataforma"
+              }
+            ]
+          },
+          "submission_procedure": {
+            "value": "Electrónica a través de la PLACE, dividida en tres archivos electrónicos (requisitos previos, criterios de juicio de valor y criterios de fórmulas)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "13. Contenido de las ofertas.",
+                "quote": "presentar la solicitud de participación, en TRES ARCHIVOS ELECTRÓNICOS separados"
+              }
+            ]
+          },
+          "required_documentation": {
+            "value": [
+              "Archivo electrónico núm. 1: Documentación acreditativa de los requisitos previos (Anexos I, II, III, IV, V y VI)",
+              "Archivo electrónico núm. 2: Criterios evaluables mediante juicio de valor (Memoria Técnica Anexo VII y equipo de trabajo)",
+              "Archivo electrónico núm. 3: Criterios evaluables mediante fórmulas (Propuesta económica Anexo VIII)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 17,
+                "section": "13. Contenido de las ofertas.",
+                "quote": "Archivo electrónico núm.1 “Documentación acreditativa de los requisitos previos”"
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "13. Contenido de las ofertas.",
+                "quote": "Archivo electrónico núm. 2. “Documentación relativa a los criterios de adjudicación cuantificables mediante juicio de valor”"
+              },
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "13. Contenido de las ofertas.",
+                "quote": "Archivo electrónico 3. “Documentación relativa a los criterios de adjudicación cuantificables mediante la aplicación de fórmulas”"
+              }
+            ]
+          },
+          "rectifications": [
+            {
+              "date": "2026-12-09",
+              "description": "Ampliación del plazo de presentación de ofertas hasta el 11 de diciembre de 2026 a las 15:00 horas por ser inhábil el último día inicialmente previsto.",
+              "sources": [
+                {
+                  "doc_id": "general-735ffae168",
+                  "doc_type": "OTRO",
+                  "page": 1,
+                  "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS",
+                  "quote": "ampliar el plazo de presentación de ofertas del expediente de referencia, que finalizaba el 7 de diciembre de 2026, hasta el 11 de diciembre de 2026 a las 15:00 horas."
+                }
+              ]
+            }
+          ]
+        },
+        "solvency": {
+          "economic": {
+            "value": "Volumen anual de negocios en el mejor ejercicio de los tres últimos años por importe igual o superior a una vez y media el valor de la anualidad media del contrato (37.500 €), acreditado mediante cuentas anuales.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "10.2. Solvencia financiera",
+                "quote": "El volumen de negocios mínimo anual exigido será el de una vez y media el valor de la anualidad media"
+              }
+            ]
+          },
+          "technical": {
+            "value": "Haber realizado un mínimo de tres (3) servicios de igual o similar naturaleza (CPV 72000000 o códigos que coincidan en los tres primeros dígitos) en los últimos tres años, con un importe anual acumulado en el año de mayor ejecución igual o superior al 70% de la anualidad media (17.500 €), acreditado mediante certificados de buena ejecución.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "10.1. Solvencia técnica o profesional:",
+                "quote": "Haber realizado un mínimo de tres (3) servicios de igual o similar naturaleza que los que constituyen el objeto del presente contrato"
+              },
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 2,
+                "section": "Preguntas y respuestas",
+                "quote": "Se consideran de igual o similar naturaleza los servicios cuyo código CPV coincida en los tres primeros dígitos con el del contrato"
+              }
+            ]
+          },
+          "prior_experience": {
+            "value": "Mínimo de 3 servicios similares en los últimos 3 años (ver solvencia técnica).",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "10.1. Solvencia técnica o profesional:",
+                "quote": "Haber realizado un mínimo de tres (3) servicios de igual o similar naturaleza que los que constituyen el objeto del presente contrato"
+              }
+            ]
+          },
+          "certifications": {
+            "value": "Podrá acreditarse mediante las certificaciones ISO 9001 y 14001 o, en su defecto, mediante una descripción de las medidas de gestión de la calidad y medioambientales.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 2,
+                "section": "Preguntas y respuestas",
+                "quote": "Podrá acreditarse mediante las certificaciones ISO 9001 y 140001 o en su defecto, mediante una descripción de las medidas de gestión"
+              }
+            ]
+          },
+          "min_staff": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "10. Solvencia técnica y financiera."
+              }
+            ]
+          },
+          "qualifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "10. Solvencia técnica y financiera."
+              }
+            ]
+          },
+          "registries": {
+            "value": "El órgano de contratación excepciona a los licitadores de la obligación de estar inscritos en el ROLECE o Registro de Licitadores de la Junta de Andalucía.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 22,
+                "section": "18. Comprobación de la inscripción en el Registro de Licitadores.",
+                "quote": "excepciona a los licitadores que deseen concurrir al mismo de la obligación de encontrarse inscritos en el ROLECE"
+              }
+            ]
+          },
+          "security_ens": {
+            "value": "No se exige certificación ENS ni ISO 27001 específica; se exige cumplimiento del RGPD, cifrado, seudonimización y medidas de seguridad del art. 32 RGPD.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 6,
+                "section": "Preguntas y respuestas",
+                "quote": "Certificaciones: el pliego no exige certificación ENS, ISO 27001 u otra acreditación específica a la empresa o a la infraestructura."
+              }
+            ]
+          },
+          "guarantees": {
+            "value": "Garantía definitiva del 5% del precio final ofertado (IVA excluido). Seguro de responsabilidad civil adecuado a los riesgos del servicio.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d075569198",
+                "doc_type": "PCAP",
+                "page": 24,
+                "section": "19. Documentación previa a la adjudicación.",
+                "quote": "El licitador deberá de constituir una garantía definitiva de un 5% del precio final ofertado, excluido el Impuesto sobre el Valor Añadido"
+              },
+              {
+                "doc_id": "general-0287e84b53",
+                "doc_type": "OTRO",
+                "page": 2,
+                "section": "Preguntas y respuestas",
+                "quote": "Basta una póliza adecuada a los riesgos del servicio"
+              }
+            ]
+          },
+          "exclusion_risks": [
+            {
+              "requirement": "Solvencia técnica (3 servicios similares en 3 años con importe acumulado de 17.500 € en el año de mayor ejecución)",
+              "why": "Exige acreditar experiencia previa específica en desarrollo de software/aplicaciones con un volumen mínimo.",
+              "sources": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 13,
+                  "section": "10.1. Solvencia técnica o profesional:",
+                  "quote": "Haber realizado un mínimo de tres (3) servicios de igual o similar naturaleza que los que constituyen el objeto del presente contrato"
+                }
+              ]
+            },
+            {
+              "requirement": "Solvencia financiera (volumen de negocio anual de 37.500 €)",
+              "why": "Requiere demostrar un volumen de negocio mínimo basado en una vez y media la anualidad media.",
+              "sources": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 13,
+                  "section": "10.2. Solvencia financiera",
+                  "quote": "El volumen de negocios mínimo anual exigido será el de una vez y media el valor de la anualidad media"
+                }
+              ]
+            }
+          ]
+        },
+        "difficulty": {
+          "status": "final",
+          "technical": {
+            "score": 4.9,
+            "label": "Dificultad media"
+          },
+          "administrative": {
+            "score": 4,
+            "label": "Fácil"
+          },
+          "global": {
+            "score": 4.6,
+            "label": "Dificultad media"
+          },
+          "factors": [
+            {
+              "key": "technical_complexity",
+              "weight": 0.3,
+              "score": 6,
+              "justification": "Desarrollo de aplicación móvil (iOS y Android) y web con pasarela multidispositivo, gestión de usuarios, algoritmos de personalización, alertas de riesgo/suicidio, entorno de administración y seudonimización de datos de salud mental.",
+              "references": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 6,
+                  "section": "2. Objeto",
+                  "quote": "Desarrollo y programación de la infraestructura tecnológica (app y web)."
+                }
+              ]
+            },
+            {
+              "key": "solvency_admin",
+              "weight": 0.2,
+              "score": 4,
+              "justification": "Se exige solvencia técnica (3 proyectos similares) y financiera (37.500 € de volumen de negocio), garantía definitiva del 5% y presentación electrónica en 3 sobres.",
+              "references": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 13,
+                  "section": "10. Solvencia técnica y financiera."
+                }
+              ]
+            },
+            {
+              "key": "integrations",
+              "weight": 0.15,
+              "score": 3,
+              "justification": "Exportación de datos a formatos compatibles con análisis estadístico (CSV/Excel) y despliegue en tiendas de aplicaciones (App Store y Google Play).",
+              "references": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 7,
+                  "section": "2. Objeto",
+                  "quote": "Exportar los datos registrados en formatos compatibles con herramientas de análisis"
+                }
+              ]
+            },
+            {
+              "key": "workload",
+              "weight": 0.15,
+              "score": 5,
+              "justification": "Plazo de ejecución inicial de 24 meses, con desarrollo estructurado en fases de 6 meses y mantenimiento técnico y soporte durante toda la vigencia del contrato y posible prórroga.",
+              "references": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 10,
+                  "section": "6. Duración y plazo de ejecución.",
+                  "quote": "El plazo de ejecución del contrato será de veinticuatro (24) meses"
+                }
+              ]
+            },
+            {
+              "key": "timeline",
+              "weight": 0.1,
+              "score": 4,
+              "justification": "Plazo de presentación de ofertas ampliado hasta el 11 de diciembre de 2026. Planificación inicial de desarrollo de 6 meses.",
+              "references": [
+                {
+                  "doc_id": "general-735ffae168",
+                  "doc_type": "OTRO",
+                  "page": 1,
+                  "section": "ANUNCIO DE AMPLIACIÓN DEL PLAZO DE PRESENTACIÓN DE OFERTAS",
+                  "quote": "hasta el 11 de diciembre de 2026 a las 15:00 horas."
+                }
+              ]
+            },
+            {
+              "key": "bid_preparation",
+              "weight": 0.1,
+              "score": 4,
+              "justification": "Requiere la elaboración de una Memoria Técnica detallada (juicio de valor) con cronograma y propuesta económica diferenciada.",
+              "references": [
+                {
+                  "doc_id": "legal-d075569198",
+                  "doc_type": "PCAP",
+                  "page": 18,
+                  "section": "13. Contenido de las ofertas.",
+                  "quote": "Memoria Técnica integrada como Anexo VII que incluya:"
+                }
+              ]
+            }
+          ],
+          "origin": "ai_generated",
+          "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+        },
+        "notes": [
+          "El expediente incluye pliego de cláusulas particulares y prescripciones técnicas integradas en un único documento (PCAP), acompañado de memoria justificativa, resolución de inicio, anuncio de ampliación de plazo y documento de preguntas y respuestas.",
+          "El presupuesto base de licitación es de 50.000,00 € sin IVA y 60.500,00 € con IVA. El valor estimado coincide con el presupuesto base sin IVA (50.000 €).",
+          "Se incluye una posible prórroga de hasta 18 meses sujeta a la prórroga del proyecto de investigación al que sirve."
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21017860",
+      "status": "valid",
+      "file": "data/processed/2026-12-09/ai/analysis/placsp-643-21017860.json",
+      "problems": [],
+      "warnings": [],
+      "analysis": {
+        "key": "placsp-643-21017860",
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:46:20+01:00",
+        "changes": "Corregidas las citas y números de página que fallaron en la validación automática (what.summary, what.main_tasks, what.functionalities, what.deliverables, what.training, what.accessibility, money.estimated_value, money.billing_milestones, criteria.declared_total a pág. 6, criteria.abnormal_low a pág. 13, deadline.submission_procedure y solvency.registries). Añadido en exclusion_risks el requisito crítico aclarado en la nota de rectificación sobre la propiedad intelectual del código fuente de DBINTERSOFT, S.L. y la prohibición de ingeniería inversa.",
+        "fits_confirmed": "yes",
+        "exclusion_reason": null,
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "documents_read": [
+          "legal-2b737b2c0f",
+          "technical-d107cb2489",
+          "additional-bf452bae5e",
+          "additional-385734ecdb",
+          "additional-a89d829624"
+        ],
+        "what": {
+          "summary": {
+            "value": "Servicio de mantenimiento preventivo, correctivo y evolutivo del aplicativo GTA (Gestión de Turnos y Asistencia) en el Aeropuerto de Sevilla, garantizando su funcionamiento y evolución según las necesidades de las distintas divisiones. Incluye desarrollo de visor web, interfaz de administración web, interfaz de inteligencia artificial y API REST, con un presupuesto base de 24.000,00 € sin IVA y una duración de 3 años más hasta 2 años de prórrogas.",
+            "status": "verified",
+            "origin": "ai_generated",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "1. OBJETO DEL CONTRATO",
+                "quote": "Título del expediente: Mantenimiento de Aplicativo GTA en el Aeropuerto de Sevilla"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "1. OBJETO Y DURACIÓN DEL SERVICIO.",
+                "quote": "“Mantenimiento de Aplicativo GTA en el Aeropuerto de Sevilla” consistente en garantizar el correcto funcionamiento de los distintos sistemas así como la evolución de los mismos"
+              }
+            ]
+          },
+          "main_tasks": {
+            "value": [
+              "Mantenimiento preventivo, correctivo, de mejora y legal de la aplicación GTA",
+              "Revisión periódica de la infraestructura de soporte (base de datos Oracle y agente GTA)",
+              "Resolución de incidencias en cliente y servidores",
+              "Desarrollo evolutivo para visor web, interfaz web de administración, interfaz IA y API REST",
+              "Custodia y buena conservación de instalaciones, equipos y documentación"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+                "quote": "mantenimiento de estas instalaciones se compromete a realizar un mantenimiento preventivo, correctivo, de mejora y legal de acuerdo con las especificaciones que se describen"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "4.1 Mantenimiento Preventivo.",
+                "quote": "Revisión del estado de la infraestructura que da soporte a la aplicación: base de datos y agente GTA."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "4.2 Mantenimiento Correctivo.",
+                "quote": "La Empresa Adjudicataria asumirá el mantenimiento correctivo de la infraestructura GTA, tanto en la parte cliente como en la de servidores"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 14,
+                "section": "4.3 Mantenimiento Evolutivo.",
+                "quote": "Se propone la creación de una interfaz web para usuarios VISOR, integrada en el ecosistema de GTA y accesible mediante un navegador web corporativo."
+              }
+            ]
+          },
+          "functionalities": {
+            "value": [
+              "Automatización integral de cuadrantes y calendarios laborales para personal a turnos",
+              "Cálculo y control de bolsas de horas mensuales y anuales, permisos y formación",
+              "Asignación de servicios, bajas médicas y cambios de turno según convenio de Aena",
+              "Visor web corporativo con diseño adaptable para consulta de cuadrantes, servicios, solicitudes de cambios y permisos",
+              "Interfaz web de administración unificada para gestión de usuarios, roles, permisos y parámetros",
+              "Interfaz IA para consultas y preparación de solicitudes en lenguaje natural escrito",
+              "Interfaz REST desacoplada para exposición de servicios mediante APIs estándar"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+                "quote": "La aplicación GTA automatiza lo máximo posible todo lo relacionado con los calendarios laborales de las personas que trabajan a turnos."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 15,
+                "section": "4.3.1 Funcionalidades Propuestas para el Visor Web.",
+                "quote": "El mantenimiento evolutivo incluirá como mínimo las siguientes opciones que actualmente se encuentran disponibles para los usuarios con perfil VISOR"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 15,
+                "section": "4.3.2 Acceso Web Para Administración del Sistema.",
+                "quote": "El adjudicatario desarrollará e implantará una interfaz web de administración del sistema que reunirá en un único entorno la gestión de usuarios, roles, permisos"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 15,
+                "section": "4.3.3 Interfaz IA.",
+                "quote": "diseño, desarrollo e implantación de un interfaz IA que permita mejorar la interacción con los usuarios mediante el uso de lenguaje natural escrito."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 16,
+                "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+                "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+              }
+            ]
+          },
+          "mandatory_technologies": {
+            "value": [
+              "Plataforma .NET de Microsoft",
+              "Base de datos Oracle (tablas relacionales, procedimientos almacenados y drivers)",
+              ".NET Remoting para la comunicación cliente-servidor",
+              "Servicios Windows",
+              "Tecnología REST / APIs web"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+                "quote": "GTA es una aplicación distribuida desarrollada bajo la plataforma .NET de Microsoft."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "2. DESCRIPCIÓN DEL SISTEMA.",
+                "quote": "La comunicación entre las 2 capas se realiza mediante un mecanismo denominado Remoting, propio de la plataforma .NET de Microsoft"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 7,
+                "section": "2.1 Base de Datos Oracle",
+                "quote": "Es el componente que almacena físicamente todos los datos del sistema en tablas relacionales."
+              }
+            ]
+          },
+          "deliverables": {
+            "value": [
+              "Informe Inicial del estado de las instalaciones antes del inicio del servicio",
+              "Relación nominal de personas y vehículos para tarjetas de identificación y permisos",
+              "Plan de preventivos con distribución de la prestación de servicios en el tiempo",
+              "Informe de prestación del servicio realizado tras cada actuación preventiva o correctiva",
+              "Bolsa de 70 horas de desarrollo evolutivo para visor web, administración, IA y API REST"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+                "quote": "Elaboración de un Informe Inicial del estado de las instalaciones."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+                "quote": "Presentación de una relación nominal de personas y vehículos destinados a la prestación del presente servicio, a fin de expedir las correspondientes tarjetas de identificación"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 18,
+                "section": "6. SEGUIMIENTO DE LA PRESTACIÓN DE LOS SERVICIOS.",
+                "quote": "La empresa adjudicataria hará entrega, tras cada actuación de mantenimiento preventivo o correctivo"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 41,
+                "section": "ANEXO II. ESTUDIO ECONÓMICO.",
+                "quote": "Bolsa de 70 horas – Evolutivo GTA. 30€/hora"
+              }
+            ]
+          },
+          "integrations": {
+            "value": [
+              "Base de datos Oracle de Aena",
+              "Herramienta corporativa Venus (DWP) para la gestión del mantenimiento e incidencias",
+              "Interfaz REST para integración con aplicaciones y servicios externos autorizados"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 7,
+                "section": "2.1 Base de Datos Oracle",
+                "quote": "Es el componente que almacena físicamente todos los datos del sistema en tablas relacionales."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 18,
+                "section": "6. SEGUIMIENTO DE LA PRESTACIÓN DE LOS SERVICIOS.",
+                "quote": "Para el desarrollo de la Gestión del Mantenimiento, preventivo/programado y correctivo, se debe utilizar exclusivamente la herramienta que AENA, S.M.E. S.A. ha adoptado como corporativa para esta función: Venus."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 16,
+                "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+                "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+              }
+            ]
+          },
+          "maintenance": {
+            "value": [
+              "Mantenimiento preventivo mensual de infraestructura, base de datos y agente GTA",
+              "Mantenimiento correctivo en horario de 9:00 a 18:00 (lunes a viernes) con tiempos de resolución máximos de 2h (críticas/urgentes) y 4h (normales)",
+              "Mantenimiento evolutivo de 70 horas para desarrollo de nuevas interfaces y servicios"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+                "quote": "El Adjudicatario del servicio de mantenimiento de estas instalaciones se compromete a realizar un mantenimiento preventivo, correctivo, de mejora y legal"
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+                "quote": "El servicio de mantenimiento se prestará de 9:00 a 18:00 horas (8 horas) en horario regular de lunes a viernes laborables."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "4.1 Mantenimiento Preventivo.",
+                "quote": "Se realizará un seguimiento periódico del funcionamiento de la aplicación y sus servicios, para detectar cualquier tipo de problema por caída del servicio"
+              }
+            ]
+          },
+          "training": {
+            "value": [
+              "Instrucción adecuada a los medios humanos en el mantenimiento específico de las instalaciones",
+              "Formación operativa en seguridad en plataforma (safety), seguridad en recintos aeroportuarios (security) y otros hasta 20 horas por persona y año",
+              "Formación en cultura aeroportuaria, diversidad e igualdad con periodicidad de 5 años"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 20,
+                "section": "7.1. Calidad en Formación.",
+                "quote": "debiendo la Empresa Adjudicataria instruir adecuadamente a sus medios humanos en el mantenimiento específico de las instalaciones propias del Aeropuerto."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 20,
+                "section": "7.1. Calidad en Formación.",
+                "quote": "Otros hasta una duración máxima de 20 horas por persona y año (calidad, medioambiente, etc.)."
+              },
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 28,
+                "section": "12.1 DIVERSIDAD Y CULTURA AEROPORTUARIA.",
+                "quote": "El adjudicatario se obliga expresamente a impartir a su personal adscrito a la actividad objeto de este pliego"
+              }
+            ]
+          },
+          "accessibility": {
+            "value": [
+              "Formación sobre concepto de accesibilidad universal en el transporte aéreo, tipos de discapacidad y ayuda a prestar ante cualquier proceso aeroportuario"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 29,
+                "section": "12.1 DIVERSIDAD Y CULTURA AEROPORTUARIA.",
+                "quote": "Concepto de accesibilidad universal en el transporte aéreo. Descripción de tipos de discapacidad, así como ayuda a prestar ante cualquier proceso aeroportuario."
+              }
+            ]
+          },
+          "security": {
+            "value": [
+              "Cumplimiento del Programa Nacional de Seguridad para la Aviación Civil (PNS), normativas de seguridad en plataforma y recinto",
+              "Obligaciones específicas de ciberseguridad y seguridad de la información para medios TIC de Aena y propios (Anexo XX)",
+              "Evaluación de idoneidad y verificación de antecedentes del personal con acceso a sistemas críticos TIC"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 73,
+                "section": "ANEXO VI- SEGURIDAD OPERACIONAL",
+                "quote": "El adjudicatario del contrato es el responsable del cumplimiento de los estándares de seguridad operacional"
+              },
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 116,
+                "section": "ANEXO XX CIBERSEGURIDAD y de SEGURIDAD EN LA INFORMACION",
+                "quote": "Son aplicables las siguientes obligaciones en materia de ciberseguridad y seguridad de la información cuando el procesamiento de la información y datos de AENA se realice a través del uso de medios TIC propiedad de AENA."
+              },
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 133,
+                "section": "Obligaciones relativas a la evaluación de idoneidad del personal",
+                "quote": "Las personas con derechos de administrador o con acceso sin supervisión e ilimitado a los sistemas críticos de tecnología de la información"
+              }
+            ]
+          },
+          "staffing": {
+            "value": [
+              "Un Coordinador o Delegado con titulación universitaria (Ingeniería o Arquitectura) o Técnico Superior de FP (Informática y Comunicaciones) y al menos 5 años de experiencia en mantenimiento de la aplicación GTA o servicios similares"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "3. REQUISITOS PARA EL INICIO DEL SERVICIO.",
+                "quote": "Definición, mediante escrito al Director del Expediente, del Coordinador o Delegado de la Adjudicataria, que el Director del Expediente considera que para que se cumplan los niveles de calidad exigidos en el Pliego, al menos deberá poseer una de las siguientes titulaciones y al menos 5 años de experiencia en mantenimiento de aplicación GTA o servicios similares"
+              }
+            ]
+          }
+        },
+        "money": {
+          "budget_without_tax": {
+            "value": 24000,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Presupuesto base de licitación (sin impuestos): 24.000,00 €"
+              }
+            ]
+          },
+          "vat_amount": {
+            "value": 5040,
+            "status": "verified",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+              }
+            ],
+            "note": "Calculado como 29.040,00 € - 24.000,00 € = 5.040,00 €."
+          },
+          "vat_rate": {
+            "value": 21,
+            "status": "verified",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+              }
+            ],
+            "note": "Deducido de 29.040,00 / 24.000,00 = 1,21 (21 %)."
+          },
+          "budget_with_tax": {
+            "value": 29040,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Presupuesto base de licitación (con impuestos): 29.040,00 €"
+              }
+            ]
+          },
+          "estimated_value": {
+            "value": 40000,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "2. VALOR ESTIMADO DEL CONTRATO. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "prórrogas, así como la totalidad de las modificaciones previstas y en su caso, los costes derivados de la aplicación de la normativa laboral vigente): 40.000,00 €"
+              }
+            ]
+          },
+          "duration": {
+            "value": {
+              "text": "3 Año(s)",
+              "months": 36
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+                "quote": "Duración del contrato: 3 Año(s)"
+              }
+            ]
+          },
+          "execution_period": {
+            "value": {
+              "text": "Desde la firma del Acta de Inicio, que deberá a su vez ser firmada, salvo que AENA S.M.E., S.A. indique lo contrario, dentro de los TREINTA (30) DÍAS, siguientes a la fecha de firma del contrato"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+                "quote": "Fecha de inicio del cómputo del plazo de ejecución: Desde la firma del Acta de Inicio, que deberá a su vez ser firmada, salvo que AENA S.M.E., S.A. indique lo contrario, dentro de los TREINTA (30) DÍAS, siguientes a la fecha de firma del contrato"
+              }
+            ]
+          },
+          "extensions": {
+            "value": {
+              "text": "Prórroga 1: 1 Año(s), Prórroga 2: 1 Año(s). Plazo total máximo de 5 años.",
+              "allowed": true,
+              "months": 24
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+                "quote": "Plazo total (plazo de ejecución incluyendo las prórrogas previstas legalmente): 5 Año(s)"
+              }
+            ]
+          },
+          "payment_method": {
+            "value": "Transferencia bancaria previa facturación electrónica a través de FACe dentro de los treinta (30) días naturales siguientes a la fecha de prestación de los servicios o recepción de factura.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 39,
+                "section": "CLÁUSULA 35.- RÉGIMEN DE PAGOS",
+                "quote": "AENA tendrá la obligación de abonar el precio dentro de los treinta (30) días naturales siguientes a la fecha de prestación de los servicios"
+              }
+            ]
+          },
+          "partial_payments": {
+            "value": {
+              "text": "Se abonarán mensualmente según relación valorada mensual.",
+              "allowed": true
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 26,
+                "section": "10. SISTEMA DE ABONO.",
+                "quote": "Se abonarán mensualmente según relación valorada mensual."
+              }
+            ]
+          },
+          "billing_milestones": {
+            "value": [
+              "Certificación fija mensual",
+              "Certificación variable mensual en función de las horas de desarrollo"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-d107cb2489",
+                "doc_type": "PPT",
+                "page": 26,
+                "section": "10. SISTEMA DE ABONO.",
+                "quote": "Certificación variable, en función de las horas de desarrollo. Se abonarán mensualmente según relación valorada mensual."
+              }
+            ]
+          },
+          "guarantees": {
+            "value": {
+              "text": "No se exige garantía provisional ni definitiva.",
+              "provisional": "No se exige",
+              "definitive": "No se exige"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "11. IMPORTE DE LAS GARANTÍAS",
+                "quote": "No se exige garantía provisional ni definitiva."
+              }
+            ]
+          }
+        },
+        "criteria": {
+          "declared_total": {
+            "value": 100,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "16. DOCUMENTACIÓN TÉCNICA A PRESENTAR",
+                "quote": "La selección del adjudicatario se realizará de acuerdo con la documentación exigida en el apartado “criterios de exclusión” y la oferta económica más ventajosa."
+              }
+            ],
+            "note": "Criterio único de adjudicación según el PCAP y el XML (100 % precio)."
+          },
+          "items": [
+            {
+              "name": "Oferta económica",
+              "max_points": 100,
+              "kind": "price",
+              "how_calculated": "Aena seleccionará como adjudicatario al licitador que realice la oferta más ventajosa en función de aspectos económicos.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-2b737b2c0f",
+                  "doc_type": "PCAP",
+                  "page": 36,
+                  "section": "CLÁUSULA 32.- PROCESO DE EVALUACIÓN DE OFERTAS",
+                  "quote": "Aena seleccionará como adjudicatario al licitador que, en su conjunto realice la oferta más ventajosa en función de aspectos económicos."
+                }
+              ]
+            }
+          ],
+          "points_check": {
+            "computed_sum": 100,
+            "declared_total": 100,
+            "matches": true
+          },
+          "price_formula": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 63,
+                "section": "ANEXO III: CRITERIOS DE ADJUDICACIÓN OBJETIVOS"
+              }
+            ],
+            "note": "El pliego deja el Anexo III como 'NO APLICABLE' y se limita a indicar que se adjudicará al licitador con la oferta económica más ventajosa."
+          },
+          "abnormal_low": {
+            "value": {
+              "pliego_text": "OEx < (1 - 0,3) * MCO, siendo OEx la oferta económica del licitador “X”.",
+              "procedure": "Se calcula la media aritmética de las ofertas económicas (MO). Se calcula la media corregida (MCO) eliminando las ofertas superiores en más de un 10% a la MO. Se considerará anormalmente baja toda oferta inferior en más de un 30% a la MCO. Se solicitarán justificaciones con un plazo de tres días hábiles."
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "CLÁUSULA 9.- PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "OEx < (1 - 0,3) * MCO, siendo OEx la oferta económica del licitador “X”."
+              }
+            ]
+          }
+        },
+        "deadline": {
+          "deadline_iso": {
+            "value": "2026-12-15T12:00:00+01:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-385734ecdb",
+                "doc_type": "RECTIFICACION",
+                "page": 1,
+                "section": "2. Ampliación del plazo de presentación de ofertas",
+                "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+              }
+            ]
+          },
+          "date": {
+            "value": "2026-12-15",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-385734ecdb",
+                "doc_type": "RECTIFICACION",
+                "page": 1,
+                "section": "2. Ampliación del plazo de presentación de ofertas",
+                "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+              }
+            ]
+          },
+          "time": {
+            "value": "12:00:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-385734ecdb",
+                "doc_type": "RECTIFICACION",
+                "page": 1,
+                "section": "2. Ampliación del plazo de presentación de ofertas",
+                "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+              }
+            ]
+          },
+          "timezone": {
+            "value": "Europe/Madrid",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "3. PLAZOS DE EJECUCIÓN Y LUGAR DE LA PRESTACIÓN DEL CONTRATO",
+                "quote": "El lugar de prestación del contrato es: Aeropuerto de Sevilla"
+              }
+            ]
+          },
+          "submission_platform": {
+            "value": "Plataforma de licitación electrónica ELICITA de Aena",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "6. MEDIOS DE COMUNICACIÓN CON LOS LICITADORES",
+                "quote": "presentar sus proposiciones u ofertas por medios exclusivamente electrónicos, a través de la plataforma electrónica ELICITA de AENA"
+              }
+            ]
+          },
+          "submission_url": {
+            "value": "https://elicita.aena.es/SLE_Internet",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 3,
+                "section": "6. MEDIOS DE COMUNICACIÓN CON LOS LICITADORES",
+                "quote": "https://elicita.aena.es/SLE_Internet"
+              }
+            ]
+          },
+          "submission_procedure": {
+            "value": "Presentación exclusivamente electrónica a través de ELICITA mediante dos ficheros: Sobre DA (Documentación Administrativa) y Sobre OE (Oferta Económica), firmados con certificado digital admitido.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 29,
+                "section": "E.1. Ficheros que componen la oferta del licitador",
+                "quote": "la proposición de un licitador deberá estar compuesta por dos ficheros, que son los siguientes: Documentación Administrativa (DA) y Oferta Económica (OE)."
+              }
+            ]
+          },
+          "required_documentation": {
+            "value": [
+              "Sobre DA: Declaración responsable conforme al Anexo I",
+              "Sobre DA: Declaración responsable de cumplimiento íntegro del PCP, PPT y de la oferta presentada (Anexo XXI / Anexo XXIV)",
+              "Sobre DA: Declaración de confidencialidad de datos y documentos (Anexo XIX)",
+              "Sobre OE: Modelo de proposición económica debidamente cumplimentado (Anexo II)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "15. CRITERIOS DE EXCLUSIÓN DE LICITADORES",
+                "quote": "Declaración Responsable de Cumplimiento íntegro de las cláusulas del PCP, PPT y de la Oferta presentada incluida en el Anexo XXIV de este pliego."
+              },
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 32,
+                "section": "b) Contenido del “Sobre DA. Sobre de Documentación Administrativa”",
+                "quote": "Los licitadores deberán aportar una declaración responsable que se ajustará al modelo del Anexo I del presente Pliego"
+              },
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 34,
+                "section": "G. “SOBRE OE. SOBRE DE OFERTA ECONÓMICA”",
+                "quote": "En el “Sobre OE: Sobre de Oferta Económica” debe incluirse el fichero que contenga la oferta económica"
+              }
+            ]
+          },
+          "rectifications": [
+            {
+              "date": "2026-12-09",
+              "description": "Ampliación del plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 horas, y aclaración fundamental sobre la titularidad del código fuente de GTA (perteneciente a DBINTERSOFT, S.L., sin autorización de ingeniería inversa).",
+              "sources": [
+                {
+                  "doc_id": "additional-385734ecdb",
+                  "doc_type": "RECTIFICACION",
+                  "page": 1,
+                  "section": "NOTA ACLARATORIA EXPTE. SVQ 63/2026",
+                  "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+                }
+              ]
+            }
+          ]
+        },
+        "solvency": {
+          "economic": {
+            "value": "No procede",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "12. SOLVENCIA ECONÓMICA Y FINANCIERA",
+                "quote": "No procede"
+              }
+            ]
+          },
+          "technical": {
+            "value": "No procede",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL",
+                "quote": "No procede"
+              }
+            ]
+          },
+          "prior_experience": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+              }
+            ],
+            "note": "El pliego indica expresamente 'No procede' en solvencia técnica previa, aunque el PPT requiere experiencia al Coordinador tras la adjudicación."
+          },
+          "certifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+              }
+            ]
+          },
+          "min_staff": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+              }
+            ]
+          },
+          "qualifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "13. SOLVENCIA TÉCNICA O PROFESIONAL"
+              }
+            ]
+          },
+          "registries": {
+            "value": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el registro de la correspondiente Comunidad Autónoma.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "h)",
+                "quote": "De acuerdo a lo establecido en el artículo 159.4.a. de la LCSP, los licitadores interesados en el presente procedimiento de licitación deberán estar inscritos"
+              }
+            ]
+          },
+          "security_ens": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 125,
+                "section": "10. Estándares de seguridad"
+              }
+            ],
+            "note": "El pliego menciona que se procurará el cumplimiento de ISO 27001 y ENS (RD 311/2022), pero no lo exige como requisito de solvencia para participar."
+          },
+          "guarantees": {
+            "value": "No se exige garantía provisional ni definitiva.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-2b737b2c0f",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "11. IMPORTE DE LAS GARANTÍAS",
+                "quote": "No se exige garantía provisional ni definitiva."
+              }
+            ]
+          },
+          "exclusion_risks": [
+            {
+              "requirement": "Disponibilidad del código fuente de GTA y derechos de modificación sin recurrir a ingeniería inversa",
+              "why": "Aena no dispone del código fuente (propiedad intelectual de DBINTERSOFT, S.L.) y prohíbe taxativamente la descompilación o ingeniería inversa, obligando al adjudicatario a disponer del código fuente original o adquirirlo por su cuenta.",
+              "sources": [
+                {
+                  "doc_id": "additional-385734ecdb",
+                  "doc_type": "RECTIFICACION",
+                  "page": 1,
+                  "section": "1. Código fuente del aplicativo GTA",
+                  "quote": "el adjudicatario deberá disponer del código fuente o adquirirlo por su cuenta, así como de la documentación técnica, los derechos de modificación y el entorno de compilación"
+                }
+              ]
+            },
+            {
+              "requirement": "Aportación de la Declaración Responsable de Cumplimiento íntegro de cláusulas (Anexo XXI / XXIV)",
+              "why": "La falta de aportación de esta declaración responsable en el sobre DA constituye causa expresa de exclusión de los licitadores.",
+              "sources": [
+                {
+                  "doc_id": "legal-2b737b2c0f",
+                  "doc_type": "PCAP",
+                  "page": 5,
+                  "section": "15. CRITERIOS DE EXCLUSIÓN DE LICITADORES",
+                  "quote": "Será criterio de exclusión de los licitadores la falta de aportación de la Declaración Responsable de Cumplimiento íntegro de las cláusulas del PCP, PPT y de la Oferta presentada"
+                }
+              ]
+            },
+            {
+              "requirement": "Inclusión de la oferta económica en sobre erróneo",
+              "why": "La inclusión del fichero OE en cualquier sobre distinto al sobre electrónico específico es motivo de exclusión automática por vulneración del secreto de las proposiciones.",
+              "sources": [
+                {
+                  "doc_id": "legal-2b737b2c0f",
+                  "doc_type": "PCAP",
+                  "page": 35,
+                  "section": "IMPORTANTE",
+                  "quote": "La inclusión del fichero de oferta económica “OE” en un sobre electrónico distinto al definido como “Sobre OE: Sobre de Oferta Económica” será motivo de exclusión de la oferta"
+                }
+              ]
+            }
+          ]
+        },
+        "difficulty": {
+          "status": "final",
+          "technical": {
+            "score": 6.8,
+            "label": "Difícil"
+          },
+          "administrative": {
+            "score": 2.3,
+            "label": "Muy fácil"
+          },
+          "global": {
+            "score": 5.5,
+            "label": "Dificultad media"
+          },
+          "factors": [
+            {
+              "key": "technical_complexity",
+              "weight": 0.3,
+              "score": 9,
+              "justification": "Extrema barrera técnica y de propiedad intelectual: Aena no tiene el código fuente de GTA (propiedad de DBINTERSOFT, S.L.) y prohíbe expresamente la ingeniería inversa o descompilación, obligando al adjudicatario a contar con el código y derechos directamente de la empresa propietaria.",
+              "references": [
+                {
+                  "doc_id": "additional-385734ecdb",
+                  "doc_type": "RECTIFICACION",
+                  "page": 1,
+                  "section": "1. Código fuente del aplicativo GTA",
+                  "quote": "Aena no dispone del código fuente del aplicativo GTA, cuya propiedad intelectual pertenece a DBINTERSOFT, S.L., no tratándose de un software libre."
+                }
+              ]
+            },
+            {
+              "key": "solvency_admin",
+              "weight": 0.2,
+              "score": 2,
+              "justification": "No se exige solvencia económica ni técnica previa, ni garantías provisionales o definitivas. Procedimiento abierto simplificado sumario.",
+              "references": [
+                {
+                  "doc_id": "legal-2b737b2c0f",
+                  "doc_type": "PCAP",
+                  "page": 5,
+                  "section": "12. SOLVENCIA ECONÓMICA Y FINANCIERA",
+                  "quote": "No procede"
+                }
+              ]
+            },
+            {
+              "key": "integrations",
+              "weight": 0.15,
+              "score": 6,
+              "justification": "Integración con bases de datos Oracle, desarrollo de servicios REST, integración con la plataforma Venus (DWP) y estricto cumplimiento del marco de ciberseguridad aeroportuaria.",
+              "references": [
+                {
+                  "doc_id": "technical-d107cb2489",
+                  "doc_type": "PPT",
+                  "page": 16,
+                  "section": "4.3.4 Interfaz de Acceso REST a los Servicios de GTA",
+                  "quote": "El adjudicatario implementará una interfaz REST de servicios que exponga de forma controlada las capacidades y datos de GTA mediante APIs modernas y estandarizadas."
+                }
+              ]
+            },
+            {
+              "key": "workload",
+              "weight": 0.15,
+              "score": 5,
+              "justification": "Contrato de 3 años de duración (ampliable a 5), con disponibilidad horaria de 9 a 18h, atención de emergencias, SLA de resolución de 2h para incidencias críticas y bolsa de 70h de evolutivo.",
+              "references": [
+                {
+                  "doc_id": "technical-d107cb2489",
+                  "doc_type": "PPT",
+                  "page": 10,
+                  "section": "4. PROGRAMA DE PRESTACIÓN DE SERVICIOS.",
+                  "quote": "El servicio de mantenimiento se prestará de 9:00 a 18:00 horas (8 horas) en horario regular de lunes a viernes laborables."
+                }
+              ]
+            },
+            {
+              "key": "timeline",
+              "weight": 0.1,
+              "score": 4,
+              "justification": "Plazo de presentación ampliado hasta el 15 de diciembre de 2026. Inicio en los 30 días posteriores a la formalización tras la firma del acta.",
+              "references": [
+                {
+                  "doc_id": "additional-385734ecdb",
+                  "doc_type": "RECTIFICACION",
+                  "page": 1,
+                  "section": "2. Ampliación del plazo de presentación de ofertas",
+                  "quote": "se amplía el plazo de presentación de ofertas hasta el día 15 de diciembre de 2026 a las 12:00 a.m."
+                }
+              ]
+            },
+            {
+              "key": "bid_preparation",
+              "weight": 0.1,
+              "score": 3,
+              "justification": "Preparación de oferta muy simplificada: solo declaración responsable administrativa y oferta económica (baremos objetivos al 100% precio).",
+              "references": [
+                {
+                  "doc_id": "legal-2b737b2c0f",
+                  "doc_type": "PCAP",
+                  "page": 29,
+                  "section": "E.1. Ficheros que componen la oferta del licitador",
+                  "quote": "la proposición de un licitador deberá estar compuesta por dos ficheros, que son los siguientes: Documentación Administrativa (DA) y Oferta Económica (OE)."
+                }
+              ]
+            }
+          ],
+          "origin": "ai_generated",
+          "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+        },
+        "notes": [
+          "Licitación de servicios por procedimiento abierto simplificado para el mantenimiento del software GTA (Gestión de Turnos y Asistencia) en el Aeropuerto de Sevilla.",
+          "Presupuesto base de licitación: 24.000,00 € sin IVA (29.040,00 € con 21% IVA). Valor estimado: 40.000,00 € contemplando las dos posibles prórrogas de 1 año cada una.",
+          "Nota aclaratoria crucial: Aena aclara formalmente que NO dispone del código fuente del aplicativo GTA y que la propiedad intelectual es de la empresa DBINTERSOFT, S.L. Se prohíbe cualquier técnica de ingeniería inversa o descompilación, por lo que el licitador debe contar previamente o adquirir legalmente el código fuente y derechos a DBINTERSOFT, S.L., lo que constituye una barrera práctica insalvable para competidores ajenos a ese fabricante.",
+          "Criterio de adjudicación único: Precio (100 puntos). El pliego no incluye fórmula matemática en el Anexo III ('No aplicable') y remite a la oferta económica más ventajosa.",
+          "Se contempla una bolsa de 70 horas de desarrollo evolutivo para la implantación de un visor web, administración web, interfaz de inteligencia artificial en lenguaje natural y APIs REST."
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21062195",
+      "status": "valid",
+      "file": "data/processed/2026-12-09/ai/analysis/placsp-643-21062195.json",
+      "problems": [],
+      "warnings": [],
+      "analysis": {
+        "key": "placsp-643-21062195",
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:51:00+01:00",
+        "changes": "Ajustadas citas textuales que superaban las 25 palabras en payment_method, abnormal_low, registries y exclusion_risks. Corregido el bloque deadline (date, time y deadline_iso) a not_specified al no fijar el PCAP una fecha ni hora concreta (solo 10 días hábiles desde la publicación). Añadida end_date en execution_period y document_naming para la denominación del procedimiento.",
+        "fits_confirmed": "yes",
+        "exclusion_reason": null,
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "documents_read": [
+          "legal-f878a13cd9",
+          "technical-30e9fda9da",
+          "additional-425085bc86",
+          "additional-da7779140a",
+          "additional-4213880a22",
+          "additional-47e1937379",
+          "additional-e087da7ef4",
+          "additional-1f1818e239",
+          "additional-3d652f2bfe",
+          "general-064e9afb38"
+        ],
+        "what": {
+          "summary": {
+            "value": "Contrato de servicios para la prestación de un software de gestión de reservas, inscripciones en eventos y actividades y alquileres de instalaciones deportivas para el Servicio Municipal de Deportes del Ayuntamiento de Puente Genil. La plataforma permite a los ciudadanos consultar, reservar y abonar a través de internet o dispositivo móvil, e incluye portal web, aplicación móvil iOS y Android, aplicación de gestión, TPV ligero y aplicativo de control de accesos.",
+            "status": "verified",
+            "origin": "ai_generated",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "CLÁUSULA PRIMERA: OBJETO Y CALIFICACIÓN DEL CONTRATO",
+                "quote": "El objeto del presente contrato es la prestación del servicio de un software de gestión de reservas, inscripciones en eventos y actividades y alquileres de instalaciones deportivas"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "Habrá de constar de cuatro productos funcionales diferentes integrados en un sistema único"
+              }
+            ]
+          },
+          "main_tasks": {
+            "value": [
+              "Suministro y mantenimiento de una plataforma software de gestión de reservas, inscripciones y alquileres",
+              "Migración de toda la información desde el sistema actual al nuevo propuesto en un plazo de 96 horas",
+              "Implantación de un plan de formación para el personal designado por el Ayuntamiento"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "CLÁUSULA PRIMERA: OBJETO Y CALIFICACIÓN DEL CONTRATO",
+                "quote": "El objeto del presente contrato es la prestación del servicio de un software de gestión de reservas, inscripciones en eventos y actividades y alquileres de instalaciones deportivas."
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "CLÁUSULA 8. MIGRACIÓN DE LA INFORMACIÓN",
+                "quote": "El adjudicatario deberá realizar la migración de toda la información desde el sistema actual al nuevo propuesto, de tal forma que no se pierda información"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "CLÁUSULA 7. FORMACIÓN",
+                "quote": "El contrato incluye un plan de formación para el personal que designe el Ayuntamiento de Puente Genil"
+              }
+            ]
+          },
+          "functionalities": {
+            "value": [
+              "Portal web para trámites de los ciudadanos con la Delegación Municipal de Deportes",
+              "App móvil nativa en iOS y Android para operaciones de los usuarios",
+              "Aplicación de gestión y backoffice para el personal municipal",
+              "Terminal Punto de Venta ligero y aplicativo de control de accesos",
+              "Gestión de piscinas recreativas, control de aforo en tiempo real y acceso con lector QR"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "Habrá de constar de cuatro productos funcionales diferentes integrados en un sistema único"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "Sistema Integral de Gestión de Accesos dispondrá de una interface de servicios Web"
+              }
+            ]
+          },
+          "mandatory_technologies": {
+            "value": [
+              "Entorno de software libre para el desarrollo de la plataforma",
+              "Software de gestión de Bases de Datos mySql 5.5.41 o superior",
+              "Compatibilidad con navegadores principales (Firefox, Internet Explorer, Google Chrome o App)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "El software de ge gestión de Bases de Datos será mySql 5.5.41 o superior."
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "El desarrollo de la plataforma deberá estar hecho completamente en entorno de software libre."
+              }
+            ]
+          },
+          "deliverables": {
+            "value": [
+              "Plataforma software operativa accesible en la nube y adaptada para dispositivos móviles",
+              "Aplicaciones móviles nativas para iOS y Android",
+              "Certificado de conformidad con el Esquema Nacional de Seguridad (ENS) de categoría media o superior"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "CLÁUSULA DECIMOSÉPTIMA.- CONDICIONES ESPECIALES DE EJECUCIÓN",
+                "quote": "la adjudicataria aportará a la persona responsable del contrato el certificado de conformidad con el ENS, vigente y de categoría MEDIA o superior."
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 7,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "Debe disponer de una App móvil nativa en IOS y Android que el usuario podrá descargar de forma gratuita"
+              }
+            ]
+          },
+          "integrations": {
+            "value": [
+              "Interfaz de servicios Web con el sistema de gestión deportiva del Ayuntamiento y cerradura electrónica de la Sala Deportiva La Galana",
+              "Pasarela de pago virtual vinculada con dispositivos físicos TPV"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "Sistema Integral de Gestión de Accesos dispondrá de una interface de servicios Web con una doble finalidad"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                "quote": "El Ayuntamiento de Puente Genil dispone de una cerradura electrónica en la Sala Deportiva La Galana que deberá funcionar mediante el software aportado"
+              }
+            ]
+          },
+          "maintenance": {
+            "value": [
+              "Mantenimiento correctivo para la corrección o subsanación de cualquier mal funcionamiento o disfunción",
+              "Mantenimiento evolutivo para la actualización e inclusión de nuevas funcionalidades reglamentarias o técnicas",
+              "Mantenimiento preventivo planificado para verificar el perfecto estado de funcionamiento"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "CLÁUSULA 6. CONDICIONES DE PRESTACIÓN DEL SERVICIO",
+                "quote": "El mantenimiento correctivo, la corrección o subsanación de cualquier mal funcionamiento o disfunción"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "CLÁUSULA 6. CONDICIONES DE PRESTACIÓN DEL SERVICIO",
+                "quote": "Un mantenimiento evolutivo, que supone una actualización en inclusión de las nuevas funcionalidades reglamentarias o técnicas"
+              }
+            ]
+          },
+          "training": {
+            "value": [
+              "Plan de formación para el personal designado por el Ayuntamiento, con una duración mínima de 3 horas para un máximo de 6 personas"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "CLÁUSULA 7. FORMACIÓN",
+                "quote": "Este plan, será como mínimo de 3 horas para un máximo de 6 personas."
+              }
+            ]
+          },
+          "accessibility": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT"
+              }
+            ]
+          },
+          "security": {
+            "value": [
+              "Cumplimiento de los principios básicos y requisitos mínimos del Esquema Nacional de Seguridad (ENS) en categoría MEDIA",
+              "Garantía de cumplimiento de la normativa de protección de datos personales (RGPD y LOPD-GDD)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 9,
+                "section": "CLÁUSULA 9. SEGURIDAD",
+                "quote": "el sistema de información recae en la categoría de seguridad MEDIA conforme a los criterios establecidos en el ENS."
+              },
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "CLÁUSULA DECIMOSÉPTIMA.- CONDICIONES ESPECIALES DE EJECUCIÓN",
+                "quote": "La adjudicataria deberá someterse a la normativa nacional y de la Unión Europea en materia de protección de datos personales"
+              }
+            ]
+          },
+          "staffing": {
+            "value": [
+              "Adscripción de los medios personales y materiales suficientes para la correcta ejecución del contrato"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "CLÁUSULA SÉPTIMA: ACREDITACIÓN DE LA CAPACIDAD Y SOLVENCIA",
+                "quote": "El órgano de contratación exigirá a los licitadores que se comprometan a describir a la ejecución del contrato los medios personales y materiales suficientes para ello"
+              }
+            ]
+          }
+        },
+        "money": {
+          "budget_without_tax": {
+            "value": 5691.6,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "El VALOR ESTIMADO del contrato asciende a la cantidad de CINCO MIL SEISCIENTOS NOVENTA Y UN EUROS CON SESENTA CÉNTIMOS (5.691,60 €) sin incluir IVA"
+              }
+            ]
+          },
+          "vat_amount": {
+            "value": 1195.24,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "el cual asciende a MIL CIENTO NOVENTA Y CINCO EUROS CON VEINTICUATRO CÉNTIMOS (1.195,24€)."
+              }
+            ]
+          },
+          "vat_rate": {
+            "value": 21,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 2,
+                "section": "CLÁUSULA 4. PRESUPUESTO BASE DE LICITACIÓN Y VALOR ESTIMADO",
+                "quote": "Importe máximo (IVA excluido) IVA (21%)"
+              }
+            ]
+          },
+          "budget_with_tax": {
+            "value": 6886.84,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "El presupuesto base de licitación de este contrato asciende a la cantidad de SEIS MIL OCHOCIENTOS OCHENTA Y SEIS EUROS CON OCHENTA Y CUATRO CÉNTIMOS (6.886,84 €), IVA incluido"
+              }
+            ]
+          },
+          "estimated_value": {
+            "value": 5691.6,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "El VALOR ESTIMADO del contrato asciende a la cantidad de CINCO MIL SEISCIENTOS NOVENTA Y UN EUROS CON SESENTA CÉNTIMOS (5.691,60 €) sin incluir IVA"
+              }
+            ]
+          },
+          "duration": {
+            "value": {
+              "text": "Desde el día siguiente a su formalización hasta el 31 de diciembre de 2028",
+              "months": 24
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA QUINTA: DURACIÓN DEL CONTRATO Y EJECUCIÓN",
+                "quote": "El plazo máximo de ejecución será desde el día siguiente a su formalización hasta el 31 de diciembre de 2028"
+              }
+            ]
+          },
+          "execution_period": {
+            "value": {
+              "text": "Desde el día siguiente a su formalización hasta el 31 de diciembre de 2028",
+              "end_date": "2028-12-31"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA QUINTA: DURACIÓN DEL CONTRATO Y EJECUCIÓN",
+                "quote": "El plazo máximo de ejecución será desde el día siguiente a su formalización hasta el 31 de diciembre de 2028"
+              }
+            ]
+          },
+          "extensions": {
+            "value": {
+              "text": "No se contemplan prórrogas.",
+              "allowed": false
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-da7779140a",
+                "doc_type": "MEMORIA",
+                "page": 5,
+                "section": "I. CARACTERÍSTICAS GENERALES - 7) PLAZO DE DURACIÓN",
+                "quote": "Prórroga: SI _ NO X"
+              }
+            ]
+          },
+          "payment_method": {
+            "value": "El precio del contrato se abonará con cargo a la partida presupuestaria prevista, previa presentación de factura y de los servicios efectivamente prestados y recibidos, conforme a los plazos de la LCSP.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "El precio del contrato, que será del de adjudicación, se abonará con cargo a la partida 3410.22798 prevista en el Presupuesto Municipal de 2026."
+              },
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 18,
+                "section": "CLÁUSULA VIGÉSIMO SEGUNDA: LUGAR, PLAZO DE ENTREGA Y PAGO DEL PRECIO",
+                "quote": "El adjudicatario tendrá derecho al abono del precio de los servicios efectivamente prestados y recibidos por la administración y se realizará en los plazos"
+              }
+            ]
+          },
+          "partial_payments": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "billing_milestones": {
+            "value": [
+              "Desglose por anualidades: Ejercicio 2027 (3.375,90 € IVA incluido) y Ejercicio 2028 (3.510,94 € IVA incluido)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 2,
+                "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO",
+                "quote": "Ejercicio 2027----------3.375,90 € IVA incluido.\n Ejercicio 2028----------3.510,94 € IVA incluido."
+              }
+            ]
+          },
+          "guarantees": {
+            "value": {
+              "text": "La persona contratista no tendrá que presentar garantía definitiva, conforme a la previsión contenida en el Art 156.9.f) de la LCSP.",
+              "definitive": "0"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "CLÁUSULA NOVENA: GARANTÍA DEFINITIVA",
+                "quote": "La persona contratista no tendrá que presentar garantía definitiva, conforme a la previsión contenida en el Art 156.9.f) de la LCSP."
+              }
+            ]
+          }
+        },
+        "criteria": {
+          "declared_total": {
+            "value": 100,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-30e9fda9da",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "CLÁUSULA 11. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "La valoración de la ofertas a efectos de adjudicación del presente contrato se realizarán son arreglo a los siguientes criterios automáticos (100 puntos):"
+              }
+            ]
+          },
+          "items": [
+            {
+              "name": "Oferta económica",
+              "max_points": 90,
+              "kind": "price",
+              "how_calculated": "Se valorará teniendo en cuenta el Precio Global Ponderado (PGP) ofertado mediante la fórmula IGP = (precio de licitación - precio ofertado). La puntuación máxima corresponde a la mayor oferta con mayor importe global ponderado no incursa en anormalidad.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "technical-30e9fda9da",
+                  "doc_type": "PPT",
+                  "page": 10,
+                  "section": "CLÁUSULA 11. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "Precio: 90 puntos máximo."
+                }
+              ]
+            },
+            {
+              "name": "Mayor número de horas de formación",
+              "max_points": 10,
+              "kind": "automatic",
+              "how_calculated": "A razón de 5 puntos por cada 2 horas de aumento de formación a cada persona sobre el mínimo de 3 horas por persona.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "technical-30e9fda9da",
+                  "doc_type": "PPT",
+                  "page": 10,
+                  "section": "CLÁUSULA 11. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "Mayor número de horas de formación establecidas en 3 horas para cada persona (Cláusula 7), hasta un máximo de 10 puntos, a razón de 5 puntos por cada 2 horas de aumento de formación a cada persona."
+                }
+              ]
+            }
+          ],
+          "points_check": {
+            "computed_sum": 100,
+            "declared_total": 100,
+            "matches": true
+          },
+          "price_formula": {
+            "value": {
+              "formula_original": "IGP = (precio de licitación – precio ofertado)",
+              "formula_normalized": "IGP = presupuesto_licitacion - precio_ofertado",
+              "variables": [
+                {
+                  "symbol": "precio de licitación",
+                  "meaning": "presupuesto base de licitación del contrato"
+                },
+                {
+                  "symbol": "precio ofertado",
+                  "meaning": "importe global ofertado por el licitador"
+                }
+              ],
+              "rounding": "dos decimales"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "CLÁUSULA ÚNDECIMA.- CRITERIOS DE ADJUDICACIÓN",
+                "quote": "IGP = (precio de licitación – precio ofertado)"
+              }
+            ]
+          },
+          "abnormal_low": {
+            "value": {
+              "pliego_text": "Los parámetros objetivos que permiten identificar los casos en que una oferta se considera anormal son los fijados en el artículo 85 del Reglamento General de la Ley de Contratos de las Administraciones Públicas (RGLCAP) y los umbrales de baja global específicos según el número de licitadores (25% para un licitador, o diferencias sobre la media o entre ofertas).",
+              "legal_reference": "Artículo 149 LCSP y artículo 85 RGLCAP",
+              "normative_explanation": {
+                "text": "Se establecen reglas específicas de baja desproporcionada en función de si concurre uno, dos, tres o cuatro o más licitadores, aplicando umbrales basados en porcentajes de baja global y la media aritmética.",
+                "origin": "ai_generated"
+              },
+              "procedure": "Requerimiento de justificación por plazo no superior a 5 días hábiles."
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 11,
+                "section": "CLÁUSULA DÉCIMO TERCERA: CALIFICACIÓN, VALORACIÓN DE PROPOSICIONES",
+                "quote": "Los parámetros objetivos que permiten identificar los casos en que una oferta se considera anormal son los fijados en el artículo 85 del Reglamento"
+              }
+            ]
+          }
+        },
+        "deadline": {
+          "deadline_iso": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "El plazo de presentación de ofertas o proposiciones con la documentación complementaria será de 10 días hábiles"
+              }
+            ],
+            "note": "El pliego establece un plazo de 10 días hábiles a partir del día siguiente al de publicación del anuncio en el Perfil del Contratante, sin fijar una fecha y hora fija en el documento. La fecha 2026-12-22 23:59:00 figura en el XML de la Plataforma."
+          },
+          "date": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "El plazo de presentación de ofertas o proposiciones con la documentación complementaria será de 10 días hábiles"
+              }
+            ]
+          },
+          "time": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "El plazo de presentación de ofertas o proposiciones con la documentación complementaria será de 10 días hábiles"
+              }
+            ]
+          },
+          "timezone": {
+            "value": "Europe/Madrid",
+            "status": "verified",
+            "origin": "computed",
+            "sources": []
+          },
+          "submission_platform": {
+            "value": "Plataforma de Contratación del Sector Público (PCSP)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "se presentarán exclusivamente de forma electrónica, a través de la Herramienta de Preparación y Presentación de ofertas que la Plataforma de Contratación del Sector Público (PCSP)"
+              }
+            ]
+          },
+          "submission_url": {
+            "value": "https://contrataciondelestado.es",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "CLÁUSULA TERCERA: PERFIL DEL CONTRATANTE",
+                "quote": "a través de la página “https://www.contrataciondelestado.es” de la Plataforma de Contratación del Sector Público (PCSP)."
+              }
+            ]
+          },
+          "submission_procedure": {
+            "value": "Procedimiento abierto simplificado abreviado (súper simplificado)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "CLÁUSULA SEGUNDA: PROCEDIMIENTO DE ADJUDICACIÓN Y TRAMITACIÓN DEL EXPEDIENTE",
+                "quote": "se adjudicará por procedimiento abierto en que toda persona empresaria podrá presentar proposición, en su modalidad de simplificado abreviado"
+              }
+            ]
+          },
+          "required_documentation": {
+            "value": [
+              "Hoja resumen con datos de la persona licitadora",
+              "Declaración responsable (Anexo II)",
+              "Compromiso de constitución de UTE (Anexo III, si procede)",
+              "Declaración de pertenencia a Grupo Empresarial (Anexo IV)",
+              "Declaración para empresas extranjeras (Anexo I, si procede)",
+              "Declaración responsable de notificaciones electrónicas e indicación si es PYME (Anexo V)",
+              "Certificado de conformidad con el ENS de categoría media o superior (o documento en proceso)",
+              "Oferta económica (Anexo VI) y criterios automáticos de formación (Anexo VII)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "La documentación acreditativa del cumplimiento de los requisitos previos, es la siguiente"
+              }
+            ]
+          },
+          "rectifications": []
+        },
+        "solvency": {
+          "economic": {
+            "value": "Al tratarse de un expediente tramitado bajo la modalidad de procedimiento abierto súper simplificado (art. 159.6 LCSP), se exime a los licitadores de la acreditación de la solvencia económica y financiera y técnica o profesional.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-da7779140a",
+                "doc_type": "MEMORIA",
+                "page": 6,
+                "section": "II. CARACTERÍSTICAS ESPECÍFICAS DE LICITACIÓN - 2) SOLVENCIA ECONÓMICA Y FINANCIERA",
+                "quote": "Al tratarse de un expediente de contratación tramitado bajo la modalidad de procedimiento abierto súper simplificado, según lo dispuesto en el precepto 159.6, se exime a los licitadores de la acreditación de la solvencia económica y financiera y técnica o profesional."
+              }
+            ]
+          },
+          "technical": {
+            "value": "Exento por tramitación mediante procedimiento abierto súper simplificado (art. 159.6 LCSP).",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-da7779140a",
+                "doc_type": "MEMORIA",
+                "page": 6,
+                "section": "II. CARACTERÍSTICAS ESPECÍFICAS DE LICITACIÓN - 3) SOLVENCIA TÉCNICA O PROFESIONAL",
+                "quote": "Al tratarse de un expediente de contratación tramitado bajo la modalidad de procedimiento abierto súper simplificado, según lo dispuesto en el precepto 159.6, se exime a los licitadores de la acreditación de la solvencia económica y financiera y técnica o profesional."
+              }
+            ]
+          },
+          "prior_experience": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "certifications": {
+            "value": [
+              "Certificado que acredite que el sistema a implantar está certificado de conformidad con el ENS de categoría media o un documento de la empresa auditora en el que especifique que se está en proceso de emisión del mismo."
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "Certificado que acredite que el sistema a implantar está certificado de conformidad con el ENS de categoría media o un documento de la empresa auditora en el que especifique que se está en proceso de emisión del mismo."
+              }
+            ]
+          },
+          "min_staff": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "qualifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "registries": {
+            "value": [
+              "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el Registro equivalente autonómico."
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                "quote": "deberán estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE, en adelante) o, en su caso, en el Registro"
+              }
+            ]
+          },
+          "security_ens": {
+            "value": "Certificado de conformidad con el Esquema Nacional de Seguridad (ENS) de categoría media o superior.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "CLÁUSULA DECIMOSÉPTIMA.- CONDICIONES ESPECIALES DE EJECUCIÓN",
+                "quote": "aportará a la persona responsable del contrato el certificado de conformidad con el ENS, vigente y de categoría MEDIA o superior."
+              }
+            ]
+          },
+          "guarantees": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "exclusion_risks": [
+            {
+              "requirement": "Inscripción en el ROLECE o Registro autonómico equivalente",
+              "why": "Es un requisito obligatorio de habilitación previa para presentar ofertas en el procedimiento abierto súper simplificado.",
+              "sources": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 5,
+                  "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                  "quote": "deberán estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE, en adelante) o, en su caso, en el Registro"
+                }
+              ]
+            },
+            {
+              "requirement": "Certificado de conformidad con el ENS de categoría media",
+              "why": "Se exige aportar certificado de conformidad con el ENS de categoría media o documento de estar en proceso como requisito de la documentación previa o condición esencial de ejecución.",
+              "sources": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 7,
+                  "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                  "quote": "Certificado que acredite que el sistema a implantar está certificado de conformidad con el ENS de categoría media"
+                }
+              ]
+            }
+          ]
+        },
+        "difficulty": {
+          "status": "final",
+          "technical": {
+            "score": 3.6,
+            "label": "Fácil"
+          },
+          "administrative": {
+            "score": 3,
+            "label": "Fácil"
+          },
+          "global": {
+            "score": 3.4,
+            "label": "Fácil"
+          },
+          "factors": [
+            {
+              "key": "technical_complexity",
+              "weight": 0.3,
+              "score": 4,
+              "justification": "Desarrollo y suministro de plataforma software SaaS de gestión de reservas e inscripciones con pasarela de pago, app móvil, control de accesos e integración con TPV.",
+              "references": [
+                {
+                  "doc_id": "technical-30e9fda9da",
+                  "doc_type": "PPT",
+                  "page": 4,
+                  "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                  "quote": "Habrá de constar de cuatro productos funcionales diferentes integrados en un sistema único"
+                }
+              ]
+            },
+            {
+              "key": "solvency_admin",
+              "weight": 0.2,
+              "score": 3,
+              "justification": "Procedimiento abierto súper simplificado donde se exime de solvencia económica y técnica, exigiendo inscripción en ROLECE y certificado ENS.",
+              "references": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 5,
+                  "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA",
+                  "quote": "deberán estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público"
+                }
+              ]
+            },
+            {
+              "key": "integrations",
+              "weight": 0.15,
+              "score": 4,
+              "justification": "Requiere integración con pasarela de pago TPV virtual, cerradura electrónica de instalaciones municipales y sistema de control de accesos.",
+              "references": [
+                {
+                  "doc_id": "technical-30e9fda9da",
+                  "doc_type": "PPT",
+                  "page": 3,
+                  "section": "CLÁUSULA 5. CARACTERÍSTICAS DE CARÁCTER GENERAL Y ESPECIAL",
+                  "quote": "Sistema Integral de Gestión de Accesos dispondrá de una interface de servicios Web"
+                }
+              ]
+            },
+            {
+              "key": "workload",
+              "weight": 0.15,
+              "score": 3,
+              "justification": "Contrato de servicios de software por 24 meses con un presupuesto moderado (5.691,60 € sin IVA).",
+              "references": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 2,
+                  "section": "CLÁUSULA CUARTA: PRESUPUESTO BASE DE LICITACIÓN, VALOR ESTIMADO Y PRECIO DEL CONTRATO"
+                }
+              ]
+            },
+            {
+              "key": "timeline",
+              "weight": 0.1,
+              "score": 3,
+              "justification": "Plazo normal de presentación de ofertas de 10 días hábiles y migración inicial prevista en 96 horas.",
+              "references": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 6,
+                  "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA"
+                }
+              ]
+            },
+            {
+              "key": "bid_preparation",
+              "weight": 0.1,
+              "score": 3,
+              "justification": "Presentación telemática en archivo único mediante la herramienta de la PCSP con declaraciones modelo y oferta económica.",
+              "references": [
+                {
+                  "doc_id": "legal-f878a13cd9",
+                  "doc_type": "PCAP",
+                  "page": 6,
+                  "section": "CLÁUSULA OCTAVA: PRESENTACIÓN DE OFERTAS Y DOCUMENTACIÓN ADMINISTRATIVA"
+                }
+              ]
+            }
+          ],
+          "origin": "ai_generated",
+          "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+        },
+        "document_naming": [
+          {
+            "field": "procedure",
+            "in_documents": "en su modalidad de simplificado abreviado",
+            "sources": [
+              {
+                "doc_id": "legal-f878a13cd9",
+                "doc_type": "PCAP",
+                "page": 1,
+                "section": "CLÁUSULA SEGUNDA: PROCEDIMIENTO DE ADJUDICACIÓN Y TRAMITACIÓN DEL EXPEDIENTE",
+                "quote": "se adjudicará por procedimiento abierto en que toda persona empresaria podrá presentar proposición, en su modalidad de simplificado abreviado"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "Expediente GEX 2026/34261 del Ayuntamiento de Puente Genil para la contratación del servicio de software de gestión de reservas, inscripciones y alquileres deportivos.",
+          "El presupuesto base de licitación asciende a 6.886,84 € (IVA incluido) y el valor estimado es de 5.691,60 € sin IVA.",
+          "La tramitación se realiza mediante procedimiento abierto súper simplificado (art. 159.6 LCSP)."
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21088499",
+      "status": "pending",
+      "file": null,
+      "problems": [
+        "Sin análisis todavía"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-643-21088637",
+      "status": "pending",
+      "file": null,
+      "problems": [
+        "Sin análisis todavía"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-643-21088651",
+      "status": "pending",
+      "file": null,
+      "problems": [
+        "Sin análisis todavía"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-643-21088676",
+      "status": "valid",
+      "file": "data/processed/2026-12-09/ai/analysis/placsp-643-21088676.json",
+      "problems": [],
+      "warnings": [],
+      "analysis": {
+        "key": "placsp-643-21088676",
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T02:31:22+01:00",
+        "changes": "Corregidas las citas literales de budget_without_tax y budget_with_tax en la página 33 del PCAP, ajustadas al orden del texto extraído del documento. Ajustado el huso horario en deadline_iso a +01:00.",
+        "fits_confirmed": "yes",
+        "exclusion_reason": null,
+        "categories": [
+          "software",
+          "desarrollo_web",
+          "saas_integraciones"
+        ],
+        "subcategories": [
+          "aplicaciones_web",
+          "mantenimiento_evolutivo"
+        ],
+        "documents_read": [
+          "legal-d15b6168b6",
+          "technical-b72a1d26dd"
+        ],
+        "what": {
+          "summary": {
+            "value": "Contratación del servicio de e-learning mediante una plataforma de campus virtual y el desarrollo de contenidos en prevención de riesgos laborales para Mutua Montañesa. Incluye la adaptación, mantenimiento y soporte de la plataforma, gestión administrativa de alumnos y tutorías.",
+            "status": "verified",
+            "origin": "ai_generated",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 32,
+                "section": "ANEXO I. 1. DEFINICIÓN DEL OBJETO DEL CONTRATO",
+                "quote": "Servicio de E-Learning mediante una plataforma de campus virtual."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 1,
+                "section": "CLÁUSULA 1ª. OBJETO DEL CONTRATO",
+                "quote": "El contrato tiene por objeto la contratación del servicio de e-learning mediante una plataforma de campus virtual, así como el desarrollo de contenidos para el mismo."
+              }
+            ]
+          },
+          "main_tasks": {
+            "value": [
+              "Servicio de e-learning mediante una plataforma de campus virtual",
+              "Desarrollo y adaptación de contenidos en prevención de riesgos laborales",
+              "Mantenimiento de la plataforma y de los contenidos",
+              "Gestión administrativa de los alumnos, inscripciones, seguimiento y tutorías"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 1,
+                "section": "CLÁUSULA 1ª. OBJETO DEL CONTRATO",
+                "quote": "El contrato tiene por objeto la contratación del servicio de e-learning mediante una plataforma de campus virtual, así como el desarrollo de contenidos para el mismo."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 1,
+                "section": "CLAUSULA 2ª. DESCRIPCIÓN DEL SERVICIO",
+                "quote": "Adaptación de la plataforma a la imagen corporativa de Mutua Montañesa respecto a estructura, textos, contenidos e imágenes, realizando los desarrollos requeridos para ello."
+              }
+            ]
+          },
+          "functionalities": {
+            "value": [
+              "Interfaz de acceso mediante clave personalizada con logo e imagen corporativa",
+              "Catálogo de cursos y actividades con descripción de contenidos y duración",
+              "Emisión filtrada de listados personalizados con fines estadísticos",
+              "Herramientas de comunicación en línea como foros, chats y mensajería",
+              "Incorporación de cursos y actividades en formato SCORM o similares",
+              "Realización de evaluaciones en línea, cuestionarios y generación automática de diplomas",
+              "Acceso especial para el responsable de la empresa de Mutua Montañesa para seguimiento"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 2,
+                "section": "3.1. Características técnicas",
+                "quote": "La plataforma debe tener una interface de acceso mediante clave (solo para las personas inscritas)."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 3,
+                "section": "3.3. Herramientas de la plataforma",
+                "quote": "Catálogo de cursos y actividades, con descripción de contenidos y duración."
+              }
+            ]
+          },
+          "mandatory_technologies": {
+            "value": [
+              "Cloud",
+              "SCORM 1.2 o similar",
+              "HTTPS"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3.5. Detalles técnicos y de seguridad",
+                "quote": "Se requiere de una arquitectura de aplicaciones Cloud sin ninguna necesidad de disponer de elementos físicos en Mutua Montañesa"
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "4.2. Características técnicas de las actividades",
+                "quote": "Los cursos y actividades deben ser interactivos y tendrán un formato estándar Scorm 1.2. o similar."
+              }
+            ]
+          },
+          "deliverables": {
+            "value": [
+              "Plataforma de campus virtual operativa y adaptada a la imagen corporativa",
+              "Catálogo de cursos de prevención de riesgos laborales implementados",
+              "Informes mensuales y acumulados de seguimiento y actividad formativa",
+              "Diplomas acreditativos para los alumnos"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "5.3. Envío de informes mensuales y anuales",
+                "quote": "La primera quincena de cada mes se enviará un informe mensual que incluirá los/as alumnos/as dados/as de alta en dicho período."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "7.2. Puesta en marcha del campus",
+                "quote": "El campus deberá estar activo a todos los efectos en el plazo máximo de 7 días hábiles desde la formalización del contrato"
+              }
+            ]
+          },
+          "integrations": {
+            "value": [
+              "Integración opcional para la gestión y autenticación de usuarios o con aplicaciones y bases de datos de Mutua Montañesa"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3.5. Detalles técnicos y de seguridad",
+                "quote": "integración y gestión de usuarios/as, o integración con aplicaciones o bases de datos de Mutua Montañesa, si fuera necesario."
+              }
+            ]
+          },
+          "maintenance": {
+            "value": [
+              "Mantenimiento de la plataforma y del servidor",
+              "Mantenimiento de los contenidos formativos",
+              "Soporte técnico para incidencias y actualizaciones del sistema"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "CLÁUSULA 6ª. MANTENIMIENTO",
+                "quote": "La empresa adjudicataria se deberá encargar del soporte técnico, actualizaciones del sistema, copias de seguridad y mantenimiento del servidor"
+              }
+            ]
+          },
+          "training": {
+            "value": [
+              "Servicio de tutoría online y soporte a los alumnos",
+              "Organización de acciones de formación profesional en el puesto de trabajo"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "5.1. Interacción con el alumnado, tutorías",
+                "quote": "Todos los cursos y actividades incluidas en el campus virtual deben contar con un servicio de tutoría online."
+              }
+            ]
+          },
+          "accessibility": {
+            "value": [
+              "Plataforma compatible con ordenador, tablet o smartphone y sistemas operativos habituales (Android, iOS)",
+              "Accesibilidad fácil, directa e inmediata memorizando la última sesión"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 2,
+                "section": "3.1. Características técnicas",
+                "quote": "Deberá ser compatible con el uso de ordenador, tablet o smartphone, con los sistemas operativos más comunes"
+              }
+            ]
+          },
+          "security": {
+            "value": [
+              "Cumplimiento de la normativa ISO 27001",
+              "Cifrado de comunicaciones mediante HTTPS",
+              "Política de copias de seguridad (backup) y recuperación",
+              "Protección frente a ciberseguridad, cortafuegos de aplicaciones web y ataques de denegación de servicio",
+              "Cumplimiento del RGPD y almacenamiento de datos en la Unión Europea"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3.5. Detalles técnicos y de seguridad",
+                "quote": "La solución deberá estar conforme con los criterios de seguridad requeridos por la normativa ISO 27001, entre ellas, cifrado de las comunicaciones."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "3.5. Detalles técnicos y de seguridad",
+                "quote": "tanto la ubicación del equipamiento físico (CPD) como los propios datos y sus copias de seguridad deben estar ubicadas en la Unión Europea."
+              }
+            ]
+          },
+          "staffing": {
+            "value": [
+              "Técnico superior de riesgos laborales para el desarrollo y supervisión de cursos",
+              "Tutor/a con formación mínima de técnico/a superior en prevención de riesgos laborales",
+              "Coordinador/a del servicio como interlocutor único"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "4.3. Características de contenido de las actividades",
+                "quote": "El contenido de los cursos y actividades deberá haber sido desarrollado por técnicos/as superiores en prevención de riesgos laborales."
+              },
+              {
+                "doc_id": "technical-b72a1d26dd",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "5.1. Interacción con el alumnado, tutorías",
+                "quote": "El/la tutor/a debe tener formación, como mínimo, de técnico/a superior en prevención de riesgos laborales y pertenecer a la plantilla de la empresa adjudicataria."
+              }
+            ]
+          }
+        },
+        "money": {
+          "budget_without_tax": {
+            "value": 19800,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 3. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "DISTRIBUCIÓN ANUAL DEL GASTO IMPORTE S/IMPTOS 2027 19.800 €"
+              }
+            ]
+          },
+          "vat_amount": {
+            "value": 4158,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 3. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Tipo de IVA 21% aplicable Importe IVA 4.158,00 €"
+              }
+            ]
+          },
+          "vat_rate": {
+            "value": 21,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 3. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "Tipo de IVA 21% aplicable Importe IVA 4.158,00 €"
+              }
+            ]
+          },
+          "budget_with_tax": {
+            "value": 23958,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 3. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "PRESUPUESTO BASE DE LICITACIÓN (Presupuesto de 23.958,00 € licitación + IVA incluido)"
+              }
+            ]
+          },
+          "estimated_value": {
+            "value": 43560,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 3. PRESUPUESTO BASE DE LICITACIÓN",
+                "quote": "43.560,00 € VALOR ESTIMADO DEL CONTRATO (importe incluidas las posibles prórrogas"
+              }
+            ]
+          },
+          "duration": {
+            "value": {
+              "text": "12 meses",
+              "months": 12
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "ANEXO I. 15. PLAZO DE DURACIÓN DEL CONTRATO",
+                "quote": "Ejecución Inicial: 12 meses Recepciones Parciales: No procede."
+              }
+            ]
+          },
+          "execution_period": {
+            "value": {
+              "text": "12 meses de ejecución inicial"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "ANEXO I. 15. PLAZO DE DURACIÓN DEL CONTRATO",
+                "quote": "Ejecución Inicial: 12 meses Recepciones Parciales: No procede."
+              }
+            ]
+          },
+          "extensions": {
+            "value": {
+              "text": "Una posible prórroga de 12 meses.",
+              "allowed": true,
+              "months": 12
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "ANEXO I. 15. PLAZO DE DURACIÓN DEL CONTRATO",
+                "quote": "Prórroga del contrato: Una posible prórroga de 12 meses."
+              }
+            ]
+          },
+          "payment_method": {
+            "value": "Facturación mensual a través de la plataforma electrónica de facturación FACE, con pago mediante transferencia bancaria.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "ANEXO I. 19. RÉGIMEN DE PAGOS",
+                "quote": "Facturación mensual. En la factura deberá figurar obligatoriamente el número de contrato asignado."
+              },
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "ANEXO I. 19. RÉGIMEN DE PAGOS",
+                "quote": "Las facturas se presentarán obligatoriamente a través de la plataforma electrónica de facturación FACE cuyo pago se realizará mediante transferencia bancaria."
+              }
+            ]
+          },
+          "partial_payments": {
+            "value": {
+              "text": "Facturación mensual basada en las inscripciones realizadas en el período.",
+              "allowed": true
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "ANEXO I. 19. RÉGIMEN DE PAGOS",
+                "quote": "Facturación mensual. En la factura deberá figurar obligatoriamente el número de contrato asignado."
+              }
+            ]
+          },
+          "billing_milestones": {
+            "value": [
+              "Facturación mensual por las inscripciones realizadas en el período"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 42,
+                "section": "ANEXO I. 19. RÉGIMEN DE PAGOS",
+                "quote": "Facturación mensual. En la factura deberá figurar obligatoriamente el número de contrato asignado."
+              }
+            ]
+          },
+          "guarantees": {
+            "value": {
+              "text": "Garantía definitiva del 5% del precio de adjudicación.",
+              "definitive": "5% del precio de adjudicación"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "ANEXO I. 12. GARANTÍA DEFINITIVA",
+                "quote": "GARANTÍA DEFINITIVA: 5% del precio de adjudicación. Se abonará mediante aval bancario"
+              }
+            ]
+          }
+        },
+        "criteria": {
+          "declared_total": {
+            "value": 100,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 38,
+                "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                "quote": "TOTAL SOBRE AB 25 TOTAL 100"
+              }
+            ]
+          },
+          "items": [
+            {
+              "name": "C1. Oferta económica",
+              "max_points": 50,
+              "kind": "price",
+              "how_calculated": "Se valorará asignando la mayor puntuación (50 puntos) a la oferta económica más baja entre las admitidas, mediante fórmula proporcional.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 38,
+                  "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                  "quote": "C1. OFERTA ECONÓMICA. MÁXIMO 50 PUNTOS."
+                }
+              ]
+            },
+            {
+              "name": "C2. Disponer de cursos en catalán",
+              "max_points": 4,
+              "kind": "automatic",
+              "how_calculated": "Puntuación escalonada según el porcentaje de cursos disponibles en catalán (1% a 25%: 1 pt; 26% a 50%: 2 pts; 51% a 75%: 3 pts; a partir del 76%: 4 pts).",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 39,
+                  "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                  "quote": "C2. DISPOSICION DE CURSOS EN CATALAN. MÁXIMO 4 PUNTOS."
+                }
+              ]
+            },
+            {
+              "name": "C3. Disponer de cursos en inglés",
+              "max_points": 4,
+              "kind": "automatic",
+              "how_calculated": "Puntuación escalonada según el porcentaje de cursos disponibles en inglés (1% a 25%: 1 pt; 26% a 50%: 2 pts; 51% a 75%: 3 pts; a partir del 76%: 4 pts).",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 39,
+                  "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                  "quote": "C3. DISPOSICION DE CURSOS EN INGLES. MÁXIMO 4 PUNTOS."
+                }
+              ]
+            },
+            {
+              "name": "C4. Experiencia en Mutuas colaboradoras con la Seguridad Social",
+              "max_points": 17,
+              "kind": "experience",
+              "how_calculated": "17 puntos si han prestado servicios de las mismas características a una o más Mutuas Colaboradoras con la Seguridad Social en los últimos 3 años.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 39,
+                  "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                  "quote": "C4. Empresas que certifiquen que al menos han prestado servicios de las mismas características"
+                }
+              ]
+            },
+            {
+              "name": "C5. Calidad de los trabajos",
+              "max_points": 25,
+              "kind": "judgment",
+              "how_calculated": "Valoración mediante Memoria Técnica de la metodología de trabajo, flexibilidad, calidad de cursos, tiempos de respuesta, herramientas y técnicas.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 40,
+                  "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                  "quote": "C5. CALIDAD DE LOS TRABAJOS. MÁXIMO 25 PUNTOS."
+                }
+              ]
+            }
+          ],
+          "points_check": {
+            "computed_sum": 100,
+            "declared_total": 100,
+            "matches": true
+          },
+          "price_formula": {
+            "value": {
+              "formula_original": "Puntos = 50 * (Oferta mas Baja Admitida / Oferta Valorada)",
+              "formula_normalized": "P = 50 * (min_price / price)",
+              "variables": [
+                {
+                  "symbol": "Puntos",
+                  "meaning": "Puntuación obtenida"
+                },
+                {
+                  "symbol": "Oferta mas Baja Admitida",
+                  "meaning": "La oferta económica más baja entre las admitidas"
+                },
+                {
+                  "symbol": "Oferta Valorada",
+                  "meaning": "El precio de la oferta que se está valorando"
+                }
+              ]
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 38,
+                "section": "ANEXO I. 8. CRITERIOS DE ADJUDICACIÓN DEL CONTRATO",
+                "quote": "La proposición económica se valorará asignando la mayor puntuación (50 puntos) a la oferta económica más baja entre las admitidas"
+              }
+            ]
+          },
+          "abnormal_low": {
+            "value": {
+              "pliego_text": "Oferta presentada < 15% del Presupuesto base de licitación",
+              "normative_explanation": {
+                "text": "Se establece un umbral fijo del 15% de baja respecto al presupuesto base de licitación para identificar ofertas anormales o desproporcionadas.",
+                "origin": "ai_generated"
+              },
+              "procedure": "Cuando la Mesa de Contratación identifique una proposición que pueda ser considerada desproporcionada o anormal por ser inferior o igual a dicho cociente, deberá darse audiencia al licitador que la haya presentado para que justifique la valoración de la oferta."
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "Cláusula 14.7",
+                "quote": "Oferta presentada < 15% del Presupuesto base de licitación"
+              }
+            ]
+          }
+        },
+        "deadline": {
+          "deadline_iso": {
+            "value": "2026-12-28T12:00:00+01:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Plazo de presentación: Hasta las 12:00 horas del 28 de diciembre de 2026."
+              }
+            ]
+          },
+          "date": {
+            "value": "2026-12-28",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Plazo de presentación: Hasta las 12:00 horas del 28 de diciembre de 2026."
+              }
+            ]
+          },
+          "time": {
+            "value": "12:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Plazo de presentación: Hasta las 12:00 horas del 28 de diciembre de 2026."
+              }
+            ]
+          },
+          "timezone": {
+            "value": "Europe/Madrid",
+            "status": "pending_review",
+            "origin": "computed",
+            "sources": [],
+            "note": "Hora peninsular española."
+          },
+          "submission_platform": {
+            "value": "Portal de Licitación Electrónica de MUTUA MONTAÑESA (PLEMM)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Forma de presentación de ofertas: Electrónicamente a través del Portal de Licitación Electrónica de MUTUA MONTAÑESA (PLEMM)"
+              }
+            ]
+          },
+          "submission_url": {
+            "value": "https://licitaciones.mutuamontanesa.es/portal",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Portal de Licitación Electrónica de MUTUA MONTAÑESA (PLEMM) https://licitaciones.mutuamontanesa.es/portal"
+              }
+            ]
+          },
+          "submission_procedure": {
+            "value": "Procedimiento Abierto Simplificado (Art. 159 LCSP) mediante dos sobres electrónicos (Sobre AB y Sobre C) a través del PLEMM.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 7. PROCEDIMIENTO DE ADJUDICACIÓN",
+                "quote": "Procedimiento: Abierto Simplificado (Art. 159 LCSP)."
+              },
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 13.1",
+                "quote": "Las proposiciones se presentarán a través del PLEMM dentro de los plazos indicados para la presentación de ofertas"
+              }
+            ]
+          },
+          "required_documentation": {
+            "value": [
+              "Sobre AB: Documentación Administrativa (DEUC), documentación de criterios subjetivos (Memoria Técnica C5) y compromiso de subcontratación en su caso",
+              "Sobre C: Proposición económica (Anexo VII) y documentación de criterios objetivos (C2, C3, C4)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "Cláusula 13.2",
+                "quote": "SOBRE AB: Documentación Administrativa, se incluirá el Documento Europeo Único de Contratación “DEUC”."
+              },
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "Cláusula 13.2",
+                "quote": "SOBRE C: PROPOSICIÓN ECONÓMICA Y OBJETIVA."
+              }
+            ]
+          },
+          "rectifications": []
+        },
+        "solvency": {
+          "economic": {
+            "value": "Volumen anual de negocios en el ámbito de las actividades correspondientes al objeto del contrato, referido al año de mayor volumen de negocio de los tres últimos concluidos, por importe de al menos una vez y media (1,5) el valor estimado del contrato.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I. 4. SOLVENCIA ECONÓMICA",
+                "quote": "deberá ser al menos una vez y media (1,5) el valor estimado del contrato, correspondiente al lote u lotes a los que se licite."
+              }
+            ]
+          },
+          "technical": {
+            "value": "Relación de los principales servicios o trabajos realizados de igual o similar naturaleza en el curso de los tres últimos años (mínimo 3 certificados de buena ejecución), y disponibilidad de personal técnico adscrito (técnico superior de riesgos laborales).",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 35,
+                "section": "ANEXO I. 4. SOLVENCIA TÉCNICA",
+                "quote": "Se requiere un mínimo de tres (3) certificados de buena ejecución del servicio, expedidos por los destinatarios de los mismos."
+              }
+            ]
+          },
+          "prior_experience": {
+            "value": "Relación de los principales servicios o trabajos realizados de igual o similar naturaleza en el curso de los tres últimos años con un mínimo de 3 certificados de buena ejecución.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 35,
+                "section": "ANEXO I. 4. SOLVENCIA TÉCNICA",
+                "quote": "Relación de los principales servicios o trabajos realizados de igual o similar naturaleza que los que constituyen el objeto del contrato"
+              }
+            ]
+          },
+          "certifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 35,
+                "section": "ANEXO I. 4"
+              }
+            ]
+          },
+          "min_staff": {
+            "value": "Disponer de personal técnico de prevención de riesgos laborales para impartir las actividades formativas.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 35,
+                "section": "ANEXO I. 4. Solvencia técnica",
+                "quote": "Títulos académicos y profesionales de los técnicos de prevención de riesgos laborales que imparten cada actividad formativa."
+              }
+            ]
+          },
+          "qualifications": {
+            "value": "Títulos académicos y profesionales de los técnicos de prevención de riesgos laborales que imparten cada actividad formativa.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 35,
+                "section": "ANEXO I. 4. Solvencia técnica",
+                "quote": "Títulos académicos y profesionales de los técnicos de prevención de riesgos laborales que imparten cada actividad formativa."
+              }
+            ]
+          },
+          "registries": {
+            "value": "Inscripción en el Buscador de Entidades de Formación (SEPE) para impartir teleformación (formación online) o modalidad mixta.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 37,
+                "section": "ANEXO I. 6. HABILITACIÓN EMPRESARIAL",
+                "quote": "El centro debe estar inscrito y autorizado para impartir teleformación (formación online) o modalidad mixta."
+              }
+            ]
+          },
+          "security_ens": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 33,
+                "section": "ANEXO I"
+              }
+            ],
+            "note": "No se menciona expresamente el ENS, pero se exige cumplimiento de la ISO 27001 y RGPD."
+          },
+          "guarantees": {
+            "value": "Póliza de Seguro de Responsabilidad Civil con cobertura de cien mil euros (100.000 €).",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-d15b6168b6",
+                "doc_type": "PCAP",
+                "page": 41,
+                "section": "ANEXO I. 14. PÓLIZAS DE SEGUROS",
+                "quote": "Póliza de Seguro de Responsabilidad Civil con cobertura de cien mil euros (100.000 €)."
+              }
+            ]
+          },
+          "exclusion_risks": [
+            {
+              "requirement": "Habilitación SEPE",
+              "why": "El centro debe estar inscrito y autorizado para impartir teleformación u modalidad mixta en el Buscador de Entidades de Formación (SEPE).",
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 37,
+                  "section": "ANEXO I. 6. HABILITACIÓN EMPRESARIAL",
+                  "quote": "El centro debe estar inscrito y autorizado para impartir teleformación (formación online) o modalidad mixta."
+                }
+              ]
+            },
+            {
+              "requirement": "Solvencia económica (Volumen de negocio)",
+              "why": "Se exige un volumen anual de negocios de al menos 1,5 veces el valor estimado del contrato.",
+              "sources": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 33,
+                  "section": "ANEXO I. 4. SOLVENCIA ECONÓMICA",
+                  "quote": "deberá ser al menos una vez y media (1,5) el valor estimado del contrato, correspondiente al lote u lotes a los que se licite."
+                }
+              ]
+            }
+          ]
+        },
+        "difficulty": {
+          "status": "final",
+          "technical": {
+            "score": 4.6,
+            "label": "Dificultad media"
+          },
+          "administrative": {
+            "score": 4.3,
+            "label": "Fácil"
+          },
+          "global": {
+            "score": 4.6,
+            "label": "Dificultad media"
+          },
+          "factors": [
+            {
+              "key": "technical_complexity",
+              "weight": 0.3,
+              "score": 5,
+              "justification": "Implica la puesta en marcha de una plataforma cloud de e-learning (campus virtual), desarrollo de contenidos SCORM en prevención de riesgos laborales, integración opcional y estrictos requisitos de seguridad (ISO 27001, RGPD, HTTPS, backups).",
+              "references": [
+                {
+                  "doc_id": "technical-b72a1d26dd",
+                  "doc_type": "PPT",
+                  "page": 5,
+                  "section": "3.5. Detalles técnicos y de seguridad",
+                  "quote": "Se requiere de una arquitectura de aplicaciones Cloud sin ninguna necesidad de disponer de elementos físicos en Mutua Montañesa"
+                }
+              ]
+            },
+            {
+              "key": "solvency_admin",
+              "weight": 0.2,
+              "score": 4,
+              "justification": "Exige acreditar volumen de negocio de 1,5 veces el valor estimado, 3 certificados de buena ejecución, habilitación en el SEPE para teleformación y seguro de RC de 100.000 €.",
+              "references": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 37,
+                  "section": "ANEXO I. 6. HABILITACIÓN EMPRESARIAL",
+                  "quote": "El centro debe estar inscrito y autorizado para impartir teleformación (formación online) o modalidad mixta."
+                }
+              ]
+            },
+            {
+              "key": "integrations",
+              "weight": 0.15,
+              "score": 4,
+              "justification": "Requiere integración opcional con aplicaciones o bases de datos de Mutua Montañesa y gestión de usuarios.",
+              "references": [
+                {
+                  "doc_id": "technical-b72a1d26dd",
+                  "doc_type": "PPT",
+                  "page": 5,
+                  "section": "3.5. Detalles técnicos y de seguridad",
+                  "quote": "integración y gestión de usuarios/as, o integración con aplicaciones o bases de datos de Mutua Montañesa, si fuera necesario."
+                }
+              ]
+            },
+            {
+              "key": "workload",
+              "weight": 0.15,
+              "score": 5,
+              "justification": "Duración inicial de 12 meses (ampliable a 12 más), con gestión administrativa continua, tutorías y elaboración de numerosos cursos específicos en PRL.",
+              "references": [
+                {
+                  "doc_id": "legal-d15b6168b6",
+                  "doc_type": "PCAP",
+                  "page": 41,
+                  "section": "ANEXO I. 15. PLAZO DE DURACIÓN DEL CONTRATO",
+                  "quote": "Ejecución Inicial: 12 meses Recepciones Parciales: No procede."
+                }
+              ]
+            },
+            {
+              "key": "timeline",
+              "weight": 0.1,
+              "score": 4,
+              "justification": "Plazo de presentación hasta el 28 de diciembre de 2026 y puesta en marcha del campus en 7 días hábiles tras la formalización.",
+              "references": [
+                {
+                  "doc_id": "technical-b72a1d26dd",
+                  "doc_type": "PPT",
+                  "page": 12,
+                  "section": "7.2. Puesta en marcha del campus",
+                  "quote": "El campus deberá estar activo a todos los efectos en el plazo máximo de 7 días hábiles desde la formalización del contrato"
+                }
+              ]
+            },
+            {
+              "key": "bid_preparation",
+              "weight": 0.1,
+              "score": 5,
+              "justification": "Requiere preparar oferta técnica con memoria de calidad, demostraciones (demos) de la plataforma y de cursos específicos (ergonomía, hostelería, peluquería), además de cronograma y DEUC.",
+              "references": [
+                {
+                  "doc_id": "technical-b72a1d26dd",
+                  "doc_type": "PPT",
+                  "page": 16,
+                  "section": "CLÁUSULA 10ª. MUESTRA O DEMO A PRESENTAR",
+                  "quote": "Se deberá presentar una muestra/ejemplo de plataforma que cumpla con los requisitos establecidos en este pliego técnico (acceso en forma demo)."
+                }
+              ]
+            }
+          ],
+          "origin": "ai_generated",
+          "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+        },
+        "notes": [
+          "El contrato combina la prestación de servicios de plataforma de campus virtual (SaaS / desarrollo web) con contenidos de e-learning especializados en prevención de riesgos laborales.",
+          "Se exigen demostraciones técnicas (demos) obligatorias en la oferta para evitar la exclusión."
+        ]
+      }
+    }
+  ]
+}

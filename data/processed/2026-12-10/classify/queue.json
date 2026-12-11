@@ -1,0 +1,1304 @@
+{
+  "schema": "impulsax-classify/1",
+  "analysis_date": "2026-12-10",
+  "max_budget": 70000,
+  "generated_at": "2026-12-11T01:57:00.111Z",
+  "run_id": 19,
+  "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
+  "count": 26,
+  "items": [
+    {
+      "key": "placsp-643-20957492",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BOTXSEnlO58eC9GJQOEBkQ%3D%3D",
+      "folder_id": "2026/CMY_03/000160",
+      "contracting_body": "Presidencia de la Diputación Provincial de Huelva",
+      "title": "Suministro de, al menos 48 equipos informáticos portátiles para el personal de la Diputación de Huelva.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "30213100",
+          "label": "Ordenadores portátiles.",
+          "where": "project"
+        },
+        {
+          "code": "30237200",
+          "label": "Accesorios informáticos.",
+          "where": "project"
+        },
+        {
+          "code": "30237000",
+          "label": "Partes, accesorios y suministros para ordenadores.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 59990,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bequipos? informaticos?\\b (hardware)",
+        "\\bportatiles?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21008025",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jA%2F67sCULAkeIBJRHQiPkQ%3D%3D",
+      "folder_id": "149/2026",
+      "contracting_body": "Presidencia del Centro de Desarrollo Rural La Serena",
+      "title": "Hosting, mantenimiento y actualización de la Plataforma Web Observatorio Camino de Santiago Vía de la Plata Camino Mozárabe y APP.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72000000",
+          "label": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo.",
+          "where": "project"
+        },
+        {
+          "code": "72415000",
+          "label": "Servicios de hospedaje de operación de sitios web WWW.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 6000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bplataformas? web\\b (title)",
+        "web (title)",
+        "\\bapps?\\b (title)",
+        "\\bplataformas?\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [
+          "aplicaciones_moviles"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21017577",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hKUv8pxxgL4%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "647/26",
+      "contracting_body": "Presidencia de la Diputación de Badajoz",
+      "title": "Mantenimiento y soporte plataforma de Backup y adquisición de nuevo licenciamiento del software Backup Commvault para 3 años",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Lote 1. Servicio de Mantenimiento de la infraestructura hardware de la plataforma de backup",
+          "budget_without_tax": 43914.5
+        },
+        {
+          "id": "2",
+          "name": "Lote 2. Licenciamiento, mantenimiento, actualización y soporte de la plataforma Comvault",
+          "budget_without_tax": 48060
+        }
+      ],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 91974.5,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "\\bplataformas?\\b (title)",
+        "\\bplataformas?\\b (lot:1)",
+        "\\bplataformas?\\b (lot:2)"
+      ],
+      "negative_hits": [
+        "\\bhardware\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21035366",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gbaH0wQw8JQaF6cS8TCh%2FA%3D%3D",
+      "folder_id": "CMAYOR/2026/ISTC0/0042",
+      "contracting_body": "Gerencia de Infraestructures i Serveis de Telecom. I Certificació S.A.U.",
+      "title": "Servicio de actualización de un sistema de medición y análisis de redes de radiocomunicaciones para Istec",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "48461000",
+          "label": "Paquetes de software analítico o científico.",
+          "where": "project"
+        },
+        {
+          "code": "32000000",
+          "label": "Equipos de radio, televisión, comunicaciones y telecomunicaciones y equipos conexos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 31277.62,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\bradiocomunicaciones?\\b|\\bradiobase\\b|\\bantenas?\\b (telecom)"
+      ],
+      "hints": {
+        "categories": [
+          "datos",
+          "inteligencia_artificial",
+          "mantenimiento"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044531",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qplAGg037b%2FIGlsa0Wad%2Bw%3D%3D",
+      "folder_id": "L-CPS-PA-6-2026",
+      "contracting_body": "Dirección del Consorcio para el Diseño, la Construcción, el Equipamiento y la Explotación de la Plataforma Oceánica de Canarias",
+      "title": "Servicio de mantenimiento preventivo y correctivo de las instalaciones eléctricas de media tensión de la sede en tierra (LOTE 1); de las instalaciones de media tensión ubicadas en piedra santa (LOTE 2); y del centro de transformación de la plataforma offshore (LOTE 3) del Consorcio PLOCAN.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Instalaciones eléctricas de media tensión de la sede en tierra.",
+          "budget_without_tax": 9106.24
+        },
+        {
+          "id": "2",
+          "name": "Instalaciones de media tensión ubicadas en Piedra Santa (IECOM).",
+          "budget_without_tax": 40457.4
+        },
+        {
+          "id": "3",
+          "name": "Centro de transformación de la plataforma offshore.",
+          "budget_without_tax": 9460.2
+        }
+      ],
+      "cpv": [
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 59023.84,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)",
+        "\\bplataformas?\\b (lot:3)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087563",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1wBSCS%2Flknc%2B1TMyIiZmzw%3D%3D",
+      "folder_id": "C/221/2026",
+      "contracting_body": "Direccion General de la Sociedad de Promoción Exterior del Principado de Asturias, S.A. (ASTUREX)",
+      "title": "El objeto del contrato es la prestación del servicio de auditoría externa para la renovación (2027) y dos seguimientos (2028 y 2029) de la certificación del Sistema de Gestión de la Calidad, inicialmente conforme a UNE-EN ISO 9001:2015, incluyendo la transición obligatoria a la edición ISO 9001:2026, que se realizará junto con una de las auditorías de seguimiento durante el contrato.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79000000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79210000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 4800,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bsistemas? de gestion\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087573",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Cm8WZNpGV%2FYtm4eBPtV6eQ%3D%3D",
+      "folder_id": "CSF/2026/07",
+      "contracting_body": "Sociedad Pública de Infraestructuras y Medio Ambiente de Castilla y León S.A.",
+      "title": "Tratamientos Selvícolas (Podas) sobre chopo en 1.905,75 ha. en las subcuencas de los ríos de Castilla y León.",
+      "project": null,
+      "lots": [
+        {
+          "id": "01",
+          "name": "Lote nº. 1:Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 360,31 ha en la subcuenca del río Carrión.",
+          "budget_without_tax": 104338.16
+        },
+        {
+          "id": "02",
+          "name": "Lote nº. 2: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 148,84 ha en la subcuenca del río Cea.",
+          "budget_without_tax": 41581.5
+        },
+        {
+          "id": "03",
+          "name": "Lote nº. 3: Tratamientos selvícolas (podas de conformación de fuste plataforma) sobre chopo en 113,35 ha en la subcuenca del río Duero alto",
+          "budget_without_tax": 37627.14
+        },
+        {
+          "id": "04",
+          "name": "Lote nº. 4: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 125,89 ha en la subcuenca del río Esla alto",
+          "budget_without_tax": 39741.35
+        },
+        {
+          "id": "05",
+          "name": "Lote nº. 5: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 100,23 ha en las subcuencas del río Esla bajo",
+          "budget_without_tax": 27017.52
+        },
+        {
+          "id": "07",
+          "name": "Lote nº. 7: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 113,54 ha en la subcuenca del río Órbigo medio",
+          "budget_without_tax": 37404.47
+        },
+        {
+          "id": "08",
+          "name": "Lote nº. 8: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 154,47 ha en la subcuenca del río Pisuerga",
+          "budget_without_tax": 46906.58
+        },
+        {
+          "id": "09",
+          "name": "Lote nº. 9: Tratamientos selvícolas (podas de formación y conformación de fuste manual) sobre chopo en 102,70 ha en la subcuenca del río Pisuerga.",
+          "budget_without_tax": 24172.83
+        },
+        {
+          "id": "10",
+          "name": "Lote nº. 10: Tratamientos selvícolas (podas de formación y conformación de fuste manual) sobre chopo en 101,18 ha en las subcuencas de los ríos Porma y Torío.",
+          "budget_without_tax": 26848.37
+        },
+        {
+          "id": "11",
+          "name": "Lote nº. 11: Tratamientos selvícolas (podas de conformación de fuste plataforma) sobre chopo en 65,48 ha en la subcuenca del río Riaza.",
+          "budget_without_tax": 21091.08
+        },
+        {
+          "id": "12",
+          "name": "Lote nº. 12: Tratamientos selvícolas (podas de conformación de fuste plataforma) sobre chopo en 49,55 ha en la subcuenca del río Sil.",
+          "budget_without_tax": 15870.67
+        },
+        {
+          "id": "13",
+          "name": "Lote nº. 13: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 171,17 ha en la subcuenca del río Tera.",
+          "budget_without_tax": 44992.12
+        },
+        {
+          "id": "6",
+          "name": "Lote nº. 6: Tratamientos selvícolas (podas de formación y conformación de fuste plataforma) sobre chopo en 299,04 ha en la subcuenca del río Órbigo bajo",
+          "budget_without_tax": 92413.84
+        }
+      ],
+      "cpv": [
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:01"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:02"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:03"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:04"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:05"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:07"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:08"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:09"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:10"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:11"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:12"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:13"
+        },
+        {
+          "code": "77230000",
+          "label": null,
+          "where": "lot:6"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 560005.63,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (lot:01)",
+        "\\bplataformas?\\b (lot:02)",
+        "\\bplataformas?\\b (lot:03)",
+        "\\bplataformas?\\b (lot:04)",
+        "\\bplataformas?\\b (lot:05)",
+        "\\bplataformas?\\b (lot:07)",
+        "\\bplataformas?\\b (lot:08)",
+        "\\bplataformas?\\b (lot:11)",
+        "\\bplataformas?\\b (lot:12)",
+        "\\bplataformas?\\b (lot:13)",
+        "\\bplataformas?\\b (lot:6)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087595",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Engo4fIQz5k7%2B9FIQYNjeQ%3D%3D",
+      "folder_id": "PAS 3/2026",
+      "contracting_body": "Dirección del Consorcio Universitario del Centro Asociado de la UNED en Madrid-Sur",
+      "title": "Servicio de mantenimiento y asistencia técnica informática al Centro Asociado a la UNED en Madrid-Sur.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72611000",
+          "label": "Servicios de apoyo informático técnico.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 45454.55,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087637",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uux1sVh4naR9Zh%2FyRJgM8w%3D%3D",
+      "folder_id": "3057264A",
+      "contracting_body": "Alcaldía del Ayuntamiento de Vilamarxant",
+      "title": "La contratación del servicio integral de gestión tecnológica, asistencia&#xD;\nfuncional especializada y soporte operativo permanente en materia de recursos humanos, nómina, Seguridad&#xD;\nSocial, obligaciones tributarias derivadas de los rendimientos del trabajo y gestión presupuestaria del Capítulo I&#xD;\ndel Ayuntamiento de Vilamarxant.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72514300",
+          "label": "Servicios de gestión de instalaciones para el mantenimiento de sistemas informáticos.",
+          "where": "project"
+        },
+        {
+          "code": "48451000",
+          "label": "Paquetes de software de planificación de recursos empresariales.",
+          "where": "project"
+        },
+        {
+          "code": "48450000",
+          "label": "Paquetes de software de contabilización del tiempo o recursos humanos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 58000,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087675",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jkQ4pBo4CT1LAIVZdUs8KA%3D%3D",
+      "folder_id": "1940024D",
+      "contracting_body": "Alcaldia del Ayuntamiento de Estadilla",
+      "title": "Rampa de acceso accesible y adecuación museográfica de la Sala de los Trinitarios como Centro de Interpretación",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Rampa de acceso accesible",
+          "budget_without_tax": 22176.44
+        },
+        {
+          "id": "2",
+          "name": "Adecuación museográfica del Centro de Interpretación",
+          "budget_without_tax": 18838.6
+        }
+      ],
+      "cpv": [
+        {
+          "code": "45233260",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "92111000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "45316100",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "92521100",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "39154000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30231320",
+          "label": "Monitores de pantalla táctil.",
+          "where": "project"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "project"
+        },
+        {
+          "code": "45233260",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "45316100",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "39154000",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "lot:2"
+        },
+        {
+          "code": "92521100",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "30231320",
+          "label": "Monitores de pantalla táctil.",
+          "where": "lot:2"
+        },
+        {
+          "code": "92111000",
+          "label": null,
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "3",
+      "budget_without_tax": 41015.04,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\bbanera\\b|\\bplato de ducha\\b|\\brampas?\\b|\\bbarandillas?\\b|\\bitinerario peatonal\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087677",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=S8Q%2BK6lpzbz%2Fa9DgO%2BoYKQ%3D%3D",
+      "folder_id": "11L 2027 SAPA 3.1.1.0011",
+      "contracting_body": "Mesa-Comisión de Gobierno del Parlamento de Cantabria",
+      "title": "Servicio de soporte informático para la administración del Parlamento de Cantabria durante el año 2027 de unas 600 horas, que consistirá en la consultoría, asistencia y soporte técnico en materia de informática y de programación",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72253000",
+          "label": "Servicios de unidad de asistencia y de apoyo.",
+          "where": "project"
+        },
+        {
+          "code": "72253200",
+          "label": "Servicios de apoyo a sistemas.",
+          "where": "project"
+        },
+        {
+          "code": "72260000",
+          "label": "Servicios relacionados con el «software».",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 30000,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087699",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CIMZUXT8GilLAIVZdUs8KA%3D%3D",
+      "folder_id": "CG-2027/2815/0014",
+      "contracting_body": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+      "title": "El objeto del contrato es la contratación del servicio de asistencia técnica del sistema PACS y Visor DICOM de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267100",
+          "label": "Mantenimiento de «software» de tecnología de la información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 38610,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087754",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dx%2FugnhTb0vCfVQHDepjGQ%3D%3D",
+      "folder_id": "AS 36/2026",
+      "contracting_body": "Rectorado de la Universidad Nacional de Educación a Distancia",
+      "title": "Servicio de seguimiento y análisis de medios y noticias y elaboración del resumen de&#xD;\nprensa de la UNED.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72330000",
+          "label": "Servicios de normalización y clasificación de contenidos o datos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 24793.39,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087762",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2F8siIPfS5XUIYE3ZiZ%2BxmQ%3D%3D",
+      "folder_id": "01-26 909 Serv Com Sistema Temprana Alerta Tsunami",
+      "contracting_body": "Alcaldía del Ayuntamiento de Chipiona",
+      "title": "Renovación del servicio de comunicación del Sistema de Alerta Temprana por riesgo de Tsunami del municipio de Chipiona, incluyendo el mantenimiento de la conexión de comunicaciones entre las sirenas de alerta y el centro de control, el uso del software COMSIR y el mantenimiento y soporte técnico asociado.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72212517",
+          "label": "Servicios de desarrollo de software de TI.",
+          "where": "project"
+        },
+        {
+          "code": "31620000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "35121700",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3239.97,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\bservicios? de (comunicacion|publicidad|marketing)\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087775",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CjaG71ye%2FeOsNfRW6APEDw%3D%3D",
+      "folder_id": "2026COMP000265",
+      "contracting_body": "Alcaldía del Ayuntamiento de San Fernando de Henares",
+      "title": "Suministro de licencias de Microsoft 365&#xD;",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        },
+        {
+          "code": "48920000",
+          "label": "Paquetes de software ofimático.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 20215.54,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)",
+        "\\blicencias? (de )?(microsoft|office|windows|adobe|oracle|vmware|autodesk|sap|antivirus|citrix|veeam)\\b (licencias_sin_servicios)",
+        "\\b(microsoft|office) ?365\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087818",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2Fiadb8rGORXzAq95uGTrDQ%3D%3D",
+      "folder_id": "2026000388/AYTO/SERV/ABR_SP_SMPL",
+      "contracting_body": "Concejalía Delegada del Área Específica de Innovación, Digitalización Urbana, Promoción de la Inversión Tecnológica y Empresarial y Captación de Inversiones del Ayuntamiento de Málaga",
+      "title": "Soporte técnico y mantenimiento, medioambientalmente sostenible, del software de control horario del Ayuntamiento de Málaga.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 11200,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087830",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ibIDCvuMRdQtm4eBPtV6eQ%3D%3D",
+      "folder_id": "FB 27/2026",
+      "contracting_body": "Dirección de la Fundación Biodiversidad",
+      "title": "El objeto del contrato es el suministro de licencias y la prestación del servicio de copia de seguridad de los datos de Microsoft 365 en modalidad Software as a Service (SaaS), mediante la solución Veeam Data Cloud para Microsoft 365 o equivalente",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72910000",
+          "label": "Servicios de copia de seguridad.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 49000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "saas (title)",
+        "software as a service (title)",
+        "cloud (title)"
+      ],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)",
+        "\\b(microsoft|office) ?365\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "datos",
+          "saas_integraciones",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087844",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=l3HWRhysUQ3jHF5qKI4aaw%3D%3D",
+      "folder_id": "2026000407/AYTO/SUMIN/ABR_SP_SMPL",
+      "contracting_body": "Concejalía Delegada del Área Específica de Innovación, Digitalización Urbana, Promoción de la Inversión Tecnológica y Empresarial y Captación de Inversiones del Ayuntamiento de Málaga",
+      "title": "Arrendamiento de la licencia de software de composición documental FreeFlow VI eCompose",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48970000",
+          "label": "Paquetes de software para imprenta.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 10000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087865",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8DKAev8%2BW5RxseVhcqrkhw%3D%3D",
+      "folder_id": "2026000283/AYTO/SUMIN/ABR_SP_SMPL",
+      "contracting_body": "Concejalía Delegada del Área Específica de Innovación, Digitalización Urbana, Promoción de la Inversión Tecnológica y Empresarial y Captación de Inversiones del Ayuntamiento de Málaga",
+      "title": "Adquisición de licencias del software Microsoft Windows Server, Datacenter y Estándar, y Microsoft SQL Server Standard.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "windows server 2025 (ediciones datacenter y standard)",
+          "budget_without_tax": 19440
+        },
+        {
+          "id": "2",
+          "name": "SQL server 2025 standard core",
+          "budget_without_tax": 21125
+        }
+      ],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "48612000",
+          "label": "Sistema de gestión de base de datos.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48612000",
+          "label": "Sistema de gestión de base de datos.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 40565,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "sql (title)",
+        "sql server (title)",
+        "sql (lot:2)",
+        "sql server (lot:2)"
+      ],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)",
+        "\\bwindows server\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "datos",
+          "software"
+        ],
+        "subcategories": [
+          "bases_datos"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21087994",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BzTBrVh9Pqs%2B1TMyIiZmzw%3D%3D",
+      "folder_id": "CTR 5/2026",
+      "contracting_body": "Consejo Rector del Patronato Municipal Teatro de Rojas",
+      "title": "Implantación y mantenimiento de herramientas de gestión de nóminas y personal para el Patronato Municipal Teatro de Rojas.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "project"
+        },
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "48820000",
+          "label": "Servidores.",
+          "where": "project"
+        },
+        {
+          "code": "72224100",
+          "label": "Servicios de planificación de la implementación de sistemas.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 32000,
+      "signal_strength": "strong",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088013",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FeLKjDAStGl%2FP7lJ7Fu0SA%3D%3D",
+      "folder_id": "2026-091",
+      "contracting_body": "Presidencia de la Autoridad Portuaria de la Bahía de Algeciras",
+      "title": "Servicio de elaboración de los trabajos de auditoría de certificación del Sistema de Cumplimiento Normativo y Prevención de Riesgos Penales de la Autoridad Portuaria de la Bahía de Algeciras, según la norma UNE 19601:2025 Sistema de gestión de compliance penal.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79132000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 33000,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bsistemas? de gestion\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088030",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XDbYtxm3%2FlOFQ%2FlhRK79lA%3D%3D",
+      "folder_id": "SU13826005229",
+      "contracting_body": "Gerencia de la Universidad de Castilla-La Mancha",
+      "title": "Suministro de cesión de derechos de uso sobre el software signals chemdraw",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 58200,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088069",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OIj%2FqnbOY8AeC9GJQOEBkQ%3D%3D",
+      "folder_id": "PMI-130/2026",
+      "contracting_body": "Aena. Dirección del Aeropuerto de Palma de Mallorca",
+      "title": "Servicio De Mto Del Sw Asociado Al Sistema De Control De Accesos Basados En Cilindros De Apertura Mecatrónica En El Aeropuerto De Pmi",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 14005.98,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088107",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=L4w1XQPGzOKHCIsjvJ3rhQ%3D%3D",
+      "folder_id": "5026/2026",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Torredelcampo",
+      "title": "Arrendamiento de 4 carrozas y 4 plataformas e iluminación para la cabalgata de reyes magos 2027",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "34223000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 20000,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088142",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zh0YKmLzRySOUi78BmzhOQ%3D%3D",
+      "folder_id": "PASS3521-2026",
+      "contracting_body": "Alcaldia del Ayuntamiento de Alovera",
+      "title": "Suministro de Licencias y Módulos del Programa Informático PRESTO",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 20133,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bprogramas? informat\\w*\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088202",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IciZg56G7vOqb7rCcv76BA%3D%3D",
+      "folder_id": "GE. 48/2026",
+      "contracting_body": "Gerencia de Limpieza Pública y Protección Ambiental Sociedad Anónima Municipal (LIPASAM)",
+      "title": "Estudio de satisfacción de las partes interesadas en el marco del sistema de gestión de la calidad ISO 9001 y el reglamento europeo de gestión y auditoría medioambiental (EMAS).",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79342310",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79342311",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 8250,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bsistemas? de gestion\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    }
+  ]
+}
