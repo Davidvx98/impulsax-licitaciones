@@ -1,0 +1,911 @@
+{
+  "key": "placsp-643-21035366",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-12T01:52:16+01:00",
+  "changes": "Corregidas citas y números de página observados en la validación: 1) what.summary.sources.0 corregida a página 47; 2) money.vat_amount.sources.0 ajustada la cita literal para coincidir exactamente con el texto de la página 50; 3) money.execution_period.sources.0 acortada la cita a 20 palabras (límite de 25); 4) criteria.price_formula.sources.0 reemplazada la fórmula matemática (cuyos caracteres tipográficos causaban desajuste en el texto extraído) por la frase introductoria literal de la pág. 55; 5) deadline.submission_url.sources.0 ampliada la cita a 15 palabras para cumplir el mínimo de 5; 6) deadline.required_documentation.sources.0 eliminadas elipsis inventadas y sustituida por cita literal continua de 13 palabras; 7) solvency.registries.sources.0 acortada a 24 palabras para no superar el límite de 25; 8) solvency.security_ens.sources.0 ampliada a 11 palabras para cumplir el mínimo; 9) difficulty.factors (workload y bid_preparation) citas corregidas sin elipsis en páginas 51 y 49.",
+  "fits_confirmed": "no",
+  "exclusion_reason": "servicio_tic_fuera_de_objeto",
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-888c6c4623",
+    "technical-ab6beae8aa",
+    "general-89eed58f4f",
+    "general-b89058e14f",
+    "general-2cda063467",
+    "general-e892472198",
+    "general-82bdf7b1d0",
+    "general-52bb7d1f2f",
+    "general-4484afda31",
+    "general-42d29ec5a1"
+  ],
+  "what": {
+    "summary": {
+      "value": "Servicio de actualización de un sistema de medición y análisis de redes de radiocomunicaciones para Istec, incluyendo el mantenimiento del software profesional existente, el suministro de tres terminales móviles nuevos y la migración de las tres licencias portátiles de medición a los nuevos dispositivos. NOTA: Este expediente fue objeto de desistimiento por parte del órgano de contratación el 10 de diciembre de 2026 debido a una deficiencia en el cálculo del presupuesto base de licitación.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 47,
+          "section": "Anexo I - Apartado A",
+          "quote": "El objeto de la presente contratación es el “Servicio de actualización de un sistema de medición y análisis de redes de radiocomunicaciones”."
+        },
+        {
+          "doc_id": "general-42d29ec5a1",
+          "doc_type": "OTRO",
+          "page": 4,
+          "section": "RESUELVO",
+          "quote": "Acordar, al amparo del artículo 152.4 de la LCSP, el desistimiento del procedimiento de adjudicación del expediente CMAYOR/2026/ISTC0/0042"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Actualización y mantenimiento durante doce meses del software existente de adquisición, análisis y posprocesado de campañas de medida radioeléctrica en movilidad",
+        "Suministro de tres terminales móviles nuevos, compatibles y validados para ejecutar el software portátil de medición",
+        "Transferencia, reasignación y activación de las tres licencias existentes de software de medición portátil desde los terminales actuales a los tres nuevos dispositivos"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Alcance",
+          "quote": "Actualización y mantenimiento durante doce meses del software existente de adquisición, análisis y posprocesado de campañas de medida radioeléctrica en movilidad"
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Alcance",
+          "quote": "Suministro de tres (3) terminales móviles nuevos, compatibles y validados para ejecutar el software portátil de medición"
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Alcance",
+          "quote": "Transferencia, reasignación y activación de las tres licencias existentes de software de medición portátil desde los terminales actuales a los tres nuevos dispositivos"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Medición y registro de parámetros de GSM, WCDMA/HSPA, LTE y 5G NR",
+        "Identificación del operador, tecnología y banda, celda servidora y vecinas, niveles de potencia y parámetros de calidad de señal",
+        "Pruebas de voz y datos, navegación web, subida y descarga de archivos",
+        "Control y adquisición de medidas de escáner radioeléctrico multitecnología y terminales de prueba"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.2. Migración de las tres licencias del sistema portátil de medición",
+          "quote": "Medición y registro de parámetros de GSM, WCDMA/HSPA, LTE y 5G NR, conforme a las capacidades del terminal y las licencias activas."
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4.3. Actualización del sistema profesional de medición y análisis radioeléctrico",
+          "quote": "La plataforma profesional existente integra el control de un escáner radioeléctrico multitecnología, la adquisición de medidas pasivas y activas"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Redes 4G LTE y 5G NR (NSA y SA)",
+        "Sistema operativo Android en los terminales móviles"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "4.1. Características técnicas mínimas de los terminales móviles",
+          "quote": "Compatibilidad con redes 4G LTE y 5G NR"
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "4.1. Características técnicas mínimas de los terminales móviles",
+          "quote": "Android, en versión compatible con el sistema a trasladar"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Tres terminales móviles nuevos suministrados, configurados y licenciados",
+        "Software profesional actualizado a la última versión estable",
+        "Informe de actuación con fechas, tareas ejecutadas, incidencias y resolución",
+        "Relación de terminales suministrados, licencias transferidas y pruebas de funcionamiento"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1. Características técnicas mínimas de los terminales móviles",
+          "quote": "Entregarse con el software de medida instalado, configurado, licenciado y plenamente operativo."
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 9,
+          "section": "6. Documentación a entregar",
+          "quote": "Informe de actuación con fechas, tareas ejecutadas, incidencias y resolución."
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Interoperabilidad entre el software portátil de medición y el software profesional de adquisición y análisis radioeléctrico existente mediante importación o integración de archivos de medida"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1. Características técnicas mínimas de los terminales móviles",
+          "quote": "Garantizar la interoperabilidad con el software profesional de adquisición y análisis radioeléctrico existente"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Actualización y mantenimiento durante doce meses del software existente de adquisición, análisis y posprocesado de campañas de medida"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "3. Alcance",
+          "quote": "Actualización y mantenimiento durante doce meses del software existente de adquisición, análisis y posprocesado de campañas de medida radioeléctrica en movilidad"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-ab6beae8aa",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento de la normativa nacional y de la Unión Europea en materia de protección de datos",
+        "Cumplimiento del Decreto 66/2012, de 27 de abril, del Consell, por el que se establece la Política de Seguridad de la Información de la Generalitat"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "35.6. Obligaciones del contratista",
+          "quote": "El contratista será responsable de la seguridad y buen uso de la información, y en tal sentido está obligado al cumplimiento del Decreto 66/2012"
+        },
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 32,
+          "section": "35.7. Obligaciones del contratista",
+          "quote": "El adjudicatario está obligado a respetar la normativa vigente en materia de protección de datos"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Un responsable de Servicio de Asistencia Técnica (más de 10 años de experiencia)",
+        "Un técnico de Servicio Asistencia (más de 10 años de experiencia)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 51,
+          "section": "Anexo I - Apartado E",
+          "quote": "Se ha partido de las categorías del sector de ingeniería, en concreto de los perfiles “Técnico/a de Servicio Asistencia” (>10 años de experiencia), “Responsable de Servicio de Asistencia Técnica” (>10 años de experiencia)”."
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 31277.62,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 50,
+          "section": "Anexo I - Apartado E",
+          "quote": "El Presupuesto Base de Licitación (PBL) del contrato, asciende al importe de 31.277,62 euros más 6.568,30 euros en concepto de IVA (21%)"
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 6568.3,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 50,
+          "section": "Anexo I - Apartado E",
+          "quote": "asciende al importe de 31.277,62 euros más 6.568,30 euros en concepto de IVA (21%)"
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 50,
+          "section": "Anexo I - Apartado E",
+          "quote": "más 6.568,30 euros en concepto de IVA (21%)"
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 37845.92,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 50,
+          "section": "Anexo I - Apartado E",
+          "quote": "ascendiendo al importe total de 37.845,92 euros, IVA incluido."
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 31277.62,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 52,
+          "section": "Anexo I - Apartado E",
+          "quote": "El valor estimado del contrato (VEC) asciende a la cantidad de 31.277,62 euros, IVA excluido."
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "12 meses",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 57,
+          "section": "Anexo I - Apartado R",
+          "quote": "El plazo de ejecución del servicio será de 12 meses, desde la fecha de notificación de la adjudicación del contrato."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "12 meses desde la notificación de la adjudicación. Plazo máximo de entrega de equipos actualizados: 3 meses desde el día siguiente a la publicación de la formalización."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 57,
+          "section": "Anexo I - Apartado R",
+          "quote": "El plazo de ejecución del servicio será de 12 meses, desde la fecha de notificación de la adjudicación del contrato."
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "No se contempla la posibilidad de prorrogar el contrato.",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 57,
+          "section": "Anexo I - Apartado R",
+          "quote": "No se contempla la posibilidad de prorrogar el contrato."
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Integra, tras la comprobación técnica de la actualización de los sistemas mediante transferencia bancaria.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 60,
+          "section": "Anexo I - Apartado W",
+          "quote": "Integra, tras la comprobación técnica de la actualización de los sistemas. Los pagos se realizarán mediante transferencia bancaria"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "No se contemplan pagos parciales.",
+        "allowed": false
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 60,
+          "section": "Anexo I - Apartado W"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Pago íntegro tras la comprobación técnica de la actualización de los sistemas y presentación de factura electrónica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 60,
+          "section": "Anexo I - Apartado W",
+          "quote": "Integra, tras la comprobación técnica de la actualización de los sistemas."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía provisional ni definitiva por aplicación del artículo 159.6.f) de la LCSP.",
+        "provisional": "No se exige",
+        "definitive": "No se exige"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 53,
+          "section": "Anexo I - Apartado J",
+          "quote": "No se exige, conforme al Acuerdo del Consell de 26 de marzo de 2010."
+        },
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 56,
+          "section": "Anexo I - Apartado P",
+          "quote": "No es exigible por aplicación del artículo 159.6.f) de la LCSP."
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 55,
+          "section": "Anexo I - Apartado LL",
+          "quote": "Oferta económica (Criterio 1): Hasta 100 puntos"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 100,
+        "kind": "price",
+        "how_calculated": "Se concederá una puntuación proporcional a la baja presentada por cada oferta mediante fórmula matemática.",
+        "min_threshold": {
+          "points": null,
+          "text": "No se establece umbral mínimo."
+        },
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "PCAP",
+            "page": 55,
+            "section": "Anexo I - Apartado LL",
+            "quote": "Oferta económica (Criterio 1): Hasta 100 puntos"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "Poi = [1 - ((Oi - Om) / (IL * Vp))] * P",
+        "formula_normalized": "Poi = (1 - (Oi - Om) / (IL * Vp)) * P",
+        "variables": [
+          {
+            "symbol": "Poi",
+            "meaning": "puntuación que otorga la fórmula a la Oferta i"
+          },
+          {
+            "symbol": "P",
+            "meaning": "Puntuación máxima otorgada a este criterio"
+          },
+          {
+            "symbol": "Om",
+            "meaning": "es la oferta económica más barata"
+          },
+          {
+            "symbol": "Oi",
+            "meaning": "es la oferta económica que se está valorando"
+          },
+          {
+            "symbol": "IL",
+            "meaning": "Importe de licitación"
+          },
+          {
+            "symbol": "Vp",
+            "meaning": "Valor de ponderación (1)"
+          }
+        ],
+        "rounding": "No especificado"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 55,
+          "section": "Anexo I - Apartado LL",
+          "quote": "Se concederá una puntuación proporcional a la baja presentada por cada oferta, según la siguiente fórmula:"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se establecen los siguientes parámetros para determinar que el precio ofertado está incurso en una presunción de temeridad: 1. Cuando, concurriendo un solo licitador, sea inferior al presupuesto base de licitación en más de 25 unidades porcentuales. 2. Cuando concurran dos licitadores, la que sea inferior en más de 20 unidades porcentuales a la otra oferta. 3. Cuando concurran tres licitadores, las que sean inferiores en más de 10 unidades porcentuales a la media aritmética de las ofertas presentadas... 4. Cuando concurran cuatro o más licitadores...",
+        "legal_reference": "Artículo 149 de la LCSP",
+        "normative_explanation": {
+          "text": "Identificación de ofertas anormalmente bajas conforme a parámetros objetivos según número de licitadores concurrentes y el artículo 149 de la LCSP.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Requerimiento de justificación detallada al licitador, valoración técnica y exclusión en caso de estimarse inviable."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 55,
+          "section": "Anexo I - Apartado M",
+          "quote": "Se establecen los siguientes parámetros para determinar que el precio ofertado está incurso en una presunción de temeridad"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-28T10:00:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ],
+      "note": "Fecha obtenida del XML oficial contrastada con la publicación en perfil de contratante (plazo de 10 días hábiles desde el anuncio del 10-12-2026 tras rectificación). NOTA: El procedimiento fue posteriormente desistido el 10-12-2026."
+    },
+    "date": {
+      "value": "2026-12-28",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "time": {
+      "value": "10:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [],
+      "note": "Hora de España sin zona explícita en el XML."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 49,
+          "section": "Anexo I - Apartado C",
+          "quote": "Plataforma de Contratación del Sector Público."
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "11.2",
+          "quote": "a través de la dirección https://contrataciondelestado.es/, y una vez dentro, accediendo al área licitaciones"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procedimiento abierto simplificado en su modalidad especialmente sumaria (artículo 159.6 de la LCSP) con sobre único electrónico.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "13. Procedimiento de adjudicación",
+          "quote": "El contrato se adjudicará mediante procedimiento abierto simplificado en su modalidad especialmente sumaria que prevé el artículo 159.6 de la LCSP"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Modelo DEUC (incluyendo subcontratistas o entidades de solvencia si procede)",
+        "Declaración responsable según Anexo II del PCAP",
+        "Compromiso UTE, en su caso, según Anexo III del PCAP",
+        "Declaración de confidencialidad según Anexo IV del PCAP",
+        "Proposición económica evaluable mediante fórmulas matemáticas según Anexo V del PCAP"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 49,
+          "section": "Anexo I - Apartado D",
+          "quote": "Se incluirá la siguiente documentación: 1. Modelo DEUC. En caso de existir subcontratación"
+        }
+      ]
+    },
+    "rectifications": [
+      {
+        "date": "2026-12-10",
+        "description": "Rectificación del expediente / actualización de importes y pliegos",
+        "sources": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "RECTIFICACION"
+          }
+        ]
+      }
+    ]
+  },
+  "solvency": {
+    "economic": {
+      "value": "Conforme al artículo 159.6.b) LCSP, se exime a los licitadores de su acreditación.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 53,
+          "section": "Anexo I - Apartado L",
+          "quote": "Conforme al artículo 159.6.b) LCSP, se exime a los licitadores de su acreditación."
+        }
+      ]
+    },
+    "technical": {
+      "value": "Conforme al artículo 159.6.b) LCSP, se exime a los licitadores de su acreditación.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 54,
+          "section": "Anexo I - Apartado L",
+          "quote": "Conforme al artículo 159.6.b) LCSP, se exime a los licitadores de su acreditación."
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "registries": {
+      "value": [
+        "Todos los licitadores que se presenten a licitaciones realizadas a través de este procedimiento simplificado deberán estar inscritos en el Registro Oficial de Licitadores y Empresas Clasificadas del Sector Público (ROLECE) o en el Registro de la correspondiente Comunidad Autónoma."
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "4.1. Aptitud para contratar",
+          "quote": "Todos los licitadores que se presenten a licitaciones realizadas a través de este procedimiento simplificado deberán estar inscritos en el Registro Oficial de Licitadores"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP",
+          "page": 62,
+          "section": "Anexo I - Apartado Z",
+          "quote": "Obligaciones del contratista respecto al Esquema Nacional de Seguridad (ENS) No procede."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-888c6c4623",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "exclusion_risks": []
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 3.2,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 2,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 2.8,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 4,
+        "justification": "Actualización y soporte de software de medición radioeléctrica y migración de licencias a nuevos terminales móviles comerciales con Android, sin desarrollo de software a medida.",
+        "references": [
+          {
+            "doc_id": "technical-ab6beae8aa",
+            "doc_type": "PPT",
+            "page": 4,
+            "section": "3. Alcance",
+            "quote": "Actualización y mantenimiento durante doce meses del software existente de adquisición"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "Procedimiento abierto simplificado sumario (art. 159.6 LCSP) que exime de solvencia económica y técnica. Solo se requiere inscripción en ROLECE.",
+        "references": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "PCAP",
+            "page": 53,
+            "section": "Anexo I - Apartado L",
+            "quote": "Conforme al artículo 159.6.b) LCSP, se exime a los licitadores de su acreditación."
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Interoperabilidad entre el software portátil instalado en los terminales y la plataforma profesional de análisis existente.",
+        "references": [
+          {
+            "doc_id": "technical-ab6beae8aa",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "4.1. Características técnicas mínimas",
+            "quote": "Garantizar la interoperabilidad con el software profesional de adquisición y análisis radioeléctrico existente"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 2,
+        "justification": "Suministro de 3 terminales, transferencia de 3 licencias y mantenimiento/actualización de software durante 12 meses, con un equipo estimado de 2 perfiles (380-550 horas de técnico).",
+        "references": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "PCAP",
+            "page": 51,
+            "section": "Anexo I - Apartado E",
+            "quote": "Se estima una dedicación de 36 horas para el perfil de responsable de Servicio de Asistencia Técnica, 550 horas para el perfil de Técnico/a"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Plazo máximo de entrega de equipos actualizados de 3 meses desde la formalización, con duración total de 12 meses.",
+        "references": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "PCAP",
+            "page": 57,
+            "section": "Anexo I - Apartado R",
+            "quote": "El plazo máximo de entrega de todos los equipos actualizados será de 3 meses"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 2,
+        "justification": "Licitación con sobre único electrónico, DEUC, declaración responsable y oferta económica según Anexo V.",
+        "references": [
+          {
+            "doc_id": "legal-888c6c4623",
+            "doc_type": "PCAP",
+            "page": 49,
+            "section": "Anexo I - Apartado D",
+            "quote": "Sobre único: Documentación administrativa del cumplimiento de los requisitos previos (documentación administrativa) y proposición económica"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "El expediente fue objeto de desistimiento formalizado por resolución del órgano de contratación de Istec de fecha 10 de diciembre de 2026, al amparo del artículo 152.4 de la LCSP, debido a una deficiencia en la preparación económica (omisión de horas dedicadas a pruebas, testeo, verificación y validación en el cálculo del Presupuesto Base de Licitación).",
+    "El encaje de la licitación se califica como 'no' con exclusión 'servicio_tic_fuera_de_objeto' (suministro de equipos de radiocomunicaciones y mantenimiento de software propietario de instrumentación técnica), ya que no constituye desarrollo de software, web ni servicios de IA/automatización para Impulsax, sino la actualización y mantenimiento de un sistema especializado de medición y análisis radioeléctrico (instrumentación y terminales de red móvil).",
+    "Se han detectado variaciones en el presupuesto base de licitación entre la aprobación inicial (23.638,16 € sin IVA) y la versión rectificada de los pliegos (31.277,62 € sin IVA), debidas precisamente al error de cálculo y posterior desistimiento."
+  ]
+}

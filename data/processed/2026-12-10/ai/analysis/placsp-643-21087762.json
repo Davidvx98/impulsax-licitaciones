@@ -1,0 +1,885 @@
+{
+  "key": "placsp-643-21087762",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-12T02:16:49+01:00",
+  "changes": "Corregidas las citas de what.functionalities y what.maintenance para evitar fragmentos afectados por texto marginal del CSV extraído en technical-9c96774f8b.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "saas_integraciones"
+  ],
+  "subcategories": [],
+  "documents_read": [
+    "legal-cb68a621ac",
+    "technical-9c96774f8b",
+    "general-4b45160dc5",
+    "general-96b3ce172b",
+    "general-e3840659be",
+    "general-3e22d53baf"
+  ],
+  "what": {
+    "summary": {
+      "value": "Renovación del servicio de comunicación del Sistema de Alerta Temprana por riesgo de Tsunami del municipio de Chipiona, incluyendo el mantenimiento de la conexión de comunicaciones VPN 3G/4G entre las sirenas de alerta y el centro de control, el uso del software propietario COMSIR y el soporte técnico asociado.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "B) OBJETO DEL CONTRATO",
+          "quote": "renovación del servicio de comunicación del Sistema de Alerta Temprana por Riesgo de Tsunami del municipio de Chipiona"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Garantizar la operatividad continua del enlace de comunicaciones 3G/4G vía VPN entre las sirenas y el Centro de Control",
+        "Mantener activa y actualizada la licencia/cuota de uso del software COMSIR",
+        "Prestar el mantenimiento y soporte técnico necesarios para asegurar el correcto funcionamiento del sistema"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Cuota de uso anual del software COMSIR (SCADA de telecontrol), de titularidad"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Mantenimiento y soporte técnico necesarios para asegurar el correcto"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Telecontrol de sistemas de aviso acústico a la población mediante el software SCADA COMSIR",
+        "Gestión y supervisión de las comunicaciones entre las sirenas de aviso y el centro de control"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-4b45160dc5",
+          "doc_type": "OTRO",
+          "page": 1,
+          "section": "CERTIFICADO FABRICANTE",
+          "quote": "Scada para el Telecontrol de Sistemas de Aviso Acústico a la población de Chipiona"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 1,
+          "section": "2. Justificación",
+          "quote": "dotado del software COMSIR (SCADA de telecontrol), prestado bajo la modalidad de"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Software COMSIR",
+        "Conectividad de datos 3G/4G mediante VPN"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Cuota de uso anual del software COMSIR (SCADA de telecontrol)"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Servicio anual de comunicación de datos 3G/4G operativo",
+        "Cuota de uso anual del software COMSIR activa",
+        "Informes o conformidad periódica de la Delegación de Protección Civil"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "8. Entrega y recepción",
+          "quote": "la recepción se formalizará mediante la conformidad periódica emitida por la Delegación de Protección Civil"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Enlace de comunicaciones entre las dos sirenas de aviso a la población y el Centro de Control"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas de aviso a la población y el Centro de Control"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento y soporte técnico necesarios para asegurar el correcto funcionamiento del sistema",
+        "Actualizaciones necesarias del software COMSIR para mantener su plena funcionalidad"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "9. Obligaciones específicas",
+          "quote": "Garantizar la disponibilidad y el soporte técnico exclusivo del sistema, al no existir"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "2. Justificación",
+          "quote": "única empresa técnica y legalmente capacitada para su comercialización, mantenimiento y modificación, sin que exista distribuidor,"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Conectividad mediante VPN segura entre sirenas y centro de control"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "4. Condiciones y características del Servicios",
+          "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Personal técnico especializado del fabricante exclusivo para el soporte y mantenimiento del software COMSIR"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "general-96b3ce172b",
+          "doc_type": "OTRO",
+          "page": 2,
+          "section": "Informe de insuficiencia de medios",
+          "quote": "El ayuntamiento no cuenta entre su personal con perfiles técnicos especializados en ingeniería de telecomunicaciones"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 3239.97,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Tres mil doscientos treinta y nueve euros con noventa y siete céntimos de euro (3.239,97 €) exento de IVA."
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 680.39,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "IVA aplicable: 21% Seiscientos ochenta mil con treinta y nueve céntimos de euro (680,39 €) anual."
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "IVA aplicable: 21% Seiscientos ochenta mil con treinta y nueve céntimos de euro (680,39 €) anual."
+        }
+      ]
+    },
+    "budget_with_tax": {
+      "value": 3920.36,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "technical-9c96774f8b",
+          "doc_type": "PPT",
+          "page": 3,
+          "section": "7. Oferta Económica",
+          "quote": "lo que supone un total anual de 3.920,36 € (IVA incluido)"
+        }
+      ],
+      "note": "Importe anual calculado como la suma del presupuesto base de licitación anual (3.239,97 €) y el IVA (680,39 €)."
+    },
+    "estimated_value": {
+      "value": 12959.88,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Doce mil novecientos cincuenta y nueve euros con ochenta y ochos céntimos de euro (12.959,88 €) exento de IVA."
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "Dos (2) años",
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 39,
+          "section": "E) PLAZO DE EJECUCIÓN/DURACIÓN DEL CONTRATO",
+          "quote": "El contrato tendrá una duración de (2) años, con prórrogas de (1+1)."
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "Dos años prorrogables por un año hasta un máximo de dos prórrogas"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 39,
+          "section": "E) PLAZO DE EJECUCIÓN/DURACIÓN DEL CONTRATO",
+          "quote": "El contrato tendrá una duración de dos (2) años, prorrogables por un (1) año hasta un máximo de dos (2) prórrogas"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "Dos (1+1) años adicionales, hasta un máximo de dos prórrogas",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 39,
+          "section": "E) PLAZO DE EJECUCIÓN/DURACIÓN DEL CONTRATO",
+          "quote": "El contrato tendrá una duración de dos (2) años, prorrogables por un (1) año hasta un máximo de dos (2) prórrogas"
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Previa presentación de factura correspondiente al servicio realizado, de conformidad con lo establecido en el artículo 198 de Ley 9/2017 LCSP.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Previa presentación de factura correspondiente al servicio realizado, de conformidad con lo establecido en el artículo 198 de Ley 9/2017 LCSP."
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Previa presentación de factura correspondiente al servicio realizado, conforme al artículo 198 de la LCSP"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 38,
+          "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+          "quote": "Previa presentación de factura correspondiente al servicio realizado, de conformidad con lo establecido en el artículo 198 de Ley 9/2017 LCSP."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "No se exige garantía provisional, definitiva ni complementaria.",
+        "provisional": "No",
+        "definitive": "No",
+        "complementary": "No"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 39,
+          "section": "F) GARANTÍAS Y RECEPCIÓN DEL CONTRATO",
+          "quote": "Provisional: No Asciende a: …..% Definitiva: No Asciende a: …..%"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "M) CRITERIOS DE VALORACIÓN PARA LA ADJUDICACIÓN",
+          "quote": "A.- MEJOR OFERTA ECONÓMICA.- Con una valoración de 0 a 100 puntos:"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Oferta económica",
+        "max_points": 90,
+        "kind": "price",
+        "how_calculated": "PO = Max.p. X MO / OC, siendo Max.p. 90 puntos.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-cb68a621ac",
+            "doc_type": "PCAP",
+            "page": 40,
+            "section": "M) CRITERIOS DE VALORACIÓN PARA LA ADJUDICACIÓN",
+            "quote": "Máx. p.= máximo de puntos (90 puntos)."
+          }
+        ]
+      },
+      {
+        "name": "Mejoras",
+        "max_points": 10,
+        "kind": "improvements",
+        "how_calculated": "Por cada suministro de motosierra a batería de 36V nominal... 5 puntos, hasta un total de 10 puntos.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-cb68a621ac",
+            "doc_type": "PCAP",
+            "page": 48,
+            "section": "ANEXO II - MODELO DE PROPOSICIÓN ECONÓMICA (Mejora)",
+            "quote": "Por cada suministro de motosierra a batería de 36V nominal, 1,45 kW de potencia, velocidad de cadena a potencia máxima de 20 m/s, motor sin escobillas eficiente, freno de cadena que se activa por inercias, incluida batería y sin coste adicional para el Ilmo. Ayto de Chipiona, 5 puntos, hasta un total de 10 puntos."
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "PO = Max.p. X MO / OC",
+        "formula_normalized": "PO = Max_p * (MO / OC)",
+        "variables": [
+          {
+            "symbol": "PO",
+            "meaning": "puntos a otorgar a la oferta que se está valorando"
+          },
+          {
+            "symbol": "Max.p.",
+            "meaning": "máximo de puntos (90 puntos)"
+          },
+          {
+            "symbol": "MO",
+            "meaning": "mejor oferta económica de precio más bajo"
+          },
+          {
+            "symbol": "OC",
+            "meaning": "oferta que se está considerando"
+          }
+        ],
+        "rounding": "No especificado"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "M) CRITERIOS DE VALORACIÓN PARA LA ADJUDICACIÓN",
+          "quote": "PO = Max.p. X MO /O C"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "1. En el supuesto de que exista un solo licitador, se considerará, en principio, desproporcionada o temeraria la oferta que sea inferior al presupuesto base de licitación en más de 25 unidades porcentuales. 2. En el supuesto de que exista dos licitadores, se considerará, en principio, desproporcionada o temeraria la oferta que sea inferior al presupuesto base de licitación en más de 20 unidades porcentuales.",
+        "legal_reference": "Artículo 149 de la LCSP 2017",
+        "normative_explanation": {
+          "text": "Criterios específicos basados en el número de licitadores para identificar ofertas anormalmente bajas y tramitar el procedimiento de contradicción del art. 149 LCSP.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Se solicitará el asesoramiento técnico del servicio correspondiente y se tramitará el procedimiento previsto en el artículo 149 de la LCSP 2017."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 41,
+          "section": "M) CRITERIOS DE VALORACIÓN - Ofertas anormalmente bajas",
+          "quote": "En el supuesto de que exista un solo licitador, se considerará, en principio, desproporcionada o temeraria la oferta que sea inferior al presupuesto base de licitación en más de 25 unidades porcentuales."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2026-12-24T23:59:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "I) PLAZO Y LUGAR DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "Diez días hábiles contados desde la fecha de publicación del anuncio en la PLACE"
+        }
+      ]
+    },
+    "date": {
+      "value": "2026-12-24",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "I) PLAZO Y LUGAR DE PRESENTACIÓN DE PROPOSICIONES"
+        }
+      ]
+    },
+    "time": {
+      "value": "23:59:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "pending_review",
+      "origin": "computed",
+      "sources": [],
+      "note": "Zona horaria asumida por defecto para España peninsular."
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "I) PLAZO Y LUGAR DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "https://contrataciondelestado.es"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=IO5He6b%2BPE4QK2TEfXGy%2BA%3D%3D",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "I) PLAZO Y LUGAR DE PRESENTACIÓN DE PROPOSICIONES",
+          "quote": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=IO5He6b%2BPE4QK2TEfXGy%2BA%3D%3D"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Presentación electrónica a través de la Plataforma de Contratación del Sector Público",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 9,
+          "section": "Cláusula 15.- Presentación de proposiciones",
+          "quote": "La presentación de proposiciones se llevará a cabo utilizando medios electrónicos"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Declaración responsable conforme al ANEXO I (DEUC / Artículo 159.4.c LCSP)",
+        "Designación de dirección de correo electrónico habilitada",
+        "Oferta económica y documentación de criterios evaluables mediante fórmulas (ANEXO II)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 11,
+          "section": "Cláusula 16.- Contenido de las proposiciones",
+          "quote": "Declaración responsable conforme al ANEXO I"
+        },
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "Cláusula 16.- Contenido de las proposiciones (Sobre B)",
+          "quote": "Se incluirá la oferta económica y la restante documentación relativa a criterios evaluables mediante fórmulas."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "NO PROCEDE",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "K) DOCUMENTOS ACREDITATIVOS DE LA SOLVENCIA ECONÓMICA",
+          "quote": "Solvencia económica: (NO PROCEDE)"
+        }
+      ]
+    },
+    "technical": {
+      "value": "NO PROCEDE",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40,
+          "section": "K) DOCUMENTOS ACREDITATIVOS DE LA SOLVENCIA ECONÓMICA",
+          "quote": "Solvencia técnica: (NO PROCEDE)"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 40
+        }
+      ]
+    },
+    "certifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "registries": {
+      "value": "Certificado expedido por ROLECE o inscripción en el Registro Oficial de Licitadores",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP",
+          "page": 12,
+          "section": "Cláusula 16.- Contenido de las proposiciones",
+          "quote": "El licitador deberá presentar en este sobre documento acreditativo de su inscripción en el Registro de Licitadores del Sector Público"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-cb68a621ac",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "exclusion_risks": []
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 2.9,
+      "label": "Fácil"
+    },
+    "administrative": {
+      "score": 2.3,
+      "label": "Muy fácil"
+    },
+    "global": {
+      "score": 2.8,
+      "label": "Fácil"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 3,
+        "justification": "Contrato de renovación de servicios de comunicación y mantenimiento de software SCADA (COMSIR) existente.",
+        "references": [
+          {
+            "doc_id": "technical-9c96774f8b",
+            "doc_type": "PPT",
+            "page": 2,
+            "section": "4. Condiciones y características del Servicios",
+            "quote": "Servicio anual de comunicación de datos 3G/4G mediante VPN entre las dos sirenas"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 2,
+        "justification": "Procedimiento negociado sin publicidad por exclusividad con requisitos de solvencia muy reducidos (no procede solvencia técnica/económica específica más allá de la habilitación por exclusividad).",
+        "references": [
+          {
+            "doc_id": "legal-cb68a621ac",
+            "doc_type": "PCAP",
+            "page": 40,
+            "section": "K) DOCUMENTOS ACREDITATIVOS DE LA SOLVENCIA",
+            "quote": "Solvencia económica: (NO PROCEDE) Solvencia técnica: (NO PROCEDE)"
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 3,
+        "justification": "Mantenimiento del enlace de comunicaciones ya instalado entre las sirenas de alerta y el centro de control.",
+        "references": [
+          {
+            "doc_id": "technical-9c96774f8b",
+            "doc_type": "PPT",
+            "page": 2,
+            "section": "3. Alcance",
+            "quote": "mediante el mantenimiento del enlace de comunicaciones entre las sirenas y el Centro de Control"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 2,
+        "justification": "Servicio de carácter continuado de mantenimiento y comunicaciones con un presupuesto reducido.",
+        "references": [
+          {
+            "doc_id": "legal-cb68a621ac",
+            "doc_type": "PCAP",
+            "page": 38,
+            "section": "C) PRESUPUESTO BASE DE LICITACIÓN",
+            "quote": "Tres mil doscientos treinta y nueve euros con noventa y siete céntimos de euro"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Plazo de presentación de ofertas de 10 días hábiles.",
+        "references": [
+          {
+            "doc_id": "legal-cb68a621ac",
+            "doc_type": "PCAP",
+            "page": 40,
+            "section": "I) PLAZO Y LUGAR DE PRESENTACIÓN DE PROPOSICIONES",
+            "quote": "Diez días hábiles contados desde la fecha de publicación del anuncio en la PLACE"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 3,
+        "justification": "Licitación por procedimiento negociado sin publicidad dirigido a un único proveedor por exclusividad.",
+        "references": [
+          {
+            "doc_id": "technical-9c96774f8b",
+            "doc_type": "PPT",
+            "page": 4,
+            "section": "10. Criterios de adjudicación",
+            "quote": "procedimiento negociado sin publicidad por razón de exclusividad, en el que solo puede invitarse a la negociación a la empresa Lafcarr Projects & Design, S.L."
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Contrato tramitado mediante procedimiento negociado sin publicidad por exclusividad (art. 168.a).2º LCSP) dirigido a la mercantil Lafcarr Projects & Design, S.L., titular exclusivo del software COMSIR.",
+    "El presupuesto base de licitación anual es de 3.239,97 € (exento de IVA) / 3.920,36 € (IVA incluido). El valor estimado asciende a 12.959,88 €.",
+    "El encabezado del criterio económico menciona 100 puntos, pero el desglose asigna 90 puntos a la fórmula de precio y 10 puntos a mejoras (suministro de motosierras a batería), sumando 100 puntos en total."
+  ]
+}

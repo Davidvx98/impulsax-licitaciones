@@ -1,0 +1,112 @@
+{
+  "analysis_date": "2026-12-09",
+  "generated_at": "2026-12-12T00:36:31.323Z",
+  "run_id": 10,
+  "dataset": "data/processed/2026-12-09/tenders.json",
+  "dataset_sha256": "1060a4e1c4f7d461cc0491aba9526e1c0ca13832ece8afb5118770f38076c8ae",
+  "summary": {
+    "checks": 14,
+    "passed": 12,
+    "failed_errors": 0,
+    "failed_warnings": 2
+  },
+  "checks": [
+    {
+      "id": "contrato",
+      "level": "error",
+      "passed": true,
+      "detail": "tenders.json cumple src/lib/schema.ts"
+    },
+    {
+      "id": "fecha_analizada",
+      "level": "error",
+      "passed": true,
+      "detail": "meta.analysis_date = 2026-12-09"
+    },
+    {
+      "id": "regla_seleccion",
+      "level": "error",
+      "passed": true,
+      "detail": "4 seleccionadas: publicación inicial = 2026-12-09 y presupuesto sin IVA verificado < 70000",
+      "items": []
+    },
+    {
+      "id": "duplicados",
+      "level": "error",
+      "passed": true,
+      "detail": "Ningún par (expediente, órgano) repetido entre secciones",
+      "items": []
+    },
+    {
+      "id": "contraste_xml_original",
+      "level": "error",
+      "passed": true,
+      "detail": "7 de 7 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "items": []
+    },
+    {
+      "id": "trazabilidad_excluidas",
+      "level": "error",
+      "passed": true,
+      "detail": "16 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "items": []
+    },
+    {
+      "id": "suma_puntos",
+      "level": "warning",
+      "passed": true,
+      "detail": "La suma de los criterios coincide con el total declarado en el pliego",
+      "items": []
+    },
+    {
+      "id": "formula_precio",
+      "level": "warning",
+      "passed": false,
+      "detail": "7 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "items": [
+        "placsp-643-21017860: criterio de precio sin fórmula verificada (not_specified)"
+      ]
+    },
+    {
+      "id": "baja_temeraria",
+      "level": "warning",
+      "passed": true,
+      "detail": "Criterio de anormalidad buscado en los pliegos (verificado o no especificado)",
+      "items": []
+    },
+    {
+      "id": "baremo_seleccionadas",
+      "level": "warning",
+      "passed": true,
+      "detail": "Todas las seleccionadas tienen baremo extraído de los pliegos",
+      "items": []
+    },
+    {
+      "id": "cierres",
+      "level": "warning",
+      "passed": true,
+      "detail": "Cada seleccionada tiene cierre con fecha, hora y zona, posterior a la publicación",
+      "items": []
+    },
+    {
+      "id": "enlaces",
+      "level": "warning",
+      "passed": true,
+      "detail": "53 de 53 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "items": []
+    },
+    {
+      "id": "credenciales",
+      "level": "error",
+      "passed": true,
+      "detail": "Sin claves, tokens ni .env en los archivos del repositorio",
+      "items": []
+    },
+    {
+      "id": "falsos_negativos",
+      "level": "warning",
+      "passed": false,
+      "detail": "No hay línea base independiente para esta fecha"
+    }
+  ]
+}

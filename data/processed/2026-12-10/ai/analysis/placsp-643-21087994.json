@@ -1,0 +1,911 @@
+{
+  "key": "placsp-643-21087994",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-12T02:42:33+01:00",
+  "changes": "Ajuste de los criterios de adjudicación (en el texto del PCAP no consta baremo numérico de 100 puntos al estar las páginas 1-12 escaneadas en imagen, por lo que declared_total queda not_specified y se cita la propuesta económica del PPT con quote exacto); corrección del título de la sección '2 OBJETO DEL CONTRATO' en varias citas del PPT; inclusión de certificaciones requeridas en el PPT (ENS nivel Alto, TIER III, ISO 20000 e ISO 27001) y desglose de exclusion_risks (incluyendo la condición de procedimiento negociado sin publicidad por exclusividad con tercero predeterminado); ajuste de deadline al texto de pliegos contrastado con XML; y adición de document_naming.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento"
+  ],
+  "subcategories": [
+    "erp",
+    "mantenimiento_evolutivo"
+  ],
+  "documents_read": [
+    "legal-56e4eca21d",
+    "technical-a261fb8d9e",
+    "general-4c973a1677",
+    "general-8ff1dd0337",
+    "general-a0775ab104",
+    "general-99c013f8bc"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios para la implantación, puesta en funcionamiento (instalación, formación, migración de datos y apoyo a la puesta en marcha) y posterior mantenimiento de un sistema integral de gestión de nóminas y personal en modalidad nube (Cloud - SaaS) para el Patronato Municipal del Teatro de Rojas.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2 OBJETO DEL CONTRATO",
+          "quote": "El objeto del presente contrato consiste en el suministro de licencias necesarias y servicios aparejados a las mismas, como implantación, puesta en funcionamiento"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Suministro de licencias necesarias de un sistema integral de gestión de nóminas y personal",
+        "Implantación, configuración inicial y despliegue del sistema en modalidad nube (Cloud - SaaS)",
+        "Migración de ficheros maestros, datos históricos y parámetros desde la aplicación actual (SIGEP de Aytos)",
+        "Realización de paralelos de cálculo y pruebas para la validación de nóminas",
+        "Prestación de servicios de soporte, mantenimiento correctivo, adaptativo y evolutivo"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2 OBJETO DEL CONTRATO",
+          "quote": "El objeto del presente contrato consiste en el suministro de licencias necesarias y servicios aparejados a las mismas, como implantación, puesta en funcionamiento"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3 ALCANCE DEL CONTRATO",
+          "quote": "La solución contemplará tanto el uso en la nube de la aplicación, como los servicios de implantación, puesta en marcha, formación y mantenimiento del aplicativo"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Gestión integral de personal y expedientes administrativos",
+        "Gestión de nóminas para funcionarios, laborales, altos cargos y personal eventual",
+        "Gestión de Seguridad Social, enlace directo con el sistema RED y sistema DELT@",
+        "Gestión de préstamos, anticipos y embargos de nómina",
+        "Gestión de modelos fiscales 111, 190, y modelo 145 de la AEAT"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 5,
+          "section": "3 ALCANCE DEL CONTRATO",
+          "quote": "El sistema de gestión de nóminas y personal deberá cubrir las siguientes necesidades funcionales como mínimo"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Arquitectura tecnológica homogénea basada en base de datos única o filosofía de dato único",
+        "Entorno en la nube (Cloud - SaaS) con alta disponibilidad geográfica entre dos Datacenters",
+        "Soporte multiplataforma para sistemas operativos Windows, IOS, Unix o Linux",
+        "Compatibilidad con exportación de datos en formatos html, pdf, doc, docx, odt, txt, xls, ods, csv, xml"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 4,
+          "section": "2 OBJETO DEL CONTRATO",
+          "quote": "estén desarrollado bajo una arquitectura tecnológica homogénea, eficiente y consistente, y todos sus módulos y subsistemas compartan una filosofía de dato único"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1.3 Entorno tecnológico",
+          "quote": "La aplicación se instalará en modalidad nube (Cloud – SaaS), es decir, en instalaciones de la empresa adjudicataria"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Sistema integral de gestión de nóminas y personal operativo e implantado",
+        "Actas de instalación, verificación, puesta en marcha y fin de implantación",
+        "Diccionario de datos debidamente documentado y actualizado",
+        "Plan de formación y manuales para usuarios",
+        "Copia completa y exportable de las BBDD relacionales al finalizar el contrato"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 20,
+          "section": "4.6 DURACIÓN, PLAZOS Y FASES DEL CONTRATO",
+          "quote": "A la finalización de esta fase se formalizará un acta de instalación que deberá ser validada por los interlocutores"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 17,
+          "section": "4.3 MIGRACIÓN DE DATOS, INFORMACIÓN Y PROCESOS",
+          "quote": "Diccionario de datos, debidamente documentado y actualizado, de forma que el personal de Informática del PMTR tenga acceso"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Integración con la aplicación de contabilización de nóminas (SPAI INNOVA / SICALWIN)",
+        "Integración telemática con la TGSS, INSS, AEAT, LABORA y SEPE (sistema RED y Contrat@)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1.2 Integración e interoperabilidad",
+          "quote": "Aplicación para la contabilización de las nóminas. En este momento el aplicativo de gestión contable es SPAI INNOVA"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1.2 Integración e interoperabilidad",
+          "quote": "Aplicaciones de la TGSS, INSS, AEAT, LABORA y SEPE"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento correctivo para la corrección de errores detectados y rectificación de datos",
+        "Mantenimiento adaptativo para incorporar cambios normativos contables o de gestión en plazo",
+        "Mantenimiento evolutivo para la mejora general de la aplicación y nuevas funcionalidades"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 18,
+          "section": "4.5.2 Servicios de soporte y mantenimiento",
+          "quote": "Mantenimiento correctivo: La aplicación y cada uno de sus módulos deberán contemplar mediante las correspondientes revisiones o versiones"
+        }
+      ]
+    },
+    "training": {
+      "value": [
+        "Plan de formación adecuado que garantice el éxito en la puesta en marcha",
+        "Definición de jornadas presenciales y en remoto por cada módulo y perfil de usuario"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 17,
+          "section": "4.4 FORMACIÓN",
+          "quote": "Se requiere de un Plan de formación adecuado, que garantice el éxito en la puesta en marcha y el mejor aprovechamiento"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Acceso web seguro a través de navegador o enlaces en el escritorio cliente sin instalación local para usuarios finales",
+        "Interfaz intuitiva orientada a usuarios sin formación informática específica con ayuda en línea"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4.1.4 Accesibilidad",
+          "quote": "El sistema debe ser accesible desde dispositivos en entorno Windows, Linux, Apple Mac, vía web segura a través de navegador"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del Reglamento Europeo de Protección de Datos (RGPD) y LOPDGDD",
+        "Esquema Nacional de Seguridad (ENS) en nivel Alto",
+        "Monitorización de la seguridad 24x7x365 por un SOC (Centro de Operaciones de Seguridad)",
+        "Cifrado de comunicaciones y canales seguros SSL/HTTPS"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1.1 Condiciones generales",
+          "quote": "la solución propuesta en su conjunto ha de contemplar el Esquema Nacional de Seguridad, en un nivel Alto."
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4.1.3 Entorno tecnológico",
+          "quote": "Monitorización de la seguridad 24x7x365 por un SOC (Centro de Operaciones de Seguridad)"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Obligación de asignar para la ejecución de los trabajos a los profesionales indicados en la oferta",
+        "Personal especializado para soporte, implantación y formación"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 25,
+          "section": "15.1.2",
+          "quote": "El contratista estará obligado a asignar para la ejecución de los trabajos a que se refiere el presente Pliego, los profesionales cuyo nombre figure en su oferta"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 32000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "4.8.2 Estimación de costes. Presupuesto.",
+          "quote": "Lo que supone un coste total estimado para la duración del contrato de: 38.720€"
+        }
+      ],
+      "note": "El presupuesto con IVA es 38.720,00 €. Aplicando el tipo general de IVA del 21%, el presupuesto sin IVA asciende a 32.000,00 €, coincidente con el valor en el XML oficial."
+    },
+    "vat_amount": {
+      "value": 6720,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "4.8.2 Estimación de costes. Presupuesto.",
+          "quote": "Lo que supone un coste total estimado para la duración del contrato de: 38.720€"
+        }
+      ],
+      "note": "Calculado como 38.720,00 € - 32.000,00 € = 6.720,00 €."
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "4.8.2 Estimación de costes. Presupuesto."
+        }
+      ],
+      "note": "Tipo general de IVA del 21% deducido del importe con y sin impuestos."
+    },
+    "budget_with_tax": {
+      "value": 38720,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "4.8.2 Estimación de costes. Presupuesto.",
+          "quote": "Lo que supone un coste total estimado para la duración del contrato de: 38.720€"
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 32000,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 24,
+          "section": "4.8.2 Estimación de costes. Presupuesto."
+        }
+      ],
+      "note": "Coincide con el presupuesto base de licitación sin IVA del contrato (32.000,00 €)."
+    },
+    "duration": {
+      "value": {
+        "text": "41 meses",
+        "months": 41
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 20,
+          "section": "4.6 DURACIÓN, PLAZOS Y FASES DEL CONTRATO",
+          "quote": "El contrato tendrá una duración de 41 meses y la ejecución del contrato distinguirá 6 fases"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "extensions": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 17,
+          "section": "6.2"
+        }
+      ],
+      "note": "El pliego modelo contempla la posibilidad genérica de prórrogas si se prevé en el cuadro de características, pero no se detallan prórrogas específicas."
+    },
+    "payment_method": {
+      "value": "Pago mensual dentro de los 5 primeros días del mes siguiente por los servicios prestados, previa presentación de factura",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 23,
+          "section": "4.8.1 Plan de facturación",
+          "quote": "dentro de los 5 primeros días de mes se emitirá factura por los servicios prestados en el mes anterior"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación mensual prorrateada de la implantación y mensual por cuota de servicio y bolsa de horas",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 23,
+          "section": "4.8.1 Plan de facturación",
+          "quote": "El importe de implantación, migración, puesta en servicio y formación será prorrateado mensualmente durante la vigencia del contrato"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación mensual prorrateada del coste de implantación, migración, puesta en servicio y formación",
+        "Facturación mensual de la cuota del servicio de soporte y mantenimiento",
+        "Facturación mensual de la bolsa de horas de soporte"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 23,
+          "section": "4.8.1 Plan de facturación",
+          "quote": "El importe de implantación, migración, puesta en servicio y formación será prorrateado mensualmente durante la vigencia del contrato"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva equivalente al 5 por 100 del importe de adjudicación, excluido el Impuesto sobre el Valor Añadido.",
+        "definitive": "5%"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 22,
+          "section": "10.2.2 SOBRE A: DOCUMENTACIÓN ADMINISTRATIVA",
+          "quote": "Resguardo acreditativo de la constitución, una garantía equivalente al 5 por 100 del importe de adjudicación, excluido el Impuesto sobre el Valor Añadido"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT"
+        }
+      ],
+      "note": "El pliego modelo y el PPT no declaran un total de puntos explícito en el texto extraído (el Cuadro de Características de las páginas 1-12 del PCAP está escaneado en imagen). El XML oficial indica 100 puntos asignados al Precio."
+    },
+    "items": [
+      {
+        "name": "Propuesta económica",
+        "max_points": null,
+        "kind": "price",
+        "how_calculated": "Propuesta económica según los requisitos de la licitación en procedimiento negociado sin publicidad.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 24,
+            "section": "4.10 PROPUESTA ECONÓMICA",
+            "quote": "el licitador deberá realizar una propuesta económica conforme a lo especificado en los requisitos de la licitación."
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 0,
+      "declared_total": null,
+      "matches": null
+    },
+    "price_formula": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT"
+        }
+      ],
+      "note": "Al tratarse de un procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad, no se especifica fórmula matemática competitiva en el clausulado del pliego."
+    },
+    "abnormal_low": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT"
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.2 PLAZO Y LUGAR DE PRESENTACIÓN DE LAS PROPOSICIONES"
+        }
+      ],
+      "note": "La cláusula 10.1.2 del PCAP no especifica una fecha límite fija, sino que remite a la invitación y al anuncio publicado en el perfil del contratante. El XML oficial fija el cierre en 2026-12-28 14:00:00."
+    },
+    "date": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.2 PLAZO Y LUGAR DE PRESENTACIÓN DE LAS PROPOSICIONES"
+        }
+      ],
+      "note": "Remitido al anuncio de licitación en el perfil del contratante (el XML oficial indica 2026-12-28)."
+    },
+    "time": {
+      "value": "14:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.2 PLAZO Y LUGAR DE PRESENTACIÓN DE LAS PROPOSICIONES",
+          "quote": "de lunes a viernes y en horario de nueve (9:00) a catorce (14:00) horas."
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.2 PLAZO Y LUGAR DE PRESENTACIÓN DE LAS PROPOSICIONES",
+          "quote": "Los sobres se presentará en el Registro General del Patronato, con sede en Plaza Mayor, s/n, 45001 – Toledo"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Registro General del Patronato Municipal Teatro de Rojas",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.2 PLAZO Y LUGAR DE PRESENTACIÓN DE LAS PROPOSICIONES",
+          "quote": "Los sobres se presentará en el Registro General del Patronato, con sede en Plaza Mayor, s/n, 45001 – Toledo"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://contrataciondelestado.es",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "8 PERFIL DE CONTRATANTE",
+          "quote": "El acceso público al perfil de contratante se efectuará a través de la página Web"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo del art. 168.a) 2º de la LCSP",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "2.5",
+          "quote": "Este contrato se efectúa mediante procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo de lo previsto en el art. 168.a) 2º de la LCSP."
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "Sobre A: Documentación administrativa, solicitud de participación, declaración responsable según Anexo II.B / DEUC y solvencia",
+        "Sobre B: Proposición técnica en su caso y proposición económica"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 19,
+          "section": "10.1.1 SOBRES QUE SE HAN DE PRESENTAR",
+          "quote": "Sobre A.- Documentación administrativa/solicitud de participación/solvencia."
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": "Acreditación de las condiciones mínimas de solvencia económica y financiera conforme a lo especificado en el apartado 2 del Cuadro Resumen de Características",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "7.2 SOLVENCIA",
+          "quote": "los empresarios deberán acreditar estar en posesión de las condiciones mínimas de solvencia económica y financiera y técnica que se especifican en el apartado 2 del Cuadro Resumen de Características."
+        }
+      ]
+    },
+    "technical": {
+      "value": "Acreditación de las condiciones mínimas de solvencia técnica conforme a lo especificado en el apartado 2 del Cuadro Resumen de Características",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 18,
+          "section": "7.2 SOLVENCIA",
+          "quote": "los empresarios deberán acreditar estar en posesión de las condiciones mínimas de solvencia económica y financiera y técnica que se especifican en el apartado 2 del Cuadro Resumen de Características."
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "certifications": {
+      "value": [
+        "Datacenter con certificación TIER III",
+        "Certificación ISO 20000",
+        "Certificación ISO 27001",
+        "Certificación ENS nivel alto"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "4.1.3 Entorno tecnológico",
+          "quote": "Monitorización de la seguridad 24x7x365 por un SOC (Centro de Operaciones de Seguridad)"
+        }
+      ],
+      "note": "Requisitos de certificación exigidos al entorno cloud en el apartado 4.1.3 del PPT."
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "registries": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Esquema Nacional de Seguridad (ENS) en nivel Alto",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-a261fb8d9e",
+          "doc_type": "PPT",
+          "page": 6,
+          "section": "4.1.1 Condiciones generales",
+          "quote": "la solución propuesta en su conjunto ha de contemplar el Esquema Nacional de Seguridad, en un nivel Alto."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": "Garantía definitiva del 5 por 100 del importe de adjudicación (excluido IVA)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 22,
+          "section": "10.2.2 SOBRE A: DOCUMENTACIÓN ADMINISTRATIVA",
+          "quote": "Resguardo acreditativo de la constitución, una garantía equivalente al 5 por 100 del importe de adjudicación, excluido el Impuesto sobre el Valor Añadido"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad",
+        "why": "Al tramitarse bajo el art. 168.a) 2º de la LCSP, el procedimiento está dirigido exclusivamente a la mercantil propuesta predeterminada por razones técnicas o de protección de derechos de exclusividad.",
+        "sources": [
+          {
+            "doc_id": "legal-56e4eca21d",
+            "doc_type": "PCAP",
+            "page": 16,
+            "section": "2.5",
+            "quote": "Este contrato se efectúa mediante procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo de lo previsto en el art. 168.a) 2º de la LCSP."
+          }
+        ]
+      },
+      {
+        "requirement": "Certificaciones del entorno Cloud: ENS Nivel Alto, ISO 20000, ISO 27001 y Datacenter TIER III",
+        "why": "Exigencia obligatoria de que la solución en su conjunto y los centros de datos cuenten con certificación del Esquema Nacional de Seguridad (ENS) nivel alto y normas ISO técnicas.",
+        "sources": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "4.1.1 Condiciones generales",
+            "quote": "la solución propuesta en su conjunto ha de contemplar el Esquema Nacional de Seguridad, en un nivel Alto."
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 6.2,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 3.3,
+      "label": "Fácil"
+    },
+    "global": {
+      "score": 5.4,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 7,
+        "justification": "Implantación de sistema ERP de nóminas y personal en nube (SaaS), migración de datos históricos, múltiples integraciones (contabilidad, TGSS, SEPE, AEAT, Delt@) y exigencia de ENS nivel alto.",
+        "references": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 4,
+            "section": "2 OBJETO DEL CONTRATO",
+            "quote": "El objeto del presente contrato consiste en el suministro de licencias necesarias y servicios aparejados a las mismas, como implantación, puesta en funcionamiento"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 3,
+        "justification": "Procedimiento negociado sin publicidad por exclusividad, con requisitos administrativos estándar y DEUC.",
+        "references": [
+          {
+            "doc_id": "legal-56e4eca21d",
+            "doc_type": "PCAP",
+            "page": 16,
+            "section": "2.5",
+            "quote": "Este contrato se efectúa mediante procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo de lo previsto en el art. 168.a) 2º de la LCSP."
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 6,
+        "justification": "Requiere integración con contabilidad (SPAI INNOVA) y sistemas externos de la administración (TGSS, SEPE, AEAT, Delt@).",
+        "references": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 6,
+            "section": "4.1.2 Integración e interoperabilidad",
+            "quote": "Aplicación para la contabilización de las nóminas. En este momento el aplicativo de gestión contable es SPAI INNOVA"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Contrato de 41 meses de duración que abarca implantación, migración, formación y soporte/mantenimiento continuado.",
+        "references": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 20,
+            "section": "4.6 DURACIÓN, PLAZOS Y FASES DEL CONTRATO",
+            "quote": "El contrato tendrá una duración de 41 meses y la ejecución del contrato distinguirá 6 fases"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 6,
+        "justification": "Fases estrictas de implantación y plazos ajustados (1 mes para instalación, 1 mes para paralelos, 10 días para puesta en marcha).",
+        "references": [
+          {
+            "doc_id": "technical-a261fb8d9e",
+            "doc_type": "PPT",
+            "page": 20,
+            "section": "4.6 DURACIÓN, PLAZOS Y FASES DEL CONTRATO",
+            "quote": "Plazo máximo de 1 mes desde la firma del contrato para realizar la instalación y configuración del sistema"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 4,
+        "justification": "Procedimiento negociado sin publicidad dirigido a un tercero predeterminado por exclusividad.",
+        "references": [
+          {
+            "doc_id": "legal-56e4eca21d",
+            "doc_type": "PCAP",
+            "page": 16,
+            "section": "2.5",
+            "quote": "Este contrato se efectúa mediante procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo de lo previsto en el art. 168.a) 2º de la LCSP."
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "document_naming": [
+    {
+      "field": "procedure",
+      "in_documents": "procedimiento NEGOCIADO SIN PUBLICIDAD con tercero predeterminado por razones de exclusividad",
+      "sources": [
+        {
+          "doc_id": "legal-56e4eca21d",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "Pie de página",
+          "quote": "procedimiento NEGOCIADO SIN PUBLICIDAD con tercero predeterminado por razones de exclusividad"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "El expediente corresponde a un procedimiento negociado sin publicidad con tercero predeterminado por razones de exclusividad al amparo del art. 168.a) 2º de la LCSP.",
+    "Las páginas 1 a 12 del documento PCAP (legal-56e4eca21d) contienen el Cuadro Resumen de Características escaneado en imagen sin texto seleccionable; los datos del contrato se han verificado a través del cuerpo articulado del PCAP y del PPT detallado.",
+    "El documento general-9a8f548043 (ANEXO II) no pudo descargarse por error WAF del servidor, pero se cuenta con el PCAP, PPT y resto de anexos clave (DEUC, confidencialidad, aval y acuerdo de protección de datos)."
+  ]
+}
