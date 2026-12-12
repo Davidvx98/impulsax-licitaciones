@@ -1,0 +1,978 @@
+{
+  "key": "placsp-643-21097788",
+  "reviewer": "verified",
+  "model": "gemini-3.8-flash",
+  "reviewed_at": "2026-12-13T00:23:39+01:00",
+  "changes": "Corregidas citas afectadas por texto de margen intercalado en el OCR/extracción de texto: en what.functionalities, what.integrations, what.accessibility, money.extensions, solvency.economic, solvency.prior_experience, solvency.security_ens, solvency.exclusion_risks y difficulty.factors.",
+  "fits_confirmed": "yes",
+  "exclusion_reason": null,
+  "categories": [
+    "software",
+    "mantenimiento",
+    "saas_integraciones"
+  ],
+  "subcategories": [
+    "mantenimiento_evolutivo",
+    "api"
+  ],
+  "documents_read": [
+    "legal-858648f311",
+    "technical-893a734955"
+  ],
+  "what": {
+    "summary": {
+      "value": "Contrato de servicios para la prestación de servicios especializados de desarrollo, evolución y soporte de aplicaciones y servicios tecnológicos basados en tecnologías Microsoft Azure Cloud y .NET, así como de consultoría, administración y soporte técnico especializado sobre servicios Microsoft 365, mediante un modelo de prestación bajo demanda y bolsa de horas.",
+      "status": "verified",
+      "origin": "ai_generated",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "1. OBJETO DEL CONTRATO",
+          "quote": "El objeto del presente contrato es la prestación de servicios especializados de desarrollo, evolución y soporte de aplicaciones y servicios tecnológicos basados en tecnologías Microsoft"
+        }
+      ]
+    },
+    "main_tasks": {
+      "value": [
+        "Desarrollo y mantenimiento de aplicaciones",
+        "Consultoría, administración y soporte Microsoft 365"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1 Alcance del servicio",
+          "quote": "Desarrollo y mantenimiento de aplicaciones"
+        },
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1 Alcance del servicio",
+          "quote": "Consultoría, administración y soporte Microsoft 365"
+        }
+      ]
+    },
+    "functionalities": {
+      "value": [
+        "Análisis, diseño, construcción, modificación, integración, implantación, mantenimiento correctivo y evolutivo de aplicaciones",
+        "Consultoría técnica especializada, configuración, administración y soporte funcional y técnico sobre los servicios Microsoft 365"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1 Alcance del servicio",
+          "quote": "Incluye la realización de actividades de análisis, diseño, construcción, modificación, integración, implantación, mantenimiento correctivo y mantenimiento evolutivo"
+        },
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1 Alcance del servicio",
+          "quote": "Incluye la prestación de servicios de consultoría técnica especializada,"
+        }
+      ]
+    },
+    "mandatory_technologies": {
+      "value": [
+        "Microsoft Azure Cloud",
+        ".NET",
+        "Microsoft 365"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "1. OBJETO DEL CONTRATO",
+          "quote": "tecnologías Microsoft Azure Cloud y .NET, así como de consultoría, administración y soporte técnico especializado sobre servicios Microsoft 365"
+        }
+      ]
+    },
+    "deliverables": {
+      "value": [
+        "Validación de los requisitos funcionales",
+        "Diseño funcional y técnico de la solución",
+        "Código fuente completo de la solución",
+        "Informes de seguimiento y desglose de medidas adoptadas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 7,
+          "section": "3.8 Entregables",
+          "quote": "Los entregables solicitados a la empresa adjudicataria incluirán, al menos, los siguientes:"
+        }
+      ]
+    },
+    "integrations": {
+      "value": [
+        "Servicios de integración asociados a soluciones desarrolladas en tecnologías .NET, Microsoft Azure y Microsoft 365"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.2 Ámbito de actuación",
+          "quote": "Los trabajos objeto del contrato se realizarán sobre las plataformas, aplicaciones,"
+        }
+      ]
+    },
+    "maintenance": {
+      "value": [
+        "Mantenimiento correctivo y evolutivo de aplicaciones",
+        "Soporte técnico asociado a las soluciones desarrolladas o mantenidas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 2,
+          "section": "3.1 Alcance del servicio",
+          "quote": "implantación, mantenimiento correctivo y mantenimiento evolutivo de aplicaciones"
+        }
+      ]
+    },
+    "training": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP"
+        },
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT"
+        }
+      ]
+    },
+    "accessibility": {
+      "value": [
+        "Cumplimiento de la normativa vigente en materia de accesibilidad digital para el sector público (Real Decreto 1112/2018 y WCAG 2.2 nivel AA)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "3.9.3 Accesibilidad digital conforme a WCAG 2.2 nivel AA y RD 1112/2018",
+          "quote": "Se deberá cumplir con la normativa vigente en materia de accesibilidad digital para el sector"
+        }
+      ]
+    },
+    "security": {
+      "value": [
+        "Cumplimiento del Esquema Nacional de Seguridad (ENS) nivel Medio",
+        "Mitigación de vulnerabilidades conforme a OWASP Top 10"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "4. CONDICIONES DE EJECUCIÓN",
+          "quote": "La disposición de la declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS) será requisito imprescindible para esta contratación."
+        },
+        {
+          "doc_id": "technical-893a734955",
+          "doc_type": "PPT",
+          "page": 8,
+          "section": "3.9.2 Mitigación de vulnerabilidades conforme a OWASP",
+          "quote": "El adjudicatario deberá aplicar buenas prácticas de desarrollo seguro y adoptar medidas específicas para la prevención, detección y corrección de vulnerabilidades, conforme a las recomendaciones y guías de seguridad de OWASP"
+        }
+      ]
+    },
+    "staffing": {
+      "value": [
+        "Designación de una persona responsable de la ejecución del contrato como interlocutor",
+        "Perfiles profesionales con experiencia mínima de 3 años en servicios similares"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 2,
+          "section": "4. CONDICIONES DE EJECUCIÓN",
+          "quote": "la persona o la empresa adjudicataria deberá designar a una persona responsable"
+        },
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "Los perfiles profesionales que el licitador prevea destinar a la ejecución de los"
+        }
+      ]
+    }
+  },
+  "money": {
+    "budget_without_tax": {
+      "value": 43500,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+          "quote": "El presupuesto base será, de 43.500,00 € + 9.135,00 de IVA,00 = 52.635,00 € (con impuestos incluidos)."
+        }
+      ]
+    },
+    "vat_amount": {
+      "value": 9135,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+          "quote": "El presupuesto base será, de 43.500,00 € + 9.135,00 de IVA,00 = 52.635,00 € (con impuestos incluidos)."
+        }
+      ]
+    },
+    "vat_rate": {
+      "value": 21,
+      "status": "verified",
+      "origin": "computed",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+          "quote": "El presupuesto base será, de 43.500,00 € + 9.135,00 de IVA,00 = 52.635,00 € (con impuestos incluidos)."
+        }
+      ],
+      "note": "Calculado como 9135 / 43500 = 21%."
+    },
+    "budget_with_tax": {
+      "value": 52635,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+          "quote": "El presupuesto base será, de 43.500,00 € + 9.135,00 de IVA,00 = 52.635,00 € (con impuestos incluidos)."
+        }
+      ]
+    },
+    "estimated_value": {
+      "value": 130500,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 7,
+          "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+          "quote": "El valor estimado del contrato será de 130.500,00 € CIENTO TREINTA MIL QUINIENTOS € (impuestos no incluidos) para el periodo completo de ejecución del contrato, incluyendo las posibles prórrogas."
+        }
+      ]
+    },
+    "duration": {
+      "value": {
+        "text": "1 año",
+        "months": 12
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "10. FECHA DE INICIO Y DURACIÓN DEL CONTRATO",
+          "quote": "La duración del contrato será de 1 año desde la fecha de firma del contrato"
+        }
+      ]
+    },
+    "execution_period": {
+      "value": {
+        "text": "1 año desde la fecha de firma del contrato, ampliable hasta un máximo de 3 años con las prórrogas"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "10. FECHA DE INICIO Y DURACIÓN DEL CONTRATO",
+          "quote": "La duración del contrato será de 1 año desde la fecha de firma"
+        }
+      ]
+    },
+    "extensions": {
+      "value": {
+        "text": "2 posibles prórrogas de 1 año de duración cada una",
+        "allowed": true,
+        "months": 24
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "10. FECHA DE INICIO Y DURACIÓN DEL CONTRATO",
+          "quote": "realizar 2 posibles prórrogas de 1 año de duración cada una. Por lo tanto, el contrato podrá tener un máximo de 3 años."
+        }
+      ]
+    },
+    "payment_method": {
+      "value": "Transferencia bancaria previa entrega y aprobación por parte de la FB del producto correspondiente. Facturación mensual desglosando el número de horas ejecutadas con informe técnico.",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "9. FORMA DE PAGO",
+          "quote": "La forma de pago será mediante transferencia bancaria previa entrega"
+        },
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "9. FORMA DE PAGO",
+          "quote": "La facturación será de carácter mensual, desglosando el número"
+        }
+      ]
+    },
+    "partial_payments": {
+      "value": {
+        "text": "Facturación mensual desglosando el número de horas ejecutadas y pagos según procedimientos establecidos",
+        "allowed": true
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "9. FORMA DE PAGO",
+          "quote": "La facturación será de carácter mensual, desglosando el número"
+        }
+      ]
+    },
+    "billing_milestones": {
+      "value": [
+        "Facturación mensual basada en las horas ejecutadas y aprobadas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 8,
+          "section": "9. FORMA DE PAGO",
+          "quote": "La facturación será de carácter mensual, desglosando el número"
+        }
+      ]
+    },
+    "guarantees": {
+      "value": {
+        "text": "Garantía definitiva del 5 por 100 sobre el presupuesto base del contrato (excluido IVA)",
+        "definitive": "5 por 100 sobre el presupuesto base del contrato (excluido IVA)"
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 24,
+          "section": "24. GARANTÍAS DEFINITIVAS",
+          "quote": "El adjudicatario del contrato deberá constituir a disposición del órgano de"
+        }
+      ]
+    }
+  },
+  "criteria": {
+    "declared_total": {
+      "value": 100,
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 21,
+          "section": "19. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "TOTAL: 100 PUNTOS"
+        }
+      ]
+    },
+    "items": [
+      {
+        "name": "Criterios cuantificables mediante juicio de valor (Sobre B)",
+        "max_points": 50,
+        "kind": "judgment",
+        "how_calculated": "Valoración de la memoria técnica (organización y gestión del servicio: 35 puntos; metodología técnica: 35 puntos; garantía de calidad, seguridad y gestión de entregables: 30 puntos; total 100 puntos ponderados a 50). Se requiere un mínimo de 44 sobre 100 para ser aceptable.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 19,
+            "section": "19. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "SOBRE B: CRITERIOS TÉCNICOS (puntación máxima tras la aplicación de fórmula de puntuación técnica de 50 puntos)"
+          }
+        ]
+      },
+      {
+        "name": "Precio (Sobre C)",
+        "max_points": 35,
+        "kind": "price",
+        "how_calculated": "Fórmula basada en el porcentaje de baja respecto al mejor precio ofertado.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 21,
+            "section": "19. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Precio (máximo 35 puntos)"
+          }
+        ]
+      },
+      {
+        "name": "Certificaciones adicionales (Sobre C)",
+        "max_points": 10,
+        "kind": "automatic",
+        "how_calculated": "Certificaciones Microsoft acreditadas (2 puntos por cada certificación hasta un máximo de 10 puntos: AZ-204, AZ-305, MS-102, AZ-500, AZ-104).",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 21,
+            "section": "19. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "CERTIFICACIONES ADICIONALES de las que se dispone* (máximo 10 puntos)"
+          }
+        ]
+      },
+      {
+        "name": "Criterios sociales (Sobre C)",
+        "max_points": 2.5,
+        "kind": "automatic",
+        "how_calculated": "Se entenderá acreditado cuando al menos un integrante del personal laboral adscrito a la ejecución del contrato tenga un grado de discapacidad de al menos el 33%.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 21,
+            "section": "19. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Criterios sociales**: (2,5 puntos)"
+          }
+        ]
+      },
+      {
+        "name": "Criterios medioambientales (Sobre C)",
+        "max_points": 2.5,
+        "kind": "automatic",
+        "how_calculated": "La entidad presenta un plan de compensación de CO2 a generar por la contratación y adquiere el compromiso de certificar esta compensación.",
+        "subcriteria": [],
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 21,
+            "section": "19. CRITERIOS DE ADJUDICACIÓN",
+            "quote": "Criterios medioambientales*** (2,5 puntos)"
+          }
+        ]
+      }
+    ],
+    "points_check": {
+      "computed_sum": 100,
+      "declared_total": 100,
+      "matches": true
+    },
+    "price_formula": {
+      "value": {
+        "formula_original": "PE = (Porcentaje (%) de baja de la oferta / Porcentaje (%) de la baja de la oferta con mejor precio) * 35",
+        "variables": [
+          {
+            "symbol": "PE",
+            "meaning": "Puntuación económica"
+          }
+        ]
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 21,
+          "section": "19. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Porcentaje (%)de baja de la oferta"
+        }
+      ]
+    },
+    "abnormal_low": {
+      "value": {
+        "pliego_text": "Se considerarán como baja temeraria todas aquellas propuestas cuyo valor sea, en cualquier de las categorías a ofertar un 30% inferior a la media aritmética de las ofertas que hayan pasado la fase anterior.",
+        "legal_reference": "Art. 85.2 del Reglamento General de la Ley de Contratos de las Administraciones Públicas",
+        "normative_explanation": {
+          "text": "Se establecen umbrales de baja desproporcionada basados en la media aritmética de las ofertas o en la normativa aplicable en caso de concurrir dos licitadores.",
+          "origin": "ai_generated"
+        },
+        "procedure": "Se considerarán como baja temeraria todas aquellas propuestas cuyo valor sea, en cualquier de las categorías a ofertar un 30% inferior a la media aritmética de las ofertas que hayan pasado la fase anterior. En caso de concurrir únicamente dos licitadores en esta fase del procedimiento, los criterios para la apreciación de ofertas desproporcionadas o temerarias serán los recogidos en el art. 85.2 del Reglamento General de la Ley de Contratos de las Administraciones Públicas."
+      },
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 21,
+          "section": "19. CRITERIOS DE ADJUDICACIÓN",
+          "quote": "Se considerarán como baja temeraria todas aquellas propuestas cuyo valor sea, en cualquier de las categorías a ofertar un 30% inferior a la media aritmética de las ofertas que hayan pasado la fase anterior."
+        }
+      ]
+    }
+  },
+  "deadline": {
+    "deadline_iso": {
+      "value": "2027-01-11T14:00:00Z",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "El plazo final de presentación de ofertas será el que se contenga en el anuncio de licitación en la Plataforma de Contratación del Sector Público del Ministerio de Hacienda. Siempre se tendrá en cuenta que la hora final del día señalado serán las 14:00 horas (hora peninsular)."
+        }
+      ]
+    },
+    "date": {
+      "value": "2027-01-11",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "El plazo final de presentación de ofertas será el que se contenga en el anuncio de licitación en la Plataforma de Contratación del Sector Público del Ministerio de Hacienda."
+        }
+      ]
+    },
+    "time": {
+      "value": "14:00:00",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "la hora final del día señalado serán las 14:00 horas (hora peninsular)"
+        }
+      ]
+    },
+    "timezone": {
+      "value": "Europe/Madrid",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "hora peninsular"
+        }
+      ]
+    },
+    "submission_platform": {
+      "value": "Plataforma de Contratación del Sector Público / Aplicación Fundanet",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "La propuesta se remitirá telemáticamente a través de la siguiente URL y de la forma"
+        }
+      ]
+    },
+    "submission_url": {
+      "value": "https://biodiversidad.fundanetsuite.com/eFundanet/Identificacion/IdentificacionFrw.aspx",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "https://biodiversidad.fundanetsuite.com/eFundanet/Identificacion/IdentificacionFrw.aspx"
+        }
+      ]
+    },
+    "submission_procedure": {
+      "value": "Telemática a través de la herramienta eFundanet, estructurada en tres sobres (A, B y C)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "La propuesta se remitirá telemáticamente a través de la siguiente URL y de la forma"
+        }
+      ]
+    },
+    "required_documentation": {
+      "value": [
+        "SOBRE A: Documentación administrativa y acreditación de la solvencia",
+        "SOBRE B: Documentación referida a los criterios cuantificables mediante juicio de valor",
+        "SOBRE C: Documentación referida a los criterios evaluables de forma automática o mediante fórmulas"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 15,
+          "section": "18. PROPOSICIONES",
+          "quote": "La propuesta constará de TRES documentos llamados SOBRES"
+        }
+      ]
+    },
+    "rectifications": []
+  },
+  "solvency": {
+    "economic": {
+      "value": [
+        "Declaración sobre el volumen anual de negocios, o bien volumen anual de negocios en el ámbito al que se refiera el contrato, referido al mejor ejercicio dentro de los tres últimos disponibles",
+        "Justificante de la existencia de un seguro de responsabilidad civil por riesgos profesionales por importe igual o superior al presupuesto de la presente licitación",
+        "Declaración de patrimonio neto, o bien ratio ente activo y pasivo, al cierre del último ejercicio económico"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "16. SOLVENCIA ECONÓMICA Y FINANCIERA DEL CONTRATISTA",
+          "quote": "Declaración sobre el volumen anual de negocios, o bien volumen anual de negocios"
+        }
+      ]
+    },
+    "technical": {
+      "value": [
+        "Relación de los principales servicios o trabajos realizados de igual o similar naturaleza en los últimos tres años (al menos tres trabajos)",
+        "Certificación Solutions Partners",
+        "Experiencia mínima de tres (3) años de los perfiles profesionales en servicios similares"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "a. Una relación de los principales servicios o trabajos realizados de igual o similar"
+        },
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "La solvencia técnica específica requerido a los ofertantes"
+        }
+      ]
+    },
+    "prior_experience": {
+      "value": "Al menos tres trabajos en los últimos tres años de igual o similar naturaleza",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 13,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "Para determinar que un trabajo o servicio es de igual o similar naturaleza al que"
+        }
+      ]
+    },
+    "certifications": {
+      "value": [
+        "Solution Partners"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "Las empresas deberán contar con las siguientes certificaciones"
+        }
+      ]
+    },
+    "min_staff": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "qualifications": {
+      "value": "Perfiles profesionales con experiencia profesional mínima de tres (3) años en servicios de características similares",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 14,
+          "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+          "quote": "Los perfiles profesionales que el licitador prevea destinar a la ejecución"
+        }
+      ]
+    },
+    "registries": {
+      "value": [
+        "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Estado (ROLECE)"
+      ],
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 16,
+          "section": "18. PROPOSICIONES",
+          "quote": "Inscripción en el Registro Oficial de Licitadores y Empresas Clasificadas del Estado (ROLECE)"
+        }
+      ]
+    },
+    "security_ens": {
+      "value": "Declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS)",
+      "status": "verified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP",
+          "page": 4,
+          "section": "4. CONDICIONES DE EJECUCIÓN",
+          "quote": "La disposición de la declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS) será requisito imprescindible para esta contratación."
+        }
+      ]
+    },
+    "guarantees": {
+      "value": null,
+      "status": "not_specified",
+      "origin": "official",
+      "sources": [
+        {
+          "doc_id": "legal-858648f311",
+          "doc_type": "PCAP"
+        }
+      ]
+    },
+    "exclusion_risks": [
+      {
+        "requirement": "Certificación Solutions Partners",
+        "why": "Es un requisito de solvencia técnica específica obligatorio para poder concurrir.",
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 14,
+            "section": "17. SOLVENCIA TÉCNICA Y PROFESIONAL",
+            "quote": "Las empresas deberán contar con las siguientes certificaciones"
+          }
+        ]
+      },
+      {
+        "requirement": "Esquema Nacional de Seguridad (ENS) nivel Medio",
+        "why": "La disposición de la declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS) es requisito imprescindible.",
+        "sources": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 4,
+            "section": "4. CONDICIONES DE EJECUCIÓN",
+            "quote": "La disposición de la declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS) será requisito imprescindible para esta contratación."
+          }
+        ]
+      }
+    ]
+  },
+  "difficulty": {
+    "status": "final",
+    "technical": {
+      "score": 5.4,
+      "label": "Dificultad media"
+    },
+    "administrative": {
+      "score": 6.7,
+      "label": "Difícil"
+    },
+    "global": {
+      "score": 5.8,
+      "label": "Dificultad media"
+    },
+    "factors": [
+      {
+        "key": "technical_complexity",
+        "weight": 0.3,
+        "score": 6,
+        "justification": "Servicios de desarrollo, evolución y soporte en tecnologías Microsoft Azure y .NET, así como consultoría en Microsoft 365, exigiendo cumplimiento de ENS nivel medio y estándares de accesibilidad y seguridad.",
+        "references": [
+          {
+            "doc_id": "technical-893a734955",
+            "doc_type": "PPT",
+            "page": 2,
+            "section": "3.1 Alcance del servicio",
+            "quote": "Desarrollo y mantenimiento de aplicaciones"
+          }
+        ]
+      },
+      {
+        "key": "solvency_admin",
+        "weight": 0.2,
+        "score": 7,
+        "justification": "Se exige certificación Solution Partners y certificado ENS nivel Medio como requisitos obligatorios, además de experiencia previa específica.",
+        "references": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 4,
+            "section": "4. CONDICIONES DE EJECUCIÓN",
+            "quote": "La disposición de la declaración de conformidad/certificado (nivel Medio) vigente con el Esquema Nacional de Seguridad (ENS) será requisito imprescindible para esta contratación."
+          }
+        ]
+      },
+      {
+        "key": "integrations",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Incluye servicios de integración asociados a soluciones desarrolladas en tecnologías .NET y Microsoft Azure.",
+        "references": [
+          {
+            "doc_id": "technical-893a734955",
+            "doc_type": "PPT",
+            "page": 2,
+            "section": "3.2 Ámbito de actuación",
+            "quote": "Los trabajos objeto del contrato se realizarán sobre las plataformas, aplicaciones,"
+          }
+        ]
+      },
+      {
+        "key": "workload",
+        "weight": 0.15,
+        "score": 5,
+        "justification": "Modelo de bolsa de horas bajo demanda con un presupuesto base de 43.500 € anuales.",
+        "references": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 7,
+            "section": "8. VALOR ESTIMADO, PRESUPUESTO BASE Y PRECIO",
+            "quote": "El presupuesto base será, de 43.500,00 €"
+          }
+        ]
+      },
+      {
+        "key": "timeline",
+        "weight": 0.1,
+        "score": 5,
+        "justification": "Contrato anual prorrogable hasta 3 años con plazos habituales de presentación.",
+        "references": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 8,
+            "section": "10. FECHA DE INICIO Y DURACIÓN DEL CONTRATO",
+            "quote": "La duración del contrato será de 1 año desde la fecha de firma"
+          }
+        ]
+      },
+      {
+        "key": "bid_preparation",
+        "weight": 0.1,
+        "score": 6,
+        "justification": "Requiere la preparación de una memoria técnica detallada para el sobre B evaluable por juicio de valor y la acreditación de múltiples certificaciones.",
+        "references": [
+          {
+            "doc_id": "legal-858648f311",
+            "doc_type": "PCAP",
+            "page": 18,
+            "section": "18. PROPOSICIONES",
+            "quote": "SOBRE B: DOCUMENTACIÓN REFERIDA A LOS CRITERIOS CUANTIFICABLES MEDIANTE JUICIO DE VALOR"
+          }
+        ]
+      }
+    ],
+    "origin": "ai_generated",
+    "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+  },
+  "notes": [
+    "Expediente completo con PCAP y PPT detallados.",
+    "Se exigen estrictamente certificaciones Solution Partners y conformidad ENS Nivel Medio."
+  ]
+}

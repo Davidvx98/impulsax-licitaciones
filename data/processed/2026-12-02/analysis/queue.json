@@ -1,9 +1,9 @@
 {
   "schema": "impulsax-analysis/1",
   "analysis_date": "2026-12-02",
-  "generated_at": "2026-12-11T00:18:24.146Z",
-  "run_id": 8,
-  "count": 13,
+  "generated_at": "2026-12-12T23:09:29.184Z",
+  "run_id": 9,
+  "count": 14,
   "items": [
     {
       "key": "placsp-1044-20881411",
@@ -87,23 +87,31 @@
           "rectification_on_date"
         ]
       },
-      "documents": [],
-      "documents_unavailable": [
+      "documents": [
         {
           "doc_id": "legal-b8ccfcf5a6",
           "type": "PCAP",
           "title": "PLIEGO DE CLAUSULAS ADMINISTRATIVAS pagina web_V2.pdf",
-          "status": "unavailable",
-          "note": "El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)"
+          "pages": 16,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-02/text/placsp-1044-20881411/legal-b8ccfcf5a6.txt",
+          "pdf": "data/documents/placsp-1044-20881411/legal-b8ccfcf5a6.pdf",
+          "note": null
         },
         {
           "doc_id": "technical-698584723c",
           "type": "PPT",
           "title": "PLIEGO DE CLAUSULAS TÉCNICAS pagina web_V2.pdf",
-          "status": "unavailable",
-          "note": "El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)"
+          "pages": 6,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-02/text/placsp-1044-20881411/technical-698584723c.txt",
+          "pdf": "data/documents/placsp-1044-20881411/technical-698584723c.pdf",
+          "note": null
         }
       ],
+      "documents_unavailable": [],
       "template": "data/processed/2026-12-02/analysis/templates/placsp-1044-20881411.json",
       "draft": "data/processed/2026-12-02/ai/analysis-draft/placsp-1044-20881411.json",
       "verified": "data/processed/2026-12-02/ai/analysis/placsp-1044-20881411.json"
@@ -179,16 +187,20 @@
           "rectification_on_date"
         ]
       },
-      "documents": [],
-      "documents_unavailable": [
+      "documents": [
         {
           "doc_id": "legal-63510a5a18",
           "type": "PCAP",
           "title": "2026_77_PPTP_Servicio_Soporte_Dalet_Galaxy_v1.pdf",
-          "status": "unavailable",
-          "note": "El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)"
+          "pages": 12,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-02/text/placsp-1044-20943764/legal-63510a5a18.txt",
+          "pdf": "data/documents/placsp-1044-20943764/legal-63510a5a18.pdf",
+          "note": null
         }
       ],
+      "documents_unavailable": [],
       "template": "data/processed/2026-12-02/analysis/templates/placsp-1044-20943764.json",
       "draft": "data/processed/2026-12-02/ai/analysis-draft/placsp-1044-20943764.json",
       "verified": "data/processed/2026-12-02/ai/analysis/placsp-1044-20943764.json"
@@ -266,23 +278,31 @@
           "rectification_on_date"
         ]
       },
-      "documents": [],
-      "documents_unavailable": [
+      "documents": [
         {
           "doc_id": "legal-d483a873ac",
           "type": "PCAP",
           "title": "05. PCAP 03LHK-03S-2027 REVIE.pdf",
-          "status": "unavailable",
-          "note": "El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)"
+          "pages": 92,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-02/text/placsp-1044-20963088/legal-d483a873ac.txt",
+          "pdf": "data/documents/placsp-1044-20963088/legal-d483a873ac.pdf",
+          "note": null
         },
         {
           "doc_id": "technical-cc68885de6",
           "type": "PPT",
           "title": "04. PPT 03LHK-03S-2027.pdf",
-          "status": "unavailable",
-          "note": "El servidor devolvió una página HTML en lugar del documento (se conserva como evidencia)"
+          "pages": 8,
+          "has_text": false,
+          "needs_ocr": true,
+          "text": "data/processed/2026-12-02/text/placsp-1044-20963088/technical-cc68885de6.txt",
+          "pdf": "data/documents/placsp-1044-20963088/technical-cc68885de6.pdf",
+          "note": "El PDF no tiene capa de texto: pendiente de OCR (no se ha inventado su contenido)"
         }
       ],
+      "documents_unavailable": [],
       "template": "data/processed/2026-12-02/analysis/templates/placsp-1044-20963088.json",
       "draft": "data/processed/2026-12-02/ai/analysis-draft/placsp-1044-20963088.json",
       "verified": "data/processed/2026-12-02/ai/analysis/placsp-1044-20963088.json"
@@ -678,6 +698,85 @@
       "template": "data/processed/2026-12-02/analysis/templates/placsp-1143-21049720.json",
       "draft": "data/processed/2026-12-02/ai/analysis-draft/placsp-1143-21049720.json",
       "verified": "data/processed/2026-12-02/ai/analysis/placsp-1143-21049720.json"
+    },
+    {
+      "key": "placsp-1143-21093573",
+      "classification": {
+        "fits": "yes",
+        "categories": [
+          "software",
+          "datos"
+        ],
+        "subcategories": [
+          "etl",
+          "bases_datos"
+        ],
+        "rationale": "El contrato tiene por objeto el desarrollo, entrega y validación funcional de una solución software ETL, lo cual encaja directamente en desarrollo de software y gestión de datos."
+      },
+      "xml": {
+        "folder_id": "010-2026/902",
+        "status_code": "RES",
+        "contracting_body": "Fundación para la Investigación Biomédica del Hospital Clínico San Carlos",
+        "title": "Desarrollo entrega y validacion funcional de una solucion software ETL",
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YR0EeeLO7DIeC9GJQOEBkQ%3D%3D",
+        "procedure_code": "6",
+        "contract_type_code": "2",
+        "budget": {
+          "without_tax": "45000",
+          "with_tax": "54450",
+          "estimated_value": "45000"
+        },
+        "lots": [],
+        "duration": {
+          "value": "14",
+          "unit": "DAY"
+        },
+        "planned_period": {
+          "start": null,
+          "end": null
+        },
+        "extension": null,
+        "deadline": {
+          "date": "2026-12-04",
+          "time": "18:00:00",
+          "note": "Hora de España sin zona en el XML (SOURCES.md §4)"
+        },
+        "submission_endpoint": null,
+        "criteria_xml": [],
+        "guarantees_xml": [],
+        "solvency_xml": {
+          "financial": [],
+          "technical": [],
+          "requirements": [],
+          "classifications": []
+        },
+        "publication": {
+          "has_cn": true,
+          "cn_dates_profile": [
+            "2026-12-02"
+          ],
+          "cn_dates_any": [
+            "2026-12-02"
+          ],
+          "initial_profile": "2026-12-02",
+          "initial_any": "2026-12-02",
+          "initial": "2026-12-02",
+          "initial_source": "perfil",
+          "profile_differs": false,
+          "rectification_dates": [],
+          "media": [
+            "Perfil del contratante"
+          ]
+        },
+        "review_flags": [
+          "minor_contract"
+        ]
+      },
+      "documents": [],
+      "documents_unavailable": [],
+      "template": "data/processed/2026-12-02/analysis/templates/placsp-1143-21093573.json",
+      "draft": "data/processed/2026-12-02/ai/analysis-draft/placsp-1143-21093573.json",
+      "verified": "data/processed/2026-12-02/ai/analysis/placsp-1143-21093573.json"
     },
     {
       "key": "placsp-643-21025378",
