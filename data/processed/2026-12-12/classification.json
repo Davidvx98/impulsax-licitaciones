@@ -1,0 +1,45 @@
+{
+  "schema": "impulsax-classify/1",
+  "analysis_date": "2026-12-12",
+  "max_budget": 70000,
+  "generated_at": "2026-12-13T22:31:00.261Z",
+  "run_id": 6,
+  "accept_drafts": false,
+  "counts": {
+    "selected": 0,
+    "excluded": 1,
+    "uncertain": 0,
+    "pending": 0,
+    "invalid": 0
+  },
+  "duplicates_removed": [],
+  "items": [
+    {
+      "key": "placsp-643-21105499",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21105499",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato es un servicio de transporte mediante cabezas tractoras con conductor para las cabalgatas de Reyes Magos y Carnaval, sin relación con el desarrollo web, software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T23:31:00+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-12/ai/classification/placsp-643-21105499.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    }
+  ]
+}

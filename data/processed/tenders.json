@@ -1,8 +1,8 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-12-13T00:37:10+01:00",
-    "analysis_date": "2026-12-11",
+    "generated_at": "2026-12-13T23:31:01+01:00",
+    "analysis_date": "2026-12-12",
     "analysis_dates": [
       "2026-11-24",
       "2026-11-28",
@@ -15,7 +15,8 @@
       "2026-12-08",
       "2026-12-09",
       "2026-12-10",
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "max_budget": 70000,
     "budget_basis": "sin_iva",
@@ -320,19 +321,40 @@
         "records_processed": 60,
         "status": "partial",
         "error": "25 documento(s) no disponibles o con error de descarga"
+      },
+      {
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643) (12/12/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "consulted_at": "2026-12-13T22:29:34.319Z",
+        "records_processed": 708,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044) (12/12/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "consulted_at": "2026-12-13T22:29:56.963Z",
+        "records_processed": 218,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · contratos menores (sindicación 1143) (12/12/2026)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+        "consulted_at": "2026-12-13T22:30:02.576Z",
+        "records_processed": 1213,
+        "status": "ok"
       }
     ],
-    "unique_records": 2567,
+    "unique_records": 2584,
     "duplicates_removed": 1701,
-    "discarded_count": 2537,
+    "discarded_count": 2554,
     "discard_reasons": [
       {
         "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
-        "count": 2223
+        "count": 2237
       },
       {
         "reason": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
-        "count": 118
+        "count": 120
       },
       {
         "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
@@ -344,7 +366,7 @@
       },
       {
         "reason": "Revisión semántica: El objeto no es tecnológico",
-        "count": 30
+        "count": 31
       },
       {
         "reason": "Revisión semántica: Suministro de hardware o equipamiento",
@@ -679,6 +701,16 @@
       "11/12/2026: Documentos no disponibles: 25, de ellos 2 con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial y 2 no figuran en la página oficial de su expediente): «INV260087pptpsignat.pdf» (placsp-643-21098089); «INV260087 Modelo de proposicion economica.xlsx» (placsp-643-21098089); «PCAP soporte web IID 825 2026.pdf» (placsp-643-21098155); «PPTP soporte web IID 825 2026.pdf» (placsp-643-21098155); «Memoria soporte web IID 825 2026.pdf» (placsp-643-21098155); «CC soporte web IID 825 2026.pdf» (placsp-643-21098155); «DECRETO 2026 0660 Aprobacion expte soporte web IID 825 2026.pdf» (placsp-643-21098155); «202610301 Pliego de condiciones particulares.pdf» (placsp-643-21098530); «202610301 Pliego Prescripciones Tecnicas.pdf» (placsp-643-21098530); «202610301 Anexo IX Condiciones de ejecucion.pdf» (placsp-643-21098530); «202610301 Anexo VIII Declaracion no incompatibilidad.pdf» (placsp-643-21098530); «202610301 Anexo X Plan igualdad.pdf» (placsp-643-21098530); «202610301 Anexo Ia Oferta economica.pdf» (placsp-643-21098530); «202610301 Anexo Ib Otros criterios automaticos.pdf» (placsp-643-21098530); «202610301 Anexo XII Declaracion responsable sobre subcontratacion.pdf» (placsp-643-21098530); «Guia para empresas y autonomos Mutualia.pdf» (placsp-643-21098530); «202610301 DEUC.pdf» (placsp-643-21098530); «Guia para la preparacion y presentacion de ofertas electronicas MUTUALIA.pdf» (placsp-643-21098530); «INSTRUCCIONES DEUC MUTUALIA.pdf» (placsp-643-21098530); «Codigo de Conducta Proveedores.pdf» (placsp-643-21098530); «202610301 Anexos del II al V.pdf» (placsp-643-21098530); «202610301 DEUC.xml» (placsp-643-21098530); «Documento de aprobación del expediente» (placsp-643-21098530); «Acuerdo de iniciación del expediente» (placsp-643-21098530); «Memoria justificativa» (placsp-643-21098530). Cada ficha explica qué pasó y qué se intentó.",
       "11/12/2026: Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-643-21098155, placsp-643-21098530.",
       "11/12/2026: Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales.",
+      "12/12/2026: Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "12/12/2026: No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "12/12/2026: La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "12/12/2026: Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "12/12/2026: Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "12/12/2026: Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "12/12/2026: Feed 643: entrada más reciente leída 2026-12-13T19:58:49.911+01:00; datos hasta la consulta del 2026-12-13T22:29:34.319Z.",
+      "12/12/2026: Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-13T22:29:56.963Z.",
+      "12/12/2026: Feed 1143: entrada más reciente leída 2026-12-13T02:51:44.518+01:00; datos hasta la consulta del 2026-12-13T22:30:02.576Z.",
+      "12/12/2026: Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales.",
       "1 expediente(s) aparecen en más de una fecha (por ejemplo, por una rectificación publicada después); se muestra la versión de la fecha más reciente: placsp-1044-20635740."
     ]
   },
@@ -39560,6 +39592,31 @@
           "document": "Registro oficial · título",
           "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7buF5okNMvW2gkLQ8TeYKA%3D%3D",
           "quote": "Suministro en régimen de arrendamiento de una solución SaaS y aplicación móvil para la gestión de la Agrupación de Voluntarios de Protección Civil",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21105499",
+      "expediente": "06-26 PASS Serv Cabezas Tractoras RRMM Carnaval",
+      "title": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
+      "contracting_body": "Alcaldía del Ayuntamiento de Chipiona",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
+      "analysis_date": "2026-12-12",
+      "publication_date_initial": "2026-12-12",
+      "budget_without_tax": 2479.34,
+      "estimated_value": 9917.36,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El contrato es un servicio de transporte mediante cabezas tractoras con conductor para las cabalgatas de Reyes Magos y Carnaval, sin relación con el desarrollo web, software o IA.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
+          "quote": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
           "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
         }
       ]
