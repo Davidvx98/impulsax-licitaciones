@@ -177,7 +177,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   add({ id: 'fecha_analizada', level: 'error', passed: d.meta.analysis_date === date, detail: `meta.analysis_date = ${d.meta.analysis_date}` });
   const all: Tender[] = [...d.tenders, ...d.review];
   const selBad = d.tenders.flatMap((t) => selectionIssues(t, d.meta.analysis_date, d.meta.max_budget).map((i) => `${t.basic.id}: ${i.message}`));
-  add({ id: 'regla_seleccion', level: 'error', passed: selBad.length === 0, detail: `${d.tenders.length} seleccionadas: publicación inicial = ${date} y presupuesto sin IVA verificado < ${d.meta.max_budget}`, items: selBad });
+  add({ id: 'regla_seleccion', level: 'error', passed: selBad.length === 0, detail: `${d.tenders.length} seleccionadas: publicación inicial = ${date} y presupuesto sin IVA verificado ≤ ${d.meta.max_budget}`, items: selBad });
 
   // 2. Uniqueness
   const pairs = new Map<string, string[]>();

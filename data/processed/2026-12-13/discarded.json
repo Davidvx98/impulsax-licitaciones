@@ -1,0 +1,2550 @@
+{
+  "analysis_date": "2026-12-13",
+  "generated_at": "2026-12-15T01:21:35+01:00",
+  "description": "Registro de descartes para revisar posibles falsos negativos (SPEC §12): descartes del filtro amplio y exclusiones de la revisión semántica.",
+  "filter_discards": [
+    {
+      "key": "placsp-643-19337407",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19337407",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UooEe5cs%2FOSFlFRHfEzEaw%3D%3D",
+      "folder_id": "26/011.0",
+      "title": "Suministro de licencias LIFERAY Digital Experience Platform (DXP), en la modalidad de suscripción, para su aplicación en el desarrollo y adaptación del portal web del Consejo General del Poder Judicial.",
+      "contracting_body": "Consejo General del Poder Judicial",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 412600,
+      "budget_status": "over",
+      "cpv": [
+        "48218000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48218000 (related, project)",
+        "«web» (en, peso 1, title)",
+        "«liferay» (en, peso 2, title)",
+        "«\\baplicaci(o|on)\\w*\\b» (es, peso 2, title)"
+      ],
+      "negatives": [
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-19746423",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19746423",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q%2Fu7C4qx0gaIzo3LHNPGcQ%3D%3D",
+      "folder_id": "111/2026/01815",
+      "title": "Acuerdo Marco de obras y actuaciones a ejecutar en el conjunto de los inmuebles, zonas verdes, vías y espacios públicos competencia del Distrito de Carabanchel. AÑOS 2027-2028, dividido en tres Lotes",
+      "contracting_body": "Distrito de Carabanchel",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 26446281,
+      "budget_status": "over",
+      "cpv": [
+        "45000000",
+        "45112710",
+        "45233222",
+        "45233262"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b» (no_tic, title)",
+        "«\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b» (no_tic, lot:3)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20015313",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20015313",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=a3LM8IG5GZEadbH3CysQuQ%3D%3D",
+      "folder_id": "300/2026/02079",
+      "title": "Plataforma Inteligente para la planificación de la movilidad del Ayuntamiento de Madrid",
+      "contracting_body": "Área de Gobierno de Urbanismo, Medio Ambiente y Movilidad del Ayuntamiento de Madrid",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 9357221.1,
+      "budget_status": "over",
+      "cpv": [
+        "71300000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bplataformas?\\b» (es, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20269201",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20269201",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ErBNc6A2rLy2gkLQ8TeYKA%3D%3D",
+      "folder_id": "9998/2025",
+      "title": "concesión del servicio de explotación del Hotel Oromana (C-2026/032)",
+      "contracting_body": "Junta de Gobierno Local del Ayuntamiento de Alcalá de Guadaíra",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 0,
+      "budget_status": "zero",
+      "cpv": [
+        "55110000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20572776",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20572776",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Vdaxs8DQmEuIzo3LHNPGcQ%3D%3D",
+      "folder_id": "300/2026/02015",
+      "title": "Contrato de servicios que conlleva prestaciones directas a favor de la  ciudadanía para la gestión de productos de apoyo para personas mayores de la Ciudad de Madrid",
+      "contracting_body": "Área de Gobierno de Políticas Sociales, Familia e Igualdad del Ayuntamiento de Madrid",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1517572.01,
+      "budget_status": "over",
+      "cpv": [
+        "85000000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20603455",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20603455",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=724qHTy0HLbua%2Fi14w%2FPLA%3D%3D",
+      "folder_id": "2026/7024",
+      "title": "Servicio de apoyo técnico, desarrollo y mantenimiento de sistemas de información de la Gerencia de Informática de la Seguridad Social que dan servicio al Instituto Nacional de la Seguridad Social, Dirección General de Ordenación&#xD;\nde la Seguridad Social, Servicio Jurídico de la Seguridad Social, Secretaría de Estado de Seguridad Social y Pensiones, así como de la propia GISS",
+      "contracting_body": "Gerencia de Informática de la Seguridad Social",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 50897207.44,
+      "budget_status": "over",
+      "cpv": [
+        "72000000",
+        "72600000",
+        "72220000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72000000 (related, project)",
+        "CPV 72600000 (related, project)",
+        "CPV 72220000 (related, project)",
+        "CPV 72000000 (related, lot:1)",
+        "CPV 72600000 (related, lot:1)",
+        "CPV 72220000 (related, lot:1)",
+        "CPV 72000000 (related, lot:2)",
+        "CPV 72600000 (related, lot:2)",
+        "CPV 72220000 (related, lot:2)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, title)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, title)",
+        "«\\bmantenimiento (correctivo |adaptativo |perfectivo |preventivo )?(y )?(evolutivo )?(de |del )?(las |los )?(aplicaciones?|apps?|software|programas? informaticos?|aplicativos?|sistemas? de informacion|sistemas? informaticos?|plataformas? (web|digitales?|informaticas?)|paginas? web|sitios? web|portales? web|webs?)\\b» (es, peso 3, title)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, lot:1)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, lot:2)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20659089",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20659089",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Kr%2BakGU52sv%2B3JAijKO%2Bkg%3D%3D",
+      "folder_id": "2026/7025",
+      "title": "Servicio asistencia técnica Centros Desarrollo IGSS, y Oficina del Dato",
+      "contracting_body": "Gerencia de Informática de la Seguridad Social",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 29560205.08,
+      "budget_status": "over",
+      "cpv": [
+        "72000000",
+        "72220000",
+        "72600000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72000000 (related, project)",
+        "CPV 72000000 (related, lot:1)",
+        "CPV 72220000 (related, lot:1)",
+        "CPV 72600000 (related, lot:1)",
+        "CPV 72000000 (related, lot:2)",
+        "CPV 72600000 (related, lot:2)",
+        "CPV 72220000 (related, lot:2)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, lot:1)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, lot:2)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20743424",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20743424",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2n5jUNEH%2BAm8ebB%2FXTwy0A%3D%3D",
+      "folder_id": "172/2026/142",
+      "title": "Suministro, instalación y mantenimiento de césped artificial y diverso equipamiento deportivo en instalaciones deportivas del Ayuntamiento de Paterna",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Paterna",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1230916,
+      "budget_status": "over",
+      "cpv": [
+        "39293400",
+        "45000000",
+        "50800000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20823731",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20823731",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qu%2BV8vv8Ryyqb7rCcv76BA%3D%3D",
+      "folder_id": "CP00152/2024",
+      "title": "Contratación mixta del Servicio de externalización en modalidad de outsourcing de la administración de servidores, aplicaciones, el soporte informático dedicado al puesto de trabajo y el suministro de licencias, para ASEPEYO, Mutua Colaboradora con la Seguridad Social, núm. 151.",
+      "contracting_body": "Dirección Corporativa de Estrategia e Innovación de Asepeyo. Mutua Colaboradora con la Seguridad Social, nº 151",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-11-01",
+      "initial_source": "perfil",
+      "budget_without_tax": 19028545.49,
+      "budget_status": "over",
+      "cpv": [
+        "72500000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72500000 (related, project)",
+        "CPV 72500000 (related, lot:1)",
+        "CPV 72500000 (related, lot:2)",
+        "CPV 72500000 (related, lot:3)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, title)",
+        "«\\baplicaci(o|on)\\w*\\b» (es, peso 2, title)",
+        "«\\baplicaciones? informaticas?\\b» (es, peso 3, lot:1)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, lot:1)",
+        "«\\baplicaci(o|on)\\w*\\b» (es, peso 2, lot:1)"
+      ],
+      "negatives": [
+        "«\\bservidores?\\b» (ambiguo, title)",
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)",
+        "«\\bservidores?\\b» (ambiguo, lot:1)",
+        "«\\bmantenimiento de licencias\\b|\\bsoporte de licencias\\b» (licencias_sin_servicios, lot:3)",
+        "«\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b» (licencias_sin_servicios, lot:3)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): ambiguo, licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20867607",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20867607",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8tzegUYqN5rzAq95uGTrDQ%3D%3D",
+      "folder_id": "AYAL-2026000242",
+      "title": "Contratación de los servicios de CONTROL Y ACOGIDA en el Centro Municipal de Acogida de la Delegación de Área de Integración, Programas, Participación, Distritos y Juventud",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Almería",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 197548,
+      "budget_status": "over",
+      "cpv": [
+        "98341130"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20934626",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20934626",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qDZ2e7P8kxU7u6%2B%2FR7DUoA%3D%3D",
+      "folder_id": "2026/039640",
+      "title": "Mantenimiento, reposición, gestión y legalización de la Red de Infraestructuras heliportuarias destinadas a emergencias sanitarias en Castilla-La Mancha",
+      "contracting_body": "Secretaria General del Servicio de Salud de Castilla-La Mancha",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-11-17",
+      "initial_source": "perfil",
+      "budget_without_tax": 2787404.83,
+      "budget_status": "over",
+      "cpv": [
+        "50000000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-20934980",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20934980",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aZaaj1bhBIwl5NjlNci%2BtA%3D%3D",
+      "folder_id": "26DT0057/NG",
+      "title": "Conservación y mantenimiento del patrimonio agronómico y forestal de la Confederación Hidrográfica del Tajo.",
+      "contracting_body": "Presidencia de la Confederación Hidrográfica del Tajo",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-11-17",
+      "initial_source": "perfil",
+      "budget_without_tax": 1452463.95,
+      "budget_status": "over",
+      "cpv": [
+        "77200000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21009166",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009166",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XaWmoS%2BM1rCKeVWTb9Scog%3D%3D",
+      "folder_id": "3096924J",
+      "title": "Contrato de servicios de asistencia técnica para redacción de proyecto, Dirección facultativa, Coordinación de seguridad y salud obra P Mayor 4 y P Valencia 5-6 Casa Cesarina de Picanya (Valencia)",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Picanya",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-11-25",
+      "initial_source": "perfil",
+      "budget_without_tax": 271310.74,
+      "budget_status": "over",
+      "cpv": [
+        "71000000",
+        "71310000",
+        "71356100",
+        "71317200",
+        "71520000",
+        "71540000",
+        "71356200"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bredaccion (del |de )?(proyectos?|estudios?)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21088681",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21088681",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YbxelaPq1Q0IYE3ZiZ%2BxmQ%3D%3D",
+      "folder_id": "2026/042918",
+      "title": "Redacción del Proyecto Básico y de Ejecución, Dirección Facultativa y Coordinación de Seguridad y Salud de las Obras de construccion del Centro de Salud El Quiñon, Seseña (Toledo)",
+      "contracting_body": "Secretaria General del Servicio de Salud de Castilla-La Mancha",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-12-09",
+      "initial_source": "perfil",
+      "budget_without_tax": 336885.21,
+      "budget_status": "over",
+      "cpv": [
+        "71200000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bobras? de (construccion|reforma|rehabilitacion|urbanizacion|pavimentacion|demolicion|edificacion|ampliacion|acondicionamiento|conservacion)\\b» (no_tic, title)",
+        "«\\bredaccion (del |de )?(proyectos?|estudios?)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21097923",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21097923",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=R7b5GX13lbHI8aL3PRS10Q%3D%3D",
+      "folder_id": "CM 91/26",
+      "title": "Servicio de promoción del destino Asturias incluyendo la creación y comercialización de paquetes turísticos orientados al segmento de alto valor añadido del mercado británico",
+      "contracting_body": "Sociedad Pública de Gestión y Promoción Turística y Cultural del Principado de Asturias S.A.U.",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-12-11",
+      "initial_source": "perfil",
+      "budget_without_tax": 200000,
+      "budget_status": "over",
+      "cpv": [
+        "79341500",
+        "79342200"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21098159",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21098159",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rZ0yyuiLZv0%2B1TMyIiZmzw%3D%3D",
+      "folder_id": "TSA0084435",
+      "title": "Contratación del suministro de tuberías preaisladas y piezas especiales para la Red de distribución de calor de varios municipios del Valle del Genal (Málaga)",
+      "contracting_body": "Empresa de Transformación Agraria S.A.,S.M.E., M.P., (TRAGSA)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 234409.4,
+      "budget_status": "over",
+      "cpv": [
+        "44163100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21098539",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21098539",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cU%2B0XURiXE%2B5HQrHoP3G5A%3D%3D",
+      "folder_id": "2026/SAN_01/000055",
+      "title": "Contrato administrativo de servicios de transporte desde las instalaciones del Servicio de Limpieza hasta el centro de tratamiento de residuos de Valladolid de los residuos procedentes de la limpieza mecánica viaria y restos de poda",
+      "contracting_body": "Concejalía del Área de Salud Pública y Seguridad Ciudadana del Ayuntamiento de Valladolid",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-12-11",
+      "initial_source": "perfil",
+      "budget_without_tax": 165697.54,
+      "budget_status": "over",
+      "cpv": [
+        "90512000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\blimpieza\\b(?! (de )?(los )?datos)|\\bneteja\\b» (no_tic, title)",
+        "«\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b» (no_tic, title)",
+        "«\\bresiduos?\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107230",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107230",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=yBvj8NNcTPWsNfRW6APEDw%3D%3D",
+      "folder_id": "PO06360",
+      "title": "Construcción, montaje y desmontaje de carpas, stands modulares y otros equipamientos complementarios para la XXII Feria Internacional de Turismo Ornitológico, FIO 2027.",
+      "contracting_body": "Administrador Unico de FEVAL Gestión de Sevicios S.L.U.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 270000,
+      "budget_status": "over",
+      "cpv": [
+        "51000000",
+        "79956000",
+        "45223800",
+        "44212320"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107231",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107231",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8UV%2Bu5BXrnoaF6cS8TCh%2FA%3D%3D",
+      "folder_id": "37619/2026",
+      "title": "Suministro de combustible de automoción y recarga eléctrica de los vehículos y maquinaria dependientes del Ayuntamiento de Las Rozas de Madrid",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento Las Rozas",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 285600,
+      "budget_status": "over",
+      "cpv": [
+        "09100000",
+        "65310000",
+        "09134220",
+        "09132100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bcombustibles?\\b|\\bcarburantes?\\b|\\bgasoleo\\b|\\bgases?\\b» (no_tic, title)",
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)",
+        "«\\bsuministro (de )?(energia electrica|electricidad|gas|agua|combustible)\\b|\\benergia electrica\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107233",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107233",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cWe%2FzkdIm6jua%2Fi14w%2FPLA%3D%3D",
+      "folder_id": "Exp 04/2026",
+      "title": "Servicio de alquiler de palas cargadoras, camiones de transporte tipo Centauro, y retroexcavadoras todos con conductores, necesarios para la realización de los trabajos de explotación y otros del Centro de Gestión de Residuos de Lorca.",
+      "contracting_body": "Consejero Delegado de Limpieza Municipal de Lorca S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 562350,
+      "budget_status": "over",
+      "cpv": [
+        "60182000",
+        "60181000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)",
+        "«\\bresiduos?\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/668e2a030417_licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "page_sha256": "668e2a0304173e1dc3810436b4b03c10f555ff4f5154d6337de8bca27e31a92e",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107236",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107236",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=J73b3LtNJSVJ8Trn0ZPzLw%3D%3D",
+      "folder_id": "2026/GCP_01/000092",
+      "title": "El presente contrato tiene por objeto el suministro e instalación de 150 ordenadores de sobremesa con destino al Organismo Autónomo Centro Informático Provincial de Salamanca (CIPSA), con las características y requisitos técnicos que se detallan en el Pliego de Prescripciones Técnicas.",
+      "contracting_body": "Presidencia del Organismo Autónomo Centro Informático Provincial de Salamanca",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 213750,
+      "budget_status": "over",
+      "cpv": [
+        "30213300",
+        "48620000",
+        "51610000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 30213300 (exclude_hint, project)",
+        "CPV 48620000 (related, project)",
+        "CPV 30213300 (exclude_hint, lot:1)",
+        "CPV 48620000 (related, lot:1)",
+        "CPV 48620000 (related, lot:2)",
+        "CPV 30213300 (exclude_hint, lot:2)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, title)"
+      ],
+      "negatives": [
+        "«\\b(ordenadores?|computadoras?|computadores?)\\b» (hardware, title)",
+        "«\\b(ordenadores?|computadoras?|computadores?)\\b» (hardware, lot:1)",
+        "«\\b(ordenadores?|computadoras?|computadores?)\\b» (hardware, lot:2)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): hardware"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107238",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107238",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=en3%2BkeweCOz%2B3JAijKO%2Bkg%3D%3D",
+      "folder_id": "1739/2026",
+      "title": "Proyecto de reasfaltado, mejora de la seguridad vial e integración paisajística de la Avda. de la Constitución en Formentera del Segura (Alicante)",
+      "contracting_body": "Alcaldía del Ayuntamiento de Formentera del Segura",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 299539.59,
+      "budget_status": "over",
+      "cpv": [
+        "45220000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107239",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107239",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WJ0YqKWFfw%2FE6P%2FuLemXRw%3D%3D",
+      "folder_id": "LIC-12557",
+      "title": "Contratación de los servicios para la elaboración del programa y los servicios educativos del Espai Eureka del Banco de España en Barcelona",
+      "contracting_body": "Banco de España",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 746531.08,
+      "budget_status": "over",
+      "cpv": [
+        "92521000",
+        "92521100",
+        "80500000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107240",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107240",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UVhfCbBo7FJxseVhcqrkhw%3D%3D",
+      "folder_id": "2026000391/AYTO/SERV/ABR",
+      "title": "Acuerdo Marco para la realización de auditorías externas de certificación de los sistemas de gestión de los departamentos municipales del Ayuntamiento de Málaga",
+      "contracting_body": "Concejalía Delegada del Área Específica de Contratación Pública Estratégica del Ayuntamiento de Málaga",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 120510.96,
+      "budget_status": "over",
+      "cpv": [
+        "79132000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bsistemas? de gestion\\b» (es, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/bbbf70e8af2c_licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "page_sha256": "bbbf70e8af2c5b191873f3fed6f9ab6f06cf15b7ac550d88ade5be2a5ebe0b23",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107241",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107241",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0Vp82%2Frw6ZcadbH3CysQuQ%3D%3D",
+      "folder_id": "CC-C-I-0008",
+      "title": "Gestión y explotación de una instalación náutico-deportiva con la ocupación de una superficie total de 33.352,60 m2, ubicada en zona de dominio público portuario del puerto de Eivissa, con especial atención al fomento y enseñanza del deporte que sea un referente en responsabilidad social en el sector náutico.",
+      "contracting_body": "Presidencia de la Autoridad Portuaria de Baleares",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 9118673.25,
+      "budget_status": "over",
+      "cpv": [
+        "63721200"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "La fecha del perfil del contratante y la de otro medio (DOUE/boletín) no coinciden"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107242",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107242",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5OBcPhiIwW6HCIsjvJ3rhQ%3D%3D",
+      "folder_id": "26/125/1AM",
+      "title": "Acuerdo Marco para obras, atención de averías y urgencias.",
+      "contracting_body": "Empresa Municipal de Transportes de Madrid, S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 10812247.31,
+      "budget_status": "over",
+      "cpv": [
+        "45000000",
+        "45259000",
+        "50000000",
+        "45111100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107243",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107243",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=hNThmuZ4AWPkY6rls5tG9A%3D%3D",
+      "folder_id": "19/2026",
+      "title": "Contratación del paquete asegurador de Cofivacasa, S.A., S.M.E., e Izar Construcciones Navales, S.A., S.M.E., en liquidación.",
+      "contracting_body": "COFIVACASA SAU. Sociedad participada por SEPI",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 207500,
+      "budget_status": "over",
+      "cpv": [
+        "66510000",
+        "66516000",
+        "66516400",
+        "66512200",
+        "66516500",
+        "66511000",
+        "66515000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/668e2a030417_licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "page_sha256": "668e2a0304173e1dc3810436b4b03c10f555ff4f5154d6337de8bca27e31a92e",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107244",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107244",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OVjnZ37Ygmqzz8fXU2i3eQ%3D%3D",
+      "folder_id": "LICT/99/029/2026/0131",
+      "title": "Contratación del servicio de transporte de pacientes en otros medios de los centros asistenciales de FREMAP, Mutua Colaboradora con la Seguridad Social Nº61, en Algeciras.",
+      "contracting_body": "Director Gerente de FREMAP",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 149790,
+      "budget_status": "over",
+      "cpv": [
+        "60100000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107246",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107246",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r5GrJfPsh5ucTfjQf3USOg%3D%3D",
+      "folder_id": "6643/2026",
+      "title": "Contrato Mixto de Suministro e Instalación de juegos infantiles en el municipio de Villalbilla",
+      "contracting_body": "Junta de Gobierno local del Ayuntamiento de Villalbilla",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 283089.52,
+      "budget_status": "over",
+      "cpv": [
+        "43325000",
+        "45236210",
+        "45236290"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107247",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107247",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=f5HqNiXz%2FdYzjChw4z%2FXvw%3D%3D",
+      "folder_id": "SERV0926.13298/2026",
+      "title": "Servicio para la modificación puntual del Plan General de Ordenación Urbana en el ámbito del Plan especial del Conjunto Histórico de Zamora.",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Zamora",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 410000,
+      "budget_status": "over",
+      "cpv": [
+        "71400000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107248",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107248",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=J9ErhoM9AaucTfjQf3USOg%3D%3D",
+      "folder_id": "CO/2026/69",
+      "title": "Contratación de las obras de edificio destinado a incubadora de empresas del sector agroalimentario en la parcela EQ-4 del Polígono Industrial de Magaz de Pisuerga (Palencia), cofinanciado por la Unión Europea a través del Fondo de Transición Justa.",
+      "contracting_body": "Sociedad Pública de Infraestructuras y Medio Ambiente de Castilla y León S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 8661000.89,
+      "budget_status": "over",
+      "cpv": [
+        "45211350",
+        "45213150"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/bbbf70e8af2c_licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "page_sha256": "bbbf70e8af2c5b191873f3fed6f9ab6f06cf15b7ac550d88ade5be2a5ebe0b23",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107250",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107250",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2B%2FkS3icgqhJJ8Trn0ZPzLw%3D%3D",
+      "folder_id": "26/109/2",
+      "title": "Licenciamiento “Enterprise Agreement” y Servicio de soporte unificado para licencias y servicios Microsoft (2 Lotes)",
+      "contracting_body": "Empresa Municipal de Transportes de Madrid, S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 3598118.1,
+      "budget_status": "over",
+      "cpv": [
+        "48200000",
+        "72261000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48200000 (related, project)",
+        "CPV 72261000 (related, project)",
+        "CPV 48200000 (related, lot:1)",
+        "CPV 72261000 (related, lot:1)",
+        "CPV 48200000 (related, lot:2)",
+        "CPV 72261000 (related, lot:2)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107251",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107251",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=inneyPkPkns%2FbjW6njtWLw%3D%3D",
+      "folder_id": "CMAYOR/2026/IVASS/0003/L03",
+      "title": "Prestación del servicio de mantenimiento preventivo y correctivo de los &#xD;\nvehículos adscritos al parque móvil de IVASS.",
+      "contracting_body": "Dirección General del Instituto Valenciano de Servicios Sociales (IVASS)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 248004,
+      "budget_status": "over",
+      "cpv": [
+        "50112000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)",
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, lot:1)",
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, lot:2)",
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, lot:3)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107252",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107252",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AA00FaTxCa6opEMYCmrbmw%3D%3D",
+      "folder_id": "04101/2026/121-SER",
+      "title": "Prestación del servicio de mantenimiento integral de la instalación de alumbrado público del municipio de València y de los sistemas e infraestructuras asociados, en los términos establecidos en el Pliego de Prescripciones Técnicas Particulares",
+      "contracting_body": "Junta de Gobierno del Ajuntament de València",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 21094597.26,
+      "budget_status": "over",
+      "cpv": [
+        "50232100",
+        "45316100",
+        "50532000",
+        "72222300",
+        "50332000",
+        "31527200",
+        "31530000",
+        "31527210",
+        "71300000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72222300 (related, project)",
+        "CPV 50332000 (exclude_hint, project)"
+      ],
+      "negatives": [
+        "«\\beficiencia energetica\\b|\\bplacas? solares?\\b|\\bfotovoltaic[ao]s?\\b|\\benergia solar\\b|\\balumbrado (publico|led)\\b» (no_tic, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "La suma de los lotes (31641895.89 €) no coincide con el presupuesto total (21094597.26 €)",
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107253",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107253",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CZyMibkJtSd9Zh%2FyRJgM8w%3D%3D",
+      "folder_id": "34/2026",
+      "title": "El contrato tendrá por objeto la ejecución de las obras incluidas en el proyecto de Demolición parcial con adecuación ampliación del centro IES JOAN COROMINES de Benicarló",
+      "contracting_body": "Concejal delegado de Contratación, Patrimonio, Secretaria General, Servicios Lingüísticos, Servicios Informáticos, Administración Electrónica, Transparencia, Participación Ciudadana y Atención a la Ciudadanía del Ayuntamiento de Benicarló",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 15113403.32,
+      "budget_status": "over",
+      "cpv": [
+        "45000000",
+        "45214200",
+        "45210000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/bbbf70e8af2c_licitacionesPerfilesContratanteCompleto3_20261214_201815.atom",
+        "page_sha256": "bbbf70e8af2c5b191873f3fed6f9ab6f06cf15b7ac550d88ade5be2a5ebe0b23",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107254",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107254",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=buHIdkCSIsk%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "CP00137/2026",
+      "title": "Servicio de vigilante sin arma para diferentes localizaciones de Asepeyo",
+      "contracting_body": "Dirección Corporativa de Estrategia e Innovación de Asepeyo. Mutua Colaboradora con la Seguridad Social, nº 151",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 2262021.25,
+      "budget_status": "over",
+      "cpv": [
+        "79714000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107255",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107255",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qKpNTtqmPgBVYjgxA4nMUw%3D%3D",
+      "folder_id": "SDA.03/26",
+      "title": "Contratación de servicios de transporte de viajeros con conductor que articula la Universidad Pablo de Olavide mediante la constitución de un Sistema Dinámico de Adquisición.",
+      "contracting_body": "Rectorado de la Universidad Pablo de Olavide",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 696000,
+      "budget_status": "over",
+      "cpv": [
+        "60170000",
+        "60172000",
+        "60130000",
+        "60140000",
+        "60120000",
+        "60171000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107256",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107256",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xhQoNBdUgDXi0Kd8%2Brcp6w%3D%3D",
+      "folder_id": "T26040801",
+      "title": "Suministro de 17 unidades de vehículos auxiliares 100% eléctricos.",
+      "contracting_body": "Comisión Ejecutiva de Transportes Urbanos de Sevilla, SAM",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 602771.64,
+      "budget_status": "over",
+      "cpv": [
+        "34144900"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107257",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107257",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=irLOQoSBhrnVGIpKDxgsAQ%3D%3D",
+      "folder_id": "582026111900",
+      "title": "Construcción del campo de pruebas avanzadas del CETEDEX fase 1",
+      "contracting_body": "Dirección General del INTA",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 70702637.95,
+      "budget_status": "over",
+      "cpv": [
+        "45000000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107258",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107258",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nxpuZINYN9oZDGvgaZEVxQ%3D%3D",
+      "folder_id": "S-04722-2026",
+      "title": "Acuerdo Marco-Transmisión en HD de señales de TV mediante mochilas 4G con medios de directo.",
+      "contracting_body": "Compras de la Corporación de Radio y Televisión Española S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1188300,
+      "budget_status": "over",
+      "cpv": [
+        "64228000"
+      ],
+      "signal_strength": "exclude_hint_only",
+      "signals": [
+        "CPV 64228000 (exclude_hint, project)",
+        "CPV 64228000 (exclude_hint, lot:1)",
+        "CPV 64228000 (exclude_hint, lot:2)",
+        "CPV 64228000 (exclude_hint, lot:3)",
+        "CPV 64228000 (exclude_hint, lot:4)"
+      ],
+      "negatives": [
+        "«\\b[45]g\\b|\\blte\\b» (telecom, title)"
+      ],
+      "reason": "solo_cpv_exclusion",
+      "reason_label": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): telecom"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107259",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107259",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=epYOzq6tGQQkJPJS%2BPS9vg%3D%3D",
+      "folder_id": "S-05317-2026",
+      "title": "Servicio de Taxi para Centros Territoriales y Unidades informativas de la CRTVE",
+      "contracting_body": "Compras de la Corporación de Radio y Televisión Española S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 415000,
+      "budget_status": "over",
+      "cpv": [
+        "60120000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107260",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107260",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aYPik%2Fmcip7%2B3JAijKO%2Bkg%3D%3D",
+      "folder_id": "2027-A-13",
+      "title": "Servicio de mantenimiento, reparación y soporte de los sistemas centrales de almacenamiento y backup, de la Universidad Autónoma de Madrid.",
+      "contracting_body": "Rectorado de la Universidad Autónoma de Madrid",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 490000,
+      "budget_status": "over",
+      "cpv": [
+        "50300000",
+        "72223000",
+        "50312600"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 50300000 (exclude_hint, project)",
+        "CPV 72223000 (related, project)",
+        "CPV 50312600 (exclude_hint, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/668e2a030417_licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "page_sha256": "668e2a0304173e1dc3810436b4b03c10f555ff4f5154d6337de8bca27e31a92e",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107261",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107261",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=B06xPs2EwB9VYjgxA4nMUw%3D%3D",
+      "folder_id": "582026061200",
+      "title": "Diseño, suministro e instalación de centro de proceso de datos en CIA-CETEDEX",
+      "contracting_body": "Dirección General del INTA",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 50000000,
+      "budget_status": "over",
+      "cpv": [
+        "30200000"
+      ],
+      "signal_strength": "exclude_hint_only",
+      "signals": [
+        "CPV 30200000 (exclude_hint, project)"
+      ],
+      "negatives": [],
+      "reason": "solo_cpv_exclusion",
+      "reason_label": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_1.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/c80589b9a536_licitacionesPerfilesContratanteCompleto3_20261214_201815_1.atom",
+        "page_sha256": "c80589b9a536d7072b1077c4aa1836f1583033f1874e9af77acb5baf30d1baaf",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107262",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107262",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=c28%2FszA5%2FbVxseVhcqrkhw%3D%3D",
+      "folder_id": "030/26-AF",
+      "title": "Servicio de asistencia para las actuaciones de auditorías técnicas de programas de Red.es en el marco del FEDER 2021-2027&#xD;",
+      "contracting_body": "Dirección General de la Entidad Pública Empresarial RED.ES",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 565056,
+      "budget_status": "over",
+      "cpv": [
+        "79212100",
+        "79212400",
+        "72810000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72810000 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107263",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107263",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PbQV8E0wcWeFQ%2FlhRK79lA%3D%3D",
+      "folder_id": "AG-04/2026",
+      "title": "Suministro de materiales para el almacén de Aguas de Lucena, S.L.",
+      "contracting_body": "Consejería Delegada de Aguas de Lucena S.L.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 368819.56,
+      "budget_status": "over",
+      "cpv": [
+        "44160000",
+        "44163160",
+        "44163200",
+        "44163000",
+        "38421100",
+        "44162100",
+        "44100000",
+        "44167000",
+        "44163100",
+        "44164310"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107264",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107264",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dKxm5wAX7%2FycCF8sV%2BqtYA%3D%3D",
+      "folder_id": "AM PA SCS 2026/155",
+      "title": "Acuerdo Marco para el suministro respetuoso con el medio ambiente de medicamentos de uso humano no sujetos a derechos de exclusividad con destino a los servicios de farmacia de las gerencias del Servicio Cántabro De Salud.",
+      "contracting_body": "Servicio Cántabro de Salud",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 21469426.94,
+      "budget_status": "over",
+      "cpv": [
+        "33600000",
+        "33690000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bmedicamentos?\\b|\\bfarmac(os|ia)\\b|\\breactivos?\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107265",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107265",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WAtq5NtmLNDjHF5qKI4aaw%3D%3D",
+      "folder_id": "2026/ETSAE0427/00006338E",
+      "title": "Servicio de recogida de residuos peligrosos no sanitarios para Bases ubicadas en el ámbito regional de la 4ª SUIGE.",
+      "contracting_body": "Jefatura de Intendencia de Asuntos Económicos Oeste",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 154545.45,
+      "budget_status": "over",
+      "cpv": [
+        "90520000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bresiduos?\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107266",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107266",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Mec59G2Ecfn9pbnDwlaUlg%3D%3D",
+      "folder_id": "C30269332761",
+      "title": "30.1310/26; AT-CON-26003 Consultoría y asistencia técnica para la supervisión de los contratos de conservación y explotación de carreteras y contratos de servicios de mantenimiento preventivo. Provincia de Madrid. &#xD;",
+      "contracting_body": "Dirección General de Carreteras",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1461506.1,
+      "budget_status": "over",
+      "cpv": [
+        "71313100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107267",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107267",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=A2MT80d8eqM%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "18/2026",
+      "title": "Suministro de energía eléctrica en las Instalaciones gestionadas por la Sociedad Municipal de Aparcamientos de Las Palmas de Gran Canaria, S.A.(SAGULPA)",
+      "contracting_body": "Presidente de la Sociedad Municipal de Aparcamientos de Las Palmas de Gran Canaria, S.A. (SAGULPA)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 381300.05,
+      "budget_status": "over",
+      "cpv": [
+        "09310000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bsuministro (de )?(energia electrica|electricidad|gas|agua|combustible)\\b|\\benergia electrica\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107268",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107268",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qxygk4JDmX%2BKeVWTb9Scog%3D%3D",
+      "folder_id": "SP00117/2026",
+      "title": "Transporte sanitario no medicalizado en el ámbito territorial de la provincia de Alicante",
+      "contracting_body": "Subdirección General Sanitaria de ASEPEYO. Mutua Colaboradora con la Seguridad Social. num. 151",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 368256.13,
+      "budget_status": "over",
+      "cpv": [
+        "85143000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107269",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107269",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qXv9F0ux%2BOGkU02jNGj1Fw%3D%3D",
+      "folder_id": "26/077/3",
+      "title": "Servicios de asistencia técnica en el mantenimiento de los sistemas de información de EMT de Madrid.",
+      "contracting_body": "Empresa Municipal de Transportes de Madrid, S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 949440,
+      "budget_status": "over",
+      "cpv": [
+        "72267100",
+        "72000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72267100 (related, project)",
+        "CPV 72000000 (related, project)",
+        "«\\bsistemas? de informacion\\b» (es, peso 2, title)",
+        "«\\bmantenimiento (correctivo |adaptativo |perfectivo |preventivo )?(y )?(evolutivo )?(de |del )?(las |los )?(aplicaciones?|apps?|software|programas? informaticos?|aplicativos?|sistemas? de informacion|sistemas? informaticos?|plataformas? (web|digitales?|informaticas?)|paginas? web|sitios? web|portales? web|webs?)\\b» (es, peso 3, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107270",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107270",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nIO3hYXNexrECtSnloz%2BZQ%3D%3D",
+      "folder_id": "SE2026/66",
+      "title": "Servicio de producción ejecutiva, técnica y logística del Festival La Mar de Músicas.",
+      "contracting_body": "Junta de Gobierno Local del Ayuntamiento de Cartagena",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 325000,
+      "budget_status": "over",
+      "cpv": [
+        "79953000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107272",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107272",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PHhWVVnZMsiS81gZFETWmA%3D%3D",
+      "folder_id": "04101/2026/225-SU",
+      "title": "Contrato de suministro de material escolar para los centros educativos municipales del Ayuntamiento de Valencia, dividido en 3 lotes",
+      "contracting_body": "Concejalía Delegada de Contratación del Ajuntament de València",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 129730.95,
+      "budget_status": "over",
+      "cpv": [
+        "39162110"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "La suma de los lotes (43243.65 €) no coincide con el presupuesto total (129730.95 €)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107273",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107273",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gULMC%2BjrWvvs%2BnLj3vAg5A%3D%3D",
+      "folder_id": "2026/SP02004000/00000613E",
+      "title": "Servicio de provisión de actividades culturales asociadas a las funciones del CESEDEN",
+      "contracting_body": "Jefatura de Asuntos Económicos del Estado Mayor de la Defensa",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 100000,
+      "budget_status": "over",
+      "cpv": [
+        "63510000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bconciertos?\\b|\\bespectaculos?\\b|\\bfestejos?\\b|\\bfiestas?\\b|\\bactividades? culturales?\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107274",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107274",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UvNChYcZxl%2FpxJFXpLZ%2B2A%3D%3D",
+      "folder_id": "1387/2025",
+      "title": "Suministro de mobiliario y equipamiento para las escuelas infantiles municipales, que gestiona esta Sociedad Municipal de Viviendas y de Servicios de San Cristóbal de La Laguna, S.A.U., MUVISA",
+      "contracting_body": "Sociedad Municipal de Viviendas y de Servicios de San Cristóbal de La Laguna",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 288883.29,
+      "budget_status": "over",
+      "cpv": [
+        "39161000",
+        "39162100",
+        "39160000",
+        "39143110",
+        "39100000",
+        "39220000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bmobiliario\\b|\\bmuebles?\\b|\\bsillas?\\b» (no_tic, title)",
+        "«\\bmobiliario\\b|\\bmuebles?\\b|\\bsillas?\\b» (no_tic, lot:1)",
+        "«\\balimentos?\\b|\\bcomedor(es)?\\b|\\bcomidas?\\b» (no_tic, lot:2)",
+        "«\\bmobiliario\\b|\\bmuebles?\\b|\\bsillas?\\b» (no_tic, lot:2)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "La suma de los lotes (288882.79 €) no coincide con el presupuesto total (288883.29 €)",
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107276",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107276",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EEOj7jvNk4tVkTabT%2FRM8A%3D%3D",
+      "folder_id": "2026/ETSAE0217/00000114E",
+      "title": "Mantenimiento y calibración de equipos ITV",
+      "contracting_body": "Sección de Asuntos Económicos del Núcleo de Constitución del Centro Tecnológico y Logístico del Ejército de Tierra",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 242314.05,
+      "budget_status": "over",
+      "cpv": [
+        "50000000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/53abf6914624_licitacionesPerfilesContratanteCompleto3_20261214_201815_3.atom",
+        "page_sha256": "53abf6914624c49707aa4b842cd2e2748283e8267acbfe7993b018a6535ae971",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107277",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107277",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CkU5gZ6Oel0eC9GJQOEBkQ%3D%3D",
+      "folder_id": "2026-04270",
+      "title": "Servicio de mantenimiento y suministro e instalación de climatización en estaciones y dependencias de Andalucía",
+      "contracting_body": "Dirección General de Renfe Viajeros Sociedad Mercantil Estatal, S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 379541.07,
+      "budget_status": "over",
+      "cpv": [
+        "50730000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bclimatizacion\\b|\\bclimatitzacio\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107278",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107278",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nlAx0c47W%2BzE6P%2FuLemXRw%3D%3D",
+      "folder_id": "PSS/2026/0000110819",
+      "title": "Servicio para la redaccion del estudio informativo nueva autovia EX A3 de conexion entre la autovía A 66 y la carretera EX 101 Alconera",
+      "contracting_body": "Consejería de Infraestructuras, Transporte y Vivienda",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 295066.42,
+      "budget_status": "over",
+      "cpv": [
+        "71311000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bredaccion (del |de )?(proyectos?|estudios?)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107279",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107279",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=i5KSI6LUlXY7%2B9FIQYNjeQ%3D%3D",
+      "folder_id": "2026/044135",
+      "title": "Suministro de equipos de maquinaria pesada y de plataformas portamáquinas para la lucha contra incendios forestales",
+      "contracting_body": "Secretaría General de la Consejería de Desarrollo Sostenible de la Junta de Comunidades de Castilla-La Mancha",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1715227.5,
+      "budget_status": "over",
+      "cpv": [
+        "43211000",
+        "34221000",
+        "43200000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bplataformas?\\b» (es, peso 1, title)",
+        "«\\bplataformas?\\b» (es, peso 1, lot:2)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107280",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107280",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zzdsASR6I4prSd8H4b2soA%3D%3D",
+      "folder_id": "CP00103/2026",
+      "title": "Suministro y Servicio de un sistema de control de accesos a las dependencias de la mutua",
+      "contracting_body": "Dirección Corporativa de Estrategia e Innovación de Asepeyo. Mutua Colaboradora con la Seguridad Social, nº 151",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 499900,
+      "budget_status": "over",
+      "cpv": [
+        "42961100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/668e2a030417_licitacionesPerfilesContratanteCompleto3_20261214_201815_2.atom",
+        "page_sha256": "668e2a0304173e1dc3810436b4b03c10f555ff4f5154d6337de8bca27e31a92e",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107281",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107281",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uVgGZFpYPz%2FzAq95uGTrDQ%3D%3D",
+      "folder_id": "12807/2026",
+      "title": "Suministro para la emisión y distribución de tarjetas monedero.",
+      "contracting_body": "Concejalía Delegada de Contratación del Ayuntamiento de Telde",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 619580,
+      "budget_status": "over",
+      "cpv": [
+        "15000000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107282",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107282",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ah4yiT%2FWzADECtSnloz%2BZQ%3D%3D",
+      "folder_id": "1933/2026",
+      "title": "Suministro de productos fitosanitarios, abonos, sustratos y materiales de riego en el termino municipal de El Ejido",
+      "contracting_body": "Consejo de Administración de Desarrollo Urbanístico de El Ejido, S.L.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 203616.29,
+      "budget_status": "over",
+      "cpv": [
+        "03110000"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bplaguicidas?\\b|\\bfitosanitarios?\\b|\\bdesratizacion\\b|\\bdesinsectacion\\b|\\bdesinfeccion\\b» (no_tic, title)",
+        "«\\bplaguicidas?\\b|\\bfitosanitarios?\\b|\\bdesratizacion\\b|\\bdesinsectacion\\b|\\bdesinfeccion\\b» (no_tic, lot:1)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107283",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107283",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BAce9CZ9BBgtm4eBPtV6eQ%3D%3D",
+      "folder_id": "ICO_2026_70",
+      "title": "Servicio de mejora de la interoperabilidad de las aplicaciones del Instituto de Crédito Oficial Oficial (ICO) - España Crece",
+      "contracting_body": "Comité de Contratación del Instituto de Crédito Oficial (ICO)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1208827.4,
+      "budget_status": "over",
+      "cpv": [
+        "72262000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72262000 (core, project)",
+        "«\\baplicaci(o|on)\\w*\\b» (es, peso 2, title)",
+        "«\\binteroperabilidad\\b» (es, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107284",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107284",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gOp4VospOzbi0Kd8%2Brcp6w%3D%3D",
+      "folder_id": "ICO_2026_69",
+      "title": "Servicio de gestion integral de servicios y proyectos del plan estratégico - España Crece del ICO.",
+      "contracting_body": "Comité de Contratación del Instituto de Crédito Oficial (ICO)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 1249454.37,
+      "budget_status": "over",
+      "cpv": [
+        "72222300"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72222300 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21107285",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21107285",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lvja4Mab9K%2BS81gZFETWmA%3D%3D",
+      "folder_id": "PRC/2026/0000132560",
+      "title": "Actuaciones de mejora de seguridad viaria y homogeneización de itinerarios de las carreteras EX-342 (tramo: Villafranca De Los Barros-Hornachos) y EX-343 (tramo: PK 17+993-EX-342/EX-344). OBR160427002.",
+      "contracting_body": "Consejería de Infraestructuras, Transporte y Vivienda",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 6447242.49,
+      "budget_status": "over",
+      "cpv": [
+        "45233142"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21111545",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111545",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=p9WTE5lfzE7IGlsa0Wad%2Bw%3D%3D",
+      "folder_id": "702/2026",
+      "title": "Rehabilitación parcial de la antigua escuela en Casa de la Juventud",
+      "contracting_body": "Alcaldía del Ayuntamiento de La Guardia",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 55371.89,
+      "budget_status": "over",
+      "cpv": [
+        "45453000",
+        "45111214",
+        "45111100"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21111547",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111547",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lkjempfVLcOP66GS%2BONYvQ%3D%3D",
+      "folder_id": "450/2026",
+      "title": "Adquisición vehículo municipal",
+      "contracting_body": "Alcaldia del Ayuntamiento de Barcience",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 33607.01,
+      "budget_status": "over",
+      "cpv": [
+        "34000000",
+        "34115200"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [
+        "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)"
+      ],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21111548",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111548",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pPYj%2Fw3AcdDi0Kd8%2Brcp6w%3D%3D",
+      "folder_id": "2026/C003/000002",
+      "title": "Renovación de ramais de abastecemento Loxo-Enquerentes",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Touro",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 75651.98,
+      "budget_status": "over",
+      "cpv": [
+        "45232150"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21111549",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111549",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=tDkab7tn2mW5HQrHoP3G5A%3D%3D",
+      "folder_id": "AYAL-2026000275",
+      "title": "Contrato de suministro Producción Plaza Vieja Navidad 2026-2027",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Almería",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 24000,
+      "budget_status": "over",
+      "cpv": [
+        "32000000",
+        "31000000"
+      ],
+      "signal_strength": "exclude_hint_only",
+      "signals": [
+        "CPV 32000000 (exclude_hint, project)"
+      ],
+      "negatives": [],
+      "reason": "solo_cpv_exclusion",
+      "reason_label": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21111550",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111550",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5iORC5GxoziFlFRHfEzEaw%3D%3D",
+      "folder_id": "3031/2026",
+      "title": "Contrato del servicio de actividades deportivas «Les Alqueries en Forma»,",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Alquerías del Niño Perdido",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-13",
+      "initial_source": "perfil",
+      "budget_without_tax": 46758.86,
+      "budget_status": "over",
+      "cpv": [
+        "92620000",
+        "92331210"
+      ],
+      "signal_strength": "none",
+      "signals": [],
+      "negatives": [],
+      "reason": "sin_senal_tic",
+      "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
+        "zip_url": null,
+        "zip_member": null
+      }
+    }
+  ],
+  "semantic_exclusions": []
+}

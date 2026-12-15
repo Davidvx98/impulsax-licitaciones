@@ -50,6 +50,12 @@ export const RETRYABLE_STATUSES: ReadonlySet<number> = new Set([408, 425, 429, 5
 /** Timezone of the analysis (dates are Europe/Madrid calendar dates). */
 export const TIMEZONE = 'Europe/Madrid';
 
+/**
+ * Default limit (euros WITHOUT VAT, inclusive) for the commands where --max-budget is optional
+ * (source-check, blocked-sources). D-031: small projects that one self-employed person can take.
+ */
+export const DEFAULT_MAX_BUDGET = 2000;
+
 /** Repository root (this file lives in <root>/scraper/). */
 export const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 

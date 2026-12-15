@@ -52,7 +52,7 @@ const tiles: Tile[] = [
     label: 'Licitaciones encontradas',
     value: String(stats.tenderCount),
     sub:
-      `Presupuesto sin IVA inferior a ${formatEuros(maxBudget)}` +
+      `Presupuesto sin IVA hasta ${formatEuros(maxBudget)}` +
       (stats.reviewCount > 0 ? ` · ${stats.reviewCount} más pendientes de revisión` : ''),
   },
   {

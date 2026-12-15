@@ -3,7 +3,7 @@
  *
  * Only the `--key=value` form takes values (`--date 2026-11-24` with a space is rejected,
  * to avoid ambiguity with boolean flags). pnpm forwards every argument after the script name (a literal `--` is skipped):
- *   pnpm run scrape --date=2026-11-24 --max-budget=70000
+ *   pnpm run scrape --date=2026-12-14 --max-budget=2000
  */
 import { isValidIsoDate } from './dates.ts';
 
@@ -115,7 +115,7 @@ export function getMaxBudget(args: ParsedArgs, name = 'max-budget'): number | un
   const v = stringFlag(args, name);
   if (v === undefined) return undefined;
   if (!PLAIN_NUMBER_RE.test(v) || (v.includes('.') && /^\d{1,3}\.\d{3}$/.test(v))) {
-    throw new ArgError(`--${name}=${v} no es válido: usa solo cifras, sin separador de miles (p. ej. --${name}=70000)`);
+    throw new ArgError(`--${name}=${v} no es válido: usa solo cifras, sin separador de miles (p. ej. --${name}=2000)`);
   }
   const n = Number(v);
   if (!Number.isFinite(n) || n <= 0 || n > 1e12) throw new ArgError(`--${name}=${v} fuera de rango (debe ser > 0)`);
@@ -124,7 +124,7 @@ export function getMaxBudget(args: ParsedArgs, name = 'max-budget'): number | un
 
 export function requireMaxBudget(args: ParsedArgs, name = 'max-budget'): number {
   const v = getMaxBudget(args, name);
-  if (v === undefined) throw new ArgError(`Falta --${name}=N (importe sin IVA, p. ej. 70000)`);
+  if (v === undefined) throw new ArgError(`Falta --${name}=N (importe sin IVA, p. ej. 2000)`);
   return v;
 }
 

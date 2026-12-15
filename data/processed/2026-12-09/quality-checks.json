@@ -1,14 +1,14 @@
 {
   "analysis_date": "2026-12-09",
-  "generated_at": "2026-12-12T00:36:31.323Z",
-  "run_id": 10,
+  "generated_at": "2026-12-15T00:15:06.495Z",
+  "run_id": 354,
   "dataset": "data/processed/2026-12-09/tenders.json",
-  "dataset_sha256": "1060a4e1c4f7d461cc0491aba9526e1c0ca13832ece8afb5118770f38076c8ae",
+  "dataset_sha256": "a5003bd5472213488ef26e89c7b87608e8b99fd3fec160502540fd9b3a4e1008",
   "summary": {
     "checks": 14,
-    "passed": 12,
+    "passed": 13,
     "failed_errors": 0,
-    "failed_warnings": 2
+    "failed_warnings": 1
   },
   "checks": [
     {
@@ -27,7 +27,7 @@
       "id": "regla_seleccion",
       "level": "error",
       "passed": true,
-      "detail": "4 seleccionadas: publicación inicial = 2026-12-09 y presupuesto sin IVA verificado < 70000",
+      "detail": "0 seleccionadas: publicación inicial = 2026-12-09 y presupuesto sin IVA verificado ≤ 2000",
       "items": []
     },
     {
@@ -41,14 +41,14 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "7 de 7 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "0 de 0 expedientes releídos de la página original guardada en disco y comparados campo a campo",
       "items": []
     },
     {
       "id": "trazabilidad_excluidas",
       "level": "error",
       "passed": true,
-      "detail": "16 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "detail": "1 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
@@ -61,11 +61,9 @@
     {
       "id": "formula_precio",
       "level": "warning",
-      "passed": false,
-      "detail": "7 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
-      "items": [
-        "placsp-643-21017860: criterio de precio sin fórmula verificada (not_specified)"
-      ]
+      "passed": true,
+      "detail": "0 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "items": []
     },
     {
       "id": "baja_temeraria",
@@ -92,7 +90,7 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "53 de 53 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "0 de 0 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
       "items": []
     },
     {

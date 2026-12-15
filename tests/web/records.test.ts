@@ -78,8 +78,12 @@ describe('records · toFilterRecord', () => {
     assert.equal(r.deadline, '2026-12-15T14:00:00+01:00');
   });
 
-  it('orden inicial: dificultad global ascendente e indeterminadas al final', () => {
-    const order = sortRecords(records, DEFAULT_SORT, Date.parse('2026-12-01T10:00:00+01:00')).map((r) => r.global);
+  it('orden inicial: primero las que puede hacer una persona sola (D-032); en cada grupo, dificultad ascendente e indeterminadas al final', () => {
+    const sorted = sortRecords(records, DEFAULT_SORT, Date.parse('2026-12-01T10:00:00+01:00'));
+    const hard = sorted.findIndex((r) => r.soloDifficult);
+    assert.ok(hard > 0, 'el fixture tiene una difícil para una persona sola');
+    assert.ok(sorted.slice(hard).every((r) => r.soloDifficult));
+    const order = sorted.slice(0, hard).map((r) => r.global);
     const known = order.filter((g) => g !== null);
     assert.deepEqual(known, [...known].sort((a, b) => (a as number) - (b as number)));
     assert.equal(order.at(-1), null);

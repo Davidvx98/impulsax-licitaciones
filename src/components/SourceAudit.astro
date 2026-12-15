@@ -226,11 +226,11 @@ const criticalLabels = CRITICAL_DIFFICULTY_FACTORS.map((k) => DIFFICULTY_FACTOR_
         {
           meta !== null ? (
             <li>
-              Importe: presupuesto base de licitación sin IVA estrictamente inferior a {formatEuros(meta.max_budget)}. Se guardan también el
+              Importe: presupuesto base de licitación sin IVA igual o inferior a {formatEuros(meta.max_budget)}. Se guardan también el
               importe con IVA y el valor estimado.
             </li>
           ) : (
-            <li>Importe (<code>--max-budget</code>): presupuesto base de licitación sin IVA estrictamente inferior al límite. Se guardan también el importe con IVA y el valor estimado.</li>
+            <li>Importe (<code>--max-budget</code>): presupuesto base de licitación sin IVA igual o inferior al límite. Se guardan también el importe con IVA y el valor estimado.</li>
           )
         }
         <li>Los expedientes dudosos (rectificaciones, contratos menores, lotes, importes ambiguos o no verificables) no se mezclan con los seleccionados: van al apartado «Pendientes de revisión».</li>

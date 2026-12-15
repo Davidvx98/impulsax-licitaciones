@@ -1,6 +1,6 @@
 {
   "analysis_date": "2026-12-12",
-  "generated_at": "2026-12-13T23:31:01+01:00",
+  "generated_at": "2026-12-15T01:15:21+01:00",
   "description": "Registro de descartes para revisar posibles falsos negativos (SPEC §12): descartes del filtro amplio y exclusiones de la revisión semántica.",
   "filter_discards": [
     {
@@ -229,7 +229,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
@@ -269,7 +269,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
@@ -304,6 +304,44 @@
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/0b963cbaf1f8_licitacionesPerfilesContratanteCompleto3.atom",
+        "page_sha256": "0b963cbaf1f8ca3286cfd2bfaad4c9f8f621b7ee0bbad15ec4b31cdef3b5a78a",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
+      "key": "placsp-643-21105499",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21105499",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
+      "folder_id": "06-26 PASS Serv Cabezas Tractoras RRMM Carnaval",
+      "title": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
+      "contracting_body": "Alcaldía del Ayuntamiento de Chipiona",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-12-12",
+      "initial_source": "perfil",
+      "budget_without_tax": 2479.34,
+      "budget_status": "over",
+      "cpv": [
+        "60180000",
+        "77100000",
+        "45500000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bplataformas?\\b» (es, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
         "origin": "http",
@@ -564,15 +602,5 @@
       }
     }
   ],
-  "semantic_exclusions": [
-    {
-      "key": "placsp-643-21105499",
-      "title": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
-      "body": "Alcaldía del Ayuntamiento de Chipiona",
-      "reason": "El objeto no es tecnológico",
-      "rationale": "El contrato es un servicio de transporte mediante cabezas tractoras con conductor para las cabalgatas de Reyes Magos y Carnaval, sin relación con el desarrollo web, software o IA.",
-      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
-      "stage": "revisión semántica (classify)"
-    }
-  ]
+  "semantic_exclusions": []
 }

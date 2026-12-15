@@ -1,6 +1,6 @@
 /**
  * Pipeline entry point: `tsx scraper/main.ts <command> [--key=value ...]`
- * (package scripts: `pnpm run scrape --date=2026-11-24 --max-budget=70000`).
+ * (package scripts: `pnpm run scrape --date=2026-12-14 --max-budget=2000`).
  *
  * Exit codes: 0 ok · 1 failure · 2 command not implemented yet · 64 usage error · 130 interrupted.
  * A command that is not implemented NEVER pretends to succeed: it prints
@@ -47,8 +47,8 @@ export const COMMANDS: readonly CommandSpec[] = [
     name: 'scrape',
     phase: 2,
     summary:
-      'Descarga los feeds oficiales (PLACSP), consolida los expedientes y aplica el filtro amplio: fecha de publicación inicial, presupuesto sin IVA y relevancia por CPV y palabras clave.',
-    usage: '--date=AAAA-MM-DD --max-budget=N [--source=auto|http|zip] [--feeds=643,1044,1143] [--max-pages=N] [--offline]',
+      'Descarga los feeds oficiales (PLACSP), consolida los expedientes y aplica el filtro amplio: fecha de publicación inicial, presupuesto sin IVA y relevancia por CPV y palabras clave. --rescope aplica un límite igual o menor a la extracción ya guardada, sin peticiones.',
+    usage: '--date=AAAA-MM-DD --max-budget=N [--source=auto|http|zip] [--feeds=643,1044,1143] [--max-pages=N] [--offline | --rescope]',
     load: async () => (await import('./scrape.ts')).run,
   },
   {
@@ -141,7 +141,7 @@ function findCommand(name: string): CommandSpec | undefined {
 
 export function helpText(): string {
   const lines = [
-    'Impulsax · pipeline de licitaciones públicas',
+    'Explorador de licitaciones públicas · pipeline',
     '',
     'Uso:  pnpm run <comando> [--clave=valor ...]',
     '      tsx scraper/main.ts <comando> [--clave=valor ...]',
@@ -159,11 +159,11 @@ export function helpText(): string {
     '',
     'Opciones comunes:',
     '  --date=AAAA-MM-DD     fecha de publicación inicial a analizar (Europe/Madrid)',
-    '  --max-budget=N        límite del presupuesto base SIN IVA (estrictamente inferior), en euros',
+    '  --max-budget=N        límite del presupuesto base SIN IVA (igual o inferior), en euros; el habitual es 2000',
     '  --help                muestra esta ayuda (o la de un comando: pnpm run scrape --help)',
     '',
     'Códigos de salida: 0 correcto · 1 error · 2 no implementado · 64 uso incorrecto · 130 interrumpido.',
-    'Ejemplo: pnpm run pipeline --date=2026-11-24 --max-budget=70000',
+    'Ejemplo: pnpm run pipeline --date=2026-12-14 --max-budget=2000',
   );
   return lines.join('\n');
 }

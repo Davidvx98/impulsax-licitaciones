@@ -864,7 +864,13 @@
             }
           ]
         },
-        "exclusion_risks": []
+        "exclusion_risks": [],
+        "solo_bidder": {
+          "level": "viable",
+          "origin": "ai_generated",
+          "summary": "El equipo son dos perfiles que puede cubrir una sola persona y la solvencia económica es baja (FICTICIO — solo pruebas)",
+          "obstacles": []
+        }
       },
       "difficulty": {
         "status": "final",
@@ -1662,7 +1668,26 @@
               }
             ]
           }
-        ]
+        ],
+        "solo_bidder": {
+          "level": "difficult",
+          "origin": "ai_generated",
+          "summary": "Pide una certificación de la organización que una persona sola rara vez tiene (FICTICIO — solo pruebas)",
+          "obstacles": [
+            {
+              "requirement": "Certificación ISO/IEC 27001 vigente (FICTICIO — solo pruebas)",
+              "why": "Es una certificación del sistema de gestión de la organización (FICTICIO — solo pruebas)",
+              "sources": [
+                {
+                  "doc_id": "pcap",
+                  "doc_type": "PCAP",
+                  "page": 8,
+                  "section": "Cláusula 11"
+                }
+              ]
+            }
+          ]
+        }
       },
       "difficulty": {
         "status": "provisional",

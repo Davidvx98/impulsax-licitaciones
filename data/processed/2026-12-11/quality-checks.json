@@ -1,14 +1,14 @@
 {
   "analysis_date": "2026-12-11",
-  "generated_at": "2026-12-12T23:38:45.287Z",
-  "run_id": 18,
+  "generated_at": "2026-12-15T00:21:30.391Z",
+  "run_id": 389,
   "dataset": "data/processed/2026-12-11/tenders.json",
-  "dataset_sha256": "d617ae53c8cedfa8d13b5fa900be8ae59750fd53204613cacf9408b431df9a4a",
+  "dataset_sha256": "f3068788b85592503f77857a1a90b5cb74beaa5c91f999aecec514938666f98f",
   "summary": {
     "checks": 14,
-    "passed": 10,
+    "passed": 12,
     "failed_errors": 0,
-    "failed_warnings": 4
+    "failed_warnings": 2
   },
   "checks": [
     {
@@ -27,7 +27,7 @@
       "id": "regla_seleccion",
       "level": "error",
       "passed": true,
-      "detail": "8 seleccionadas: publicación inicial = 2026-12-11 y presupuesto sin IVA verificado < 70000",
+      "detail": "1 seleccionadas: publicación inicial = 2026-12-11 y presupuesto sin IVA verificado ≤ 2000",
       "items": []
     },
     {
@@ -41,35 +41,30 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "9 de 9 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "1 de 1 expedientes releídos de la página original guardada en disco y comparados campo a campo",
       "items": []
     },
     {
       "id": "trazabilidad_excluidas",
       "level": "error",
       "passed": true,
-      "detail": "15 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "detail": "1 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
       "id": "suma_puntos",
       "level": "warning",
-      "passed": false,
+      "passed": true,
       "detail": "La suma de los criterios coincide con el total declarado en el pliego",
-      "items": [
-        "placsp-643-21097830: suma 200 ≠ total 100"
-      ]
+      "items": []
     },
     {
       "id": "formula_precio",
       "level": "warning",
       "passed": false,
-      "detail": "7 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "detail": "1 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
       "items": [
-        "placsp-643-21097747: criterio de precio sin fórmula verificada (pending_review)",
-        "placsp-643-21097786: criterio de precio sin fórmula verificada (pending_review)",
-        "placsp-643-21097915: criterio de precio sin fórmula verificada (not_specified)",
-        "placsp-643-21097918: criterio de precio sin fórmula verificada (not_specified)"
+        "placsp-643-21097786: criterio de precio sin fórmula verificada (pending_review)"
       ]
     },
     {
@@ -82,11 +77,9 @@
     {
       "id": "baremo_seleccionadas",
       "level": "warning",
-      "passed": false,
+      "passed": true,
       "detail": "Todas las seleccionadas tienen baremo extraído de los pliegos",
-      "items": [
-        "placsp-643-21098155"
-      ]
+      "items": []
     },
     {
       "id": "cierres",
@@ -99,7 +92,7 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "44 de 44 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "3 de 3 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
       "items": []
     },
     {

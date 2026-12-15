@@ -1,8 +1,13 @@
 /**
  * `pnpm run scrape --date=YYYY-MM-DD --max-budget=N [--source=auto|http|zip] [--feeds=643,1044,1143] [--max-pages=N] [--offline]`
+ * `pnpm run scrape --date=YYYY-MM-DD --max-budget=N --rescope`
  *
  * `--offline` replays the last extraction from the local cache (head page included, whatever its
  * age) without any request: same inputs, so only the selection logic can change the result.
+ *
+ * `--rescope` (D-033) applies a limit equal to or LOWER than the one of the last extraction to
+ * the outputs already written for the date, without any request and without the raw pages:
+ * see `rescopeOutputs`.
  *
  * Phase 2/3 extractor: reads the PLACSP feeds (SOURCES.md §8), keeps the latest version of
  * each file, selects the files whose INITIAL tender notice (or a rectification) is dated D
@@ -19,6 +24,7 @@
 import path from 'node:path';
 import type { CommandContext } from './main.ts';
 import { processedDirFor, toRepoRelative } from './config.ts';
+import { readFileSync } from 'node:fs';
 import { ArgError, assertKnownFlags, getBool, getEnum, getInt, getList, requireDate, requireMaxBudget } from './lib/args.ts';
 import { COMMAND_FLAGS } from './lib/flags.ts';
 import { addDays, madridLocalToInstant, todayMadrid } from './lib/dates.ts';
@@ -152,11 +158,178 @@ function compactSignals(rel: RelevanceInfo): string[] {
   return out;
 }
 
+interface DiscardInput {
+  key: string;
+  feed: FeedId;
+  record: ScrapedRecord;
+  relation: Exclude<DayRelation, null>;
+  publication: PublicationInfo;
+  relevance: RelevanceInfo;
+  budget: BudgetInfo;
+  decision: Decision;
+  provenance: PageProvenance;
+}
+
+function discardedItem(i: DiscardInput): DiscardedItem {
+  const reason = i.decision.discard_reason ?? 'sin_senal_tic';
+  return {
+    key: i.key,
+    feed: i.feed,
+    entry_id: i.record.entry_id,
+    official_url: i.record.link,
+    folder_id: i.record.folder_id,
+    title: i.record.title,
+    contracting_body: i.record.party.name,
+    status_code: i.record.status_code,
+    relation: i.relation,
+    initial: i.publication.initial,
+    initial_source: i.publication.initial_source,
+    budget_without_tax: i.budget.tax_exclusive,
+    budget_status: i.budget.status,
+    cpv: [...new Set([...i.record.project.cpv, ...i.record.lots.flatMap((l) => l.cpv)])],
+    signal_strength: i.relevance.strength,
+    signals: compactSignals(i.relevance),
+    negatives: i.relevance.negative_hits.map((h) => `«${h.term}» (${h.reason}, ${h.field})`),
+    reason,
+    reason_label: DISCARD_REASONS[reason],
+    notes: i.decision.notes,
+    provenance: i.provenance,
+  };
+}
+
+/** The three lists `scrape` writes for a date. */
+export interface ScrapeLists {
+  candidates: ScrapeItem[];
+  review: ScrapeItem[];
+  discarded: DiscardedItem[];
+}
+
+/** Original order of the outputs: feed order, then entry number. */
+function byFeedAndEntry(a: { key: string; feed: FeedId }, b: { key: string; feed: FeedId }): number {
+  const fa = FEED_IDS.indexOf(a.feed);
+  const fb = FEED_IDS.indexOf(b.feed);
+  if (fa !== fb) return fa - fb;
+  const na = Number(a.key.slice(a.key.lastIndexOf('-') + 1));
+  const nb = Number(b.key.slice(b.key.lastIndexOf('-') + 1));
+  return na !== nb ? na - nb : a.key.localeCompare(b.key);
+}
+
+/**
+ * D-033 · `--rescope`: the same selection with a limit equal to or lower than the one the lists
+ * were written with. The budget test is the only step of `decide` that depends on the limit,
+ * and a lower limit can only move a file towards `discarded`; so every file it can still select
+ * was a candidate or in review, whose full record is kept. Those are decided again with the
+ * same functions as a real extraction. The discarded keep their reason (none of them depends
+ * on a limit that only goes down); their label is refreshed from DISCARD_REASONS.
+ */
+export function rescopeOutputs(prev: ScrapeLists, previousMax: number, maxBudget: number): ScrapeLists {
+  if (!(maxBudget <= previousMax)) {
+    throw new ArgError(`--rescope solo admite un límite igual o inferior al de la extracción (${previousMax} €); para subirlo hay que volver a extraer`);
+  }
+  const out: ScrapeLists = { candidates: [], review: [], discarded: prev.discarded.map((d) => ({ ...d, reason_label: DISCARD_REASONS[d.reason] })) };
+  for (const item of [...prev.candidates, ...prev.review]) {
+    const budget = assessBudget(item.record, maxBudget);
+    const decision = decide({
+      record: item.record,
+      relation: item.relation,
+      relevance: item.relevance,
+      budget,
+      deleted: item.deleted,
+      maxBudget,
+      profileDiffers: item.publication.profile_differs,
+    });
+    if (decision.section === 'discarded') out.discarded.push(discardedItem({ ...item, budget, decision }));
+    else (decision.section === 'candidate' ? out.candidates : out.review).push({ ...item, budget, decision });
+  }
+  out.candidates.sort(byFeedAndEntry);
+  out.review.sort(byFeedAndEntry);
+  out.discarded.sort(byFeedAndEntry);
+  return out;
+}
+
+const RESCOPE_NOTE_PREFIX = 'Selección recalculada con --rescope';
+
+/** `scrape --rescope`: rewrites the four outputs of the date from themselves (no request). */
+async function runRescope(ctx: CommandContext, date: string, maxBudget: number): Promise<number> {
+  const { args, log, runId } = ctx;
+  for (const flag of ['source', 'feeds', 'max-pages', 'offline']) {
+    if (args.flags.has(flag)) throw new ArgError(`--rescope no admite --${flag}: reutiliza la extracción ya guardada`);
+  }
+  const outDir = processedDirFor(date);
+  const read = <T>(name: string): T => {
+    const file = path.join(outDir, name);
+    try {
+      return JSON.parse(readFileSync(file, 'utf8')) as T;
+    } catch (err) {
+      throw new ArgError(`--rescope necesita ${toRepoRelative(file)} (${(err as Error).message}); ejecuta antes pnpm run scrape`);
+    }
+  };
+  type Header = { schema: string; analysis_date: string; max_budget: number; generated_at: string; run_id: string };
+  const cand = read<Header & { items: ScrapeItem[] }>('scrape-candidates.json');
+  const rev = read<Header & { items: ScrapeItem[] }>('scrape-review.json');
+  const disc = read<Header & { items: DiscardedItem[] }>('scrape-discarded.json');
+  const audit = read<Header & Record<string, unknown> & { feeds: FeedAudit[]; coverage_limitations: string[]; rescope?: Record<string, unknown> }>('scrape-audit.json');
+  for (const f of [cand, rev, disc, audit]) {
+    if (f.schema !== SCRAPE_SCHEMA || f.analysis_date !== date) throw new Error(`Las salidas de scrape de ${date} no son de este esquema o de esta fecha`);
+    if (f.max_budget !== cand.max_budget || f.run_id !== cand.run_id) throw new Error(`Las salidas de scrape de ${date} no son de la misma ejecución: vuelve a extraer la fecha`);
+  }
+  const lists = rescopeOutputs({ candidates: cand.items, review: rev.items, discarded: disc.items }, cand.max_budget, maxBudget);
+
+  const header = {
+    schema: SCRAPE_SCHEMA,
+    analysis_date: date,
+    max_budget: maxBudget,
+    budget_basis: 'sin_iva' as const,
+    timezone: 'Europe/Madrid' as const,
+    generated_at: new Date().toISOString(),
+    run_id: runId,
+  };
+  // The first extraction is the one the data come from: keep it through repeated rescopes.
+  const origin = audit.rescope ?? { extraction_run_id: audit.run_id, extraction_generated_at: audit.generated_at, extraction_max_budget: audit.max_budget };
+  const countFor = (feed: FeedId) => ({
+    candidates: lists.candidates.filter((i) => i.feed === feed).length,
+    review: lists.review.filter((i) => i.feed === feed).length,
+    discarded: lists.discarded.filter((i) => i.feed === feed).length,
+  });
+  const reasonCounts = new Map<string, number>();
+  for (const d of lists.discarded) reasonCounts.set(d.reason, (reasonCounts.get(d.reason) ?? 0) + 1);
+  const flagCounts = new Map<string, number>();
+  for (const r of lists.review) for (const f of r.decision.review_flags) flagCounts.set(f, (flagCounts.get(f) ?? 0) + 1);
+  const auditOut = {
+    ...audit,
+    ...header,
+    rescope: origin,
+    rule: { ...(audit['rule'] as object), discarded: DISCARD_REASONS },
+    totals: {
+      candidates: lists.candidates.length,
+      review: lists.review.length,
+      discarded: lists.discarded.length,
+      review_flags: Object.fromEntries(flagCounts),
+      discard_reasons: Object.fromEntries(reasonCounts),
+    },
+    feeds: audit.feeds.map((f) => ({ ...f, counts: { ...f.counts, ...countFor(f.feed) } })),
+    coverage_limitations: [
+      ...audit.coverage_limitations.filter((c) => !c.startsWith(RESCOPE_NOTE_PREFIX)),
+      `${RESCOPE_NOTE_PREFIX} sin ninguna petición: límite de ${maxBudget} € sin IVA aplicado a la extracción del ${String(origin['extraction_generated_at'])} (hecha con un límite de ${String(origin['extraction_max_budget'])} €).`,
+    ],
+  };
+  await writeJsonAtomic(path.join(outDir, 'scrape-candidates.json'), { ...header, count: lists.candidates.length, items: lists.candidates });
+  await writeJsonAtomic(path.join(outDir, 'scrape-review.json'), { ...header, count: lists.review.length, items: lists.review });
+  await writeJsonAtomic(path.join(outDir, 'scrape-discarded.json'), { ...header, count: lists.discarded.length, items: lists.discarded });
+  await writeJsonAtomic(path.join(outDir, 'scrape-audit.json'), auditOut);
+  log.info('scrape --rescope: fin', { date, from: cand.max_budget, to: maxBudget, candidates: lists.candidates.length, review: lists.review.length, discarded: lists.discarded.length });
+  process.stdout.write(
+    `scrape --rescope ${date}: límite ${cand.max_budget} € → ${maxBudget} € sin IVA → ${lists.candidates.length} candidatos, ${lists.review.length} en revisión, ${lists.discarded.length} descartados (sin peticiones)\n`,
+  );
+  return 0;
+}
+
 export async function run(ctx: CommandContext): Promise<number> {
   const { args, db, log, runId } = ctx;
   assertKnownFlags(args, COMMAND_FLAGS.scrape);
   const date = requireDate(args);
   const maxBudget = requireMaxBudget(args);
+  if (getBool(args, 'rescope')) return runRescope(ctx, date, maxBudget);
   const source = getEnum(args, 'source', ['auto', 'http', 'zip'] as const) ?? 'auto';
   const maxPages = getInt(args, 'max-pages', { min: 1 }) ?? 400;
   const offline = getBool(args, 'offline');
@@ -315,30 +488,7 @@ export async function run(ctx: CommandContext): Promise<number> {
       });
       if (decision.section === 'discarded') {
         audit.counts.discarded++;
-        const reason = decision.discard_reason ?? 'sin_senal_tic';
-        discarded.push({
-          key,
-          feed: feedId,
-          entry_id: record.entry_id,
-          official_url: record.link,
-          folder_id: record.folder_id,
-          title: record.title,
-          contracting_body: record.party.name,
-          status_code: record.status_code,
-          relation,
-          initial: pub.initial,
-          initial_source: pub.initial_source,
-          budget_without_tax: budget.tax_exclusive,
-          budget_status: budget.status,
-          cpv: [...new Set([...record.project.cpv, ...record.lots.flatMap((l) => l.cpv)])],
-          signal_strength: relevance.strength,
-          signals: compactSignals(relevance),
-          negatives: relevance.negative_hits.map((h) => `«${h.term}» (${h.reason}, ${h.field})`),
-          reason,
-          reason_label: DISCARD_REASONS[reason],
-          notes: decision.notes,
-          provenance,
-        });
+        discarded.push(discardedItem({ key, feed: feedId, record, relation, publication: pub, relevance, budget, decision, provenance }));
         continue;
       }
       const item: ScrapeItem = {
@@ -408,8 +558,8 @@ export async function run(ctx: CommandContext): Promise<number> {
     reference: ref.sources,
     rule: {
       publication: 'SOURCES.md §12.2: inicial = min(IssueDate de DOC_CN en medios «perfil»); si no hay, min(IssueDate de DOC_CN en cualquier medio). Rectificación = DOC_CN fechado D con inicial < D.',
-      candidate: 'Publicación inicial = D, señal TIC (CPV core/related o palabra clave positiva), presupuesto sin IVA del XML > 0 y < max_budget, sin flags de revisión.',
-      review: 'Rectificaciones de D, contratos menores con anuncio de licitación, lotes < max_budget en expedientes mayores, importes ambiguos (0, ausentes, no numéricos o suma de lotes ≥ límite) y expedientes mayores con lotes sin importe (no verificables desde el XML).',
+      candidate: 'Publicación inicial = D, señal TIC (CPV core/related o palabra clave positiva), presupuesto sin IVA del XML > 0 y ≤ max_budget, sin flags de revisión.',
+      review: 'Rectificaciones de D, contratos menores con anuncio de licitación, lotes ≤ max_budget en expedientes mayores, importes ambiguos (0, ausentes, no numéricos o suma de lotes > límite) y expedientes mayores con lotes sin importe (no verificables desde el XML).',
       discarded: DISCARD_REASONS,
     },
     totals: {

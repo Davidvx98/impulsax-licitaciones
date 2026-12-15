@@ -54,6 +54,7 @@ function rec(overrides: Partial<FilterRecord> = {}): FilterRecord {
     deadline: null,
     closingDate: null,
     timezone: null,
+    soloDifficult: false,
     ...overrides,
   };
 }
@@ -323,7 +324,7 @@ describe('filter-core · estado del formulario', () => {
 describe('filter-core · las 8 ordenaciones', () => {
   it('ofrece exactamente las 8 ordenaciones de SPEC §11 y por defecto «Menor dificultad»', () => {
     assert.deepEqual(
-      SORT_KEYS.map((k) => SORT_LABELS[k].replace(/ \(.*\)$/, '')),
+      SORT_KEYS.map((k) => SORT_LABELS[k].replace(/ (\(.*\)|· .*)$/, '')),
       ['Menor dificultad', 'Mayor dificultad', 'Mayor presupuesto', 'Menor presupuesto', 'Cierre más próximo', 'Cierre más lejano', 'Orden alfabético', 'Duración del contrato'],
     );
     assert.equal(DEFAULT_SORT, 'dificultad_asc');
@@ -344,6 +345,14 @@ describe('filter-core · las 8 ordenaciones', () => {
     // Tie at 3: open soonest (B 05/12 14:00, G 05/12 sin hora, A 10/12), then closed (C), then without date (D).
     assert.deepEqual(order('dificultad_asc'), ['E', 'B', 'G', 'A', 'C', 'D', 'F']);
     assert.deepEqual(keys(applyFilters(set, state(), NOW)), ['E', 'B', 'G', 'A', 'C', 'D', 'F'], 'applyFilters usa el orden por defecto');
+  });
+
+  it('D-032: por defecto, las difíciles para una persona sola van al final aunque sean más fáciles', () => {
+    const hard = rec({ key: 'H', title: 'Hotel', global: 1, budget: 1_500, deadline: '2026-12-03T09:00:00+01:00', closingDate: '2026-12-03', soloDifficult: true });
+    const withHard = [...set, hard];
+    assert.deepEqual(order('dificultad_asc', withHard), ['E', 'B', 'G', 'A', 'C', 'D', 'F', 'H']);
+    assert.equal(order('dificultad_desc', withHard).at(-2), 'H', 'los demás órdenes no cambian');
+    assert.equal(order('presupuesto_asc', withHard)[0], 'H');
   });
 
   it('Mayor dificultad: global descendente, mismo desempate, indeterminadas también al final', () => {

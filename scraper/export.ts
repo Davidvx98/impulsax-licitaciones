@@ -881,6 +881,8 @@ function tenderRow(t: Tender, section: string): Record<string, unknown> {
     dificultad_administrativa: t.difficulty.administrative.score,
     dificultad_estado: t.difficulty.status,
     requisitos_excluyentes: t.solvency.exclusion_risks.map((e) => e.requirement),
+    persona_sola: t.solvency.solo_bidder?.level ?? 'unknown',
+    persona_sola_obstaculos: t.solvency.solo_bidder?.obstacles.map((o) => o.requirement) ?? [],
     flags_revision: t.review_flags,
     verificacion: t.verification.level,
     documentos: t.documents.map((d) => `${d.type}:${d.status}`),
@@ -922,9 +924,16 @@ export async function run(ctx: CommandContext): Promise<number> {
   const review: Tender[] = [];
   const excludedTenders: ExcludedTender[] = [];
   const problems: string[] = [];
+  const notes: string[] = [];
   const decisions = new Map((loadReviewDecisions(dir)?.items ?? []).map((d) => [d.key, d]));
+  // A decision about a file the broad filter now discards (e.g. after `scrape --rescope` with a
+  // lower limit, D-033) is no longer needed: a note, not a problem. Anything else is a problem.
+  const filteredOut = new Map(disc.items.map((d) => [d.key, d]));
   for (const key of decisions.keys()) {
-    if (!cls.items.some((c) => c.key === key)) problems.push(`${key}: la decisión de revisión no corresponde a ningún expediente clasificado de esta fecha`);
+    if (cls.items.some((c) => c.key === key)) continue;
+    const gone = filteredOut.get(key);
+    if (gone !== undefined) notes.push(`${key}: la decisión de revisión ya no se aplica: el filtro amplio lo descarta (${gone.reason_label})`);
+    else problems.push(`${key}: la decisión de revisión no corresponde a ningún expediente clasificado de esta fecha`);
   }
   for (const c of cls.items) {
     const it = byKey.get(c.key);
@@ -1085,6 +1094,7 @@ export async function run(ctx: CommandContext): Promise<number> {
       `  seleccionadas ${tenders.length} · en revisión ${review.length} · excluidas ${excluded.length} (${excludedTenders.filter((e) => e.stage === 'review_decision').length} por decisión de revisión) · descartes del filtro ${disc.items.length}`,
       `  verificación: ${JSON.stringify(levels)}`,
       `  exportaciones: ${toRepoRelative(exportDir)}/{tenders.json,tenders.csv,discarded.csv}`,
+      ...notes.map((n) => `  NOTA ${n}`),
       ...problems.map((p) => `  AVISO ${p}`),
       '',
     ].join('\n'),

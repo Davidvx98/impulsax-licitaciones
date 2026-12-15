@@ -58,6 +58,7 @@ Es el mismo de la revisión semántica:
    - baja temeraria;
    - fecha y hora de cierre;
    - solvencia y requisitos excluyentes;
+   - la valoración para una persona sola (`solvency.solo_bidder`, D-032): nivel coherente con los obstáculos y cada obstáculo con su cita;
    - que cada cita sea literal y esté en su página.
 
    Escribe la versión verificada en la ruta `verified`, con `reviewer: "verified"`, `model: "claude-sonnet-5-5"` y, en `changes`, lo que hayas corregido.

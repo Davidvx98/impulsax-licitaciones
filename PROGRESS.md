@@ -1,4 +1,4 @@
-# PROGRESS — Impulsax · Explorador de Licitaciones Públicas
+# PROGRESS — Explorador de Licitaciones Públicas (antes Impulsax)
 
 <!-- Las líneas ESTADO_GLOBAL y FASE_ACTUAL las lee scripts/resume/resume-claude.ps1. No cambies su formato. -->
 ESTADO_GLOBAL: COMPLETADO
@@ -17,7 +17,22 @@ FASE_ACTUAL: 11
 
 **15/12/2026 · Petición del usuario:** «Elimina el actions del repo y de la carpeta, no lo vamos a usar, y cambia el destino de esto a proyectos más pequeños […] para mi persona y ya no para una empresa».
 - [x] **D-030 · Fuera GitHub Actions.** Workflow desactivado en GitHub (`gh workflow disable`, sin ejecuciones en curso) y `.github/workflows/daily-update.yml` borrado. `pnpm run daily` sigue como comando local. Se quitan el panel «Actualización automática diaria · 08:00» de la cabecera y el código que solo servía al job. Verificado: typecheck 0/0/0, 333/333 tests y build sin el panel.
-- [ ] **Cambio de objetivo (D-031).** Pendiente; ver más abajo cuando esté hecho.
+- [x] **D-031 · Nuevo objetivo.** El proyecto busca licitaciones de **2.000 € o menos sin IVA** (límite incluido) que el usuario pueda hacer **él solo, como autónomo**: webs y CMS, aplicaciones y software a medida, IA y automatización. Contenidos, SEO, redes y diseño gráfico sin desarrollo no encajan. La web pasa a llamarse «Explorador de Licitaciones Públicas». CLAUDE.md › «Objetivo vigente» y una nota al principio de SPEC.md lo recogen.
+- [x] **D-032 · Aviso «Difícil para una persona sola».** Es una valoración de IA con la cita literal del pliego (`solvency.solo_bidder`). Aparece en la tarjeta y en «Solvencia y requisitos», y esas licitaciones van al final del orden por defecto. No se excluyen.
+- [x] **D-033 · `scrape --rescope` y datos a 2.000 €.** Las 19 fechas extraídas se volvieron a filtrar sin peticiones. El 11, 13 y 14/12 se extrajeron de nuevo. `merge` publica 15 fechas (24/11, 28–29/11 y 03–14/12): **1 seleccionada** y 16 excluidas.
+  - **La seleccionada es Enwesa Operaciones (Cantabria), `51/2026`, «Servicio Mantenimiento Pagina Web».** Presupuesto: 1.750 € sin IVA y 2.117,50 € con IVA, para 6 meses. Cierre: **21/12/2026 a las 11:00**. Valoración IA: «difícil para una persona sola». El PCAP (pág. 3) exige la certificación ISO 15504 SPICE «o equivalente» y un volumen de negocios de 2.625 € en uno de los tres últimos ejercicios. [Expediente oficial](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Dd%2F5rywWxkycTfjQf3USOg%3D%3D)
+  - Verificado: typecheck 0/0/0, 341/341 tests y build OK. En Chrome emulado por CDP no hay desbordamiento horizontal a 320, 390, 768 ni 1440 px. Audit sin errores en las 15 fechas publicadas.
+  - **Commit local, sin push**: pendiente de que el usuario confirme si se publica (cada push a `master` despliega en Cloudflare Pages).
+
+**Siguiente, en este orden:**
+1. Preguntar al usuario si sube el cambio a GitHub, lo que despliega la web.
+2. Revisar cada día con `pnpm run daily --max-budget=2000 --ai-provider=claude` (o `gemini` con `GEMINI_API_KEY` en el entorno) y, después, `pnpm run build`.
+3. P-009: el feed 1044 no publica nada desde el 09/12. Vigilarlo y usar `source-check` y `blocked-sources` para las plataformas autonómicas.
+4. Opcional: completar el 25, 26, 27 y 30/11 y el 01 y 02/12 (ver P-010). A 2.000 € solo tienen contratos menores ya resueltos y licencias, así que no hay ninguna oportunidad abierta.
+
+---
+
+**Historial anterior al 15/12 (objetivo de 70.000 €, ya sustituido):**
 
 - [x] **D-029 · Tema oscuro por defecto.** El interruptor sol/luna está bajo los filtros y ya no está en la cabecera. Verificado en Chrome, con TypeScript, las 333 pruebas y la compilación. Pendiente de commit.
 - [x] **Gemini · Reanudar desde los borradores guardados.** Si falla la verificación, la siguiente pasada comprueba los borradores contra el registro o los pliegos vigentes y pide a Gemini solo los que falten o sean inválidos. Se sigue exigiendo verificación para completar el expediente. Verificado con 332 pruebas, TypeScript y compilación.
@@ -459,6 +474,30 @@ Historial de la sesión 4:
   - `DailyStatusSchema` pasa a la versión 2, sin `schedule` ni `enabled_since`. `data/processed/daily-status.json` se migró quitando esos dos campos; el resto queda igual.
   - La web ya no muestra el panel de actualización automática (`Header.astro`) y se borra `src/lib/daily-status.ts`. La fecha de los datos sigue en las estadísticas y en el pie.
   - Los 14 commits de datos que publicó el cron entre el 25/11 y el 13/12 se integraron en local antes del cambio (fast-forward, solo `data/processed`, `data/exports` y `docs/agent-reports/daily`).
+- D-031 (2026-12-15, petición del usuario: «cambia el destino de esto a proyectos más pequeños […] para mi persona y ya no para una empresa»; respuestas: «proyectos pequeños de 2000 o menos porque hay que pillar confianza para mis primeras licitaciones», webs y CMS + apps y software a medida + IA y automatización, «mostrar con aviso» y «quitar Impulsax») **Nuevo objetivo: licitaciones pequeñas para una persona autónoma.**
+  - **Límite.** Presupuesto base sin IVA de 2.000 € o menos. El límite pasa a estar **incluido** (≤) en el filtro (`select.ts`), la regla de selección (`selectionIssues`), `blocked-sources`, `source-check`, `audit` y los textos. «2.000 o menos» tiene que incluir 2.000,00 €. `--max-budget` sigue siendo obligatorio en `scrape` y `daily`, para que cada paso use el límite de su extracción. `DEFAULT_MAX_BUDGET = 2000` (`scraper/config.ts`) solo se usa en los comandos donde ya era opcional.
+  - **Encaje.** No cambia en lo sustancial: web, software e IA, con D-011 y D-015. Se dice expresamente en los prompts que contenidos, SEO, redes y diseño gráfico sin desarrollo son `no_tic`, y que el mantenimiento técnico de una web sí encaja. Los juicios ya verificados siguen valiendo.
+  - **Nombre.** «Explorador de Licitaciones Públicas», con el subtítulo «Proyectos públicos pequeños de webs, software e IA para presentarse como autónomo.». Fuera «Impulsax» de la web, el README, la ayuda del CLI, los prompts y los mensajes del script de captura. Los identificadores internos (`impulsax-scrape/1`, `IMPULSAX_DATA`, `impulsax-theme`), el repositorio de GitHub y el proyecto de Cloudflare no cambian.
+- D-032 (2026-12-15) **Aviso «Difícil para una persona sola».** `solvency.solo_bidder` es opcional en `SolvencySchema` (`SoloBidderSchema`):
+  - `level`: `viable`, `difficult` o `unknown`;
+  - `origin` siempre `ai_generated`;
+  - `summary` y `obstacles`, con el mismo formato que `exclusion_risks`: cita literal en su página, validada por `analyze` como las demás.
+
+  Reglas e invariantes:
+  - `difficult` exige al menos un obstáculo y los otros dos niveles no llevan ninguno.
+  - Los análisis anteriores no lo tienen: `analyze` avisa, sin bloquear, y la web muestra «Sin valorar para una persona sola».
+  - Se valora lo que piden los pliegos, nunca si el usuario cumple.
+  - Cuentan como obstáculo un equipo de varias personas, un volumen de negocio, las certificaciones de la organización, la clasificación o la experiencia exigida como empresa. Los trámites, como el ROLECE o una garantía, no cuentan.
+
+  En la web, el orden por defecto «Menor dificultad · sin obstáculos primero» pone las difíciles al final. Los demás órdenes no cambian. El CSV añade `persona_sola` y `persona_sola_obstaculos`. Los nuevos análisis lo incluyen por la guía (`docs/analysis-guide.md`) y los prompts.
+- D-033 (2026-12-15) **`scrape --rescope` y reconstrucción de los datos a 2.000 €.**
+  - **El comando.** Aplica un límite igual o menor a las salidas ya guardadas de una fecha, sin peticiones y sin las páginas originales. Solo la prueba del importe depende del límite, y un límite menor solo puede mover expedientes hacia `discarded`. Por eso los candidatos y los de revisión, que guardan el registro completo, se deciden otra vez con `assessBudget` y `decide`, y los descartados conservan su motivo. Subir el límite exige volver a extraer. `scrape-audit.json` guarda en `rescope` la extracción de origen y lo anota en las limitaciones. Tests en `tests/scraper/rescope.test.ts`: equivalencia con una extracción directa, idempotencia y orden.
+  - **`export`.** Una decisión de revisión sobre un expediente que el filtro amplio ya descarta, por ejemplo por superar el límite, es una nota y no un error. Afecta a IHOBE y CACV el 24/11.
+  - **Datos.**
+    - Se aplicó `--rescope` a las 19 fechas.
+    - El 11/12 se volvió a extraer, porque la página original de Enwesa ya no estaba en disco y PLACSP sirve ahora otros bytes con ese nombre (el sha256 no coincide). También se extrajeron por primera vez el 13 y el 14/12.
+    - La decisión de revisión de la UME (`21025378`, tomada por el usuario el 30/11) se aplicó también a su rectificación del 14/12. El valor estimado, el CPV principal y el título son los mismos, y el hash de la copia del PCAP coincide.
+    - Los juicios de IA nuevos (aviso de Enwesa y clasificación del 14/12) los redactó Haiku y los verificó Sonnet: [informe](docs/agent-reports/D031-2026-12-15.md).
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -488,9 +527,15 @@ Historial de la sesión 4:
     - seguir con los feeds y los documentos que enlazan, que existen para reutilizarse;
     - reducir al mínimo las visitas a las páginas `deeplink`. Ya se ha hecho con los enlaces de las excluidas.
   - Mientras tanto no se abre el portal con navegador para el pliego del FIIBAP ni para el informe del CACV.
+- P-009 (abierto el 15/12) **El feed 1044 de PLACSP no tiene entradas posteriores al 09/12 a las 15:14.** Agrega las plataformas de Cataluña, Euskadi, Andalucía, Madrid, Galicia, Navarra y La Rioja. Su página de cabecera está vacía, y lo mismo registró el cron el 9, 10, 11 y 12/12. Desde el 09/12, las licitaciones de esas plataformas no entran en la extracción principal; los recuentos del 1044 aparecen en `scrape-audit.json` de cada fecha. `source-check` del 12, 13 y 14/12 encontró 0, 8 y 7 anuncios, ninguno con señal TIC. Andalucía falló el 13/12 por un error de red.
+- P-010 (abierto el 15/12) **Fechas sin publicar a 2.000 €.**
+  - El 25, 26, 27 y 30/11 siguen con juicios de IA pendientes desde antes del cambio: borradores sin verificar y análisis sin hacer.
+  - El 01 y el 02/12 no pasan `audit`, porque sus páginas originales estaban en el runner de GitHub y no aquí. Dos páginas HTTP del 01/12 se recuperaron con su sha256 exacto; el resto venía de ZIP mensuales que ya no son los mismos.
+  - A 2.000 €, ninguna de esas fechas tiene oportunidades: solo contratos menores ya resueltos («Sistema informático» de 0,01 € a 172 €) y licencias.
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-12-15 01:30 · Opus 5.5, VSCode · D-031 a D-033: objetivo de 2.000 € para una persona autónoma, aviso `solo_bidder`, `scrape --rescope`, límite incluido y nombre nuevo. Datos reconstruidos (15 fechas publicadas, 1 seleccionada: Enwesa). Agentes: Haiku (2 borradores) y Sonnet (2 verificaciones). typecheck 0/0/0, 341/341 tests, build OK y sin desbordamiento a 320–1440 px. Commit local, sin push.
 - 2026-12-15 01:05 · Opus 5.5, VSCode · D-030: GitHub Actions desactivado y borrado, panel de la cabecera retirado, `daily` como comando local y `DailyStatusSchema` v2. typecheck 0/0/0, 333/333 tests y build OK.
 - 2026-11-30 16:40 · Opus 5.5, app de escritorio · Montaje del vídeo, en `C:\Users\lPent\Videos\Impulsax\montaje\`:
   - `pantalla-editada.mp4`: la grabación en una ventana con sombra sobre un degradado. A petición del usuario («demasiado movimiento marea»), la cámara se redujo a tres zooms de encuadre fijo y una panorámica lenta: 19 s de movimiento en 7 desplazamientos, frente a 64 s en 25 de la versión anterior.

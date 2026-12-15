@@ -31,6 +31,7 @@ Ejecución automática de la actualización diaria (sin nadie delante). Tarea ac
   - `no_tic`: el objeto no es tecnológico;
   - `licencias_sin_servicios`: el objeto principal es la licencia o suscripción de un producto, o el pliego exige ser fabricante o partner autorizado (D-011, criterio estricto). Vale aunque incluya mantenimiento u horas de soporte;
   - `servicio_tic_fuera_de_objeto`: infraestructura IT, CPD, soporte de puesto, o gestión o consultoría de proyectos sin desarrollo (D-015).
+  - la gestión de contenidos, el SEO, las redes sociales o el diseño gráfico sin desarrollo web también son `no` (`no_tic`, D-031). El mantenimiento técnico de una web o de un CMS sí es `yes`.
 - `uncertain`: el registro oficial no basta para decidir. Se resolverá al leer los pliegos. Ante la duda entre `yes` y `uncertain`, elige `uncertain`.
 - `evidence`: entre 1 y 3 citas **literales** del registro, cada una con su `field`:
   - `title`;

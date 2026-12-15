@@ -1,0 +1,339 @@
+{
+  "schema": "impulsax-scrape/1",
+  "analysis_date": "2026-12-14",
+  "max_budget": 2000,
+  "budget_basis": "sin_iva",
+  "timezone": "Europe/Madrid",
+  "generated_at": "2026-12-15T00:18:55.941Z",
+  "run_id": 377,
+  "count": 1,
+  "items": [
+    {
+      "key": "placsp-643-21111501",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111501",
+      "updated": "2026-12-14T08:56:07.924+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r3FcsjcfFFxLAIVZdUs8KA%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-12-14"
+        ],
+        "cn_dates_any": [
+          "2026-12-14"
+        ],
+        "initial_profile": "2026-12-14",
+        "initial_any": "2026-12-14",
+        "initial": "2026-12-14",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "strong",
+        "cpv_hits": [
+          {
+            "code": "48218000",
+            "tier": "related",
+            "label": "Paquetes de software de gestión de licencias.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b",
+            "lang": "es",
+            "reason": "licencias_sin_servicios",
+            "weight": 3,
+            "field": "title"
+          },
+          {
+            "term": "\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b",
+            "lang": "es",
+            "reason": "licencias_sin_servicios",
+            "weight": 2,
+            "field": "title"
+          }
+        ],
+        "category_scores": {
+          "software": 3
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 852,
+        "tax_exclusive_raw": "852",
+        "total": 1030.92,
+        "estimated": 852,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "candidate",
+        "review_flags": [],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/d7a2c5694df4_licitacionesPerfilesContratanteCompleto3_20261214_201815_4.atom",
+        "page_sha256": "d7a2c5694df43cabe3c9ce11e442131e89abffbf9a942f5aed392f53c808e924",
+        "zip_url": null,
+        "zip_member": null
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111501",
+        "entry_num": "21111501",
+        "updated": "2026-12-14T08:56:07.924+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r3FcsjcfFFxLAIVZdUs8KA%3D%3D",
+        "title": "Suministro de derechos de actualización de licencias de software de presupuestos, mediciones y gestión de proyectos para EMGRISA. Software de presupuestos, mediciones y control de costes para la construcción, en adelante Presto, es el software actualmente utilizado por EMGRISA y que el suministro consiste en renovar los derechos de actualización de la única licencia multiusuario existente.&#xD;",
+        "summary": "Id licitación: EMG 146-26; Órgano de Contratación: Dirección de la Empresa para la Gestión de Residuos Industriales, S.A. (EMGRISA); Importe: 852 EUR; Estado: PUB",
+        "folder_id": "EMG 146-26",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Dirección de la Empresa para la Gestión de Residuos Industriales, S.A. (EMGRISA)",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "EA0008287"
+            },
+            {
+              "scheme": "NIF",
+              "value": "A79433660"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "50457210082881"
+            }
+          ],
+          "nif": "A79433660",
+          "dir3": "EA0008287",
+          "platform_id": "50457210082881",
+          "type_code": "5",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=3WelEzIvLOUQK2TEfXGy%2BA%3D%3D",
+          "city": "Madrid",
+          "postal_code": "28006",
+          "address_lines": [
+            "Santiago Rusiñol, 12. 28040.-Madrid."
+          ],
+          "parents": [
+            "ENUSA",
+            "SEPI",
+            "Ministerio de Hacienda",
+            "SOCIEDADES, FUNDACIONES y CONSORCIOS ESTATALES",
+            "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Suministro de derechos de actualización de licencias de software de presupuestos, mediciones y gestión de proyectos para EMGRISA. Software de presupuestos, mediciones y control de costes para la construcción, en adelante Presto, es el software actualmente utilizado por EMGRISA y que el suministro consiste en renovar los derechos de actualización de la única licencia multiusuario existente.&#xD;",
+          "type_code": "1",
+          "subtype_code": "2",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "852",
+              "value": 852,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "1030.92",
+              "value": 1030.92,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "852",
+              "value": 852,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "48218000"
+          ],
+          "nuts": {
+            "code": "ES300",
+            "name": "Madrid"
+          },
+          "duration": {
+            "value": "11",
+            "unit": "MON"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "1",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": null,
+          "over_threshold": false,
+          "deadline_date": "2027-01-12",
+          "deadline_time": "10:00:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "Oferta económica",
+              "weight_raw": "100",
+              "weight": 100,
+              "note": "Oferta económica (hasta un máximo de 100 puntos). Anexo X&#xD;\nLa oferta económica constituye el único criterio evaluable de forma automática. Se otorgará la máxima puntuación &#xD;\nal licitador que formule el precio más bajo admisible, siempre que no supere el presupuesto base de licitación.&#xD;\nLa asignación de la puntuación al resto de licitadores se realizará aplicando la fórmula:&#xD;\nVi = (Omin x 100) / Oi&#xD;\nDónde: Vi es la puntuación del licitador; Omin es la oferta mínima admisible presentada; y Oi es la oferta &#xD;\neconómica del licitador.&#xD;\nSerán excluidas las ofertas que superen 852,00 euros, IVA excluido.&#xD;\nSe establece el precio como único criterio de adjudicación, con una ponderación del 100 %, al tratarse de un &#xD;\nsuministro cuyas características técnicas se encuentran perfectamente definidas en el Pliego de Prescripciones &#xD;\nTécnicas.&#xD;\nLa contratación comprende exclusivamente la renovación de los derechos de actualización de la licencia &#xD;\nmultiusuario existente del software Presto, manteniendo los módulos, usuarios y modalidad actualmente &#xD;\nimplantados.&#xD;\nLa definición técnica del suministro se encuentra recogida en el PPT y justificada en la memoria justificativa del &#xD;\nexpediente.&#xD;\nEl plazo de activación y el período de cobertura se establecen como condiciones fijas, sin posibilidad de modificación &#xD;\npor los licitadores.&#xD;\nNo se prevén modificaciones contractuales al amparo del artículo 204 de la LCSP, sin perjuicio de las modificaciones &#xD;\nque legalmente pudieran resultar procedentes conforme al artículo 205.&#xD;\nNo se admiten variantes ni alternativas al objeto del contrato, debiendo ajustarse las ofertas íntegramente a las &#xD;\ncaracterísticas técnicas y condiciones de cobertura establecidas en el PPT.&#xD;\nEn consecuencia, todas las ofertas que cumplan las prescripciones técnicas deberán proporcionar prestaciones &#xD;\nequivalentes, sin que se identifiquen diferencias cualitativas adicionales susceptibles de valoración.&#xD;\nPor ello, se considera justificada la utilización del precio como único criterio de adjudicación, siempre que concurran los presupuestos legales aplicables."
+            }
+          ],
+          "guarantees": [],
+          "financial_criteria": [
+            {
+              "type_code": "5",
+              "description": "El volumen anual de negocios deberá ser igual o superior a una vez y media el valor estimado del &#xD;\ncontrato, tomando como referencia el mejor ejercicio dentro de los últimos tres disponibles.&#xD;\nMedio de acreditación: Cuentas anuales aprobadas y depositadas en el Registro Mercantil, o Registro &#xD;\noficial que corresponda, de uno de los tres últimos ejercicios económicos. Alternativamente, certificado &#xD;\nemitido por el Registrador Mercantil acreditativo del importe neto de la cifra anual de negocios. Los &#xD;\nempresarios individuales no inscritos en el Registro Mercantil acreditarán su volumen anual de negocios &#xD;\nmediante sus libros de Inventario y Cuentas anuales legalizados por el Registro Mercantil. &#xD;\nAlternativamente, Modelo 390 del Impuesto sobre el Valor Añadido (IVA).&#xD;\nEn caso de que el licitador sea una UTE, para determinar la cifra de negocio global, se considerará la suma &#xD;\ndel volumen de negocios de cada una de las empresas que la integran."
+            },
+            {
+              "type_code": "ZZZ",
+              "description": "Certificado administrativo expedido por el Órgano competente de que el licitador está al corriente en el &#xD;\ncumplimiento de sus obligaciones tributarias y con la Seguridad Social. &#xD;\nMedio de acreditación: &#xD;\nCertificación positiva expedida por la Agencia Estatal de Administración Tributaria, de hallarse al &#xD;\ncorriente de pago con una antigüedad máxima de 10 días laborales, o declaración responsable de &#xD;\nno estar obligada a presentarla.&#xD;\nLos extranjeros, sean personas físicas o jurídicas, pertenecientes o no a Estados miembros de la Unión &#xD;\nEuropea que no tengan domicilio fiscal en España, deberán presentar certificación expedida por autoridad &#xD;\ncompetente en el país de procedencia, acreditativa de hallarse al corriente en el cumplimiento de las &#xD;\ncorrespondientes obligaciones tributarias.&#xD;\no Certificación positiva, expedida por la Tesorería Territorial de la Seguridad Social, de hallarse al &#xD;\ncorriente en el cumplimiento de sus obligaciones con la Seguridad Social con una antigüedad &#xD;\nmáxima de 10 días laborables, o declaración responsable de no estar obligada a presentarlas.&#xD;\nLos profesionales colegiados, que de conformidad con la Disposición Adicional Decimoctava del Texto Refundido de la Ley General de la Seguridad Social, aprobado por Real Decreto Legislativo 8/2015, de 30 de octubre, estén exentos de la obligación de alta en el régimen especial y que opten o hubieran optado por incorporarse a la Mutualidad de la Previsión Social del correspondiente colegio profesional, deberán aportar certificación de la respectiva Mutualidad, acreditativa de su pertenencia a la misma.&#xD;\nLos extranjeros, sean personas físicas o jurídicas, pertenecientes o no a Estados miembros de la Unión Europea que &#xD;\nno tengan domicilio fiscal en España, habrán de presentar certificación, también expedida por autoridad &#xD;\ncompetente, en la que se acredite que se hallan al corriente en el cumplimiento de las obligaciones sociales que se exijan en el país de su nacionalidad. Toda la documentación relacionada en este apartado habrá de referirse a los doce últimos meses.Se admitirán otros medios de prueba de solvencia económica y financiera para las empresas de nueva creación que no puedan acreditarla en los términos aquí recogidos."
+            }
+          ],
+          "technical_criteria": [
+            {
+              "type_code": "ZZZ",
+              "description": "Cumplir con las condiciones especiales de ejecución como las medidas de seguridad y salud laboral y las &#xD;\nmedidas de tendencias al fomento del uso de energías renovables. En caso de resultar adjudicatario el &#xD;\nlicitador se compromete a mantener dichas condiciones especiales durante el periodo de vigencia del &#xD;\ncontrato.&#xD;\nMedio de acreditación: Anexo IX"
+            },
+            {
+              "type_code": "ZZZ",
+              "description": "El oferente deberá presentar declaración responsable, debidamente firmada por el representante legal de &#xD;\nla empresa, comprometiéndose a cumplir íntegramente el contenido del Pliego y resto de la documentación &#xD;\nque se entregue. &#xD;\nMedio de acreditación: Anexo VI.&#xD;"
+            },
+            {
+              "type_code": "ZZZ",
+              "description": "Relación de los principales trabajos realizados durante los últimos tres (3) años, de igual o similar naturaleza &#xD;\na los que constituyen el objeto del contrato. &#xD;\nLa solvencia se entenderá acreditada cuando el importe anual acumulado de dichos trabajos, &#xD;\ncorrespondiente al año de mayor ejecución dentro del referido período, sea igual o superior al 70 % del &#xD;\npresupuesto base de licitación, IVA excluido. A estos efectos, dicho importe podrá alcanzarse mediante un &#xD;\núnico contrato o mediante la suma de varios contratos de igual o similar naturaleza. Anexo V.&#xD;\nMedio de acreditación:&#xD;\nSe deberán aportar 1 certificado de buena ejecución o varios en el caso de que el importe exigido se acredite &#xD;\nmediante la suma de distintos contratos. Alternativamente, podrá aportarse una declaración del empresario &#xD;\nacompañada de los documentos obrantes en poder de este que acrediten la realización de la prestación &#xD;\n(contratos o facturas emitidas y justificantes de cobro). En el supuesto de que el medio de acreditación sea &#xD;\nmediante la aportación de certificados, éstos indicarán el importe, las fechas y el lugar de prestación de los &#xD;\ntrabajos.&#xD;\nPara determinar que un suministro es de igual o similar naturaleza al que constituye el objeto del contrato &#xD;\nse podrá acudir además al CPV, a otros sistemas de clasificación de actividades o productos como el Código &#xD;\nnormalizado de productos y servicios de las Naciones Unidas (UNSPSC), a la Clasificación central de &#xD;\nproductos (CPC) o a la Clasificación Nacional de Actividades Económicas (CNAE), que en todo caso deberá &#xD;\ngarantizar la competencia efectiva para la adjudicación del contrato&#xD;"
+            },
+            {
+              "type_code": "ZZZ",
+              "description": "Pertenencia a grupo empresarial. &#xD;\nDeclaración relativa a la pertenencia a un grupo empresas, a los efectos previstos en el artículo 149 de la Ley &#xD;\nde Contratos del Sector Público y el artículo 86 del Reglamento general de la Ley de Contratos de las &#xD;\nAdministraciones Públicas. &#xD;\nSe entenderá que forman parte de un mismo grupo empresarial aquellas empresas que se hallen &#xD;\ncomprendidas en los supuestos del artículo 42.1 del Código de Comercio o en alguno de los supuestos &#xD;\nalternativos establecidos en dicho artículo. &#xD;\nDeberá indicarse el nombre del grupo empresarial al que pertenece el licitador, así como de las restantes &#xD;\nempresas de dicho grupo que concurren a la licitación.&#xD;\nEn caso de no pertenecer a ningún grupo empresarial, dicha circunstancia deberá igualmente hacerse &#xD;\nconstar de forma expresa.&#xD;\nSe habrá de indicar que el licitador no pertenece a ningún grupo empresarial o, en caso contrario, las &#xD;\nempresas pertenecientes a su grupo empresarial.&#xD;\nMedio de acreditación: Anexo VII&#xD;"
+            },
+            {
+              "type_code": "ZZZ",
+              "description": "Cumplir con los requisitos que establece la Ley de Prevención de Riesgos Laborales.&#xD;\nMedio de acreditación: Anexo VIII&#xD;"
+            }
+          ],
+          "specific_requirements": [
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            },
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "EMG 146-26 PCA.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=cwhQ4mFLq2FKXZIw9fPMOpIONO82UA3W7rj20AnDJ268IPzWaeo1VjkMe5d2LaqJcLVrXzB/N92TtCerciJDdFvHkb5OZ5CnZTLWWIrtpUNJOVDbGCDM%2BMigrvuVS7Rv",
+            "hash": "E9adJzk6ytIrCNcxWrJUluwqYBc=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "EMG 146-26 PPT.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=1KVu/4eisTRNqr4W4WnwiRiGjY9B8aCELQ%2B8hrLg7BesfVWV19VOsUGt4qI9%2BT2eIFzSwCAi9UoXFkXx2Y5iDieuKNsQk6NH61/oK7rfI96HAj0WEJrB5sP7amrh2jBD",
+            "hash": "i4/zdDb2l+hTO1F/DzS85wgu5w4=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "EMG 146-26 Cuadro Resumen.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ds8yzp9IJ72%2BZignbaFwSMzzy977kEyM3MzRXXiGX2Te98VNpZwRf%2BroAsN7hLn/NOH3KbytG%2BNgZzCotDoPfMoXvlMB8v8ys10SIY20KteHAj0WEJrB5sP7amrh2jBD",
+            "hash": "xFXlPvkPYCKByLAJv1Jwg9jdYXY=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "EMG 146-26 Anexos.docx",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=rofLBHo7g6xrYChAcA8m0hovepYUeLw3K7sqxPiqP%2BvigSXenaGvDx/DhdumpORwgpWV8GN%2B7wTS5x0atfOdqpFtjGwLVDYIs0gbEIBJuLf6CYyL7SIrUOBFfNf52ZqA",
+            "hash": "o6raTbMa4VYLCPp1HDoPw2ONwpU=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    }
+  ]
+}

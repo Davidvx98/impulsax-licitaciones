@@ -4,6 +4,7 @@ import {
   CriteriaSchema,
   DatasetSchema,
   DeadlineSchema,
+  SoloBidderSchema,
   TenderSchema,
   computeGlobalDifficulty,
   computePointsCheck,
@@ -278,8 +279,9 @@ describe('schema · casos inválidos de Tender', () => {
 });
 
 describe('schema · invariantes del Dataset', () => {
-  it('presupuesto sin IVA igual o superior al límite en tenders', () => {
-    expectInvalid(DatasetSchema, makeDataset([makeTender({}, 70_000)]), 'tenders.0.money.budget_without_tax.value');
+  it('presupuesto sin IVA superior al límite en tenders; el importe exacto del límite sí entra (D-031)', () => {
+    expectInvalid(DatasetSchema, makeDataset([makeTender({}, 70_000.01)]), 'tenders.0.money.budget_without_tax.value');
+    assert.equal(isSelectable(makeTender({}, 70_000), '2026-11-24', 70_000), true);
   });
 
   it('presupuesto null en tenders (debe ir a review)', () => {
@@ -349,5 +351,30 @@ describe('schema · invariantes del Dataset', () => {
     const t: Tender = makeTender();
     const parsed = TenderSchema.parse(clone(t));
     assert.deepEqual(parsed, t);
+  });
+});
+
+describe('schema · valoración para una persona sola (D-032)', () => {
+  const obstacle = {
+    requirement: 'Equipo mínimo de tres personas',
+    why: 'Exige adscribir a la vez a un jefe de proyecto y dos desarrolladores.',
+    sources: [{ doc_type: 'PCAP' as const, url: 'https://example.org/pcap.pdf', page: 4, quote: 'equipo mínimo de tres personas' }],
+  };
+
+  it('difficult exige obstáculos con fuente; viable y unknown no llevan obstáculos', () => {
+    expectInvalid(SoloBidderSchema, { level: 'difficult', origin: 'ai_generated', summary: 'x', obstacles: [] }, 'exige al menos un obstáculo');
+    expectInvalid(SoloBidderSchema, { level: 'viable', origin: 'ai_generated', summary: 'x', obstacles: [obstacle] }, 'no lleva obstáculos');
+    expectInvalid(SoloBidderSchema, { level: 'difficult', origin: 'ai_generated', summary: 'x', obstacles: [{ ...obstacle, sources: [] }] }, 'al menos una fuente');
+    expectInvalid(SoloBidderSchema, { level: 'viable', origin: 'official', summary: 'x', obstacles: [] }, 'origin');
+    assert.equal(SoloBidderSchema.safeParse({ level: 'difficult', origin: 'ai_generated', summary: 'Pide un equipo.', obstacles: [obstacle] }).success, true);
+  });
+
+  it('es opcional en la solvencia y sus fuentes se comprueban como las demás', () => {
+    const t = makeTender();
+    assert.equal(t.solvency.solo_bidder, undefined);
+    assert.deepEqual(issuesOf(TenderSchema.safeParse(t)), []);
+    const bad = clone(t);
+    bad.solvency.solo_bidder = { level: 'difficult', origin: 'ai_generated', summary: 'Pide un equipo.', obstacles: [{ ...obstacle, sources: [{ doc_id: 'no-existe', quote: 'equipo' }] }] };
+    expectInvalid(TenderSchema, bad, 'doc_id "no-existe" no existe en documents');
   });
 });

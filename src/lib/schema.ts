@@ -33,6 +33,7 @@ import {
   ORIGINS,
   PLATFORMS,
   REVIEW_FLAGS,
+  SOLO_BIDDER_LEVELS,
   SOURCE_STATUSES,
   SUBCATEGORY_SLUGS,
   VERIFICATION_LEVELS,
@@ -53,6 +54,7 @@ export {
   ORIGINS,
   PLATFORMS,
   REVIEW_FLAGS,
+  SOLO_BIDDER_LEVELS,
   SOURCE_STATUSES,
   SUBCATEGORY_SLUGS,
   VERIFICATION_LEVELS,
@@ -558,6 +560,36 @@ export const ExclusionRiskSchema = z.strictObject({
 });
 export type ExclusionRisk = z.infer<typeof ExclusionRiskSchema>;
 
+/**
+ * D-032 · Whether the requirements of the pliegos can be met by one self-employed person
+ * (the user bids alone). Always an AI assessment of the documents, never of the user:
+ * - viable: nothing in the documents read needs a company or a team (no obstacles);
+ * - difficult: at least one obstacle, each with its literal source (team of several people,
+ *   minimum turnover, ISO/ENS certification, business classification, company experience…);
+ * - unknown: the documents do not allow an assessment.
+ * Optional: analyses written before D-032 do not have it (the web shows "sin valorar").
+ */
+export const SoloBidderSchema = z
+  .strictObject({
+    level: z.enum(SOLO_BIDDER_LEVELS),
+    origin: z.literal('ai_generated'),
+    /** One or two sentences in Spanish. */
+    summary: NonEmpty,
+    obstacles: z.array(ExclusionRiskSchema),
+  })
+  .superRefine((s, ctx) => {
+    if (s.level === 'difficult' && s.obstacles.length === 0) {
+      ctx.addIssue({ code: 'custom', path: ['obstacles'], message: '"difficult" exige al menos un obstáculo con su fuente' });
+    }
+    if (s.level !== 'difficult' && s.obstacles.length > 0) {
+      ctx.addIssue({ code: 'custom', path: ['obstacles'], message: `"${s.level}" no lleva obstáculos: si hay alguno, el nivel es "difficult"` });
+    }
+    s.obstacles.forEach((o, i) => {
+      if (o.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['obstacles', i, 'sources'], message: 'cada obstáculo necesita al menos una fuente del pliego' });
+    });
+  });
+export type SoloBidder = z.infer<typeof SoloBidderSchema>;
+
 export const SolvencySchema = z.strictObject({
   economic: sourcedSchema(SolvencyValueSchema),
   technical: sourcedSchema(SolvencyValueSchema),
@@ -570,6 +602,8 @@ export const SolvencySchema = z.strictObject({
   guarantees: sourcedSchema(SolvencyValueSchema),
   /** Requirements that may prevent bidding. Listed explicitly, never hidden behind an average. */
   exclusion_risks: z.array(ExclusionRiskSchema),
+  /** D-032: can one self-employed person meet them? (AI assessment; absent → not assessed). */
+  solo_bidder: SoloBidderSchema.optional(),
 });
 export type Solvency = z.infer<typeof SolvencySchema>;
 
@@ -1203,10 +1237,10 @@ export function selectionIssues(
     });
   }
   const budget = t.money.budget_without_tax;
-  if (budget.value === null || budget.value >= maxBudget) {
+  if (budget.value === null || budget.value > maxBudget) {
     issues.push({
       path: ['money', 'budget_without_tax', 'value'],
-      message: `Presupuesto sin IVA ${budget.value} no es < ${maxBudget}: debe ir a review`,
+      message: `Presupuesto sin IVA ${budget.value} no es ≤ ${maxBudget}: debe ir a review`,
     });
   }
   if (budget.status !== 'verified') {

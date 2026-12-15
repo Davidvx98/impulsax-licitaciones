@@ -1,6 +1,7 @@
 ---
 /**
- * IMPULSAX — Explorador de Licitaciones Públicas (one page, SPEC §11-12).
+ * Explorador de Licitaciones Públicas (one page, SPEC §11-12; title and purpose since D-031:
+ * small public projects that one self-employed person can take).
  *
  * The dataset is read and validated at build time (src/lib/data.ts). Without a dataset the
  * page shows an honest empty state: it never falls back to sample or invented data.
@@ -26,8 +27,8 @@ import { datasetDates } from '../lib/schema.ts';
 import { computeStats } from '../lib/stats.ts';
 import { DEFAULT_SORT, sortRecords } from '../scripts/filter-core.ts';
 
-const TITLE = 'IMPULSAX — Explorador de Licitaciones Públicas';
-const SUBTITLE = 'Inteligencia, análisis y automatización de contratación pública.';
+const TITLE = 'Explorador de Licitaciones Públicas';
+const SUBTITLE = 'Proyectos públicos pequeños de webs, software e IA para presentarse como autónomo.';
 
 const dataset = loadDataset();
 // Build instant: only used for the initial (no-JavaScript) order; the browser re-sorts on load.
@@ -43,7 +44,7 @@ const coveredDates = dataset === null ? [] : datasetDates(dataset.meta);
 const description =
   dataset === null
     ? 'Explorador de licitaciones públicas: todavía no hay datos generados.'
-    : `Licitaciones publicadas ${coveredDates.length === 1 ? `el ${formatDateRanges(coveredDates)}` : `en ${formatDateRanges(coveredDates)}`} con presupuesto sin IVA inferior a ${dataset.meta.max_budget} €: fichas, baremos, dificultad y fuentes oficiales.`;
+    : `Licitaciones publicadas ${coveredDates.length === 1 ? `el ${formatDateRanges(coveredDates)}` : `en ${formatDateRanges(coveredDates)}`} con presupuesto de hasta ${dataset.meta.max_budget} € sin IVA: fichas, baremos, dificultad, aviso para autónomos y fuentes oficiales.`;
 ---
 <BaseLayout title={TITLE} description={description}>
   <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} />
@@ -110,7 +111,7 @@ const description =
   <footer class="site-footer">
     <div class="container">
       <p>
-        IMPULSAX · Explorador de licitaciones públicas.
+        Explorador de licitaciones públicas.
         {dataset !== null && <span> Datos generados el {formatDateTime(dataset.meta.generated_at)} (hora peninsular).</span>}
       </p>
       <p class="muted">

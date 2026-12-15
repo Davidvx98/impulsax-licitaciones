@@ -280,6 +280,12 @@ function t1(): Tender {
     security_ens: notSpecified([ppt(12, '10. Seguridad')]),
     guarantees: verified(f('Garantía definitiva del 5 %'), [pcap(9, 'Cláusula 12')]),
     exclusion_risks: [],
+    solo_bidder: {
+      level: 'viable',
+      origin: 'ai_generated',
+      summary: f('El equipo son dos perfiles que puede cubrir una sola persona y la solvencia económica es baja'),
+      obstacles: [],
+    },
   };
   t.difficulty = difficulty(
     { technical_complexity: 3, solvency_admin: 2, integrations: 3, workload: 4, timeline: 3, bid_preparation: 3 },
@@ -378,6 +384,12 @@ function t2(): Tender {
   t.solvency.exclusion_risks = [
     { requirement: f('Certificación ISO/IEC 27001 vigente'), why: f('Su ausencia impide acreditar la solvencia técnica'), sources: [pcap(8, 'Cláusula 11')] },
   ];
+  t.solvency.solo_bidder = {
+    level: 'difficult',
+    origin: 'ai_generated',
+    summary: f('Pide una certificación de la organización que una persona sola rara vez tiene'),
+    obstacles: [{ requirement: f('Certificación ISO/IEC 27001 vigente'), why: f('Es una certificación del sistema de gestión de la organización'), sources: [pcap(8, 'Cláusula 11')] }],
+  };
   t.difficulty = difficulty(
     { technical_complexity: 6, solvency_admin: 5, integrations: 7, workload: 6, bid_preparation: 5 },
     [pcap(30, 'Anexo técnico')],

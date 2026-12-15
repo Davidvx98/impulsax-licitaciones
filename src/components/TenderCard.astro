@@ -13,7 +13,7 @@
 import { emptyValueText, formatClockTime, formatDateShort, formatDateTime, formatEuros, formatMonths, timezoneLabel } from '../lib/format.ts';
 import { closingDateOf } from '../lib/records.ts';
 import type { Tender } from '../lib/schema.ts';
-import { CATEGORY_LABELS, DIFFICULTY_STATUS_LABELS, DOCUMENT_PROBLEM_LABELS, REVIEW_FLAG_LABELS, SUBCATEGORY_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
+import { CATEGORY_LABELS, DIFFICULTY_STATUS_LABELS, DOCUMENT_PROBLEM_LABELS, REVIEW_FLAG_LABELS, SOLO_BIDDER_LABELS, SUBCATEGORY_LABELS, VERIFICATION_LEVEL_LABELS } from '../lib/taxonomy.ts';
 import AbnormalLow from './AbnormalLow.astro';
 import CriteriaTable from './CriteriaTable.astro';
 import DeadlineCountdown from './DeadlineCountdown.astro';
@@ -93,6 +93,9 @@ const showFullTitle = headingTitle !== basic.title_full;
 
 const summary = what.summary;
 const risks = solvency.exclusion_risks;
+// D-032: AI assessment of whether one self-employed person can meet the requirements.
+const solo = solvency.solo_bidder;
+const soloObstacles = solo?.level === 'difficult' ? solo.obstacles : [];
 // Documents with an explained problem (broken link, misfiled, duplicate…): flagged in the summary.
 const docProblems = docs.filter((d) => d.problem !== undefined);
 const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABELS.provisional : undefined;
@@ -212,6 +215,27 @@ const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABEL
         </ul>
         <p class="risk-flag__more">
           <a href={`#${sec(7)}`} data-open-detail>Detalle y fuentes en «Solvencia y requisitos»</a>
+        </p>
+      </details>
+    )
+  }
+
+  {
+    soloObstacles.length > 0 && (
+      <details class="risk-flag">
+        <summary>
+          <Icon name="alert" size={16} />
+          <strong>{SOLO_BIDDER_LABELS.difficult}</strong>
+          <OriginBadge origin="ai_generated" short />
+          <span class="risk-flag__hint">ver por qué</span>
+        </summary>
+        <ul class="risk-flag__list">
+          {soloObstacles.map((o) => (
+            <li>{o.requirement}</li>
+          ))}
+        </ul>
+        <p class="risk-flag__more">
+          <a href={`#${sec(7)}`} data-open-detail>Detalle y citas del pliego en «Solvencia y requisitos»</a>
         </p>
       </details>
     )
@@ -389,6 +413,28 @@ const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABEL
     </DetailSection>
 
     <DetailSection n={7} title="Solvencia y requisitos" icon="shieldCheck" id={sec(7)}>
+      <div class:list={['risks', { 'risks--none': soloObstacles.length === 0 }]}>
+        <h5 class="subhead">
+          <Icon name="user" size={16} /> ¿Puede presentarse una persona sola? <OriginBadge origin="ai_generated" short />
+        </h5>
+        <p>
+          <strong>{SOLO_BIDDER_LABELS[solo?.level ?? 'unknown']}.</strong>{' '}
+          {solo === undefined ? <span class="muted">Este análisis es anterior a esta valoración.</span> : solo.summary}
+        </p>
+        {
+          soloObstacles.length > 0 && (
+            <ul class="risks__list">
+              {soloObstacles.map((o) => (
+                <li>
+                  <strong>{o.requirement}</strong>
+                  <span> — {o.why}</span>
+                  <SourceList sources={o.sources} documents={docs} compact />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
       <div class:list={['risks', { 'risks--none': risks.length === 0 }]}>
         <h5 class="subhead">
           <Icon name="alert" size={16} /> Posibles requisitos excluyentes
@@ -420,7 +466,7 @@ const globalNote = difficulty.status === 'provisional' ? DIFFICULTY_STATUS_LABEL
         <SourcedField label="Seguridad y ENS" field={solvency.security_ens} kind="solvency" documents={docs} />
         <SourcedField label="Garantías" field={solvency.guarantees} kind="solvency" documents={docs} />
       </dl>
-      <p class="hint">Esta ficha recoge lo que exigen los pliegos; no valora si una empresa concreta cumple estos requisitos.</p>
+      <p class="hint">Esta ficha recoge lo que exigen los pliegos. La valoración para una persona sola la hace la IA a partir de esos requisitos; no comprueba si tú los cumples.</p>
     </DetailSection>
 
     <DetailSection n={8} title="Análisis de dificultad" icon="gauge" id={sec(8)}>

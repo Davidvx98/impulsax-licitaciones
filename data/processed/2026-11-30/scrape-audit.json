@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-11-30",
-  "max_budget": 70000,
+  "max_budget": 2000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-03T09:09:26.102Z",
-  "run_id": 3,
+  "generated_at": "2026-12-15T00:13:30.954Z",
+  "run_id": 276,
   "command": "scrape",
   "started_at": "2026-12-03T08:34:42.881Z",
   "finished_at": "2026-12-03T09:09:26.102Z",
@@ -31,24 +31,24 @@
     "discarded": {
       "sin_senal_tic": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "solo_cpv_exclusion": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
-      "presupuesto_superior": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "presupuesto_superior": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "anulada": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)"
     }
   },
   "totals": {
-    "candidates": 18,
-    "review": 17,
-    "discarded": 681,
+    "candidates": 0,
+    "review": 10,
+    "discarded": 706,
     "review_flags": {
-      "lot_below_threshold": 3,
-      "rectification_on_date": 8,
+      "rectification_on_date": 4,
       "ambiguous_amount": 1,
-      "unverifiable": 4,
-      "minor_contract": 4
+      "lot_below_threshold": 1,
+      "unverifiable": 5,
+      "minor_contract": 3
     },
     "discard_reasons": {
       "sin_senal_tic": 623,
-      "presupuesto_superior": 35,
+      "presupuesto_superior": 60,
       "solo_cpv_exclusion": 23
     }
   },
@@ -222,9 +222,9 @@
         "any_cn_on_date": 417,
         "rectifications_on_date": 121,
         "profile_differs_on_date": 0,
-        "candidates": 14,
-        "review": 5,
-        "discarded": 398
+        "candidates": 0,
+        "review": 2,
+        "discarded": 415
       },
       "entry_errors": []
     },
@@ -433,9 +433,9 @@
         "any_cn_on_date": 275,
         "rectifications_on_date": 145,
         "profile_differs_on_date": 2,
-        "candidates": 4,
-        "review": 8,
-        "discarded": 263
+        "candidates": 0,
+        "review": 5,
+        "discarded": 270
       },
       "entry_errors": []
     },
@@ -771,8 +771,8 @@
         "rectifications_on_date": 0,
         "profile_differs_on_date": 0,
         "candidates": 0,
-        "review": 4,
-        "discarded": 20
+        "review": 3,
+        "discarded": 21
       },
       "entry_errors": []
     }
@@ -794,7 +794,13 @@
     "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
     "Feed 643: entrada más reciente leída 2026-11-30T20:07:41.554+01:00; datos hasta la consulta del 2026-12-03T08:34:42.882Z.",
     "Feed 1044: entrada más reciente leída 2026-12-03T01:00:07.707+01:00; datos hasta la consulta del 2026-12-03T08:59:37.243Z.",
-    "Feed 1143: entrada más reciente leída 2026-12-03T02:06:52.261+01:00; datos hasta la consulta del 2026-12-03T09:03:44.284Z."
+    "Feed 1143: entrada más reciente leída 2026-12-03T02:06:52.261+01:00; datos hasta la consulta del 2026-12-03T09:03:44.284Z.",
+    "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-12-03T09:09:26.102Z (hecha con un límite de 70000 €)."
   ],
-  "errors": []
+  "errors": [],
+  "rescope": {
+    "extraction_run_id": 3,
+    "extraction_generated_at": "2026-12-03T09:09:26.102Z",
+    "extraction_max_budget": 70000
+  }
 }

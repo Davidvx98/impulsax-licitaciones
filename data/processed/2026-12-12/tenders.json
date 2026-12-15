@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-12-13T23:31:01+01:00",
+    "generated_at": "2026-12-15T01:15:21+01:00",
     "analysis_date": "2026-12-12",
-    "max_budget": 70000,
+    "max_budget": 2000,
     "budget_basis": "sin_iva",
     "timezone": "Europe/Madrid"
   },
@@ -40,12 +40,8 @@
         "count": 14
       },
       {
-        "reason": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
-        "count": 2
-      },
-      {
-        "reason": "Revisión semántica: El objeto no es tecnológico",
-        "count": 1
+        "reason": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+        "count": 3
       }
     ],
     "selected_count": 0,
@@ -64,37 +60,12 @@
       "Feed 643: entrada más reciente leída 2026-12-13T19:58:49.911+01:00; datos hasta la consulta del 2026-12-13T22:29:34.319Z.",
       "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-13T22:29:56.963Z.",
       "Feed 1143: entrada más reciente leída 2026-12-13T02:51:44.518+01:00; datos hasta la consulta del 2026-12-13T22:30:02.576Z.",
+      "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-12-13T22:30:26.788Z (hecha con un límite de 70000 €).",
       "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
     ]
   },
   "tenders": [],
   "review": [],
-  "excluded": [
-    {
-      "id": "placsp-643-21105499",
-      "expediente": "06-26 PASS Serv Cabezas Tractoras RRMM Carnaval",
-      "title": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
-      "contracting_body": "Alcaldía del Ayuntamiento de Chipiona",
-      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
-      "analysis_date": "2026-12-12",
-      "publication_date_initial": "2026-12-12",
-      "budget_without_tax": 2479.34,
-      "estimated_value": 9917.36,
-      "reason": "no_tic",
-      "reason_label": "El objeto no es tecnológico",
-      "stage": "classify",
-      "explanation": "El contrato es un servicio de transporte mediante cabezas tractoras con conductor para las cabalgatas de Reyes Magos y Carnaval, sin relación con el desarrollo web, software o IA.",
-      "explanation_origin": "ai_generated",
-      "evidence": [
-        {
-          "kind": "official_record",
-          "document": "Registro oficial · título",
-          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iA%2FQ6Nko0YfE6P%2FuLemXRw%3D%3D",
-          "quote": "Servicio de transporte de las plataformas de las Cabalgatas de Reyes Magos (8 plataformas) y de Carnaval (2 plataformas correspondientes a las piconeras adulta e infantil), mediante la prestación de cabezas tractoras con conductor.",
-          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
-        }
-      ]
-    }
-  ],
+  "excluded": [],
   "discarded_log_path": "data/processed/2026-12-12/discarded.json"
 }

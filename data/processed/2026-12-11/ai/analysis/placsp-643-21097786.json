@@ -1,9 +1,9 @@
 {
   "key": "placsp-643-21097786",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-13T00:21:10+01:00",
-  "changes": "Se ajustó price_formula a pending_review debido a que la fórmula matemática está en una imagen incrustada en la pág. 6 no legible en texto plano; se desglosó el criterio técnico en sus tres subcriterios (reuniones, experiencia, ESG); se corrigieron fecha y hora de cierre a not_specified al remitir el pliego a la Plataforma; se recortaron citas que superaban las 25 palabras; y se restauraron points_check y los campos calculados de difficulty a los valores neutros de la plantilla para el pipeline.",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T01:20:44+01:00",
+  "changes": "Se ajustó price_formula a pending_review debido a que la fórmula matemática está en una imagen incrustada en la pág. 6 no legible en texto plano; se desglosó el criterio técnico en sus tres subcriterios (reuniones, experiencia, ESG); se corrigieron fecha y hora de cierre a not_specified al remitir el pliego a la Plataforma; se recortaron citas que superaban las 25 palabras; y se restauraron points_check y los campos calculados de difficulty a los valores neutros de la plantilla para el pipeline. Se añadió solvency.solo_bidder (D-032) con dos obstáculos (certificación ISO 15504 SPICE o equivalente y volumen de negocios de 2.625,00 € en uno de los tres últimos ejercicios), verificado contra el PCAP; no se cuenta como obstáculo el coordinador de la cláusula 12.4 porque no obliga a tener plantilla.",
   "fits_confirmed": "yes",
   "exclusion_reason": null,
   "categories": [
@@ -943,7 +943,54 @@
           }
         ]
       }
-    ]
+    ],
+    "solo_bidder": {
+      "level": "difficult",
+      "origin": "ai_generated",
+      "summary": "El apartado F del PCAP pide a las empresas licitantes una certificación ISO 15504 SPICE (o «equivalente») y un volumen anual de negocios de al menos 2.625,00 € en uno de los tres últimos ejercicios, sin indicar otro medio de acreditación; ambos son difíciles de reunir para una persona sola. El trabajo en sí (mantenimiento web, soporte y una persona de contacto fuera de horario) y la figura del coordinador técnico de la cláusula 12.4 pueden asumirse sin equipo: ese coordinador no fija un mínimo de empleados.",
+      "obstacles": [
+        {
+          "requirement": "Certificación ISO 15504 SPICE (Capacidad de Mejora del Proceso de Software) o «Certificación equivalente», con aportación del certificado",
+          "why": "El pliego exige a las empresas licitantes disponer de esta certificación de capacidad del proceso de software o de una «Certificación equivalente» (sin concretar cuál) y aportar el certificado. Es una certificación de organización, no de persona, y su obtención requiere una evaluación formal del proceso de la empresa.",
+          "sources": [
+            {
+              "doc_id": "legal-ead5af48af",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "F. SOLVENCIA ECONÓMICA O FINANCIERA Y TÉCNICA O PROFESIONAL",
+              "quote": "Las empresas licitantes deberán disponer de la Certificación ISO 15504 SPICE,"
+            },
+            {
+              "doc_id": "legal-ead5af48af",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "F. SOLVENCIA ECONÓMICA O FINANCIERA Y TÉCNICA O PROFESIONAL",
+              "quote": "Certificación equivalente. Se aportará Certificado."
+            }
+          ]
+        },
+        {
+          "requirement": "Volumen anual de negocios igual o superior a 1,5 veces el presupuesto base en al menos uno de los tres últimos ejercicios",
+          "why": "El PCAP pide el volumen anual de negocios de los tres últimos ejercicios, de los cuales al menos uno debe alcanzar 1,5 veces el presupuesto base de licitación (1.750,00 € sin IVA), es decir, 2.625,00 €. Basta con que uno de los tres ejercicios llegue a esa cifra, así que no se exigen tres años de actividad; pero el apartado F no indica ningún otro medio de acreditación, de modo que quien empieza o no ha facturado esa cantidad en ningún ejercicio no puede acreditarlo.",
+          "sources": [
+            {
+              "doc_id": "legal-ead5af48af",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "F. SOLVENCIA ECONÓMICA O FINANCIERA Y TÉCNICA O PROFESIONAL",
+              "quote": "de los tres (3) últimos ejercicios, de los cuales al menos uno deberá ser igual"
+            },
+            {
+              "doc_id": "legal-ead5af48af",
+              "doc_type": "PCAP",
+              "page": 3,
+              "section": "F. SOLVENCIA ECONÓMICA O FINANCIERA Y TÉCNICA O PROFESIONAL",
+              "quote": "o superior a una vez y media (1,5) el presupuesto base de licitación en cuestión."
+            }
+          ]
+        }
+      ]
+    }
   },
   "difficulty": {
     "status": "final",

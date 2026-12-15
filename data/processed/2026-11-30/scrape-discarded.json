@@ -1,12 +1,12 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-11-30",
-  "max_budget": 70000,
+  "max_budget": 2000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-03T09:09:26.102Z",
-  "run_id": 3,
-  "count": 681,
+  "generated_at": "2026-12-15T00:13:30.954Z",
+  "run_id": 276,
+  "count": 706,
   "items": [
     {
       "key": "placsp-643-18956281",
@@ -38,6 +38,59 @@
         "page_sha256": "2bb9609bd364a412858e7ebce4774449d23e26675d29727033db4b14df72964d",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
         "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom"
+      }
+    },
+    {
+      "key": "placsp-643-19534512",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19534512",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rN0uIN9CGIF9PLkba5eRog%3D%3D",
+      "folder_id": "1569871C",
+      "title": "Expte. 31-2026. Contrato de los servicios postales y telegráficos del Ayuntamiento de Albacete,  Gerencia Municipal de Urbanismo, Sociedad de Gestión Urbanística S.L.U y el Instituto Municipal de Deportes.",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Albacete",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 532574.7,
+      "budget_status": "over",
+      "cpv": [
+        "64110000",
+        "72212000",
+        "64100000",
+        "79800000",
+        "64113000",
+        "64114000",
+        "64112000",
+        "64000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72212000 (core, project)",
+        "CPV 72212000 (core, lot:1)",
+        "CPV 72212000 (core, lot:2)",
+        "CPV 72212000 (core, lot:3)",
+        "CPV 72212000 (core, lot:4)"
+      ],
+      "negatives": [
+        "«\\bservicios? postal(es)?\\b|\\bmensajeria\\b» (no_tic, title)",
+        "«\\bservicios? postal(es)?\\b|\\bmensajeria\\b» (no_tic, lot:1)",
+        "«\\bservicios? postal(es)?\\b|\\bmensajeria\\b» (no_tic, lot:2)",
+        "«\\bservicios? postal(es)?\\b|\\bmensajeria\\b» (no_tic, lot:3)",
+        "«\\bservicios? postal(es)?\\b|\\bmensajeria\\b» (no_tic, lot:4)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "5bfe5e2a8dafaac838d43ee9edd7a8ecb0d62bf283818eada172a752bc3ce4b8",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom"
       }
     },
     {
@@ -275,7 +328,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
@@ -649,7 +702,7 @@
         "«\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b» (licencias_sin_servicios, lot:3)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): ambiguo, licencias_sin_servicios"
       ],
@@ -1797,6 +1850,43 @@
       }
     },
     {
+      "key": "placsp-643-21008299",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008299",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gGdYMkH5l%2B6OUi78BmzhOQ%3D%3D",
+      "folder_id": "EASP26 038",
+      "title": "Contratación del Servicio de consultoría informática para la gestión, el alojamiento, mantenimiento, soporte de incidencias, mejoras y migración de base de datos de la Herramienta online para elaboración de planes de empresas, integrando estándares de accesibilidad",
+      "contracting_body": "Consejería Delegada de Extremadura Avante Servicios Avanzados a Pymes, S.L.U.",
+      "status_code": "PUB",
+      "relation": "rectification",
+      "initial": "2026-11-26",
+      "initial_source": "perfil",
+      "budget_without_tax": 40460,
+      "budget_status": "over",
+      "cpv": [
+        "72000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72000000 (related, project)",
+        "«\\bconsultoria (informatica|tecnologica|tic)\\b» (es, peso 2, title)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, title)",
+        "«\\bbases? de datos\\b» (es, peso 3, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "ccf23ceaa7551eebeb29e549369c7f5c89992121de9738770909adb2cdcdda91",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom"
+      }
+    },
+    {
       "key": "placsp-643-21008363",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008363",
@@ -1819,7 +1909,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_5.atom",
@@ -2307,7 +2397,7 @@
         "«\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b» (no_tic, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic"
       ],
@@ -2626,7 +2716,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
@@ -2831,7 +2921,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
@@ -2930,7 +3020,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
@@ -3141,7 +3231,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
       ],
@@ -3697,7 +3787,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_4.atom",
@@ -4060,7 +4150,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
@@ -4127,7 +4217,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
       ],
@@ -4661,6 +4751,46 @@
       }
     },
     {
+      "key": "placsp-643-21026804",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026804",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ab7gWDhWw4xSYrkJkLlFdw%3D%3D",
+      "folder_id": "35838/27",
+      "title": "Suministro de 17 licencias de software de análisis de datos científicos y representación gráfica financiados por MCIN/AEI/10.13039/501100011033/ FEDER, UE para el Instituto de Biología Molecular de Barcelona (IBMB)",
+      "contracting_body": "Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 4550,
+      "budget_status": "over",
+      "cpv": [
+        "48000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 48000000 (related, project)",
+        "«software» (en, peso 3, title)",
+        "«\\banalisis (de )?(grandes )?datos\\b» (es, peso 2, title)"
+      ],
+      "negatives": [
+        "«\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b» (licencias_sin_servicios, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/0d0ce1845485_licitacionesPerfilesContratanteCompleto3.atom",
+        "page_sha256": "0d0ce1845485665be24db40c32b4637e0a092cd6f509017a0226ad105aadc2b0",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
       "key": "placsp-643-21026805",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026805",
@@ -4795,6 +4925,45 @@
       }
     },
     {
+      "key": "placsp-643-21026814",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026814",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jk5qzEd93cWTylGzYmBF9Q%3D%3D",
+      "folder_id": "EXP.12.2026",
+      "title": "Servicios de seguro de Responsabilidad Civil derivada de la explotación de sus instalaciones y del desarrollo de las actividades propias de la Fundación Parque Científico de Madrid, en adelante FPCM, con especial atención a la aplicación de reducción de franquicias, incrementos de límites asegurados y ampliación de coberturas",
+      "contracting_body": "Comisión Ejecutiva de la Fundación Parque Científico de Madrid",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 21400,
+      "budget_status": "over",
+      "cpv": [
+        "66516000",
+        "66510000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "«\\baplicaci(o|on)\\w*\\b» (es, peso 2, title)"
+      ],
+      "negatives": [
+        "«\\bseguros? (de )?(vida|salud|hogar|accidentes?|responsabilidad civil|vehiculos?|flota|asistencia sanitaria)\\b|\\bpoliza\\b» (no_tic, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/0d0ce1845485_licitacionesPerfilesContratanteCompleto3.atom",
+        "page_sha256": "0d0ce1845485665be24db40c32b4637e0a092cd6f509017a0226ad105aadc2b0",
+        "zip_url": null,
+        "zip_member": null
+      }
+    },
+    {
       "key": "placsp-643-21026816",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026816",
@@ -4888,7 +5057,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
@@ -5297,7 +5466,7 @@
         "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
       ],
@@ -5371,7 +5540,7 @@
         "«\\bplataformas? elevadoras?\\b» (no_tic, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic",
         "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
@@ -5722,7 +5891,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
@@ -6384,6 +6553,41 @@
       }
     },
     {
+      "key": "placsp-643-21026894",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026894",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9L1yoLYygQg%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "60/2026",
+      "title": "Suministro plataforma online de publicación y difusión ofertas empleo, para Enwesa Operaciones, S.A., S.M.E.",
+      "contracting_body": "Comité de Dirección de Enwesa Operaciones, S.A., S.M.E.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 11000,
+      "budget_status": "over",
+      "cpv": [
+        "48450000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48450000 (related, project)",
+        "«\\bplataformas?\\b» (es, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "ef9271cf6f4e7e9249a8b32b841cb948b9a002fd5c2ff7df483ec99523fd1518",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526.atom"
+      }
+    },
+    {
       "key": "placsp-643-21026897",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026897",
@@ -6410,6 +6614,78 @@
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): ambiguo"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "ef9271cf6f4e7e9249a8b32b841cb948b9a002fd5c2ff7df483ec99523fd1518",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21026899",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026899",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nHW51lpDQd%2F%2Fa9DgO%2BoYKQ%3D%3D",
+      "folder_id": "SPD-2026-057",
+      "title": "Suministro en régimen de adquisición y entrega de equipamiento técnico especializado para actividades de investigación, vigilancia, seguimiento, observación, captura y tratamiento de información, destinado al apoyo operativo de las actuaciones desarrolladas en el marco del proyecto EMPACT OP IBÉRICO 214 GÓTICO.",
+      "contracting_body": "Dirección de la Fundación para la Internacionalización de las Administraciones Públicas",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 46851.32,
+      "budget_status": "over",
+      "cpv": [
+        "31158000",
+        "31158100",
+        "30120000",
+        "32323500",
+        "38651000",
+        "30233100",
+        "35613000",
+        "32413100",
+        "38651600",
+        "38600000",
+        "31434000",
+        "32333100"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "CPV 32323500 (exclude_hint, project)",
+        "CPV 30233100 (exclude_hint, project)",
+        "CPV 32413100 (exclude_hint, project)",
+        "CPV 32333100 (exclude_hint, project)",
+        "CPV 30233100 (exclude_hint, lot:1)",
+        "CPV 32323500 (exclude_hint, lot:1)",
+        "CPV 32333100 (exclude_hint, lot:1)",
+        "CPV 32413100 (exclude_hint, lot:1)",
+        "CPV 32413100 (exclude_hint, lot:2)",
+        "CPV 32323500 (exclude_hint, lot:2)",
+        "CPV 30233100 (exclude_hint, lot:2)",
+        "CPV 32333100 (exclude_hint, lot:2)",
+        "CPV 32413100 (exclude_hint, lot:3)",
+        "CPV 30233100 (exclude_hint, lot:3)",
+        "CPV 32323500 (exclude_hint, lot:3)",
+        "CPV 32333100 (exclude_hint, lot:3)",
+        "CPV 32323500 (exclude_hint, lot:4)",
+        "CPV 32413100 (exclude_hint, lot:4)",
+        "CPV 32333100 (exclude_hint, lot:4)",
+        "CPV 30233100 (exclude_hint, lot:4)",
+        "«\\bsistemas? de gestion\\b» (es, peso 1, lot:3)"
+      ],
+      "negatives": [
+        "«\\bvigilancia\\b» (no_tic, title)",
+        "«\\bconectividad\\b» (telecom, lot:1)",
+        "«\\bvigilancia\\b» (no_tic, lot:2)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic, telecom",
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
       ],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
@@ -6627,6 +6903,45 @@
       }
     },
     {
+      "key": "placsp-643-21026919",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026919",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=kPLhbapxip1q1DdmE7eaXg%3D%3D",
+      "folder_id": "1674568P",
+      "title": "servicio de renovación y mantenimiento de soporte técnico, alojamiento en la nube y renovación de licencias del sistema de señalética digital accesible basado en marcadores visuales de largo alcance y alta densidad&#xD;\n&#xD;\n&#xD;",
+      "contracting_body": "Consejo de Administración de Empresa Municipal de Infraestructuras y Servicios de Albacete S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 24793.39,
+      "budget_status": "over",
+      "cpv": [
+        "72260000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72260000 (related, project)",
+        "«\\bnube\\b» (es, peso 1, title)"
+      ],
+      "negatives": [
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "ef9271cf6f4e7e9249a8b32b841cb948b9a002fd5c2ff7df483ec99523fd1518",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526.atom"
+      }
+    },
+    {
       "key": "placsp-643-21026920",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026920",
@@ -6689,6 +7004,41 @@
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic"
       ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "ef9271cf6f4e7e9249a8b32b841cb948b9a002fd5c2ff7df483ec99523fd1518",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21026924",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026924",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=g4Ek8pqzm7p6nTs9LZ9RhQ%3D%3D",
+      "folder_id": "CONTR 2026 31545",
+      "title": "Servei automatitzat de gestió de cites telefòniques de persones que han de ser valorades en el procediment de reconeixement de grau de dependència o per a l'elaboració del pla individual d'atenció mitjançant un programari basat en tecnologia voicebot i intel·ligència artificial",
+      "contracting_body": "Consejería de Familias, Bienestar Social y Atención a la Dependencia de las Illes Balears",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 21600,
+      "budget_status": "over",
+      "cpv": [
+        "79512000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "«programari» (ca, peso 3, title)",
+        "«intel ligencia artificial» (ca, peso 3, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526.atom",
         "origin": "zip",
@@ -6860,7 +7210,7 @@
         "«\\b(microsoft|office) ?365\\b» (licencias_sin_servicios, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
       ],
@@ -7180,7 +7530,7 @@
         "«\\bsuministro (de )?(energia electrica|electricidad|gas|agua|combustible)\\b|\\benergia electrica\\b» (no_tic, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic"
       ],
@@ -7706,6 +8056,59 @@
       }
     },
     {
+      "key": "placsp-643-21026984",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026984",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=VWOKxbVSU1RxseVhcqrkhw%3D%3D",
+      "folder_id": "3037346M/2026",
+      "title": "Suministro de equipamiento informático.",
+      "contracting_body": "Presidencia de la Entidad Metropolitana para el Tratamiento de Residuos",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 90240,
+      "budget_status": "over",
+      "cpv": [
+        "30200000",
+        "48820000",
+        "48000000",
+        "30213100",
+        "32420000",
+        "30234000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 30200000 (exclude_hint, project)",
+        "CPV 48820000 (exclude_hint, lot:1)",
+        "CPV 48000000 (related, lot:2)",
+        "CPV 30213100 (exclude_hint, lot:3)",
+        "CPV 32420000 (exclude_hint, lot:4)",
+        "CPV 30234000 (exclude_hint, lot:5)",
+        "«\\binformatic(a|o|os|as)\\b» (es, peso 1, title)"
+      ],
+      "negatives": [
+        "«\\bsuministros? (de )?(ordenadores?|equipos? informaticos?|portatiles?|computadoras?|servidores?|impresoras?|monitores?|tablets?|equipamiento informatico)\\b» (hardware, title)",
+        "«\\bequipamiento informatico\\b» (hardware, title)",
+        "«\\bwindows server\\b» (licencias_sin_servicios, lot:2)",
+        "«\\bperifericos?\\b» (hardware, lot:3)",
+        "«\\bportatiles?\\b» (hardware, lot:3)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): hardware, licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "2bb9609bd364a412858e7ebce4774449d23e26675d29727033db4b14df72964d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom"
+      }
+    },
+    {
       "key": "placsp-643-21026985",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026985",
@@ -7727,6 +8130,44 @@
       "negatives": [],
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "2bb9609bd364a412858e7ebce4774449d23e26675d29727033db4b14df72964d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21026986",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21026986",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=6CoCO9U2bLFrSd8H4b2soA%3D%3D",
+      "folder_id": "SJ-ASE-CTR-MAY-2026-0088",
+      "title": "Acuerdo marco de servicios de apoyo técnico al despliegue de la estrategia de innovación de la Autoridad Portuaria de Gijón",
+      "contracting_body": "Presidencia de la Autoridad Portuaria de Gijón",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 49000,
+      "budget_status": "over",
+      "cpv": [
+        "79400000",
+        "73220000",
+        "71356200",
+        "79410000",
+        "79951000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 73220000 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
@@ -8512,7 +8953,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
@@ -8646,7 +9087,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
       ],
@@ -8958,7 +9399,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
@@ -9110,6 +9551,53 @@
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "2bb9609bd364a412858e7ebce4774449d23e26675d29727033db4b14df72964d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21027073",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027073",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Z3s8OwgSVC47u6%2B%2FR7DUoA%3D%3D",
+      "folder_id": "19/26",
+      "title": "Suministro de Licencias Corporativas de Inteligencia Artificial Generativa Claude y ChatGPT",
+      "contracting_body": "Fundación del Sector Público Estatal Centro Nacional de Investigaciones Oncológicas Carlos III",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 141000,
+      "budget_status": "over",
+      "cpv": [
+        "48000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 48000000 (related, project)",
+        "CPV 48000000 (related, lot:1)",
+        "CPV 48000000 (related, lot:2)",
+        "«inteligencia artificial» (es, peso 3, title)",
+        "«\\bia generativa\\b|\\binteligencia artificial generativa\\b» (es, peso 3, title)",
+        "«chatgpt» (en, peso 3, title)",
+        "«openai» (en, peso 2, lot:2)",
+        "«chatgpt» (en, peso 3, lot:2)"
+      ],
+      "negatives": [
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)",
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, lot:1)",
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, lot:2)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
       ],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_1.atom",
@@ -10026,6 +10514,48 @@
       }
     },
     {
+      "key": "placsp-643-21027134",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027134",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QZYqDLFrr6VVq4S9zvaQpQ%3D%3D",
+      "folder_id": "Exp C26/93",
+      "title": "Contrato de suministro en régimen de alquiler sin operador de plataformas elevadoras móviles de personal (pemp) y grupos electrógenos para las instalaciones de Sadeco",
+      "contracting_body": "Consejo de Administración de la Empresa Municipal Saneamientos de Córdoba S.A. (SADECO)",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 28960,
+      "budget_status": "over",
+      "cpv": [
+        "42416300",
+        "31121000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bplataformas?\\b» (es, peso 1, title)",
+        "«\\bplataformas?\\b» (es, peso 1, lot:1)"
+      ],
+      "negatives": [
+        "«\\bplataformas? elevadoras?\\b» (no_tic, title)",
+        "«\\bplataformas? elevadoras?\\b» (no_tic, lot:1)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): no_tic",
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "8d025da74e11710d6d3248c7bf1865ce68967b46421c7ec8b85d7a01468c32c1",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom"
+      }
+    },
+    {
       "key": "placsp-643-21027136",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027136",
@@ -10641,6 +11171,42 @@
       }
     },
     {
+      "key": "placsp-643-21027172",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027172",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AO5380ssDOsIYE3ZiZ%2BxmQ%3D%3D",
+      "folder_id": "31/26",
+      "title": "Adquisición de hasta 5 licencias de PRESTO en modalidad en red con mantenimiento",
+      "contracting_body": "Empresa Provincial de Informática, S.A.",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 5550,
+      "budget_status": "over",
+      "cpv": [
+        "48000000",
+        "72267000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48000000 (related, project)",
+        "CPV 72267000 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "8d025da74e11710d6d3248c7bf1865ce68967b46421c7ec8b85d7a01468c32c1",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom"
+      }
+    },
+    {
       "key": "placsp-643-21027173",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027173",
@@ -11122,6 +11688,41 @@
       "negatives": [],
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "8d025da74e11710d6d3248c7bf1865ce68967b46421c7ec8b85d7a01468c32c1",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21027228",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027228",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2B7ldLLNRemfECtSnloz%2BZQ%3D%3D",
+      "folder_id": "CONTR 2026 32996",
+      "title": "Suministro de la licencia de usuario para el año 2027 de SASOffice Analytics, SAS/ACCES interface to Oracle, SAS/IMl",
+      "contracting_body": "Instituto de Estadística de las Illes Balears",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 24878.63,
+      "budget_status": "over",
+      "cpv": [
+        "48200000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48200000 (related, project)",
+        "«oracle» (en, peso 1, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_2.atom",
@@ -12483,7 +13084,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
@@ -12632,6 +13233,44 @@
       }
     },
     {
+      "key": "placsp-643-21027383",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027383",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=X8h3eZIXv8w4NavIWzMcHA%3D%3D",
+      "folder_id": "SJ-ASE-CTR-MAY-2026-0082",
+      "title": "Protección avanzada de correo y colaboración en Microsoft 365",
+      "contracting_body": "Presidencia de la Autoridad Portuaria de Gijón",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 34450,
+      "budget_status": "over",
+      "cpv": [
+        "48732000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 48732000 (related, project)"
+      ],
+      "negatives": [
+        "«\\b(microsoft|office) ?365\\b» (licencias_sin_servicios, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "5bfe5e2a8dafaac838d43ee9edd7a8ecb0d62bf283818eada172a752bc3ce4b8",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom"
+      }
+    },
+    {
       "key": "placsp-643-21027386",
       "feed": "643",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027386",
@@ -12659,6 +13298,43 @@
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic"
       ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "5bfe5e2a8dafaac838d43ee9edd7a8ecb0d62bf283818eada172a752bc3ce4b8",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21027394",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027394",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xzTymU1B4%2Fqzz8fXU2i3eQ%3D%3D",
+      "folder_id": "CASER/18/2026",
+      "title": "Servicio de impresión y encuadernación de materiales gráficos de la Concejalía de Cooperación y Voluntariado del Ayuntamiento de l'Alfàs del Pi",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de L'Alfàs del Pi",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 7664.84,
+      "budget_status": "over",
+      "cpv": [
+        "79810000",
+        "79823000",
+        "79971000",
+        "79822500"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 79822500 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
         "origin": "zip",
@@ -12795,6 +13471,46 @@
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "5bfe5e2a8dafaac838d43ee9edd7a8ecb0d62bf283818eada172a752bc3ce4b8",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom"
+      }
+    },
+    {
+      "key": "placsp-643-21027408",
+      "feed": "643",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027408",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=S5ran2KRQ2tPpzdqOdhuWg%3D%3D",
+      "folder_id": "CON2026099",
+      "title": "Suministro de licencias de software para la gestión y corrección automatizada de exámenes tipo test en procesos selectivos",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de León",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 6400,
+      "budget_status": "over",
+      "cpv": [
+        "48900000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 48900000 (related, project)",
+        "«software» (en, peso 3, title)"
+      ],
+      "negatives": [
+        "«\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b» (licencias_sin_servicios, title)",
+        "«\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b» (licencias_sin_servicios, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
+      ],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_3.atom",
         "origin": "zip",
@@ -14427,7 +15143,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049_2.atom",
@@ -14593,7 +15309,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049_1.atom",
@@ -14795,7 +15511,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
@@ -14965,7 +15681,7 @@
         "«\\bascensores?\\b|\\belevadores?\\b» (no_tic, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): no_tic",
         "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
@@ -15730,7 +16446,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
@@ -15926,7 +16642,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049_2.atom",
@@ -16060,7 +16776,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
@@ -16161,7 +16877,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261203_030100_2.atom",
@@ -16401,6 +17117,43 @@
         "page_sha256": "232f7c893ca0b9bc8909b70d883de0dc3be2081a65baddc7a0e8bd3a0c374832",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
         "zip_member": "PlataformasAgregadasSinMenores_20261203_030100_1.atom"
+      }
+    },
+    {
+      "key": "placsp-1044-20825532",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20825532",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso748809/es_doc/index.html",
+      "folder_id": "1952",
+      "title": "Servicio de mantenimiento, desarrollos evolutivos, actualizaciones y soporte y acompañamiento al usuario para Microsoft Dynamics 365 Business Central",
+      "contracting_body": "Sociedad Pública de Gestión Ambiental, IHOBE, S.A.-Director general",
+      "status_code": "EV",
+      "relation": "rectification",
+      "initial": "2026-11-02",
+      "initial_source": "perfil",
+      "budget_without_tax": 25200,
+      "budget_status": "over",
+      "cpv": [
+        "72000000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72000000 (related, project)",
+        "«\\bdesarrollos? evolutivos?\\b» (es, peso 3, title)",
+        "«business central» (en, peso 3, title)",
+        "«dynamics 365» (en, peso 2, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
+        "page_sha256": "47e049c4857b0cb132c109f439395e5a4feb029b2bbc2df18a585aff0dc78d7d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261201_030043.atom"
       }
     },
     {
@@ -16847,7 +17600,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
@@ -17060,7 +17813,7 @@
         "«\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b» (licencias_sin_servicios, title)"
       ],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [
         "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios"
       ],
@@ -17107,6 +17860,45 @@
         "page_sha256": "47e049c4857b0cb132c109f439395e5a4feb029b2bbc2df18a585aff0dc78d7d",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
         "zip_member": "PlataformasAgregadasSinMenores_20261201_030043.atom"
+      }
+    },
+    {
+      "key": "placsp-1044-20858268",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20858268",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758235/es_doc/index.html",
+      "folder_id": "78GO-73S-2026",
+      "title": "Digitalización de expedientes del fondo del Archivo Histórico Provincial de Gipuzkoa",
+      "contracting_body": "Gobierno Vasco-Director/a del Instituto de la Memoria, la Convivencia y los Derechos Humanos",
+      "status_code": "EV",
+      "relation": "rectification",
+      "initial": "2026-11-06",
+      "initial_source": "perfil",
+      "budget_without_tax": 59977,
+      "budget_status": "over",
+      "cpv": [
+        "79811000"
+      ],
+      "signal_strength": "weak",
+      "signals": [
+        "«\\bdigitalizacion\\b» (es, peso 1, title)"
+      ],
+      "negatives": [
+        "«\\bdigitalizacion (de )?(fondos|archivos?|documentos?|expedientes?|microfilm\\w*|vuelos|fotogram\\w*|imagenes?|historic\\w*|planos|cartograf\\w*)\\b» (ambiguo, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): ambiguo",
+        "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+      ],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202612@20261203.zip",
+        "page_sha256": "706e1d6c6bd668b67e058db568c8e60ca865662b35eec535394457f7ad253b0b",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261202_030049.atom"
       }
     },
     {
@@ -17363,6 +18155,45 @@
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
+        "page_sha256": "47e049c4857b0cb132c109f439395e5a4feb029b2bbc2df18a585aff0dc78d7d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261201_030043.atom"
+      }
+    },
+    {
+      "key": "placsp-1044-20891246",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20891246",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso762098/es_doc/index.html",
+      "folder_id": "33/2026",
+      "title": "Servicios de soporte y mantenimiento Forticare premium y otros servicios de suscripción para el hardware y software de los equipos de comunicaciones y seguridad Fortinet propiedad de AMVISA",
+      "contracting_body": "Aguas Municipales de Vitoria-Gasteiz, S.A.U. -Consejo de Administración",
+      "status_code": "EV",
+      "relation": "rectification",
+      "initial": "2026-11-11",
+      "initial_source": "perfil",
+      "budget_without_tax": 35050,
+      "budget_status": "over",
+      "cpv": [
+        "72500000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72500000 (related, project)",
+        "«software» (en, peso 3, title)"
+      ],
+      "negatives": [
+        "«\\bhardware\\b» (hardware, title)"
+      ],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [
+        "Señales negativas registradas (no descartan por sí solas): hardware"
+      ],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
         "origin": "zip",
@@ -18645,7 +19476,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261203_030100_2.atom",
@@ -19262,6 +20093,45 @@
       }
     },
     {
+      "key": "placsp-1044-21025931",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21025931",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/0a67d20a-7018-4772-94d3-88390da780c7/300954892",
+      "folder_id": "2026/010089",
+      "title": "L’objecte del contracte mixt és la prestació del servei de gestió informatitzada esportiva i control d’accessos per al Servei Municipal d’Esports de l’Ajuntament d’Olesa de Montserrat, mitjançant una solució integrada de programari (SOFT), i del subministrament del maquinari necessari (HARD) per tal d’adaptar al ja existent.\nLa solució haurà de donar resposta a les necessitats administratives, tècniques, de comunicació, màrqueting, gestió d’usuaris, activitats i reserves, facturació, control d’accessos i explotació de dades del Servei Municipal d’Esports. La prestació es realitzarà en modalitat CLOUD/SaaS, incloent la infraestructura, configuració, administració, operació, actualitzacions, manteniment i elements necessaris per al correcte funcionament del servei.\nEl sistema haurà de permetre la migració de les dades del sistema actual, garantir la continuïtat del servei i adaptar-se a ampliacions futures de seus, punts de control d’accés i equips sense necessitat de modificar el contracte inicial, d’acord amb les prescripcions tècniques.\nEl subministrament del HARD necessari per adaptar al ja existent serà propietat de l’Ajuntament i al finalitzar el contracte quedarà lliure per al seu posterior ús amb altres SOFT.\nEn finalitzar el contracte, l’adjudicatari haurà de facilitar l’exportació i lliurament de les dades municipals en formats estructurats i reutilitzables. El retorn haurà d’incloure, com a mínim, les dades necessàries per garantir la continuïtat de la gestió amb una altra solució, en els termes establerts en els plecs. La solució no podrà imposar mecanismes que impedeixin o dificultin injustificadament la migració de les dades sortint o la substitució futura del proveïdor.\nLa solució proposada caldrà entregar-la en modalitat claus en mà. Es a dir, l’estructura i arquitectura necessària per a l’eficàcia i eficiència del Servei Municipal d’Esports haurà d’estar inclosa al SOFT previ a l’inici del servei.",
+      "contracting_body": "Ajuntament d'Olesa de Montserrat",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 38016.52,
+      "budget_status": "over",
+      "cpv": [
+        "35120000",
+        "72268000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72268000 (related, project)",
+        "«programari» (ca, peso 3, title)",
+        "«\\bexplotacio (de )?dades\\b» (ca, peso 3, title)",
+        "«saas» (en, peso 3, title)",
+        "«cloud» (en, peso 2, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049_2.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202612@20261203.zip",
+        "page_sha256": "416df7158d70dc7ff515723bb5d8f1b0a251145a4e9daa33d358ea31c20f7718",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261202_030049_2.atom"
+      }
+    },
+    {
       "key": "placsp-1044-21025932",
       "feed": "1044",
       "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21025932",
@@ -19390,7 +20260,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049_2.atom",
@@ -20008,6 +20878,40 @@
       }
     },
     {
+      "key": "placsp-1044-21030474",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21030474",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/1daf988f-ae0e-4d6e-9142-30492e576936/300954303",
+      "folder_id": "PR-2027-26",
+      "title": "Servei d'integració i centralització dels sistemes de seguretat de l'Edifici de la Generalitat de Catalunya a Girona",
+      "contracting_body": "Departament de la Presidència",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 64702.27,
+      "budget_status": "over",
+      "cpv": [
+        "72222000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72222000 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
+        "page_sha256": "47e049c4857b0cb132c109f439395e5a4feb029b2bbc2df18a585aff0dc78d7d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261201_030043.atom"
+      }
+    },
+    {
       "key": "placsp-1044-21030480",
       "feed": "1044",
       "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21030480",
@@ -20233,7 +21137,42 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
+        "page_sha256": "47e049c4857b0cb132c109f439395e5a4feb029b2bbc2df18a585aff0dc78d7d",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261201_030043.atom"
+      }
+    },
+    {
+      "key": "placsp-1044-21030492",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21030492",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d0a2b1b3-67a3-4623-b3e1-25a63b1942e0/300954268",
+      "folder_id": "3347/2026",
+      "title": "Constitueix l’objecte del contracte el subministrament, transport, muntatge, instal·lació i posada en funcionament d’una pantalla LED d’interior de dimensions aproximades de 5 × 3 metres (15 m²), així com el subministrament i muntatge de la corresponent estructura metàl·lica posterior de suport, els equips de control, el programari, els accessoris i els serveis necessaris per deixar el conjunt operatiu, al local municipal La Fàbrica de Sant Pere de Vilamajor (CP 08458), ubicat al Carrer Ginebró, núm. 3.\n\nEl contracte inclou igualment les proves de funcionament, la formació bàsica del personal municipal designat i el lliurament de la documentació tècnica i d’ús corresponent.",
+      "contracting_body": "Ajuntament de Sant Pere de Vilamajor",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 17800,
+      "budget_status": "over",
+      "cpv": [
+        "32351200"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 32351200 (exclude_hint, project)",
+        "«programari» (ca, peso 3, title)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
@@ -21712,6 +22651,43 @@
       }
     },
     {
+      "key": "placsp-1044-21030627",
+      "feed": "1044",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21030627",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/6b3d2419-93bd-4370-b4a9-9976b7490634/300954856",
+      "folder_id": "AUM 2026 122",
+      "title": "Contracte pel servei per la gestió de la monitorització de les dades de consums energètics i altres paràmetres dels equipaments municipals.",
+      "contracting_body": "Ajuntament de Sant Just Desvern",
+      "status_code": "PUB",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 31059,
+      "budget_status": "over",
+      "cpv": [
+        "71700000",
+        "72267000",
+        "72320000"
+      ],
+      "signal_strength": "strong",
+      "signals": [
+        "CPV 72267000 (related, project)",
+        "CPV 72320000 (core, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
+        "page_sha256": "150b985346a25d005feb07938896d10eda1c1aaa53b9392e027274bf5eb24083",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261201_030043_1.atom"
+      }
+    },
+    {
       "key": "placsp-1044-21030629",
       "feed": "1044",
       "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/21030629",
@@ -22382,7 +23358,7 @@
       ],
       "negatives": [],
       "reason": "presupuesto_superior",
-      "reason_label": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043_1.atom",
@@ -22886,6 +23862,40 @@
       "negatives": [],
       "reason": "sin_senal_tic",
       "reason_label": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+      "notes": [],
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611.zip",
+        "page_sha256": "a5532e8882be12eaa7811812caf103f75e7446f0b71453e88a140fa1ebd16989",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202611.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261201_030929_1.atom"
+      }
+    },
+    {
+      "key": "placsp-1143-21031675",
+      "feed": "1143",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21031675",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=re1izm6owrEZDGvgaZEVxQ%3D%3D",
+      "folder_id": "2026/ETSAE0905/00003673E",
+      "title": "Servicio de consultoría y soporte técnico para gestión administrativa",
+      "contracting_body": "Jefatura de Asuntos Económicos del Mando de Personal",
+      "status_code": "RES",
+      "relation": "initial",
+      "initial": "2026-11-30",
+      "initial_source": "perfil",
+      "budget_without_tax": 14958.68,
+      "budget_status": "over",
+      "cpv": [
+        "72590000"
+      ],
+      "signal_strength": "medium",
+      "signals": [
+        "CPV 72590000 (related, project)"
+      ],
+      "negatives": [],
+      "reason": "presupuesto_superior",
+      "reason_label": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "notes": [],
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",

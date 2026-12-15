@@ -1,8 +1,8 @@
 {
   "schema": "impulsax-analysis/1",
   "analysis_date": "2026-11-29",
-  "generated_at": "2026-11-30T00:15:46.361Z",
-  "run_id": 175,
+  "generated_at": "2026-12-15T00:14:18.985Z",
+  "run_id": 308,
   "count": 1,
   "items": [
     {
@@ -115,23 +115,31 @@
           "ambiguous_amount"
         ]
       },
-      "documents": [],
-      "documents_unavailable": [
+      "documents": [
         {
           "doc_id": "legal-2cd0cc2d98",
           "type": "PCAP",
           "title": "41 PCAP AM ATLANTIS N2.pdf",
-          "status": "error",
-          "note": "Error de descarga: El WAF rechazó la petición (\"Request Rejected\")"
+          "pages": 118,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-11-29/text/placsp-643-21025378/legal-2cd0cc2d98.txt",
+          "pdf": "data/documents/placsp-643-21025378/legal-2cd0cc2d98.pdf",
+          "note": null
         },
         {
           "doc_id": "technical-e82fc11c12",
           "type": "PPT",
           "title": "12 PPT AM Simulacion 2026 UME.pdf",
-          "status": "error",
-          "note": "Error de descarga: El WAF rechazó la petición (\"Request Rejected\")"
+          "pages": 73,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-11-29/text/placsp-643-21025378/technical-e82fc11c12.txt",
+          "pdf": "data/documents/placsp-643-21025378/technical-e82fc11c12.pdf",
+          "note": null
         }
       ],
+      "documents_unavailable": [],
       "template": "data/processed/2026-11-29/analysis/templates/placsp-643-21025378.json",
       "draft": "data/processed/2026-11-29/ai/analysis-draft/placsp-643-21025378.json",
       "verified": "data/processed/2026-11-29/ai/analysis/placsp-643-21025378.json"

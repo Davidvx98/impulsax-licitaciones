@@ -3,7 +3,7 @@
  *
  * Sections:
  * - candidate: initial publication on D, positive TIC signal, budget without VAT valid and
- *   strictly below the limit. Still subject to the semantic review (Phase 4).
+ *   at or below the limit (inclusive since D-031). Still subject to the semantic review (Phase 4).
  * - review: kept apart, never deleted (SPEC §6): rectifications published on D, minor
  *   contracts open to offers, lots below the limit in larger files, ambiguous or missing
  *   amounts, and potentially relevant files that cannot be verified from the XML.
@@ -33,7 +33,7 @@ export interface BudgetInfo {
   estimated: number | null;
   status: BudgetStatus;
   lots: LotBudget[];
-  /** Lots with a budget without VAT strictly below the limit (and above 0). */
+  /** Lots with a budget without VAT at or below the limit (and above 0). D-031: the limit is inclusive. */
   lots_below: LotBudget[];
   /** Lots without an amount in the XML (normal in feed 1044). */
   lots_without_amount: number;
@@ -51,7 +51,7 @@ export function assessBudget(record: ScrapedRecord, maxBudget: number): BudgetIn
   if (te === null) status = 'missing';
   else if (te.value === null) status = 'invalid';
   else if (te.value === 0) status = 'zero';
-  else status = te.value < maxBudget ? 'below' : 'over';
+  else status = te.value <= maxBudget ? 'below' : 'over';
 
   const lots: LotBudget[] = record.lots.map((l) => ({ id: l.id, name: l.name, tax_exclusive: l.budget.tax_exclusive?.value ?? null }));
   const withAmount = lots.filter((l) => l.tax_exclusive !== null);
@@ -64,7 +64,7 @@ export function assessBudget(record: ScrapedRecord, maxBudget: number): BudgetIn
     estimated: record.project.budget.estimated?.value ?? null,
     status,
     lots,
-    lots_below: withAmount.filter((l) => (l.tax_exclusive ?? 0) > 0 && (l.tax_exclusive ?? 0) < maxBudget),
+    lots_below: withAmount.filter((l) => (l.tax_exclusive ?? 0) > 0 && (l.tax_exclusive ?? 0) <= maxBudget),
     lots_without_amount: lots.length - withAmount.length,
     lots_sum: lotsSum === null ? null : Math.round(lotsSum * 100) / 100,
     lots_sum_matches: lotsSum === null || total === null ? null : Math.abs(lotsSum - total) <= CENT,
@@ -77,7 +77,7 @@ export type Section = 'candidate' | 'review' | 'discarded';
 export const DISCARD_REASONS = {
   sin_senal_tic: 'Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes',
   solo_cpv_exclusion: 'Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas',
-  presupuesto_superior: 'Presupuesto sin IVA igual o superior al límite y ningún lote por debajo',
+  presupuesto_superior: 'Presupuesto sin IVA superior al límite y ningún lote dentro de él',
   anulada: 'Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)',
 } as const;
 export type DiscardReason = keyof typeof DISCARD_REASONS;
@@ -134,9 +134,9 @@ export function decide(input: DecisionInput): Decision {
 
   switch (budget.status) {
     case 'below':
-      if (budget.lots_sum !== null && budget.lots_sum >= maxBudget) {
+      if (budget.lots_sum !== null && budget.lots_sum > maxBudget) {
         flags.push('ambiguous_amount');
-        notes.push(`El total es inferior al límite, pero la suma de lotes (${budget.lots_sum} €) no lo es`);
+        notes.push(`El total está dentro del límite, pero la suma de lotes (${budget.lots_sum} €) lo supera`);
       }
       break;
     case 'zero':
@@ -154,7 +154,7 @@ export function decide(input: DecisionInput): Decision {
     case 'over':
       if (budget.lots_below.length > 0) {
         flags.push('lot_below_threshold');
-        notes.push(`Lotes por debajo del límite: ${budget.lots_below.map((l) => `${l.id} (${l.tax_exclusive} €)`).join(', ')}`);
+        notes.push(`Lotes dentro del límite: ${budget.lots_below.map((l) => `${l.id} (${l.tax_exclusive} €)`).join(', ')}`);
       } else if (budget.lots.length === 1 && budget.lots_without_amount === 1) {
         // P-004: a single lot without its own amount is the whole file, whose budget is over the limit.
         notes.push(

@@ -363,6 +363,9 @@ export function validateAnalysis(raw: unknown, key: string, docs: TextIndexEntry
   if (a.fits_confirmed !== 'no' && a.exclusion_reason !== null) problems.push('exclusion_reason solo con fits_confirmed = "no"');
   if (a.fits_confirmed === 'yes' && a.categories.length === 0) problems.push('fits_confirmed = "yes" exige al menos una categoría');
   problems.push(...documentNamingProblems(a.document_naming ?? []));
+  if (a.fits_confirmed === 'yes' && a.solvency.solo_bidder === undefined) {
+    warnings.push('solvency.solo_bidder: falta la valoración para una persona sola (D-032); la ficha la mostrará como «sin valorar»');
+  }
   const byId = new Map(docs.map((d) => [d.doc_id, d]));
   for (const id of a.documents_read) if (!byId.has(id)) problems.push(`documents_read: "${id}" no existe en text/index.json para ${key}`);
   const cache = new Map<string, TextFile | null>();

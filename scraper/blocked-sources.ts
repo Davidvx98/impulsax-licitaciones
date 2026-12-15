@@ -23,7 +23,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
+import { DEFAULT_MAX_BUDGET, PATHS, processedDirFor, toRepoRelative } from './config.ts';
 import { assertKnownFlags, getBool, requireDate } from './lib/args.ts';
 import { geoOf } from './lib/codes.ts';
 import { addDays, toZonedDateTime } from './lib/dates.ts';
@@ -241,7 +241,7 @@ export function euskadiItem(n: EuskadiNotice, ref: RelevanceReference, maxBudget
     // The API has no CPV: when the notice is in the Plataforma, its CPV and signal come from there.
     cpv: match?.cpv ?? [],
     tic_signal: match?.tic ?? ticSignal({ title, project: { name: title, cpv: [] } as unknown as ScrapedRecord['project'], lots: [] }, ref),
-    below_limit: budget === null ? null : budget < maxBudget,
+    below_limit: budget === null ? null : budget <= maxBudget,
     placsp_key: match?.key ?? null,
     pipeline: match
       ? match.destination
@@ -415,7 +415,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   const dir = processedDirFor(date);
   if (!existsSync(path.join(dir, 'scrape-discarded.json'))) throw new Error(`Falta ${toRepoRelative(path.join(dir, 'scrape-discarded.json'))}: ejecuta antes pnpm run scrape --date=${date}`);
   const maxBudgetArg = args.flags.get('max-budget');
-  const maxBudget = Number(maxBudgetArg ?? readJson<{ max_budget: number }>(path.join(dir, 'scrape-candidates.json'))?.max_budget ?? 70000);
+  const maxBudget = Number(maxBudgetArg ?? readJson<{ max_budget: number }>(path.join(dir, 'scrape-candidates.json'))?.max_budget ?? DEFAULT_MAX_BUDGET);
   if (!Number.isFinite(maxBudget) || maxBudget <= 0) throw new Error(`--max-budget no válido: ${String(maxBudgetArg)}`);
   const ref = loadRelevanceReference();
   const dataset = readJson<Dataset>(path.join(dir, 'tenders.json'));
@@ -433,7 +433,7 @@ export async function run(ctx: CommandContext): Promise<number> {
     budget_without_tax: r.budget,
     cpv: r.cpv,
     tic_signal: r.tic,
-    below_limit: r.budget === null ? null : r.budget < maxBudget,
+    below_limit: r.budget === null ? null : r.budget <= maxBudget,
     placsp_key: r.key,
     pipeline: destination(r.key),
     url: r.url ?? '',

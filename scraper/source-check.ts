@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { euskadiItem, euskadiNoticeKey, readEuskadiNotices, ticSignal } from './blocked-sources.ts';
-import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
+import { DEFAULT_MAX_BUDGET, PATHS, processedDirFor, toRepoRelative } from './config.ts';
 import { loadRelevanceReference } from './filters/relevance.ts';
 import { assertKnownFlags, getMaxBudget, requireDate } from './lib/args.ts';
 import { toZonedDateTime } from './lib/dates.ts';
@@ -111,7 +111,7 @@ function localIndex() {
 export async function run({ args, db, log, runId }: CommandContext): Promise<number> {
   assertKnownFlags(args, COMMAND_FLAGS['source-check']);
   const date = requireDate(args);
-  const maxBudget = getMaxBudget(args) ?? 70000;
+  const maxBudget = getMaxBudget(args) ?? DEFAULT_MAX_BUDGET;
   const ref = loadRelevanceReference();
   const index = localIndex();
   const http = new HttpClient({ db, logger: log, runId, limits: { perHostConcurrency: 1, minDelayPerHostMs: 1100, retries: 1 } });
@@ -152,7 +152,7 @@ export async function run({ args, db, log, runId }: CommandContext): Promise<num
         const placsp_key = matchKey ? index.get(`${id}:${matchKey}`) ?? null : null;
         const signal = ticSignal({ title: notice.title, project: { name: notice.title, cpv: notice.cpv } as ScrapedRecord['project'], lots: [] }, ref);
         const review = placsp_key === null && signal !== 'ninguna'
-          && (notice.budget_without_tax === null || notice.budget_without_tax < maxBudget);
+          && (notice.budget_without_tax === null || notice.budget_without_tax <= maxBudget);
         return { ...notice, placsp_key, signal, review };
       });
       return { id, url, status: 'ok' as const, note, items };

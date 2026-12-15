@@ -130,6 +130,18 @@ export const ORIGIN_LABELS: Readonly<Record<Origin, string>> = {
   computed: 'Calculado',
 };
 
+/**
+ * D-032 · Can one self-employed person bid on their own? An AI assessment of what the pliegos
+ * ask (team, turnover, certifications, classification…), never of what the user has.
+ */
+export const SOLO_BIDDER_LEVELS = ['viable', 'difficult', 'unknown'] as const;
+export type SoloBidderLevel = (typeof SOLO_BIDDER_LEVELS)[number];
+export const SOLO_BIDDER_LABELS: Readonly<Record<SoloBidderLevel, string>> = {
+  viable: 'Sin requisitos que exijan una empresa o un equipo',
+  difficult: 'Difícil para una persona sola',
+  unknown: 'Sin valorar para una persona sola',
+};
+
 /** Type of the document a datum was taken from. */
 export const DOC_TYPES = [
   'PCAP',
@@ -178,7 +190,7 @@ export type ReviewFlag = (typeof REVIEW_FLAGS)[number];
 export const REVIEW_FLAG_LABELS: Readonly<Record<ReviewFlag, string>> = {
   rectification_on_date: 'Rectificación publicada en la fecha analizada',
   minor_contract: 'Contrato menor',
-  lot_below_threshold: 'Lote inferior al límite en un expediente mayor',
+  lot_below_threshold: 'Lote dentro del límite en un expediente mayor',
   ambiguous_amount: 'Importe ambiguo o incompleto',
   unverifiable: 'No verificable',
 };

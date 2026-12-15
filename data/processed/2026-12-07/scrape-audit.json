@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-12-07",
-  "max_budget": 70000,
+  "max_budget": 2000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-08T20:58:39.275Z",
-  "run_id": 16,
+  "generated_at": "2026-12-15T00:13:35.894Z",
+  "run_id": 283,
   "command": "scrape",
   "started_at": "2026-12-08T20:58:29.344Z",
   "finished_at": "2026-12-08T20:58:39.276Z",
@@ -31,7 +31,7 @@
     "discarded": {
       "sin_senal_tic": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
       "solo_cpv_exclusion": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
-      "presupuesto_superior": "Presupuesto sin IVA igual o superior al límite y ningún lote por debajo",
+      "presupuesto_superior": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
       "anulada": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)"
     }
   },
@@ -249,7 +249,13 @@
     "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
     "Feed 643: entrada más reciente leída 2026-11-30T20:07:41.554+01:00; datos hasta la consulta del 2026-12-08T20:58:29.345Z.",
     "Feed 1044: entrada más reciente leída 2026-12-07T19:12:53.055+01:00; datos hasta la consulta del 2026-12-08T20:58:29.771Z.",
-    "Feed 1143: entrada más reciente leída 2026-12-08T00:13:51.532+01:00; datos hasta la consulta del 2026-12-08T20:58:29.933Z."
+    "Feed 1143: entrada más reciente leída 2026-12-08T00:13:51.532+01:00; datos hasta la consulta del 2026-12-08T20:58:29.933Z.",
+    "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-12-08T20:58:39.275Z (hecha con un límite de 70000 €)."
   ],
-  "errors": []
+  "errors": [],
+  "rescope": {
+    "extraction_run_id": 16,
+    "extraction_generated_at": "2026-12-08T20:58:39.275Z",
+    "extraction_max_budget": 70000
+  }
 }

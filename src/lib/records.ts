@@ -39,6 +39,7 @@ export function toFilterRecord(t: Tender, key: string): FilterRecord {
     deadline: t.deadline.deadline_iso.value,
     closingDate: closingDateOf(t),
     timezone: t.deadline.timezone.value,
+    soloDifficult: t.solvency.solo_bidder?.level === 'difficult',
   };
 }
 

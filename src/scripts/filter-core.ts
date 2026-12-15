@@ -48,6 +48,8 @@ export interface FilterRecord {
   closingDate: string | null;
   /** IANA zone stated for the deadline, or null (calendar days are then compared in DEFAULT_TIMEZONE). */
   timezone: string | null;
+  /** D-032: the pliegos ask for something one self-employed person can hardly meet (AI assessment). */
+  soloDifficult: boolean;
 }
 
 /** Reference zone of the dataset (Meta.timezone) for deadlines whose zone is not stated. */
@@ -113,7 +115,7 @@ export const SORT_KEYS = [
 export type SortKey = (typeof SORT_KEYS)[number];
 export const DEFAULT_SORT: SortKey = 'dificultad_asc';
 export const SORT_LABELS: Readonly<Record<SortKey, string>> = {
-  dificultad_asc: 'Menor dificultad',
+  dificultad_asc: 'Menor dificultad · sin obstáculos primero',
   dificultad_desc: 'Mayor dificultad',
   presupuesto_desc: 'Mayor presupuesto',
   presupuesto_asc: 'Menor presupuesto',
@@ -447,6 +449,11 @@ const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
 type Comparator = (a: FilterRecord, b: FilterRecord) => number;
 
 /** Compares nullable numbers; nulls always go last regardless of the direction. */
+/** Tenders one person can bid on (or not assessed) before those that are hard for one person. */
+function compareSoloFirst(a: FilterRecord, b: FilterRecord): number {
+  return Number(a.soloDifficult) - Number(b.soloDifficult);
+}
+
 function compareNullable(a: number | null, b: number | null, direction: 1 | -1): number {
   if (a === null && b === null) return 0;
   if (a === null) return 1;
@@ -509,13 +516,14 @@ function chain(...comparators: Comparator[]): Comparator {
 /**
  * Comparator of a sort key. Every order is total and deterministic:
  * - difficulty orders use the GLOBAL score; undetermined (null) always last;
+ * - the default order puts the tenders that are hard for one person (D-032) after all the others;
  * - the secondary criterion is "cierre más próximo" (SPEC §11), then title, then key.
  */
 export function comparatorFor(sort: SortKey, now: number): Comparator {
   const closing = compareClosingSoonest(now);
   switch (sort) {
     case 'dificultad_asc':
-      return chain((a, b) => compareNullable(a.global, b.global, 1), closing, compareAlphabetical, compareKey);
+      return chain(compareSoloFirst, (a, b) => compareNullable(a.global, b.global, 1), closing, compareAlphabetical, compareKey);
     case 'dificultad_desc':
       return chain((a, b) => compareNullable(a.global, b.global, -1), closing, compareAlphabetical, compareKey);
     case 'presupuesto_desc':

@@ -5,7 +5,7 @@
 import type { ParsedArgs } from './args.ts';
 
 export const COMMAND_FLAGS = {
-  scrape: ['date', 'max-budget', 'source', 'feeds', 'max-pages', 'offline', 'help'],
+  scrape: ['date', 'max-budget', 'source', 'feeds', 'max-pages', 'offline', 'rescope', 'help'],
   classify: ['date', 'max-budget', 'accept-drafts', 'help'],
   'download-documents': ['date', 'max-budget', 'include-pending', 'keys', 'help'],
   analyze: ['date', 'max-budget', 'accept-drafts', 'keys', 'help'],

@@ -137,10 +137,17 @@ describe('decisión de apartado (SPEC §6)', () => {
     assert.deepEqual(decision(rec({ title: TIC, budget: 45_000 })).section, 'candidate');
   });
 
-  it('el límite es estricto: 70.000 exactos no entra', () => {
-    const d = decision(rec({ title: TIC, budget: 70_000 }));
+  it('el límite incluye el importe exacto (D-031): 70.000 entra y 70.000,01 no', () => {
+    assert.equal(decision(rec({ title: TIC, budget: 70_000 })).section, 'candidate');
+    const d = decision(rec({ title: TIC, budget: 70_000.01 }));
     assert.equal(d.section, 'discarded');
     assert.equal(d.discard_reason, 'presupuesto_superior');
+  });
+
+  it('un lote justo en el límite cuenta como lote dentro del límite', () => {
+    const d = decision(rec({ title: TIC, budget: 150_000, lots: [{ id: '1', value: 80_000 }, { id: '2', value: 70_000 }] }));
+    assert.equal(d.section, 'review');
+    assert.deepEqual(d.review_flags, ['lot_below_threshold']);
   });
 
   it('mayor que el límite con un lote inferior → revisión lot_below_threshold', () => {

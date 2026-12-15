@@ -1,0 +1,2998 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-12-15T01:14:26+01:00",
+    "analysis_date": "2026-12-01",
+    "max_budget": 2000,
+    "budget_basis": "sin_iva",
+    "timezone": "Europe/Madrid"
+  },
+  "audit": {
+    "sources": [
+      {
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "consulted_at": "2026-12-09T21:56:28.742Z",
+        "records_processed": 12168,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "consulted_at": "2026-12-09T23:18:49.884Z",
+        "records_processed": 3939,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · contratos menores (sindicación 1143)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+        "consulted_at": "2026-12-09T23:19:44.550Z",
+        "records_processed": 13391,
+        "status": "ok"
+      },
+      {
+        "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
+        "url": "https://contrataciondelestado.es/",
+        "consulted_at": "2026-12-15T01:14:26+01:00",
+        "records_processed": 2,
+        "status": "ok"
+      }
+    ],
+    "unique_records": 819,
+    "duplicates_removed": 337,
+    "discarded_count": 815,
+    "discard_reasons": [
+      {
+        "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+        "count": 711
+      },
+      {
+        "reason": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+        "count": 73
+      },
+      {
+        "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+        "count": 22
+      },
+      {
+        "reason": "Revisión semántica: El objeto no es tecnológico",
+        "count": 5
+      },
+      {
+        "reason": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)",
+        "count": 2
+      },
+      {
+        "reason": "Revisión semántica: Licencia o suscripción de un producto, o exige ser fabricante o partner",
+        "count": 1
+      },
+      {
+        "reason": "Revisión semántica: Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+        "count": 1
+      }
+    ],
+    "selected_count": 0,
+    "documents_downloaded": 2,
+    "documents_analyzed": 2,
+    "documents_unavailable": 0,
+    "extraction_errors": [],
+    "pending_review_count": 4,
+    "coverage_limitations": [
+      "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "Feed 643: entrada más reciente leída 2026-12-07T19:57:06.908+01:00; datos hasta la consulta del 2026-12-09T21:56:28.742Z.",
+      "Feed 1044: entrada más reciente leída 2026-12-07T19:12:53.055+01:00; datos hasta la consulta del 2026-12-09T23:18:49.884Z.",
+      "Feed 1143: entrada más reciente leída 2026-12-08T23:03:18.501+01:00; datos hasta la consulta del 2026-12-09T23:19:44.550Z.",
+      "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-12-09T23:22:03.861Z (hecha con un límite de 70000 €).",
+      "Expedientes sin documentos enlazados en el XML (sus pliegos están solo en la plataforma de origen): placsp-1143-21041099, placsp-1143-21041240, placsp-1143-21041501.",
+      "Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1143-21041099, placsp-1143-21041240, placsp-1143-21041501.",
+      "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
+    ]
+  },
+  "tenders": [],
+  "review": [
+    {
+      "basic": {
+        "id": "placsp-1044-21038408",
+        "expediente": "112-2027-6",
+        "title_full": "L'objecte d'aquest contracte és la contractació del servei de manteniment de nivells 1 i 2 del sistema d'explotació de dades i el nivell 3 del plugin Galigeo de representació geogràfica de dades per al període comprès entre l'1 de gener i el 31 de desembre de 2027, ambdós inclosos.",
+        "title_short": "L'objecte d'aquest contracte és la contractació del servei de manteniment de nivells 1 i 2 del sistema…",
+        "contracting_body": {
+          "name": "Centre d'Atenció i Gestió de Trucades d'Urgència 112 Catalunya",
+          "profile_url": "https://contractaciopublica.cat/perfil/CAT112"
+        },
+        "administration_type": "Departament d'Interior i Seguretat Pública",
+        "autonomous_community": "Cataluña",
+        "location": {
+          "nuts": "ES51"
+        },
+        "publication_date_initial": "2026-12-01",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "999",
+          "label": "Otros"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "50324100",
+            "label": "Servicios de mantenimiento de sistemas."
+          }
+        ],
+        "categories": [
+          "datos",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/ed8be88f-3118-442d-9891-25905d69b9b2/300956881",
+        "platform": "PLACSP_AGREGADA",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip)",
+        "lots": [
+          {
+            "id": "1",
+            "title": "servei de manteniment de nivells 1 i 2 del sistema d'explotació de dades del Cat112."
+          },
+          {
+            "id": "2",
+            "title": "manteniment de nivell 3 del plug-in de representació geogràfica de dades estadístiques Galigeo del CAT112"
+          }
+        ]
+      },
+      "what": {
+        "summary": {
+          "value": "Contractació del servei de manteniment de nivells 1 i 2 del sistema d'explotació de dades i el nivell 3 del plugin Galigeo de representació geogràfica de dades per al període comprès entre l'1 de gener i el 31 de desembre de 2027, dividit en dos lots.",
+          "status": "verified",
+          "origin": "ai_generated",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "3. Objecte del contracte",
+              "quote": "L’objecte d’aquest contracte és la contractació del servei de manteniment de"
+            }
+          ]
+        },
+        "main_tasks": {
+          "value": [
+            "Servei de manteniment preventiu, correctiu i evolutiu dels nivells 1 i 2 de la plataforma de BI (SAP BusinessObjects, universos i informes, processos de càrrega, algorisme predictiu, webs de configuració i plugin Galigeo) mitjançant una bossa de 400 hores",
+            "Servei de manteniment de nivell 3 (suport de fabricant o de tercera línia) del plugin Galigeo de representació geogràfica de dades"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "3. Objecte del contracte",
+              "quote": "Lot 1: servei de manteniment de nivells 1 i 2 del sistema d’explotació de"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "3. Objecte del contracte",
+              "quote": "Lot 2: manteniment de nivell 3 del plug-in de representació geogràfica de"
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 6,
+              "section": "6. DESCRIPCIÓ DEL SERVEI",
+              "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+            }
+          ]
+        },
+        "functionalities": {
+          "value": [
+            "Recepció i primera atenció a incidències i sol·licituds de canvi (Nivell 1)",
+            "Diagnòstic i anàlisi i reparació de fallades en components del sistema (Nivell 2)",
+            "Diagnòstic avançat, resolució de problemes crítics i col·laboració amb enginyeria de fabricant (Nivell 3)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 3,
+              "section": "2. NIVELLS DE MANTENIMENT",
+              "quote": "Recepció i primera atenció a incidències i sol·licituds de canvi."
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 4,
+              "section": "2. NIVELLS DE MANTENIMENT",
+              "quote": "Anàlisi i reparació de fallades en components del sistema."
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 14,
+              "section": "5. DESCRIPCIÓ DE SERVEIS",
+              "quote": "Diagnòstic avançat i resolució de problemes: Identificació i resolució de fallades crítiques o anomalies"
+            }
+          ]
+        },
+        "mandatory_technologies": {
+          "value": [
+            "SAP BusinessObjects versió 4.03 SP4 (amb previsió de migrar a la v2025)",
+            "Plugin Galigeo per la representació geogràfica de dades",
+            "Algorisme programat amb R que realitza una previsió de les trucades d'emergència",
+            "Webs de configuració de l'algorisme i Erlang C"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 5,
+              "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+              "quote": "La plataforma de BI del CAT112 està implementada amb eina Sap Business Objects versió 4.03 SP4"
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 5,
+              "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+              "quote": "La plataforma té instal·lat el Plugin Galigeo per la representació geogràfica de dades."
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 5,
+              "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+              "quote": "Algorisme programat amb R que realitza una previsió de les trucades d’emergència que entraran"
+            }
+          ]
+        },
+        "deliverables": {
+          "value": [
+            "Execució de la bossa de 400 hores de manteniment correctiu i evolutiu",
+            "Reunió mensual de coordinació i seguiment entre el coordinador i el CAT112"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 6,
+              "section": "6. DESCRIPCIÓ DEL SERVEI",
+              "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 8,
+              "section": "7.3. COORDINACIÓ I SEGUIMENT",
+              "quote": "Es realitzarà com a mínim una reunió mensual entre el coordinador i el responsable del CAT 112"
+            }
+          ]
+        },
+        "integrations": {
+          "value": [
+            "Connexió a base de dades de DWH i processos de càrrega",
+            "Webs de configuració de l'algorisme i Erlang C"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 6,
+              "section": "6. DESCRIPCIÓ DEL SERVEI",
+              "quote": "Connexió a base de dades de DWH i processos de càrrega"
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 6,
+              "section": "6. DESCRIPCIÓ DEL SERVEI",
+              "quote": "Webs de configuració de l’algorisme i Erlang C."
+            }
+          ]
+        },
+        "maintenance": {
+          "value": [
+            "Manteniment preventiu, correctiu i evolutiu del sistema d'explotació de dades (Lot 1)",
+            "Manteniment de nivell 3 del plugin Galigeo (Lot 2)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 4,
+              "section": "3. Objecte del contracte",
+              "quote": "per la qual cosa es requereix un servei de manteniment preventiu, correctiu i evolutiu."
+            }
+          ]
+        },
+        "training": {
+          "value": [
+            "Formació a l'equip tècnic de manteniment sobre nous procediments, actualitzacions o canvis en el sistema (Lot 2)",
+            "Formació d'usuaris finals dins de les activitats de la bossa d'hores del Lot 1"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 15,
+              "section": "5. DESCRIPCIÓ DE SERVEIS",
+              "quote": "Formació a l'equip tècnic de manteniment sobre nous procediments, actualitzacions o canvis en el sistema."
+            }
+          ]
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3"
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded"
+            }
+          ]
+        },
+        "security": {
+          "value": [
+            "Compliment de la normativa nacional i de la Unió Europea en matèria de protecció de dades",
+            "Adaptació del servei als protocols de seguretat i mesures tècniques i organitzatives del CAT112"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 19,
+              "section": "16. Drets i obligacions de les empreses licitadores i adjudicatàries",
+              "quote": "L’empresa adjudicatària haurà de complir amb l’obligació expressa de respectar la normativa nacional i de la Unió Europea"
+            }
+          ]
+        },
+        "staffing": {
+          "value": [
+            "Un mínim de 3 tècnics consultors amb experiència mínima de 3 anys com a consultors en projectes de BI (Lot 1)",
+            "Un coordinador com a interlocutor únic amb el CAT112",
+            "Tècnics altament especialitzats en el plugin Galigeo per al nivell 3 (Lot 2)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+              "quote": "Es requereix un mínim de 3 tècnic/s consultor/s, que hauran de tenir una experiència mínima de 3 anys"
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 8,
+              "section": "7.3. COORDINACIÓ I SEGUIMENT",
+              "quote": "incorporarà a un coordinador que serà interlocutor únic amb el CAT112."
+            },
+            {
+              "doc_id": "technical-4ce9ef2ded",
+              "doc_type": "PPT",
+              "page": 14,
+              "section": "5. DESCRIPCIÓ DE SERVEIS",
+              "quote": "Aquest nivell de manteniment el realitzen tècnics altament especialitzats en el plugin Galigeo."
+            }
+          ]
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 29996,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "29996"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 6,
+              "section": "5. Pressupost base de licitació",
+              "quote": "Total pressupost base de licitació:                                      29.996,00 €"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 6299.16,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 6,
+              "section": "5. Pressupost base de licitació",
+              "quote": "IVA                                                                   6.299,16 €"
+            }
+          ]
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 6,
+              "section": "5. Pressupost base de licitació",
+              "quote": "Total pressupost base de licitació:                                      29.996,00 €"
+            }
+          ],
+          "note": "Calculat a partir de 6.299,16 / 29.996,00 = 21%"
+        },
+        "budget_with_tax": {
+          "value": 36295.16,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 6,
+              "section": "5. Pressupost base de licitació",
+              "quote": "Import total (IVA inclòs):                                               36.295,16 €"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": 59992,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
+              "quote": "59992"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 5,
+              "section": "4. Valor estimat del contracte (VEC)",
+              "quote": "Total VEC:                                                            59.992,00 €"
+            }
+          ]
+        },
+        "duration": {
+          "value": {
+            "text": "1 any",
+            "months": 12
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "7. Vigència del contracte",
+              "quote": "Duració del contracte: 1 any."
+            }
+          ]
+        },
+        "execution_period": {
+          "value": {
+            "text": "de l’1 de gener de 2027 o des de la data de la signatura d’acceptació pel contractista de la resolució d’adjudicació si es posterior, fins al 31 de desembre de 2027.",
+            "start_date": "2027-01-01",
+            "end_date": "2027-12-31"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "7. Vigència del contracte",
+              "quote": "Termini del contracte: de l’1 de gener de 2027 o des de la data de la signatura"
+            }
+          ]
+        },
+        "extensions": {
+          "value": {
+            "text": "Sí, una única pròrroga de 12 mesos (de l’1 de gener al 31 de desembre de 2028).",
+            "allowed": true,
+            "months": 12
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "7. Vigència del contracte",
+              "quote": "Pròrrogues: Sí, una única pròrroga de 12 mesos (de l’1 de gener al 31 de desembre de"
+            }
+          ]
+        },
+        "payment_method": {
+          "value": "Facturació mensual a mes vençut per a les hores executades (Lot 1); 80% a la signatura i 20% a la finalització (Lot 2)",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 26,
+              "section": "23. Abonaments a l’empresa contractista",
+              "quote": "La facturació serà mensual a mes vençut. L’import de facturació mensual es correspondrà a les hores executades"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 26,
+              "section": "23. Abonaments a l’empresa contractista",
+              "quote": "El 80 % de l’import total del servei a la signatura del contracte i el 20% restant a"
+            }
+          ]
+        },
+        "partial_payments": {
+          "value": {
+            "text": "Sí, pagaments mensuals per al Lot 1 i pagament en dues fites per al Lot 2.",
+            "allowed": true
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 26,
+              "section": "23. Abonaments a l’empresa contractista",
+              "quote": "La facturació serà mensual a mes vençut."
+            }
+          ]
+        },
+        "billing_milestones": {
+          "value": [
+            "Lot 1: Facturació mensual a mes vençut segons hores executades",
+            "Lot 2: 80% a la signatura del contracte i 20% restant a la finalització del servei"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 26,
+              "section": "23. Abonaments a l’empresa contractista",
+              "quote": "La facturació serà mensual a mes vençut."
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 26,
+              "section": "23. Abonaments a l’empresa contractista",
+              "quote": "El 80 % de l’import total del servei a la signatura del contracte i el 20% restant a"
+            }
+          ]
+        },
+        "guarantees": {
+          "value": {
+            "text": "Garantia provisional: no s’exigeix. Garantia definitiva: no s’exigeix, d’acord amb l’article 159.6.f) de la LCSP.",
+            "provisional": "no s'exigeix",
+            "definitive": "no s'exigeix"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 29,
+              "section": "26. Garanties",
+              "quote": "Garantia provisional: no s’exigeix. Garantia definitiva: no s’exigeix, d’acord amb l’article 159.6.f) de la LCSP."
+            }
+          ]
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": 100,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 15,
+              "section": "14. Criteris d’adjudicació",
+              "quote": "Els criteris de valoració seran 100 punts amb aplicació de fórmules automàtiques."
+            }
+          ]
+        },
+        "items": [
+          {
+            "name": "Lot 1",
+            "max_points": null,
+            "kind": "automatic",
+            "how_calculated": "Comprèn oferta econòmica (màxim 65 punts) i reconeixements i certificacions SAP (màxim 35 punts)",
+            "subcriteria": [
+              {
+                "name": "Oferta econòmica",
+                "max_points": 65,
+                "kind": "price",
+                "how_calculated": "D'acord amb fórmula en aplicació de la Directriu 1/2020 de la Direcció General de Contractació",
+                "subcriteria": [],
+                "sources": [
+                  {
+                    "doc_id": "legal-2bb3f643a3",
+                    "doc_type": "PCAP",
+                    "page": 15,
+                    "section": "14. Criteris d’adjudicació",
+                    "quote": "Criteri objectiu: Oferta econòmica màxim 65 punts."
+                  }
+                ]
+              },
+              {
+                "name": "Reconeixements i certificacions SAP",
+                "max_points": 35,
+                "kind": "automatic",
+                "how_calculated": "SAP Partner (màxim 30 punts: Platinum 30, Gold 15) i SAP reconeixements (màxim 5 punts)",
+                "subcriteria": [],
+                "sources": [
+                  {
+                    "doc_id": "legal-2bb3f643a3",
+                    "doc_type": "PCAP",
+                    "page": 16,
+                    "section": "14. Criteris d’adjudicació",
+                    "quote": "Reconeixements i certificacions 35 punts:"
+                  }
+                ]
+              }
+            ],
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 15,
+                "section": "14. Criteris d’adjudicació",
+                "quote": "LOT 1:"
+              }
+            ]
+          },
+          {
+            "name": "Lot 2",
+            "max_points": 100,
+            "kind": "price",
+            "how_calculated": "Oferta econòmica màxim 100 punts (preu més baix com a únic criteri)",
+            "subcriteria": [],
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 16,
+                "section": "14. Criteris d’adjudicació",
+                "quote": "LOT 2"
+              }
+            ]
+          }
+        ],
+        "points_check": {
+          "computed_sum": 100,
+          "declared_total": 100,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "pending_review",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 15,
+              "section": "14. Criteris d’adjudicació",
+              "quote": "Es valorarà l’oferta econòmica presentada, d’acord amb la fórmula següent en aplicació de la Directriu"
+            }
+          ],
+          "note": "La fórmula matemàtica s'insereix en forma d'imatge a les pàgines 16 i 17 del PCAP (Directriu 1/2020 de la Direcció General de Contractació) i no és accessible en la capa de text."
+        },
+        "abnormal_low": {
+          "value": {
+            "pliego_text": "La determinació de les ofertes que presentin uns valors anormalment baixos es durà a terme d’acord amb el procediment establert a l’article 149 de la LCSP i l’article 85 del RGLCAP.",
+            "legal_reference": "art. 149 LCSP i art. 85 RGLCAP",
+            "normative_explanation": {
+              "text": "El plec remet a l'article 149 de la LCSP i a l'article 85 del RGLCAP, establint a més llindars percentuals per a múltiples licitadors (més del 20% respecte de la mitjana) o un sol licitador (25% respecte del pressupost base de licitació).",
+              "origin": "ai_generated"
+            },
+            "procedure": "Informe justificatiu de la viabilitat de l'oferta en un termini màxim de 3 dies hàbils a partir de la notificació."
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 17,
+              "section": "14. Criteris d’adjudicació",
+              "quote": "La determinació de les ofertes que presentin uns valors anormalment baixos es durà a terme d’acord"
+            }
+          ]
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-16T07:58:44+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-16"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "07:58:44"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-16",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-16"
+            }
+          ]
+        },
+        "time": {
+          "value": "07:58:44",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "07:58:44"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Cataluña, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": "Sobre Digital 2.0 o eina de presentació telemàtica d’ofertes integrades amb la Plataforma de Serveis de Contractació Pública",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 13,
+              "section": "12. Presentació de documentació i de les ofertes",
+              "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0. o l’eina de"
+            }
+          ]
+        },
+        "submission_url": {
+          "value": "https://contractaciopublica.cat/ca/detall-publicacio/ed8be88f-3118-442d-9891-25905d69b9b2/300956881",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 13,
+              "section": "12. Presentació de documentació i de les ofertes",
+              "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0."
+            }
+          ]
+        },
+        "submission_procedure": {
+          "value": "Procediment obert simplificat abreujat",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 7,
+              "section": "8. Tramitació de l’expedient i procediment d’adjudicació",
+              "quote": "procediment d’adjudicació del contracte és l’obert simplificat abreujat, d’acord amb l’article 159.6 de la LCSP."
+            }
+          ]
+        },
+        "required_documentation": {
+          "value": [
+            "Declaració responsable (Annex 1)",
+            "Annex 2: Dades de l'empresa",
+            "Annex 3: Declaració responsable i compromís de comunicació PRL",
+            "Annex 4: Model d'oferta econòmica i altres criteris objectius",
+            "Annex 5: Informació bàsica sobre protecció de dades",
+            "Annex 6: Proposta tècnica (document no valorable)",
+            "Annex 7: Clàusula de protecció de dades i deure de confidencialitat"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 13,
+              "section": "12. Presentació de documentació i de les ofertes",
+              "quote": "Declaració responsable d’acord amb el formulari de l’Annex 1 del PCAP."
+            }
+          ]
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": [
+            "Lot 1: Volum anual de negocis com a mínim de 86.388,00 € (1,5 vegades el valor estimat del Lot 1)",
+            "Lot 1: Assegurança d'indemnització per riscos professionals per import de 60.000,00 €",
+            "Lot 2: Volum anual de negocis com a mínim de 3.600,00 € (1,5 vegades el valor estimat del Lot 2)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "10.1. Solvència econòmica i financera",
+              "quote": "ha de ser com a mínim de 86.388,00 € (1,5 vegades el valor estimat del Lot"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "10.1. Solvència econòmica i financera",
+              "quote": "per un import de 60.000,00 €, amb l’aportació, a més, del compromís de la seva renovació"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 10,
+              "section": "10.1. Solvència econòmica i financera",
+              "quote": "ha de ser com a mínim de 3.600,00 € (1,5 vegades el valor estimat del Lot 2)"
+            }
+          ]
+        },
+        "technical": {
+          "value": [
+            "Lot 1: Haver executat en els últims tres anys almenys dos serveis d'igual o similar naturalesa (manteniment de SAP BO en entorns similars)",
+            "Lot 2: Haver executat en els últims tres anys almenys dos serveis de similar naturalesa (manteniment de nivell 3 de Galigeo)"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 10,
+              "section": "10.2 Solvència tècnica",
+              "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.2 Solvència tècnica",
+              "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+            }
+          ]
+        },
+        "prior_experience": {
+          "value": [
+            "Lot 1: 2 serveis de manteniment de SAP BO en els últims 3 anys",
+            "Lot 2: 2 serveis de manteniment de nivell 3 de Galigeo en els últims 3 anys"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 10,
+              "section": "10.2 Solvència tècnica",
+              "quote": "com a mínim dos serveis d’igual o similar naturalesa que els que constitueixen l’objecte del contracte."
+            }
+          ]
+        },
+        "certifications": {
+          "value": [
+            "Lot 1: Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001; Partner de Galigeo",
+            "Lot 2: Partner de Galigeo"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.4 Certificacions",
+              "quote": "Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001, o equivalents"
+            }
+          ]
+        },
+        "min_staff": {
+          "value": [
+            "Lot 1: Mínim de 3 tècnics consultors amb experiència mínima de 3 anys com a consultors en projectes de BI"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+              "quote": "Es requereix un mínim de 3 tècnic/s consultor/s, que hauran de tenir una experiència mínima de 3 anys"
+            }
+          ]
+        },
+        "qualifications": {
+          "value": [
+            "Personal tècnic/consultor amb formació i capacitació (enginyeria i/o grau equivalent) adient"
+          ],
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+              "quote": "El personal tècnic/consultor assignat al servei haurà de tenir la formació i capacitació (enginyeria i/o"
+            }
+          ]
+        },
+        "registries": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3"
+            }
+          ]
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3"
+            }
+          ]
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_specified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3"
+            }
+          ]
+        },
+        "exclusion_risks": [
+          {
+            "requirement": "Certificacions obligatòries (Lot 1: Partner SAP Silver o superior, ISO 9001, ISO 20000, ISO 27001 i Partner Galigeo; Lot 2: Partner Galigeo)",
+            "why": "L'empresa proposada com a adjudicatària ha d'aportar aquestes certificacions vigents durant tot el contracte en el requeriment previ a l'adjudicació.",
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 12,
+                "section": "10.4 Certificacions",
+                "quote": "L’empresa proposada com a adjudicatària haurà d’aportar, en el requeriment previ a l’adjudicació (clàusula 15), les"
+              }
+            ]
+          },
+          {
+            "requirement": "Assegurança d’indemnització per riscos professionals (Lot 1)",
+            "why": "S'exigeix una assegurança vigent per un import de 60.000,00 € amb compromís de renovació.",
+            "sources": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "10.1. Solvència econòmica i financera",
+                "quote": "per un import de 60.000,00 €, amb l’aportació, a més, del compromís de la seva renovació"
+              }
+            ]
+          }
+        ]
+      },
+      "difficulty": {
+        "status": "final",
+        "technical": {
+          "score": 4.4,
+          "label": "Fácil"
+        },
+        "administrative": {
+          "score": 4.7,
+          "label": "Dificultad media"
+        },
+        "global": {
+          "score": 4.5,
+          "label": "Dificultad media"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": 5,
+            "justification": "Mantenimiento evolutivo y correctivo de plataforma de Business Intelligence (SAP BusinessObjects) y plugin Galigeo con algoritmos predictivos en R.",
+            "references": [
+              {
+                "doc_id": "technical-4ce9ef2ded",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "5. DADES GENERALS DE LA PLATAFORMA DE BI",
+                "quote": "La plataforma de BI del CAT112 està implementada amb eina Sap Business Objects versió 4.03 SP4"
+              }
+            ]
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": 5,
+            "justification": "Se exigen certificaciones exigentes (Partner SAP, ISO 9001, 20000, 27001, Partner Galigeo) y seguro de 60.000 € para el Lot 1.",
+            "references": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 12,
+                "section": "10.4 Certificacions",
+                "quote": "Partner de SAP Silver o superior, o equivalent; ISO 9001, ISO 20000 i ISO 27001, o equivalents"
+              }
+            ]
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": 4,
+            "justification": "Conexión a bases de datos DWH, procesos de carga y webs de parametrización de algoritmos.",
+            "references": [
+              {
+                "doc_id": "technical-4ce9ef2ded",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "6. DESCRIPCIÓ DEL SERVEI",
+                "quote": "Connexió a base de dades de DWH i processos de càrrega"
+              }
+            ]
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": 4,
+            "justification": "Bolsa de 400 horas para el Lot 1 y soporte de nivel 3 para el Lot 2 durante un año, con equipo de 3 consultores.",
+            "references": [
+              {
+                "doc_id": "technical-4ce9ef2ded",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "6. DESCRIPCIÓ DEL SERVEI",
+                "quote": "El servei inclou una bossa de 400 hores de tècnic / consultor per realitzar el manteniment de la plataforma."
+              }
+            ]
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": 4,
+            "justification": "Plazo de presentación de ofertas de 10 días hábiles y duración contractual de 1 año con posible prórroga.",
+            "references": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 12,
+                "section": "11. Termini de presentació de les ofertes",
+                "quote": "10 dies hàbils a comptar des del dia següent a la publicació de l’anunci de licitació"
+              }
+            ]
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": 4,
+            "justification": "Presentación mediante Sobre Digital 2.0 con diversos anexos de declaraciones y propuesta técnica descriptiva.",
+            "references": [
+              {
+                "doc_id": "legal-2bb3f643a3",
+                "doc_type": "PCAP",
+                "page": 13,
+                "section": "12. Presentació de documentació i de les ofertes",
+                "quote": "Aquesta licitació serà electrònica i es tramitarà mitjançant l’eina Sobre Digital 2.0. o l’eina de"
+              }
+            ]
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "legal-2bb3f643a3",
+          "type": "PCAP",
+          "title": "112-2027-6PCAP_fianl-000.pdf",
+          "url_official": "https://contractaciopublica.cat/portal-api/descarrega-document/302862804/7A371065295E231B90BEDEBCBD152206",
+          "local_path": "data/documents/placsp-1044-21038408/legal-2bb3f643a3.pdf",
+          "sha256": "78845d61f4e4e69efa1e432eab1bffdc3f344f44b2ab4dceb931da4552e699a3",
+          "pages": 44,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true,
+          "note": "El registro oficial no publica el hash de este documento: se guarda el SHA-256 de la descarga"
+        },
+        {
+          "id": "technical-4ce9ef2ded",
+          "type": "PPT",
+          "title": "112-2027-6_PPT_resposta_AJ-000.pdf",
+          "url_official": "https://contractaciopublica.cat/portal-api/descarrega-document/302862805/A9AD8D5FDBDB285E2A41A7D1D6A2D74E",
+          "local_path": "data/documents/placsp-1044-21038408/technical-4ce9ef2ded.pdf",
+          "sha256": "925e015497bbbef9d51f472818871343707a86d0899944d45e9a944ddbc0839d",
+          "pages": 18,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": true,
+          "note": "El registro oficial no publica el hash de este documento: se guarda el SHA-256 de la descarga"
+        }
+      ],
+      "verification": {
+        "level": "partially_verified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261202_030049.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": true,
+            "detail": "yes · confirmado al leer los pliegos (análisis verificado)"
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": true,
+            "detail": "112-2027-6PCAP_fianl-000.pdf: downloaded"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": true,
+            "detail": "112-2027-6_PPT_resposta_AJ-000.pdf: downloaded"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": true,
+            "detail": "valid"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": true,
+            "detail": "verified · gemini-3.8-flash"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "fórmula económica (pendiente de revisión)"
+          }
+        ],
+        "audited_at": "2026-12-15T01:14:26+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "unverifiable"
+      ]
+    },
+    {
+      "basic": {
+        "id": "placsp-1143-21041099",
+        "expediente": "26-627",
+        "title_full": "sistemas informaticos",
+        "title_short": "sistemas informaticos",
+        "contracting_body": {
+          "name": "Hospital Virtual Valdecilla S.L.U.",
+          "nif": "B39718259",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=Nfm1eyIc%2FT8QK2TEfXGy%2BA%3D%3D"
+        },
+        "administration_type": "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+        "autonomous_community": "Cantabria",
+        "province": "Cantabria",
+        "location": {
+          "city": "Santander",
+          "postal_code": "39008",
+          "nuts": "ES130"
+        },
+        "publication_date_initial": "2026-12-01",
+        "status": {
+          "code": "RES",
+          "label": "Resuelta"
+        },
+        "procedure": {
+          "code": "6",
+          "label": "Contrato menor"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [],
+        "categories": [],
+        "subcategories": [],
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2Fi8YOMW5syuGCFcHcNGIlQ%3D%3D",
+        "platform": "PLACSP_MENORES",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip)",
+        "lots": []
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 171.99,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "171.99"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "171.99"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "171.99"
+            }
+          ],
+          "note": "Calculado: presupuesto con IVA − sin IVA, ambos verificados"
+        },
+        "vat_rate": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "171.99"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "171.99"
+            }
+          ],
+          "note": "Calculado a partir de los presupuestos con y sin IVA, ambos verificados"
+        },
+        "budget_with_tax": {
+          "value": 171.99,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "171.99"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "1 día"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "1 DAY"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-01T11:59:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "11:59:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-01",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            }
+          ]
+        },
+        "time": {
+          "value": "11:59:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "11:59:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom",
+              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+              "quote": "39008"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Cantabria, Cantabria, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_4.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": false,
+            "detail": "uncertain · Título genérico que no especifica el alcance exacto de los sistemas informáticos, requiriendo revisión de pliegos."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PCAP"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PPT"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); valor estimado (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T01:14:26+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "minor_contract",
+        "unverifiable"
+      ]
+    },
+    {
+      "basic": {
+        "id": "placsp-1143-21041240",
+        "expediente": "26-623",
+        "title_full": "Sistema informático",
+        "title_short": "Sistema informático",
+        "contracting_body": {
+          "name": "Hospital Virtual Valdecilla S.L.U.",
+          "nif": "B39718259",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=Nfm1eyIc%2FT8QK2TEfXGy%2BA%3D%3D"
+        },
+        "administration_type": "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+        "autonomous_community": "Cantabria",
+        "province": "Cantabria",
+        "location": {
+          "city": "Santander",
+          "postal_code": "39008",
+          "nuts": "ES130"
+        },
+        "publication_date_initial": "2026-12-01",
+        "status": {
+          "code": "RES",
+          "label": "Resuelta"
+        },
+        "procedure": {
+          "code": "6",
+          "label": "Contrato menor"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [],
+        "categories": [],
+        "subcategories": [],
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Vp15dnqYip7i0Kd8%2Brcp6w%3D%3D",
+        "platform": "PLACSP_MENORES",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip)",
+        "lots": []
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 89.3,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "89.3"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "89.3"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "89.3"
+            }
+          ],
+          "note": "Calculado: presupuesto con IVA − sin IVA, ambos verificados"
+        },
+        "vat_rate": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "89.3"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "89.3"
+            }
+          ],
+          "note": "Calculado a partir de los presupuestos con y sin IVA, ambos verificados"
+        },
+        "budget_with_tax": {
+          "value": 89.3,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "89.3"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "1 día"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "1 DAY"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-01T11:21:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "11:21:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-01",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            }
+          ]
+        },
+        "time": {
+          "value": "11:21:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "11:21:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+              "quote": "39008"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Cantabria, Cantabria, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": false,
+            "detail": "uncertain · Título demasiado genérico que impide determinar si corresponde a hardware, suministros o desarrollo de software."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PCAP"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PPT"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); valor estimado (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T01:14:26+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "minor_contract",
+        "unverifiable"
+      ]
+    },
+    {
+      "basic": {
+        "id": "placsp-1143-21041501",
+        "expediente": "26-613",
+        "title_full": "Sistema informatico",
+        "title_short": "Sistema informatico",
+        "contracting_body": {
+          "name": "Hospital Virtual Valdecilla S.L.U.",
+          "nif": "B39718259",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=Nfm1eyIc%2FT8QK2TEfXGy%2BA%3D%3D"
+        },
+        "administration_type": "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+        "autonomous_community": "Cantabria",
+        "province": "Cantabria",
+        "location": {
+          "city": "Santander",
+          "postal_code": "39008",
+          "nuts": "ES130"
+        },
+        "publication_date_initial": "2026-12-01",
+        "status": {
+          "code": "RES",
+          "label": "Resuelta"
+        },
+        "procedure": {
+          "code": "6",
+          "label": "Contrato menor"
+        },
+        "contract_type": {
+          "code": "1",
+          "label": "Suministros"
+        },
+        "cpv": [],
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jkiEfCJnNdo3vLk2DU2Ddg%3D%3D",
+        "platform": "PLACSP_MENORES",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip)",
+        "lots": []
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 22.3,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "22.3"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "22.3"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "22.3"
+            }
+          ],
+          "note": "Calculado: presupuesto con IVA − sin IVA, ambos verificados"
+        },
+        "vat_rate": {
+          "value": 0,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "22.3"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "22.3"
+            }
+          ],
+          "note": "Calculado a partir de los presupuestos con y sin IVA, ambos verificados"
+        },
+        "budget_with_tax": {
+          "value": 22.3,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "22.3"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "duration": {
+          "value": {
+            "text": "1 día"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "1 DAY"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-01T10:00:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "10:00:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-01",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-01"
+            }
+          ]
+        },
+        "time": {
+          "value": "10:00:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "10:00:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom",
+              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+              "quote": "39008"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Cantabria, Cantabria, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261202_031419_5.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": false,
+            "detail": "uncertain · El título 'Sistema informatico' es sumamente genérico y no aporta información suficiente para determinar si se trata de suministro de hardware, licenciamiento o un desarrollo de software."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PCAP"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PPT"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); valor estimado (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T01:14:26+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "minor_contract",
+        "unverifiable"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "placsp-1044-21030530",
+      "expediente": "A/OBR-042664/2026",
+      "title": "Crecimiento de la red de infraestructuras educativas de la Comunidad de Madrid mediante 3 lotes. lote 1: “ampliación del CEIPSO Nuestra Señora del Rosario en Valdemoro”. lote 2: “construcción de gimnasio y edificio destinado a nuevas aulas en el IES Cortes de Cádiz en El Molar”. lote 3: “construcción de CEIP (linea 4) en el sector “AR Nuevo Tres Cantos”",
+      "contracting_body": "Consejería de Educación, Ciencia y Universidades",
+      "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/crecimiento-red-infraestructuras-educativas-comunidad-madrid-3-lotes-lote-1",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-11-30",
+      "budget_without_tax": 26279423.4,
+      "estimated_value": null,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "Es un contrato de obras para la construcción y ampliación de infraestructuras educativas (colegios e institutos), por lo que no es de carácter tecnológico.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contratos-publicos.comunidad.madrid/contrato-publico/crecimiento-red-infraestructuras-educativas-comunidad-madrid-3-lotes-lote-1",
+          "quote": "Crecimiento de la red de infraestructuras educativas de la Comunidad de Madrid mediante 3 lotes. lote 1: “ampliación del CEIPSO Nuestra Señora del Rosario en Valdemoro”. lote 2: “construcción de gimnasio y edificio destinado a nuevas aulas en el IES Cortes de Cádiz en El Molar”. lote 3: “construcción de CEIP (linea 4) en el sector “AR Nuevo Tres Cantos”",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-21038328",
+      "expediente": "961/2026",
+      "title": "Renovación de licencias de software, mantenimiento y servicios de soporte del Parlamento Vasco",
+      "contracting_body": "Parlamento Vasco-Mesa del Parlamento Vasco",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso767660/es_doc/index.html",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 132500,
+      "estimated_value": 132500,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Se trata de la renovación de licencias de software y soporte de distintos fabricantes para diversas plataformas corporativas.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso767660/es_doc/index.html",
+          "quote": "Renovación de licencias de software, mantenimiento y servicios de soporte del Parlamento Vasco",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-21038415",
+      "expediente": "LICIR 26/70",
+      "title": "L’objecte del contracte son els serveis de consultoria i assessoria en innovació pel desenvolupament dels projectes innovadors de la xarxa XWHIN (Women’s Health Innovation Network) (2025 XARDI00009), coordinada per la Fundació Institut de Recerca de l’Hospital de la Santa Creu i Sant Pau (IR-Sant Pau).",
+      "contracting_body": "Fundació Privada Institut de Recerca de l'Hospital de la Santa Creu i Sant Pau",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/9cc8a683-c586-4d08-929e-ba156b99f8f6/300956798",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 130000,
+      "estimated_value": 130000,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El objeto es la consultoría y asesoría en innovación, estudios de viabilidad y planes de negocio para proyectos, sin implicar desarrollo de software o IA.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/9cc8a683-c586-4d08-929e-ba156b99f8f6/300956798",
+          "quote": "L’objecte del contracte son els serveis de consultoria i assessoria en innovació pel desenvolupament dels projectes innovadors de la xarxa XWHIN (Women’s Health Innovation Network) (2025 XARDI00009), coordinada per la Fundació Institut de Recerca de l’Hospital de la Santa Creu i Sant Pau (IR-Sant Pau).",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-21038466",
+      "expediente": "002_26000123",
+      "title": "Serveis de suport, manteniment i resolució de l’actual model de servei al lloc de treball de l'Ajuntament de Barcelona, per tal de mantenir operatius de forma contínua aquests serveis i ser prestats amb la màxima qualitat, amb mesures de contractació pública sostenible.",
+      "contracting_body": "Institut Municipal Barcelona Innovació i Tecnologia",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/12ff8e24-b1bc-4870-896b-4baa2131d4e3/300956532",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 1021328.3,
+      "estimated_value": 5024371.81,
+      "reason": "servicio_tic_fuera_de_objeto",
+      "reason_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "stage": "classify",
+      "explanation": "Servicios de soporte, operación y mantenimiento del modelo de servicio al puesto de trabajo, infraestructura de usuario y soporte general, fuera del desarrollo o software especializado.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/12ff8e24-b1bc-4870-896b-4baa2131d4e3/300956532",
+          "quote": "Serveis de suport, manteniment i resolució de l’actual model de servei al lloc de treball de l'Ajuntament de Barcelona, per tal de mantenir operatius de forma contínua aquests serveis i ser prestats amb la màxima qualitat, amb mesures de contractació pública sostenible.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-21038554",
+      "expediente": "18-2025",
+      "title": "Obras de remodelación, automatización, digitalización e integración en el sistema de telecontrol de los sistemas de control de las minicentrales eléctricas de Canal de Isabel II, S.A., M.P.",
+      "contracting_body": "Canal de Isabel II, S.A.",
+      "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-remodelacion-automatizacion-digitalizacion-e-integracion-sistema-telecontrol",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 2652358,
+      "estimated_value": 2652358,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "Obras de remodelación, automatización e integración en sistemas físicos e industriales de minicentrales eléctricas.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contratos-publicos.comunidad.madrid/contrato-publico/obras-remodelacion-automatizacion-digitalizacion-e-integracion-sistema-telecontrol",
+          "quote": "Obras de remodelación, automatización, digitalización e integración en el sistema de telecontrol de los sistemas de control de las minicentrales eléctricas de Canal de Isabel II, S.A., M.P.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21035197",
+      "expediente": "FUGEN_ESP/2/UB1116SD/26",
+      "title": "Cesión temporal de uso del espacio UB1116SD con 16,76 m2",
+      "contracting_body": "Presidencia de la Fundació General de la Universitat Jaume I, Fundació de la Comunitat Valenciana",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RdQe5EM8XMeExvMJXBMHHQ%3D%3D",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 0,
+      "estimated_value": 0,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El expediente corresponde a la cesión de uso de un espacio físico inmueble, completamente desvinculado de la tecnología y el desarrollo de software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RdQe5EM8XMeExvMJXBMHHQ%3D%3D",
+          "quote": "Cesión temporal de uso del espacio UB1116SD con 16,76 m2",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21035416",
+      "expediente": "40/2026",
+      "title": "Servicio de auditoria interna y externa del sistema de gestión ambiental en las playas del término municipal de Llucmajor",
+      "contracting_body": "Alcaldía del Ajuntament de Llucmajor",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lZ8opUPau37%2B3JAijKO%2Bkg%3D%3D",
+      "analysis_date": "2026-12-01",
+      "publication_date_initial": "2026-12-01",
+      "budget_without_tax": 9346.65,
+      "estimated_value": 37386.58,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El contrato corresponde a un servicio de auditoría interna y externa de un sistema de gestión ambiental, ajeno al ámbito tecnológico o de desarrollo web, software e IA.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lZ8opUPau37%2B3JAijKO%2Bkg%3D%3D",
+          "quote": "Servicio de auditoria interna y externa del sistema de gestión ambiental en las playas del término municipal de Llucmajor",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    }
+  ],
+  "discarded_log_path": "data/processed/2026-12-01/discarded.json"
+}

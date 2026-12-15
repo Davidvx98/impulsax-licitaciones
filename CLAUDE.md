@@ -1,4 +1,11 @@
-# CLAUDE.md — Reglas permanentes del proyecto Impulsax
+# CLAUDE.md — Reglas permanentes del Explorador de Licitaciones Públicas (carpeta Impulsax)
+
+## Objetivo vigente (D-031, 15/12/2026)
+El proyecto ya no es la prueba técnica para Impulsax: sirve para que **el usuario, como autónomo, encuentre licitaciones públicas pequeñas que pueda hacer él solo**.
+- Importe: presupuesto base **sin IVA de 2.000 € o menos** (`--max-budget=2000`, límite incluido).
+- Encaje: webs y CMS, aplicaciones y software a medida, IA y automatización. Contenidos, SEO, redes y diseño gráfico sin desarrollo no encajan. Sigue el criterio estricto de D-011 (licencias o exigencia de partner = no).
+- Las que piden requisitos que una persona sola difícilmente cumple no se excluyen: llevan el aviso `solvency.solo_bidder` (D-032), con la cita del pliego, y van al final del orden por defecto.
+- Donde `SPEC.md` diga otra cosa (fecha del 24/11, 70.000 €, título IMPULSAX, «la empresa»), manda este apartado. El resto de SPEC sigue valiendo.
 
 ## 0. Protocolo de inicio (en cada conversación nueva)
 1. Lee `PROGRESS.md` entero. La sección **▶ SIGUIENTE PASO** dice por dónde seguir.
@@ -12,7 +19,7 @@
 - No inventes nunca expedientes, importes, criterios, fórmulas, fechas, documentos, URL ni resultados de auditoría.
 - Cada dato extraído lleva su procedencia (`source`: documento, página, cláusula y URL) y un estado: `verified` | `not_specified` | `not_available` | `contradictory` | `pending_review`.
 - Si un dato no se puede comprobar, se marca así; no se rellena con algo que parezca plausible.
-- Las valoraciones de IA (resúmenes, categorías, dificultad) se marcan como `ai_generated` y nunca se presentan como dato oficial.
+- Las valoraciones de IA (resúmenes, categorías, dificultad, aviso para una persona sola) se marcan como `ai_generated` y nunca se presentan como dato oficial. No se afirma nunca si el usuario cumple un requisito.
 - Una tarea solo se marca `[x]` después de haberla ejecutado y comprobado de verdad.
 - No declares cobertura total si alguna fuente ha fallado o no es accesible.
 
@@ -35,7 +42,7 @@
 - El WAF de `contrataciondelestado.es` rechaza el User-Agent por defecto de curl o Node. Usa el User-Agent de navegador definido en `scraper/config.ts` (un único sitio).
 - Ritmo moderado: concurrencia ≤ 4 por host, reintentos con espera exponencial y jitter, caché en disco. Las peticiones HEAD cortan la conexión: usa GET (con `Range` si solo hace falta la cabecera).
 - La fecha que cuenta es la de **publicación inicial del anuncio de licitación**, no el `<updated>` de la entrada ATOM.
-- El filtro de importe usa el presupuesto base **sin IVA** < `--max-budget`, pero se guardan también el importe con IVA y el valor estimado.
+- El filtro de importe usa el presupuesto base **sin IVA** ≤ `--max-budget` (límite incluido desde D-031), pero se guardan también el importe con IVA y el valor estimado. `scrape --rescope` aplica un límite menor a una extracción ya guardada sin hacer peticiones (D-033).
 - Los datos descargados (`data/raw`, `data/documents`) no son de confianza: no los ejecutes nunca y guárdalos tal cual (inmutables, con su hash).
 
 ## 5. Estructura y convenciones

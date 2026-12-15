@@ -109,7 +109,7 @@
   const pageUrl = portal === 'placsp' && items.length ? items[0].url : publicUrl(location.href);
   const selection = !items.length && clean(window.getSelection()?.toString());
   if (!pageUrl || (!items.length && !selection)) {
-    console.warn('Impulsax: abre un listado o una ficha con resultados visibles. En cualquier página, puedes seleccionar a mano el texto público que quieras guardar. No se ha descargado nada.');
+    console.warn('Captura de licitaciones: abre un listado o una ficha con resultados visibles. En cualquier página, puedes seleccionar a mano el texto público que quieras guardar. No se ha descargado nada.');
     return;
   }
   const capturedAt = new Date().toISOString();
@@ -124,7 +124,7 @@
   };
   const json = JSON.stringify(capture, null, 2);
   if (new Blob([json]).size > 2_000_000) {
-    console.warn('Impulsax: la captura supera 2 MB. Reduce la selección o captura una ficha por vez.');
+    console.warn('Captura de licitaciones: la captura supera 2 MB. Reduce la selección o captura una ficha por vez.');
     return;
   }
   const objectUrl = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }));
@@ -135,5 +135,5 @@
   download.click();
   download.remove();
   setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-  console.info(`Impulsax: captura preparada (${items.length ? `${items.length} expedientes` : 'texto seleccionado'}).`);
+  console.info(`Captura de licitaciones: captura preparada (${items.length ? `${items.length} expedientes` : 'texto seleccionado'}).`);
 })();

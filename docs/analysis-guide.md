@@ -83,6 +83,12 @@ El esquema es `analyzer/schemas.ts › AnalysisFileSchema`, que reutiliza los bl
 - `solvency`:
   - `economic`, `technical`, `prior_experience`, `certifications`, `min_staff`, `qualifications`, `registries`, `security_ens` y `guarantees` (cada uno, texto o lista);
   - `exclusion_risks[]` = `{ "requirement", "why", "sources" }` para cada requisito que puede impedir presentarse: clasificación obligatoria, ENS, certificaciones ISO, experiencia mínima, personal con titulación concreta…
+  - `solo_bidder` (D-032, obligatorio si `fits_confirmed` es `yes`): si una **persona sola, autónoma**, puede cumplir lo que piden los pliegos. Es una valoración de IA sobre los documentos, nunca sobre la persona:
+    - forma: `{ "level", "origin": "ai_generated", "summary", "obstacles": [{ "requirement", "why", "sources" }] }`;
+    - `difficult` cuando hay al menos un obstáculo: equipo o personal mínimo de **varias** personas a la vez, volumen de negocio mínimo, certificaciones ISO o ENS de la organización, clasificación empresarial, experiencia previa exigida como empresa, medios materiales propios de una empresa, u otro requisito que una sola persona no pueda reunir. Cada obstáculo lleva su cita literal en su página, como el resto;
+    - `viable` cuando los documentos leídos no piden nada de eso (p. ej. solvencia exenta por el art. 159.6 LCSP o un solo perfil). Sin obstáculos;
+    - `unknown` cuando los documentos no permiten valorarlo (faltan los pliegos o la solvencia). Sin obstáculos;
+    - `summary`: una o dos frases en español. Lo que puede resolverse con trámites (inscribirse en el ROLECE, firmar una declaración responsable, constituir una garantía) no es un obstáculo: menciónalo en `summary` si importa.
 - `difficulty` (SPEC §10): los 6 factores de la plantilla. Cada uno con:
   - `score`: entero de 1 a 10, o `null` si falta información;
   - `justification`: en español;
@@ -92,9 +98,9 @@ El esquema es `analyzer/schemas.ts › AnalysisFileSchema`, que reutiliza los bl
   - no es difícil solo por ser caro o por ser de IA;
   - las certificaciones y la experiencia exigida pesan en `solvency_admin`;
   - si faltan documentos clave, deja `null` y la valoración saldrá provisional o indeterminada;
-  - no afirmes si Impulsax cumple o no un requisito.
+  - no afirmes si el usuario cumple o no un requisito.
 - `fits_confirmed`:
-  - `yes`, si tras leer los pliegos el objeto es desarrollo web, software o IA (SPEC §6);
+  - `yes`, si tras leer los pliegos el objeto es desarrollo web, software o IA (webs y CMS, aplicaciones y software a medida, IA y automatización; D-031);
   - `no`, con `exclusion_reason` (`hardware`, `telecom`, `licencias_sin_servicios`, `no_tic` o `servicio_tic_fuera_de_objeto`);
   - `uncertain`.
   

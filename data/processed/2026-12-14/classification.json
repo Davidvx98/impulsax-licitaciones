@@ -1,0 +1,185 @@
+{
+  "schema": "impulsax-classify/1",
+  "analysis_date": "2026-12-14",
+  "max_budget": 2000,
+  "generated_at": "2026-12-15T00:22:08.357Z",
+  "run_id": 395,
+  "accept_drafts": false,
+  "counts": {
+    "selected": 0,
+    "excluded": 4,
+    "uncertain": 1,
+    "pending": 0,
+    "invalid": 0
+  },
+  "duplicates_removed": [],
+  "items": [
+    {
+      "key": "placsp-643-21025378",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "ambiguous_amount"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21025378",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es un acuerdo marco de suministro (contrato mixto) de sistemas de simulación para la instrucción y el adiestramiento táctico, con CPV de simuladores físicos y de servicios de desarrollo de software. El registro oficial no precisa qué peso tienen el equipamiento y el desarrollo de software, así que habrá que decidirlo al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME"
+          },
+          {
+            "field": "cpv:72212517",
+            "quote": "Servicios de desarrollo de software de TI."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:22:00+01:00",
+        "changes": "Se mantiene «uncertain», coherente con los juicios verificados del 29/11 y del 02/12 (el registro de hoy es el mismo). Se reescribe la justificación para recoger que el registro lo declara contrato mixto y que el peso del software no consta; antes decía que las etiquetas CPV «no bastan»."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21025378.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061686",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061686",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un servicio bancario de recaudación de tributos municipales a través de cajeros, web y ventanillas de las entidades. La palabra «web» del lote 1 describe canales de cobro de los bancos, no desarrollo web.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio bancario de colaboración  de  la recaudación voluntaria"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Servicio  de recaudación a través de los cajeros automáticos, web y ventanillas de dichas entidades bancarias, cuaderno 60aeb."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:22:00+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas en el título y en el lote 1; se confirma «no» por «no_tic» (servicio bancario de recaudación, CPV 66110000; «web» es un canal de cobro de los bancos)."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21061686.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061748",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061748",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es un «servicio bancario» (único CPV del registro: 66110000, servicios bancarios; presupuesto de 1.080 € a 2 años): la entidad financiera presta la pasarela de pagos y los TPV virtuales, y la instalación y el mantenimiento del aplicativo son parte de ese servicio. No es un desarrollo ni un mantenimiento de software que pueda ofrecer un autónomo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio bancario instalación y mantenimiento del aplicativo técnico de pasarela de pagos y suministro de terminales TPV virtuales."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:22:00+01:00",
+        "changes": "Cambiado de «uncertain» (mantenimiento) a «no» con «no_tic»: el registro lo califica como servicio bancario (CPV 66110000), no como contrato de software; el aplicativo y los TPV son parte de lo que presta la entidad. Categorías vaciadas."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21061748.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21111093",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21111093",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es el suministro de mobiliario, electrodomésticos, herramientas y equipamiento de gimnasio para un parque de bomberos, que no es tecnológico. El lote 5 incluye equipos informáticos, que serían hardware y tampoco encajan.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de mobiliario y equipamiento en el Parque de Bomberos del Ayuntamiento de Mairena del Alcor"
+          },
+          {
+            "field": "lot:5",
+            "quote": "Equipos informáticos y Equipamiento de audiovisuales"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:22:00+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas (título, lote 5 y CPV 30200000); se confirma «no» por «no_tic» (mobiliario y equipamiento de parque de bomberos; el lote 5 solo suministra equipos)."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21111093.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21111501",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21111501",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es la renovación de los derechos de actualización de una licencia multiusuario de software de presupuestos. Es la licencia de un producto, sin desarrollo ni servicios de implantación en el registro.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de derechos de actualización de licencias de software de presupuestos, mediciones y gestión de proyectos para EMGRISA."
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:22:00+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas; se confirma «no» por «licencias_sin_servicios» (renovación de derechos de actualización de la licencia de Presto)."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21111501.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    }
+  ]
+}
