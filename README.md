@@ -46,10 +46,10 @@ Variables de entorno opcionales: ver `.env.example`, donde solo están los nombr
 | `pnpm run audit --date=…` | Comprobaciones de calidad del dataset de la fecha: contrato, regla de selección, relectura independiente del XML original, baremo, cierres, enlaces, credenciales y falsos negativos → `quality-checks.json`, con el sha256 del dataset comprobado |
 | `pnpm run merge` | Publica en `data/processed/tenders.json`, el archivo que lee la web, **todas las fechas aceptadas**, acumuladas. Una fecha está aceptada si su `audit` no tiene errores y se hizo sobre ese mismo archivo. Si nada cambia, no reescribe el archivo (D-022) |
 | `pnpm run pipeline --date=2026-11-24 --max-budget=70000` | Todo lo anterior, en orden; se detiene en el primer paso que falle (por ejemplo, si faltan juicios o análisis de los agentes) |
-| `pnpm run daily --max-budget=70000` | Actualización diaria, la que ejecuta el cron de GitHub Actions (véase «Actualización diaria automática»). Procesa ayer y los días que falten, pide a Claude los juicios solo si hay candidatas, publica con `merge` y escribe `data/processed/daily-status.json`. Opciones: `--date=…` (una fecha concreta), `--max-dates=N` y `--no-ai` |
+| `pnpm run daily --max-budget=70000` | Actualización diaria a mano (véase «Actualización diaria (a mano)»). Procesa ayer y los días que falten, pide a Claude los juicios solo si hay candidatas, publica con `merge` y escribe `data/processed/daily-status.json`. Opciones: `--date=…` (una fecha concreta), `--max-dates=N` y `--no-ai` |
 | `pnpm run blocked-sources --date=…` | Licitaciones de las fuentes que bloquean el acceso automático, obtenidas por la vía que dejan abierta. Euskadi va por su API oficial; Comunidad de Madrid, Castilla y León, Canarias y Aragón, por la Plataforma de Contratación, donde publican. Incluye también los documentos que el pipeline no pudo obtener. Cada fila lleva su enlace y lo que hizo el pipeline con ella, y cada fuente sus enlaces para revisarla a mano → `data/exports/<fecha>/fuentes-bloqueadas.md` y `blocked-sources.csv`. `--offline` usa solo la caché |
 | `pnpm run review-capture --date=… --file=…` | Coteja el JSON descargado desde la consola del navegador con la extracción local de la fecha. [Enlaces y guía de captura manual](docs/captura-manual.md) |
-| `pnpm run source-check --date=… [--max-budget=70000]` | Consulta el RSS de Galicia, la API de Euskadi y los menores con ofertas de Andalucía. Guarda el cruce con las extracciones locales en `data/processed/<fecha>/source-check.json`. Actions consulta estas fuentes antes de Gemini. El modo manual `sources_only` las consulta por separado. |
+| `pnpm run source-check --date=… [--max-budget=70000]` | Consulta el RSS de Galicia, la API de Euskadi y los menores con ofertas de Andalucía. Guarda el cruce con las extracciones locales en `data/processed/<fecha>/source-check.json`. `daily` consulta estas fuentes antes de la IA. |
 | `pnpm run dev` / `pnpm run build` / `pnpm run preview` | Web Astro: servidor de desarrollo, compilación estática en `dist/` y vista previa de lo compilado (véase «Ver la web») |
 | `pnpm test` | Tests con `node:test` (`tests/**/*.test.ts`) |
 | `pnpm run typecheck` | `tsc --noEmit` + `astro check` |
@@ -103,36 +103,23 @@ En el flujo local original (SPEC §13 y D-009), la revisión semántica y el an�
 - Revisión semántica: `data/processed/<fecha>/ai/classification-draft/<key>.json` (ejecutor, Haiku) y `ai/classification/<key>.json` (supervisor, Sonnet). Las citas de evidencia deben aparecer literalmente en el título, el objeto, un lote o la etiqueta CPV.
 - Análisis de pliegos: `ai/analysis-draft/<key>.json` y `ai/analysis/<key>.json`, con los bloques del contrato. Cada cita con `doc_id` debe aparecer en la página indicada del texto extraído. Guía: `docs/analysis-guide.md`.
 - La web no necesita ninguna API: lee el JSON ya validado.
-- En la actualización diaria, esos mismos archivos los escribe la API de Gemini (D-023): un modelo hace los borradores y otro los verifica. `classify` y `analyze` los validan igual (véase «Actualización diaria automática»).
+- En la actualización diaria, esos mismos archivos los escribe la API de Gemini (D-023): un modelo hace los borradores y otro los verifica. `classify` y `analyze` los validan igual (véase «Actualización diaria (a mano)»).
 
-### Actualización diaria automática
+### Actualización diaria (a mano)
 
-El workflow `.github/workflows/daily-update.yml` se ejecuta **todos los días a las 08:00, hora peninsular** (`cron: '0 8 * * *'` con `timezone: Europe/Madrid`, de modo que el cambio de hora no afecta). También se puede lanzar a mano desde *Actions → Actualización diaria de licitaciones → Run workflow*, con una fecha concreta si se quiere. Ejecuta `pnpm run daily --max-budget=70000`:
+No hay ninguna tarea programada: GitHub Actions se retiró el 15/12/2026 (D-030). `pnpm run daily --max-budget=N` se lanza a mano en este equipo cuando se quiera revisar lo publicado:
 
-1. **Qué fechas.** Ayer, que a las 08:00 ya está completo, y los días que hayan quedado pendientes: como mucho 3 por ejecución y 10 días hacia atrás, desde el 25/11/2026. Si no queda ninguna, termina sin descargar nada.
+1. **Qué fechas.** Ayer y los días que hayan quedado pendientes: como mucho 3 por ejecución (`--max-dates=N`, hasta 10) y 10 días hacia atrás, desde el 25/11/2026. `--date=AAAA-MM-DD` procesa una fecha concreta. Si no queda ninguna, termina sin descargar nada.
 2. **Por cada fecha:** `scrape → classify → download-documents → analyze → export → audit`. Si ninguna licitación pasa el filtro amplio, no se llama a la IA y la fecha acaba como «sin licitaciones nuevas».
-3. **IA, solo si hace falta.** Si `classify` o `analyze` se detienen porque faltan juicios, el pipeline llama a la API de Gemini (`scraper/daily/gemini-tasks.ts`, prompts en `scraper/daily/prompts/gemini-*.md`):
-   - un modelo hace los borradores (por defecto `gemini-3.5-flash-lite`) y otro los verifica contra el registro o los pliegos (por defecto `gemini-3.8-flash`);
-   - Gemini no tiene herramientas: solo devuelve JSON. El pipeline lo valida con las mismas comprobaciones que `classify` y `analyze` (esquema, citas literales en su página, `doc_id`) y le devuelve los problemas hasta dos veces;
-   - solo se guardan las respuestas válidas, en los archivos de IA de esa fecha, con un informe en `docs/agent-reports/daily/`;
-   - los PDF sin capa de texto se adjuntan tal cual. Lo que se lea en ellos se cita con `section`, sin `quote`.
+3. **IA, solo si hace falta.** Si `classify` o `analyze` se detienen porque faltan juicios, escribe los archivos de IA de esa fecha uno de estos dos proveedores:
+   - `--ai-provider=claude`: una sesión de Claude Code sin interfaz (`CLAUDE_BIN`), con Sonnet de supervisor y subagentes Haiku, y herramientas restringidas a los archivos de IA de la fecha y al comando de validación del paso;
+   - `--ai-provider=gemini` (el valor por defecto): la API de Gemini (`scraper/daily/gemini-tasks.ts`, prompts en `scraper/daily/prompts/gemini-*.md`), con la clave en la variable de entorno `GEMINI_API_KEY`. Un modelo hace los borradores (por defecto `gemini-3.5-flash-lite`) y otro los verifica contra el registro o los pliegos (por defecto `gemini-3.8-flash`). Gemini no tiene herramientas: solo devuelve JSON, que el pipeline valida con las mismas comprobaciones que `classify` y `analyze` (esquema, citas literales en su página, `doc_id`), y le devuelve los problemas hasta dos veces. Los PDF sin capa de texto se adjuntan tal cual y lo que se lea en ellos se cita con `section`, sin `quote`.
 
-   En local se puede usar Claude Code en su lugar con `--ai-provider=claude`.
+   Solo se guardan las respuestas válidas, con un informe en `docs/agent-reports/daily/`. `--no-ai` hace todo lo que no necesita IA y marca como fallidas las fechas que sí la necesitan.
+4. **Publicar.** `merge` reúne en `data/processed/tenders.json` solo las fechas que pasan `audit`. Para que la web publicada cambie hay que hacer commit y push a `master` (Cloudflare Pages despliega cada push).
+5. **Si una fecha falla**, por ejemplo porque una fuente no responde o la IA no termina, no se publica y se vuelve a intentar en la siguiente ejecución.
 
-   Después, el workflow rechaza cualquier cambio fuera de los datos de las fechas procesadas.
-4. **Publicar.** `merge` publica solo las fechas que pasan `audit`. El commit a `master` dispara el despliegue de Cloudflare Pages. Se versionan los JSON de la fecha, pero no el texto extraído ni las páginas renderizadas, que son regenerables.
-5. **Si una fecha falla**, por ejemplo porque una fuente no responde o la IA no termina, no se publica. Se reintenta en la siguiente ejecución, el job sale en rojo y GitHub avisa por correo.
-
-La cabecera de la web muestra el estado, leído de `data/processed/daily-status.json` al compilar. Indica:
-- que la actualización está activa;
-- la última revisión, con las licitaciones nuevas o «sin licitaciones nuevas»;
-- si hubo incidencias.
-
-Las estadísticas y la metodología indican las fechas cubiertas.
-
-**Credenciales.** En GitHub, *Settings → Secrets and variables → Actions*, hace falta el secreto `GEMINI_API_KEY`, la clave de la API de Gemini que se crea en Google AI Studio (*Get API key*). Hay dos variables opcionales para cambiar de modelo sin tocar el código: `GEMINI_DRAFT_MODEL` y `GEMINI_VERIFY_MODEL`. Antes de procesar nada, el pipeline comprueba que la clave funciona y que los dos modelos existen.
-
-Sin el secreto, el job se detiene al principio con un error que lo explica y no toca nada. La web sigue mostrando la última revisión real y GitHub avisa por correo. En local, `pnpm run daily --no-ai` hace todo lo que no necesita IA y marca como fallidas las fechas que sí la necesitan.
+El resultado de la última ejecución queda en `data/processed/daily-status.json` y se imprime al terminar. Las estadísticas y la metodología de la web indican las fechas cubiertas.
 
 ### Contrato de datos
 

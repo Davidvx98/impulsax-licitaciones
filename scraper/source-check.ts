@@ -1,4 +1,4 @@
-import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { euskadiItem, euskadiNoticeKey, readEuskadiNotices, ticSignal } from './blocked-sources.ts';
 import { PATHS, processedDirFor, toRepoRelative } from './config.ts';
@@ -169,7 +169,5 @@ export async function run({ args, db, log, runId }: CommandContext): Promise<num
     `- ${s.id}: ${s.status === 'ok' ? `${s.items.length} anuncios, ${s.items.filter((i) => i.placsp_key === null).length} sin coincidencia local, ${s.items.filter((i) => i.review).length} con señal TIC para revisar.` : s.note}`),
     '', `Informe: ${toRepoRelative(file)}`, ''];
   process.stdout.write(`${lines.join('\n')}\n`);
-  const summary = process.env['GITHUB_STEP_SUMMARY'];
-  if (summary) appendFileSync(summary, `${lines.join('\n')}\n`);
   return results.some((result) => result.status === 'failed') ? 1 : 0;
 }

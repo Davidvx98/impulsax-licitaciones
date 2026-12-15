@@ -1297,8 +1297,8 @@ export const DatasetSchema = z
 export type Dataset = z.infer<typeof DatasetSchema>;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Daily update status (data/processed/daily-status.json, written by scraper/daily/run.ts
-// after each run of the GitHub Actions cron and shown in the header of the web)
+// Daily update status (data/processed/daily-status.json, written by scraper/daily/run.ts after
+// each local run of `pnpm run daily`; D-030: no scheduled cron, not shown in the web)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const DAILY_DATE_OUTCOMES = ['new', 'none', 'failed'] as const;
@@ -1327,17 +1327,8 @@ export type DailyDateResult = z.infer<typeof DailyDateResultSchema>;
 
 export const DailyStatusSchema = z
   .strictObject({
-    schema_version: z.literal('1'),
-    schedule: z.strictObject({
-      /** Local time of the cron, HH:MM. */
-      local_time: z.string().regex(/^\d{2}:\d{2}$/),
-      timezone: z.literal('Europe/Madrid'),
-      /** Repository path of the workflow. */
-      workflow: NonEmpty,
-    }),
-    /** Day the automatic update was set up. */
-    enabled_since: IsoDateSchema,
-    /** null → scheduled but never run yet. */
+    schema_version: z.literal('2'),
+    /** null → never run yet. */
     last_run: z
       .strictObject({
         started_at: IsoDateTimeSchema,

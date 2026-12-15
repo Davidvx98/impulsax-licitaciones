@@ -15,6 +15,10 @@ FASE_ACTUAL: 11
 
 ## ▶ SIGUIENTE PASO
 
+**15/12/2026 · Petición del usuario:** «Elimina el actions del repo y de la carpeta, no lo vamos a usar, y cambia el destino de esto a proyectos más pequeños […] para mi persona y ya no para una empresa».
+- [x] **D-030 · Fuera GitHub Actions.** Workflow desactivado en GitHub (`gh workflow disable`, sin ejecuciones en curso) y `.github/workflows/daily-update.yml` borrado. `pnpm run daily` sigue como comando local. Se quitan el panel «Actualización automática diaria · 08:00» de la cabecera y el código que solo servía al job. Verificado: typecheck 0/0/0, 333/333 tests y build sin el panel.
+- [ ] **Cambio de objetivo (D-031).** Pendiente; ver más abajo cuando esté hecho.
+
 - [x] **D-029 · Tema oscuro por defecto.** El interruptor sol/luna está bajo los filtros y ya no está en la cabecera. Verificado en Chrome, con TypeScript, las 333 pruebas y la compilación. Pendiente de commit.
 - [x] **Gemini · Reanudar desde los borradores guardados.** Si falla la verificación, la siguiente pasada comprueba los borradores contra el registro o los pliegos vigentes y pide a Gemini solo los que falten o sean inválidos. Se sigue exigiendo verificación para completar el expediente. Verificado con 332 pruebas, TypeScript y compilación.
 - [~] **Pasada completa del 30/11.** La [ejecución manual con Gemini](https://github.com/Davidvx98/impulsax-licitaciones/actions/runs/46431413217) procesa las fechas pendientes del 25 al 27/11. Su resultado queda en GitHub Actions y en `data/processed/daily-status.json`. La ejecución se lanzó antes de la corrección de reanudación.
@@ -449,6 +453,12 @@ Historial de la sesión 4:
   - **Por defecto.** La página se sirve con `<html data-theme="dark">`, `color-scheme` oscuro y `theme-color` negro, así que es oscura también sin JavaScript. Al imprimir sigue siendo clara (los tokens oscuros solo se aplican en pantalla).
   - **Elección.** Solo se guarda `impulsax-theme = "light"`. Cualquier otro valor, incluido el `"dark"` que guardaba D-024, deja el oscuro. El script en línea de `BaseLayout.astro` aplica el claro guardado antes del primer pintado.
   - **Interruptor.** `ThemeToggle.astro` tiene dos botones con `aria-pressed`, «Claro» (sol) y «Oscuro» (luna). Está bajo los filtros, en la columna lateral, o al final de la página si no hay datos. Se quita el botón «Versión negra» de la cabecera. La columna lateral fija se desplaza entera, filtros e interruptor juntos.
+- D-030 (2026-12-15, petición del usuario: «elimina el actions del repo y de la carpeta, no lo vamos a usar») **Sin GitHub Actions ni tarea programada.** Sustituye la parte de D-022 y D-023 que ejecutaba el diario en GitHub.
+  - El workflow se desactivó en GitHub antes de borrar el archivo, para que no arrancara otra pasada. El historial de ejecuciones sigue en GitHub; el secreto `GEMINI_API_KEY` del repositorio ya no lo usa nada y lo puede borrar el usuario.
+  - `pnpm run daily` se conserva como comando local (Gemini con `GEMINI_API_KEY` en el entorno, o Claude Code con `--ai-provider=claude`). Ya no lee variables de GitHub ni escribe el resumen del job.
+  - `DailyStatusSchema` pasa a la versión 2, sin `schedule` ni `enabled_since`. `data/processed/daily-status.json` se migró quitando esos dos campos; el resto queda igual.
+  - La web ya no muestra el panel de actualización automática (`Header.astro`) y se borra `src/lib/daily-status.ts`. La fecha de los datos sigue en las estadísticas y en el pie.
+  - Los 14 commits de datos que publicó el cron entre el 25/11 y el 13/12 se integraron en local antes del cambio (fast-forward, solo `data/processed`, `data/exports` y `docs/agent-reports/daily`).
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -481,6 +491,16 @@ Historial de la sesión 4:
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-12-15 01:05 · Opus 5.5, VSCode · D-030: GitHub Actions desactivado y borrado, panel de la cabecera retirado, `daily` como comando local y `DailyStatusSchema` v2. typecheck 0/0/0, 333/333 tests y build OK.
+- 2026-11-30 16:40 · Opus 5.5, app de escritorio · Montaje del vídeo, en `C:\Users\lPent\Videos\Impulsax\montaje\`:
+  - `pantalla-editada.mp4`: la grabación en una ventana con sombra sobre un degradado. A petición del usuario («demasiado movimiento marea»), la cámara se redujo a tres zooms de encuadre fijo y una panorámica lenta: 19 s de movimiento en 7 desplazamientos, frente a 64 s en 25 de la versión anterior.
+  - 20 rótulos ProRes 4444 con alfa: presentación, capítulos, apartados 1/9–9/9, avisos de IA y de los pliegos, fundido y cierre.
+  - `impulsax-video-montado.mp4`: todo compuesto con la narración (los 15 cortes del Timeline 1), con 4392 fotogramas comprobados.
+  - `impulsax-montaje.lua`, en Workspace › Scripts de DaVinci. Crea «Impulsax - montaje final» sin tocar «Timeline 1».
+
+  La versión gratuita de DaVinci no admite control externo, así que el script lo lanza el usuario. Una segunda grabación a 1440p se descartó porque el equipo estaba en uso durante la grabación.
+- 2026-11-30 16:15 · Opus 5.5, app de escritorio · Vídeo: recorrido de la web grabado con OBS (perfil y colección aparte, «Impulsax video»), sincronizado con la línea de tiempo de DaVinci. Resultado en `C:\Users\lPent\Videos\Impulsax\impulsax-pantalla-sincronizada.mp4` (1920×1080, 24 fps, 4392 fotogramas, sin audio; el fotograma 0 = 01:00:00:00). La toma 7 se regrabó y se empalmó en el fotograma 3993, porque en la primera toma otra ventana tapó el navegador desde 2:46,375. La configuración de OBS del usuario se dejó como estaba.
+- 2026-11-30 16:00 · Opus 5.5, app de escritorio · Vídeo explicativo: [lista de tomas](tomas-video-impulsax.md) para grabar la web al ritmo del audio ya montado. Los tiempos salen de la línea de tiempo de DaVinci «New Project 2» (15 cortes de `Recording.mp3`, 3:02,9 a 24 fps) y de una transcripción local con faster-whisper large-v3. Buscador, contador y «Limpiar filtros» comprobados en la web publicada a 1920×1080. No se tocó código ni datos.
 - 2026-11-30 15:25 · Opus 5.5, VSCode · D-029: tema oscuro por defecto e interruptor sol/luna bajo los filtros. typecheck 0/0/0, 333/333 tests y build OK. Comprobado en Chrome sin interfaz a 1440 y 390 px: entra en oscuro, el sol pasa a claro y se mantiene al recargar, la luna vuelve a oscuro y borra la preferencia. No se tocó `README.md`, que tenía cambios de otra sesión.
 - 2026-11-30 · Codex · Revisados los registros de Gemini. Confirmados juicios verificados y errores de red, 503 y 429 en una pasada anterior. El diario retoma la verificación con los borradores válidos guardados. 332/332 pruebas, TypeScript y compilación correctos.
 - 2026-11-30 · Codex · D-028. Consulta automatizada de tres fuentes, pasada del 24 al 30/11, identificación de RTVA y corrección del checkout en GitHub Actions.

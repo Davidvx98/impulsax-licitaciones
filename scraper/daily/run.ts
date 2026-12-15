@@ -2,8 +2,7 @@
  * `pnpm run daily --max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--ai-provider=gemini|claude] [--trigger=schedule|manual|local]`
  * `pnpm run merge`
  *
- * Daily update, run by the GitHub Actions cron at 08:00 Europe/Madrid
- * (.github/workflows/daily-update.yml), also runnable by hand:
+ * Daily update, run by hand on this machine (D-030: there is no scheduled cron any more):
  *  1. Plans the dates: yesterday plus any missed day (core.ts › planDates). Nothing pending →
  *     nothing is downloaded and the run ends as `up_to_date`.
  *  2. For each date runs the pipeline steps in their own processes: scrape → classify →
@@ -16,12 +15,11 @@
  *         Sonnet supervises, Haiku drafts) with restricted tools.
  *     A date with no candidate never calls the AI ("descansa").
  *  3. `merge` rebuilds data/processed/tenders.json from the accepted dates (datasets.ts).
- *  4. Writes data/processed/daily-status.json (header of the web) and, in GitHub Actions,
- *     the job summary and the step outputs.
+ *  4. Writes data/processed/daily-status.json and prints a summary.
  * Exit 1 if any date failed (it is retried in the next run); its data is never published.
  */
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DailyStatusSchema, formatSchemaError, type DailyDateResult, type DailyStatus } from '../../src/lib/schema.ts';
 import { PATHS, ROOT_DIR, toRepoRelative } from '../config.ts';
@@ -31,7 +29,7 @@ import { COMMAND_FLAGS } from '../lib/flags.ts';
 import { writeJsonAtomic } from '../lib/fs.ts';
 import type { Logger } from '../lib/log.ts';
 import type { CommandContext } from '../main.ts';
-import { dateResult, nextStatus, planDates, publicationResults, shortDate, summaryMarkdown } from './core.ts';
+import { dateResult, nextStatus, planDates, publicationResults, summaryMarkdown } from './core.ts';
 import { acceptanceProblem, acceptedDates, loadDatedDataset, rebuildMainDataset } from './datasets.ts';
 import { DEFAULT_DRAFT_MODEL, DEFAULT_VERIFY_MODEL, GeminiClient, type GeminiLike } from './gemini.ts';
 import { geminiAnalyze, geminiClassify, type TaskOutcome } from './gemini-tasks.ts';
@@ -45,9 +43,9 @@ const MINUTE_MS = 60_000;
 /** Longest a single AI session (Claude) or task (Gemini) may run. */
 const AGENT_TIMEOUT_MS = 120 * MINUTE_MS;
 /**
- * Time budget of a whole run (the workflow job allows 330 min): no new date starts in its last
- * 45 minutes and no Claude session outlives it, so there is always time to merge, write the
- * status and publish. Override with DAILY_TIME_BUDGET_MIN.
+ * Time budget of a whole run: no new date starts in its last 45 minutes and no Claude session
+ * outlives it, so there is always time to merge and write the status. Override with
+ * DAILY_TIME_BUDGET_MIN.
  */
 const DEFAULT_TIME_BUDGET_MIN = 280;
 const LAST_DATE_MARGIN_MS = 45 * MINUTE_MS;
@@ -67,8 +65,7 @@ export function venvPython(platform: NodeJS.Platform = process.platform): string
  * CLI arguments of the headless Claude session. The prompt goes through stdin. Tools are
  * restricted: read anywhere in the project, write only the AI files of the date and its
  * report, run only the validation command of the step (and the page renderer for analyze).
- * No network tools. Anything else is denied (`dontAsk`), and the workflow also rejects any
- * change outside the expected paths before committing.
+ * No network tools. Anything else is denied (`dontAsk`).
  */
 export function agentArgs(kind: AgentKind, date: string, maxBudget: number, options: { python?: string; maxUsd?: string } = {}): string[] {
   const dir = `data/processed/${date}`;
@@ -269,15 +266,11 @@ export function geminiModels(env: NodeJS.ProcessEnv): { draft: string; verify: s
 export function aiConfig(provider: AiProvider, enabledFlag: boolean, env: NodeJS.ProcessEnv, deadline: number, log?: Logger): AiConfig {
   const bin = env['CLAUDE_BIN']?.trim() || 'claude';
   const maxUsd = env['DAILY_AI_MAX_USD']?.trim() || undefined;
-  const inCi = env['GITHUB_ACTIONS'] === 'true';
   const base = { provider, bin, maxUsd, deadline };
-  if (!enabledFlag) {
-    const reason = inCi ? 'falta el secreto GEMINI_API_KEY en GitHub' : 'desactivada con --no-ai';
-    return { ...base, enabled: false, reason };
-  }
+  if (!enabledFlag) return { ...base, enabled: false, reason: 'desactivada con --no-ai' };
   if (provider === 'gemini') {
     const apiKey = env['GEMINI_API_KEY']?.trim() ?? '';
-    if (apiKey === '') return { ...base, enabled: false, reason: inCi ? 'falta el secreto GEMINI_API_KEY en GitHub' : 'falta la variable de entorno GEMINI_API_KEY' };
+    if (apiKey === '') return { ...base, enabled: false, reason: 'falta la variable de entorno GEMINI_API_KEY' };
     const client = new GeminiClient({
       apiKey,
       onRetry: ({ attempt, waitMs, reason }) => {
@@ -295,34 +288,6 @@ function timeBudgetMs(env: NodeJS.ProcessEnv): number {
   return (Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_TIME_BUDGET_MIN) * MINUTE_MS;
 }
 
-function triggerFrom(env: NodeJS.ProcessEnv): (typeof TRIGGERS)[number] {
-  if (env['GITHUB_EVENT_NAME'] === 'schedule') return 'schedule';
-  if (env['GITHUB_EVENT_NAME'] === 'workflow_dispatch') return 'manual';
-  return 'local';
-}
-
-function githubOutputs(status: DailyStatus, attemptedDates: readonly string[]): void {
-  const run = status.last_run;
-  if (run === null) return;
-  const summaryFile = process.env['GITHUB_STEP_SUMMARY'];
-  if (summaryFile) appendFileSync(summaryFile, summaryMarkdown(status));
-  const outputFile = process.env['GITHUB_OUTPUT'];
-  if (outputFile) {
-    const dates = run.dates.map((r) => shortDate(r.date)).join(', ');
-    const found = run.dates.reduce((a, r) => a + r.selected + r.review, 0);
-    const title =
-      run.outcome === 'new'
-        ? `Actualización diaria: ${found} licitación(es) nueva(s) (${dates})`
-        : run.outcome === 'none'
-          ? `Actualización diaria: sin licitaciones nuevas (${dates})`
-          : run.outcome === 'up_to_date'
-            ? 'Actualización diaria: sin fechas pendientes'
-            : `Actualización diaria con incidencias (${dates})`;
-    // `dates` (ISO, space-separated) bounds what the workflow lets change before committing.
-    appendFileSync(outputFile, `outcome=${run.outcome}\ndates=${attemptedDates.join(' ')}\ncommit_title=${title}\n`);
-  }
-}
-
 /** `pnpm run daily` */
 export async function run(ctx: CommandContext): Promise<number> {
   const { args, log } = ctx;
@@ -330,7 +295,7 @@ export async function run(ctx: CommandContext): Promise<number> {
   const maxBudget = requireMaxBudget(args);
   const explicit = getDate(args);
   const maxDates = getInt(args, 'max-dates', { min: 1, max: 10 });
-  const trigger = getEnum(args, 'trigger', TRIGGERS) ?? triggerFrom(process.env);
+  const trigger = getEnum(args, 'trigger', TRIGGERS) ?? 'local';
   const start = Date.now();
   const deadline = start + timeBudgetMs(process.env);
   const provider = getEnum(args, 'ai-provider', AI_PROVIDERS) ?? 'gemini';
@@ -345,7 +310,6 @@ export async function run(ctx: CommandContext): Promise<number> {
 
   const results: DailyDateResult[] = [];
   const supplementalDate = explicit ?? addDays(today, -1);
-  const attemptedDates = new Set([supplementalDate]);
   checkSupplemental(supplementalDate, maxBudget, log);
   for (const date of dates) {
     // A date not started stays pending and is planned again in the next run.
@@ -355,7 +319,6 @@ export async function run(ctx: CommandContext): Promise<number> {
       results.push(dateResult(date, null, 'Fecha aplazada por falta de tiempo en esta ejecución'));
       continue;
     }
-    attemptedDates.add(date);
     results.push(await processDate(date, maxBudget, ai, log));
   }
 
@@ -369,7 +332,6 @@ export async function run(ctx: CommandContext): Promise<number> {
   const status = nextStatus(readDailyStatus(), { startedAt, finishedAt: toZonedDateTime(new Date()), trigger, results: publishedResults });
   const parsed = DailyStatusSchema.parse(status);
   await writeJsonAtomic(DAILY_STATUS_PATH, parsed);
-  githubOutputs(parsed, [...attemptedDates]);
   process.stdout.write(summaryMarkdown(parsed));
   log.info('daily: fin', { outcome: parsed.last_run?.outcome, results: publishedResults });
   const outcome = parsed.last_run?.outcome;

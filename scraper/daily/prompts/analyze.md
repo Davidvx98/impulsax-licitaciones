@@ -1,4 +1,4 @@
-Ejecución automática de la actualización diaria de Impulsax (GitHub Actions, sin nadie delante). Tarea acotada: **análisis de los pliegos de las licitaciones publicadas el {{DATE}}**.
+Ejecución automática de la actualización diaria (sin nadie delante). Tarea acotada: **análisis de los pliegos de las licitaciones publicadas el {{DATE}}**.
 
 ## Reglas de esta ejecución
 

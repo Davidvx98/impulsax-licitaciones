@@ -18,7 +18,6 @@ import SourceAudit from '../components/SourceAudit.astro';
 import TenderCard from '../components/TenderCard.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { loadDailyStatus } from '../lib/daily-status.ts';
 import { DEFAULT_DATASET_PATH, loadDataset } from '../lib/data.ts';
 import { buildFilterOptions } from '../lib/filter-options.ts';
 import { formatDateRanges, formatDateTime } from '../lib/format.ts';
@@ -40,7 +39,6 @@ const ordered = sortRecords(records, DEFAULT_SORT, buildNow);
 const statusLabels = new Map(dataset === null ? [] : dataset.tenders.map((t) => [t.basic.status.code, t.basic.status.label] as const));
 const options = buildFilterOptions(records, statusLabels);
 const stats = dataset === null ? null : computeStats(dataset);
-const daily = loadDailyStatus();
 const coveredDates = dataset === null ? [] : datasetDates(dataset.meta);
 const description =
   dataset === null
@@ -48,7 +46,7 @@ const description =
     : `Licitaciones publicadas ${coveredDates.length === 1 ? `el ${formatDateRanges(coveredDates)}` : `en ${formatDateRanges(coveredDates)}`} con presupuesto sin IVA inferior a ${dataset.meta.max_budget} €: fichas, baremos, dificultad y fuentes oficiales.`;
 ---
 <BaseLayout title={TITLE} description={description}>
-  <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} daily={daily} />
+  <Header title={TITLE} subtitle={SUBTITLE} stats={stats} maxBudget={dataset?.meta.max_budget ?? null} />
 
   <main id="contenido" class="container main">
     {

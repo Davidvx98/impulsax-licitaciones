@@ -148,7 +148,7 @@ describe('cliente REST de Gemini', () => {
 
 describe('configuración de la IA del diario', () => {
   it('Gemini sin clave queda desactivado con un motivo claro; con clave usa los modelos indicados', () => {
-    const off = aiConfig('gemini', true, { GITHUB_ACTIONS: 'true' }, 0);
+    const off = aiConfig('gemini', true, {}, 0);
     assert.equal(off.enabled, false);
     assert.match(off.reason, /GEMINI_API_KEY/);
     const on = aiConfig('gemini', true, { GEMINI_API_KEY: KEY, GEMINI_VERIFY_MODEL: 'otro-modelo' }, 0);

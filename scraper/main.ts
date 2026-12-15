@@ -98,7 +98,7 @@ export const COMMANDS: readonly CommandSpec[] = [
     name: 'daily',
     phase: 11,
     summary:
-      'Actualización diaria (cron de GitHub Actions a las 08:00): procesa ayer y los días que falten, pide los juicios de IA (Gemini por defecto; Claude Code con --ai-provider=claude) solo si hay candidatas, publica con merge y escribe data/processed/daily-status.json.',
+      'Actualización diaria, a mano: procesa ayer y los días que falten, pide los juicios de IA (Gemini por defecto; Claude Code con --ai-provider=claude) solo si hay candidatas, publica con merge y escribe data/processed/daily-status.json.',
     usage: '--max-budget=N [--date=AAAA-MM-DD] [--max-dates=N] [--no-ai] [--ai-provider=gemini|claude] [--trigger=schedule|manual|local]',
     load: async () => (await import('./daily/run.ts')).run,
   },

@@ -1,21 +1,14 @@
 /**
- * Daily update (GitHub Actions cron at 08:00 Europe/Madrid, `.github/workflows/daily-update.yml`).
+ * Daily update (`pnpm run daily`, run by hand; D-030: no scheduled cron).
  * Pure logic, no I/O, so it can be unit-tested:
  * - planDates: which publication dates this run processes (yesterday plus any missed day);
  * - mergeDatasets: the accumulated dataset (data/processed/tenders.json) built from the
  *   per-date ones (data/processed/<date>/tenders.json);
- * - dateResult / runOutcome / nextStatus: what data/processed/daily-status.json (and the
- *   header panel of the web) reports.
+ * - dateResult / runOutcome / nextStatus: what data/processed/daily-status.json reports.
  */
 import { addDays } from '../lib/dates.ts';
 import type { Audit, DailyDateResult, DailyRunOutcome, DailyStatus, Dataset, ExcludedTender, Tender } from '../../src/lib/schema.ts';
 
-/** Local time of the cron (the workflow uses the same value with `timezone: Europe/Madrid`). */
-export const DAILY_LOCAL_TIME = '08:00';
-export const DAILY_TIMEZONE = 'Europe/Madrid';
-export const DAILY_WORKFLOW = '.github/workflows/daily-update.yml';
-/** Day the automatic update was set up (shown in the header). */
-export const DAILY_ENABLED_SINCE = '2026-11-30';
 /** First publication date the daily update covers: the day after the original analysis (24/11). */
 export const DAILY_SINCE = '2026-11-25';
 /** A missed day is retried for at most this many days back from yesterday. */
@@ -36,8 +29,8 @@ export interface PlanOptions {
 }
 
 /**
- * Dates to process, oldest first. Yesterday is the target (a full day of publications by
- * 08:00); missed days inside the lookback window are retried, the most recent first, up to
+ * Dates to process, oldest first. Yesterday is the target (a full day of publications);
+ * missed days inside the lookback window are retried, the most recent first, up to
  * `maxDates` per run. Today is never included: its publications are not complete yet.
  */
 export function planDates(o: PlanOptions): string[] {
@@ -193,9 +186,7 @@ export function nextStatus(previous: DailyStatus | null, run: RunInfo): DailySta
     }
   }
   return {
-    schema_version: '1',
-    schedule: { local_time: DAILY_LOCAL_TIME, timezone: DAILY_TIMEZONE, workflow: DAILY_WORKFLOW },
-    enabled_since: previous?.enabled_since ?? DAILY_ENABLED_SINCE,
+    schema_version: '2',
     last_run: {
       started_at: run.startedAt,
       finished_at: run.finishedAt,
@@ -207,18 +198,16 @@ export function nextStatus(previous: DailyStatus | null, run: RunInfo): DailySta
   };
 }
 
-/** Initial status, committed with the workflow: scheduled, not run yet. */
+/** Status before the first run. */
 export function initialStatus(): DailyStatus {
   return {
-    schema_version: '1',
-    schedule: { local_time: DAILY_LOCAL_TIME, timezone: DAILY_TIMEZONE, workflow: DAILY_WORKFLOW },
-    enabled_since: DAILY_ENABLED_SINCE,
+    schema_version: '2',
     last_run: null,
     last_new: null,
   };
 }
 
-/** Markdown for $GITHUB_STEP_SUMMARY (Spanish, it is read by people). */
+/** Summary printed at the end of a run (Spanish, it is read by people). */
 export function summaryMarkdown(status: DailyStatus): string {
   const run = status.last_run;
   if (run === null) return '## Actualización diaria\n\nTodavía no se ha ejecutado.\n';

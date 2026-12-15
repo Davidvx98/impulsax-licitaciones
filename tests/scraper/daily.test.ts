@@ -1,6 +1,6 @@
 /**
  * Daily update (scraper/daily): date planning, accumulated dataset, acceptance by audit,
- * status of the header and the restricted headless Claude session. No network, no AI.
+ * run status and the restricted headless Claude session. No network, no AI.
  */
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
 import {
-  DAILY_ENABLED_SINCE,
   dateResult,
   initialStatus,
   MERGED_DISCARDED_LOG_PATH,
@@ -211,14 +210,14 @@ describe('aceptación por auditoría y merge', () => {
   });
 });
 
-describe('estado diario (cabecera de la web)', () => {
-  const run = (results: ReturnType<typeof dateResult>[]) => ({ startedAt: '2026-12-01T08:00:05+01:00', finishedAt: '2026-12-01T08:20:00+01:00', trigger: 'schedule' as const, results });
+describe('estado de la actualización diaria', () => {
+  const run = (results: ReturnType<typeof dateResult>[]) => ({ startedAt: '2026-12-01T08:00:05+01:00', finishedAt: '2026-12-01T08:20:00+01:00', trigger: 'local' as const, results });
 
   it('el estado inicial es válido y dice que aún no se ha ejecutado', () => {
     const s = DailyStatusSchema.parse(initialStatus());
     assert.equal(s.last_run, null);
-    assert.equal(s.enabled_since, DAILY_ENABLED_SINCE);
-    assert.equal(s.schedule.local_time, '08:00');
+    assert.equal(s.schema_version, '2');
+    assert.equal('schedule' in s, false);
   });
 
   it('resultado por fecha: nuevas, ninguna o fallo con su motivo', () => {
@@ -255,7 +254,7 @@ describe('estado diario (cabecera de la web)', () => {
     assert.equal(runOutcome(publicationResults([], blocked)), 'failed');
   });
 
-  it('la cabecera conserva la fecha más reciente y muestra solo los conteos de ese día', () => {
+  it('el estado conserva la fecha más reciente y solo los conteos de ese día', () => {
     const first = dateResult('2026-11-25', datasetOn('2026-11-25', [tenderOn('2026-11-25', 'a')]));
     const later = dateResult('2026-11-29', datasetOn('2026-11-29', [], [tenderOn('2026-11-29', 'b')]));
     const initial = nextStatus(null, run([later, first]));
