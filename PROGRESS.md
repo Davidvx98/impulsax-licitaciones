@@ -22,13 +22,12 @@ FASE_ACTUAL: 11
 - [x] **D-033 · `scrape --rescope` y datos a 2.000 €.** Las 19 fechas extraídas se volvieron a filtrar sin peticiones. El 11, 13 y 14/12 se extrajeron de nuevo. `merge` publica 15 fechas (24/11, 28–29/11 y 03–14/12): **1 seleccionada** y 16 excluidas.
   - **La seleccionada es Enwesa Operaciones (Cantabria), `51/2026`, «Servicio Mantenimiento Pagina Web».** Presupuesto: 1.750 € sin IVA y 2.117,50 € con IVA, para 6 meses. Cierre: **21/12/2026 a las 11:00**. Valoración IA: «difícil para una persona sola». El PCAP (pág. 3) exige la certificación ISO 15504 SPICE «o equivalente» y un volumen de negocios de 2.625 € en uno de los tres últimos ejercicios. [Expediente oficial](https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Dd%2F5rywWxkycTfjQf3USOg%3D%3D)
   - Verificado: typecheck 0/0/0, 341/341 tests y build OK. En Chrome emulado por CDP no hay desbordamiento horizontal a 320, 390, 768 ni 1440 px. Audit sin errores en las 15 fechas publicadas.
-  - **Commit local, sin push**: pendiente de que el usuario confirme si se publica (cada push a `master` despliega en Cloudflare Pages).
+  - Subido a `master` en 754e4eb tras la confirmación del usuario. Cloudflare Pages lo despliega.
 
 **Siguiente, en este orden:**
-1. Preguntar al usuario si sube el cambio a GitHub, lo que despliega la web.
-2. Revisar cada día con `pnpm run daily --max-budget=2000 --ai-provider=claude` (o `gemini` con `GEMINI_API_KEY` en el entorno) y, después, `pnpm run build`.
-3. P-009: el feed 1044 no publica nada desde el 09/12. Vigilarlo y usar `source-check` y `blocked-sources` para las plataformas autonómicas.
-4. Opcional: completar el 25, 26, 27 y 30/11 y el 01 y 02/12 (ver P-010). A 2.000 € solo tienen contratos menores ya resueltos y licencias, así que no hay ninguna oportunidad abierta.
+1. Revisar cada día con `pnpm run daily --max-budget=2000 --ai-provider=claude` (o `gemini` con `GEMINI_API_KEY` en el entorno) y, después, `pnpm run build`.
+2. P-009: el feed 1044 no publica nada desde el 09/12. Vigilarlo y usar `source-check` y `blocked-sources` para las plataformas autonómicas.
+3. Opcional: completar el 25, 26, 27 y 30/11 y el 01 y 02/12 (ver P-010). A 2.000 € solo tienen contratos menores ya resueltos y licencias, así que no hay ninguna oportunidad abierta.
 
 ---
 
@@ -535,7 +534,7 @@ Historial de la sesión 4:
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
-- 2026-12-15 01:30 · Opus 5.5, VSCode · D-031 a D-033: objetivo de 2.000 € para una persona autónoma, aviso `solo_bidder`, `scrape --rescope`, límite incluido y nombre nuevo. Datos reconstruidos (15 fechas publicadas, 1 seleccionada: Enwesa). Agentes: Haiku (2 borradores) y Sonnet (2 verificaciones). typecheck 0/0/0, 341/341 tests, build OK y sin desbordamiento a 320–1440 px. Commit local, sin push.
+- 2026-12-15 01:30 · Opus 5.5, VSCode · D-031 a D-033: objetivo de 2.000 € para una persona autónoma, aviso `solo_bidder`, `scrape --rescope`, límite incluido y nombre nuevo. Datos reconstruidos (15 fechas publicadas, 1 seleccionada: Enwesa). Agentes: Haiku (2 borradores) y Sonnet (2 verificaciones). typecheck 0/0/0, 341/341 tests, build OK y sin desbordamiento a 320–1440 px. Subido a `master` (754e4eb) a petición del usuario.
 - 2026-12-15 01:05 · Opus 5.5, VSCode · D-030: GitHub Actions desactivado y borrado, panel de la cabecera retirado, `daily` como comando local y `DailyStatusSchema` v2. typecheck 0/0/0, 333/333 tests y build OK.
 - 2026-11-30 16:40 · Opus 5.5, app de escritorio · Montaje del vídeo, en `C:\Users\lPent\Videos\Impulsax\montaje\`:
   - `pantalla-editada.mp4`: la grabación en una ventana con sombra sobre un degradado. A petición del usuario («demasiado movimiento marea»), la cámara se redujo a tres zooms de encuadre fijo y una panorámica lenta: 19 s de movimiento en 7 desplazamientos, frente a 64 s en 25 de la versión anterior.
