@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-14",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:22:08.357Z",
-  "run_id": 395,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:20.660Z",
+  "run_id": 482,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 5,
+  "count": 7,
   "items": [
     {
       "key": "placsp-643-21025378",
@@ -94,8 +94,7 @@
       "key": "placsp-643-21061686",
       "section": "review",
       "review_flags": [
-        "rectification_on_date",
-        "lot_below_threshold"
+        "rectification_on_date"
       ],
       "feed": "643",
       "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=W0mrogolr7P%2Fa9DgO%2BoYKQ%3D%3D",
@@ -182,6 +181,70 @@
         "subcategories": [
           "mantenimiento_evolutivo"
         ]
+      }
+    },
+    {
+      "key": "placsp-643-21110933",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1SuBm5M5Zw9eKgd8LfVV9g%3D%3D",
+      "folder_id": "4719/2026",
+      "contracting_body": "Junta de Gobierno Local del Ayuntamiento de Onil",
+      "title": "Contratación del desarrollo y puesta en funcionamiento de una plataforma de comunicación con el ciudadano en temas medioambientales a través de las nuevas tecnologías",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "90714100",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "90714600",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "90714500",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "90700000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72000000",
+          "label": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo.",
+          "where": "project"
+        },
+        {
+          "code": "90710000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3262.99,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
       }
     },
     {
@@ -342,6 +405,42 @@
       ],
       "hints": {
         "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21111165",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zDYBoWVlpO7LIx6q1oPaMg%3D%3D",
+      "folder_id": "81/2026",
+      "contracting_body": "Comisión Ejecutiva de la Gerencia de Urbanismo de Sevilla",
+      "title": "Servicio de renovación del mantenimiento durante tres años de 3 licencias de Telerik DevCraft Complete.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72540000",
+          "label": "Servicios de actualización informática.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 8100,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
           "software"
         ],
         "subcategories": []

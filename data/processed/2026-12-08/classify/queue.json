@@ -1,10 +1,98 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-08",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:59.759Z",
-  "run_id": 345,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:14.628Z",
+  "run_id": 476,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 0,
-  "items": []
+  "count": 1,
+  "items": [
+    {
+      "key": "placsp-643-21088983",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FNaH6VJ5rE2FlFRHfEzEaw%3D%3D",
+      "folder_id": "1860835T/2026",
+      "contracting_body": "Alcaldía del Ayuntamiento de Crevillent",
+      "title": "Adquisición de licencias de Windows Server 2025 Datacenter, licencias RDS CAL y licencias Office 2024",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Licencias Windows Server 2025 Datacenter",
+          "budget_without_tax": 27377.56
+        },
+        {
+          "id": "2",
+          "name": "Licencias Rds Cal",
+          "budget_without_tax": 17190.08
+        },
+        {
+          "id": "3",
+          "name": "Licencias Office 2024",
+          "budget_without_tax": 4958.67
+        }
+      ],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "48920000",
+          "label": "Paquetes de software ofimático.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48920000",
+          "label": "Paquetes de software ofimático.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:2"
+        },
+        {
+          "code": "48920000",
+          "label": "Paquetes de software ofimático.",
+          "where": "lot:2"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:3"
+        },
+        {
+          "code": "48920000",
+          "label": "Paquetes de software ofimático.",
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 49526.31,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)",
+        "\\blicencias? (de )?(microsoft|office|windows|adobe|oracle|vmware|autodesk|sap|antivirus|citrix|veeam)\\b (licencias_sin_servicios)",
+        "\\bwindows server\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    }
+  ]
 }

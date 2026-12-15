@@ -1,14 +1,14 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-03",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:41.007Z",
-  "run_id": 320,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:09.859Z",
+  "run_id": 471,
   "accept_drafts": false,
   "counts": {
     "selected": 0,
-    "excluded": 3,
-    "uncertain": 0,
+    "excluded": 14,
+    "uncertain": 4,
     "pending": 0,
     "invalid": 0
   },
@@ -46,6 +46,39 @@
       },
       "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20635740.json",
       "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20963288",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20963288",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata exclusivamente del mantenimiento o renovación de licencias de software (SolmicroERP), sin aportación de servicios de desarrollo, implantación o evolución.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Mantenimiento licencias SolmicroERP_URA_2027_2029"
+          },
+          {
+            "field": "cpv:48440000",
+            "quote": "Paquetes de software de análisis financiero y contabilidad."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-05T17:41:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-20963288.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
       "problems": []
     },
     {
@@ -104,6 +137,448 @@
       },
       "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-1044-21055396.json",
       "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21025378",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "ambiguous_amount"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21025378",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es un acuerdo marco de suministro de sistemas de simulación para el adiestramiento táctico, con CPV de equipos físicos y también de servicios de desarrollo de software. El registro no precisa qué peso tiene cada parte, así que se decide al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME"
+          },
+          {
+            "field": "cpv:72212517",
+            "quote": "Servicios de desarrollo de software de TI."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios de fondo: se mantiene «uncertain», coherente con los juicios verificados del 29/11, el 02/12 y el 14/12 (mismo registro). Rationale reescrita."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21025378.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062372",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062372",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El objeto es el suministro de equipamiento para un espacio de coworking (mobiliario, videovigilancia y equipos informáticos), es decir, principalmente suministro de equipos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de equipamiento para el espacio coworking Zurbarán 360"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062372.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062399",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062399",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "El objeto es consultoría y análisis de necesidades de una aplicación contable, más formación de usuarios, sin desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de consultoría y análisis de las necesidades de la aplicación contable APLINED"
+          },
+          {
+            "field": "cpv:72500000",
+            "quote": "Servicios informáticos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062399.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062417",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062417",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Es un servicio de almacenamiento externo para copias de seguridad, es decir, infraestructura IT sin desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "un servicio de almacenamiento externo para las copias de seguridad"
+          },
+          {
+            "field": "cpv:72317000",
+            "quote": "Servicios de almacenamiento de datos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062417.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062447",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062447",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el arrendamiento y el mantenimiento de una aplicación de tesorería, es decir, una suscripción de producto con mantenimiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de suministro para el arrendamiento y mantenimiento de la aplicación del sistema de procesos de tesorería TAYA"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062447.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062519",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21062519",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El objeto es el mantenimiento integral de un software de contabilidad y gestión con nombre propio (Aplined). El registro no dice quién es el titular del producto ni si el pliego exige ser fabricante o partner, así que no se sabe si es mantenimiento de software que encaja o una licencia/soporte de producto que se excluye (D-011); se decide al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios de mantenimiento integral del Software de Contabilidad y Gestión Aplined."
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "De «yes» a «uncertain»: el registro nombra un producto concreto (Aplined) sin precisar fabricante ni condiciones de habilitación, y ante la duda entre «yes» y «uncertain» el criterio manda «uncertain»."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062519.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062642",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21062642",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es el suministro e instalación de un sistema integral de control de presencia y de portal del empleado. El registro no permite saber si es un producto con licencia o un desarrollo a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro e instalación de un sistema integral de control de presencia y gestión de horarios"
+          },
+          {
+            "field": "cpv:48450000",
+            "quote": "Paquetes de software de contabilización del tiempo o recursos humanos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062642.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062658",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062658",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es la renovación de una licencia de usuario final con mantenimiento de un software de acceso remoto, es decir, licencia con soporte.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de renovación de licencia de usuario final con cobertura de servicios de mantenimiento"
+          },
+          {
+            "field": "cpv:48200000",
+            "quote": "Paquetes de software de conexión en red, Internet e intranet."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062658.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062660",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062660",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el suministro de una versión de un producto de software para 10 usuarios, es decir, licencias.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de versión 17 del software PL/SQL Developer para 10 usuarios"
+          },
+          {
+            "field": "cpv:48611000",
+            "quote": "Paquetes de software de bases de datos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062660.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062876",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062876",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro por lotes de materiales diversos (droguería, fontanería, banderas, defensas, mobiliario) en el que lo único tecnológico es el lote de material informático y equipo de red: suministro de equipos, sin desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro por lotes de: Lote 1: material de droguería"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Motivo de exclusión cambiado de «no_tic» a «hardware», por coherencia con el juicio verificado del 09/12 para el mismo expediente (el registro no ha cambiado)."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062876.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062894",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062894",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un servicio de traducción de textos comerciales e institucionales, sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de traducción para textos de presentaciones comerciales e institucionales"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062894.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062955",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062955",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es el mantenimiento y la explotación de puntos de recarga de vehículos eléctricos, sin desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "mantenimiento y explotación de los puntos de recarga de vehículos eléctricos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062955.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062962",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21062962",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es un servicio de software de gestión policial con mantenimiento, formación y soporte. El registro no dice si se trata de una licencia de producto o de un desarrollo, así que habrá que decidirlo al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicios de software de gestión policial, mantenimiento, formación y soporte"
+          },
+          {
+            "field": "cpv:72211000",
+            "quote": "Servicios de programación de sistemas y «software» de usuario."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21062962.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21063050",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21063050",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el soporte y el mantenimiento de licencias de un producto de SQL Server.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Soporte y mantenimiento de licencias Dbforge studio for sql server standard"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-03/ai/classification/placsp-643-21063050.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
       "problems": []
     }
   ]

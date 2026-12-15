@@ -1,13 +1,13 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-09",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:15:03.451Z",
-  "run_id": 350,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:15.813Z",
+  "run_id": 477,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 1,
+    "selected": 1,
+    "excluded": 9,
     "uncertain": 0,
     "pending": 0,
     "invalid": 0
@@ -44,6 +44,275 @@
         "changes": "Sin cambios"
       },
       "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-1143-21083592.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062195",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21062195",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "exclusion_reason": null,
+        "rationale": "La contratación comprende una plataforma y software como servicio (SaaS) para la gestión y tramitación ciudadana de reservas e inscripciones deportivas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "La prestación del servicio de un software de gestión de reservas, inscripciones en eventos y actividades y alquileres de instalaciones deportivas."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:26:22+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21062195.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062876",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062876",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro por lotes de materiales diversos que en su componente tecnológica incluye únicamente material informático y equipo de red, sin desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro por lotes de: Lote 1: material de droguería; Lote 2: Material de fontanería y saneamiento; Lotee 3: Material informática; Lote 4: banderas; Lote 5: material de defensas; Lote 6: mobiliario de oficina"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:26:22+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21062876.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088409",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088409",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "telecom",
+        "rationale": "El objeto es el suministro de servicios de mensajería vía SMS, que corresponde a conectividad y servicios de telecomunicaciones.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación por el procedimiento negociado sin publicidad del sumnistro de \"SERVICIOS DE MENSAJERÍA VÍA SMS\"."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:26:22+01:00",
+        "changes": "Corregido el motivo de exclusión de licencias_sin_servicios a telecom."
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088409.json",
+      "exclusion_label": "Telecomunicaciones, conectividad o redes",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088414",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088414",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato es de mantenimiento de ascensores y plataformas salvaescaleras, tratándose de instalaciones mecánicas de edificios ajenas al sector TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Mantenimiento preventivo y correctivo de los ascensores y de la plataforma salva escaleras existentes en el edificio sede de la Delegación de Economía y Hacienda en Jaén."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:26:22+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088414.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088433",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088433",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la adquisición de actualizaciones y extensiones de licencias del software comercial FlowJo, sin implicar desarrollo ni servicios técnicos a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de las actualizaciones y extensiones de 25 licencias en red del software de análisis jerárquico de datos obtenidos mediante citometría de flujo, FLOWJO"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:26:22+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088433.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088494",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088494",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto se centra en el diseño, maquetación, edición e impresión de tarjetones de descuento, un servicio gráfico tradicional.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de diseño, maquetación, edición e impresión de los tarjetones de descuento"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:27:59+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088494.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088566",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088566",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Es un suministro y mantenimiento de un sistema de monitorización domiciliaria con componentes de hardware y telecomunicaciones para personas mayores.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de Suministro y Mantenimiento Integral del Sistema de Monitorización Domiciliaria para Personas Mayores en Situación de Soledad No Deseada"
+          },
+          {
+            "field": "cpv:32522000",
+            "quote": "Equipo de telecomunicaciones."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:27:59+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088566.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088781",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088781",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata del suministro de licencias de software (Veeam Data Platform Essentials) con soporte y actualizaciones del fabricante, sin servicios asociados de desarrollo o integración.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación del suministro de 25 licencias Veeam Data Platform Essentials, incluyendo soporte técnico y actualizaciones del fabricante durante cinco años"
+          },
+          {
+            "field": "cpv:48710000",
+            "quote": "Paquetes de software de copia de seguridad o recuperación."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:28:30+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088781.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088971",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088971",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es el suministro y actualización de una base de datos de contenido farmacológico (información sobre medicamentos), sin prestación de servicios de desarrollo informático.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro y actualización de información sobre medicamentos para su integración en los sistemas de información de IBERMUTUA"
+          },
+          {
+            "field": "cpv:48610000",
+            "quote": "Sistemas de bases de datos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-11T01:28:30+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-09/ai/classification/placsp-643-21088971.json",
       "exclusion_label": "El objeto no es tecnológico",
       "problems": []
     }

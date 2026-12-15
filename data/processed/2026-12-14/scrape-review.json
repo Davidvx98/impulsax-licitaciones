@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-12-14",
-  "max_budget": 2000,
+  "max_budget": 15000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-15T00:18:55.941Z",
-  "run_id": 377,
+  "generated_at": "2026-12-15T00:42:00.610Z",
+  "run_id": 421,
   "count": 4,
   "items": [
     {
@@ -414,7 +414,7 @@
         "tax_exclusive_raw": "3237.36",
         "total": 3237.36,
         "estimated": 3237.36,
-        "status": "over",
+        "status": "below",
         "lots": [
           {
             "id": "1",
@@ -429,6 +429,11 @@
         ],
         "lots_below": [
           {
+            "id": "1",
+            "name": "Servicio  de recaudación a través de los cajeros automáticos, web y ventanillas de dichas entidades bancarias, cuaderno 60aeb.",
+            "tax_exclusive": 2250
+          },
+          {
             "id": "2",
             "name": "Servicio de recaudación mediante domiciliación en fase voluntaria de ingresos de vencimiento periódico y notificación colectiva (padrones y listas cobratorias)",
             "tax_exclusive": 816
@@ -441,14 +446,12 @@
       "decision": {
         "section": "review",
         "review_flags": [
-          "rectification_on_date",
-          "lot_below_threshold"
+          "rectification_on_date"
         ],
         "discard_reason": null,
         "notes": [
           "La suma de los lotes (3066 €) no coincide con el presupuesto total (3237.36 €)",
-          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)",
-          "Lotes dentro del límite: 2 (816 €)"
+          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
         ]
       },
       "deleted": null,
@@ -1188,14 +1191,44 @@
         ],
         "lots_below": [
           {
+            "id": "1",
+            "name": "Aparatos Electrodomésticos",
+            "tax_exclusive": 11198.35
+          },
+          {
+            "id": "2",
+            "name": "Armario Secador",
+            "tax_exclusive": 4256.2
+          },
+          {
+            "id": "3",
+            "name": "Taquillas de Jaula de armario",
+            "tax_exclusive": 12768.6
+          },
+          {
             "id": "4",
             "name": "Desfibrilador y Mochila SVB con Trauma",
             "tax_exclusive": 1818.18
           },
           {
+            "id": "5",
+            "name": "Equipos informáticos y Equipamiento de audiovisuales",
+            "tax_exclusive": 5743.8
+          },
+          {
+            "id": "6",
+            "name": "Mobiliario y menaje de cocina",
+            "tax_exclusive": 5743.8
+          },
+          {
             "id": "7",
             "name": "Banco de herramientas equipado con herramientas",
             "tax_exclusive": 1859.5
+          },
+          {
+            "id": "8",
+            "name": "Equipamiento para Gimnasio",
+            "tax_exclusive": 8271.35
           }
         ],
         "lots_without_amount": 0,
@@ -1211,7 +1244,7 @@
         "notes": [
           "Señales negativas registradas (no descartan por sí solas): no_tic, hardware",
           "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)",
-          "Lotes dentro del límite: 4 (1818.18 €), 7 (1859.5 €)"
+          "Lotes dentro del límite: 1 (11198.35 €), 2 (4256.2 €), 3 (12768.6 €), 4 (1818.18 €), 5 (5743.8 €), 6 (5743.8 €), 7 (1859.5 €), 8 (8271.35 €)"
         ]
       },
       "deleted": null,

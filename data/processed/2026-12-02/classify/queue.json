@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-02",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:29.198Z",
-  "run_id": 315,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:08.963Z",
+  "run_id": 470,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 10,
+  "count": 27,
   "items": [
     {
       "key": "placsp-1044-20615592",
@@ -108,6 +108,41 @@
       }
     },
     {
+      "key": "placsp-1044-20881411",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "1044",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758249/es_doc/index.html",
+      "folder_id": "2026/584 MANTENIMIENTO WEB",
+      "contracting_body": "Ayuntamiento de Erriberagoitia/Ribera Alta-Pleno",
+      "title": "Contrato de servicios para la actualización y mantenimiento de la página Web del Ayuntamiento de Ribera Alta",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72413000",
+          "label": "Servicios de diseño de sitios web WWW.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 4132.23,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bpaginas? web\\b (title)",
+        "web (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": []
+      }
+    },
+    {
       "key": "placsp-1044-20997507",
       "section": "review",
       "review_flags": [
@@ -178,6 +213,74 @@
       "negative_hits": [],
       "hints": {
         "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1044-21048177",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "1044",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d1fe3674-efea-4474-84f4-7f60df58f62d/300959101",
+      "folder_id": "LSL-2027-55",
+      "contracting_body": "Logaritme, Serveis Logístics, AIE",
+      "title": "Servei de manteniment preventiu programat i correctiu dels equips servidors i del programari dels CPD de Logaritme",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "50000000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 11600,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "programari (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1044-21048233",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "1044",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/d7fea0d9-e5b8-442c-b33e-201f574fb325/300956180",
+      "folder_id": "CSI-2027-19",
+      "contracting_body": "Consorci Sanitari Integral",
+      "title": "Servei SAAS per l'ús il·limitat de la plataforma i noves versions i millores del producte software OPINAT, del Consorci Sanitari Integral",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 7900,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "\\bplataformas?\\b (title)",
+        "saas (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "saas_integraciones",
           "software"
         ],
         "subcategories": []
@@ -297,6 +400,122 @@
           "software"
         ],
         "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21094113",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=J1Ns%2BWLphsuFQ%2FlhRK79lA%3D%3D",
+      "folder_id": "CNME 57 BIS/2026/321",
+      "contracting_body": "Departamento de Salud Alcoy. Dirección Económica-Gerencia",
+      "title": "Suministro de material informático diverso para el Hospital General Universitario de Alcoi",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 6363.63,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bmaterial(es)? informatico(s)?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21094513",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=H6pD6L5ak6f10HRJw8TEnQ%3D%3D",
+      "folder_id": "202600000074",
+      "contracting_body": "Dirección de la Agencia Estatal Comisión Española para la Lucha Antidopaje en el Deporte (CELAD)",
+      "title": "Adquisición de 25 licencias ADOBE ACROBAT PRO y 1 de ADOBE CREATIVE CLOUD para la Agencia Estatal Comisión Española para la Lucha Antidopaje en el Deporte.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 9090.91,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "cloud (title)"
+      ],
+      "negative_hits": [
+        "\\blicencias? (de )?(microsoft|office|windows|adobe|oracle|vmware|autodesk|sap|antivirus|citrix|veeam)\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "saas_integraciones",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21094590",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=HN%2B5QcPCxXbL1rX3q%2FMAPA%3D%3D",
+      "folder_id": "202600000073",
+      "contracting_body": "Dirección de la Agencia Estatal Comisión Española para la Lucha Antidopaje en el Deporte (CELAD)",
+      "title": "Adquisición de 3 licencias de ChatGPT Pro y 15 Business",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "48200000",
+          "label": "Paquetes de software de conexión en red, Internet e intranet.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 14999,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "chatgpt (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "inteligencia_artificial",
+          "software"
+        ],
+        "subcategories": [
+          "llm"
+        ]
       }
     },
     {
@@ -574,6 +793,727 @@
       "negative_hits": [],
       "hints": {
         "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044531",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qplAGg037b%2FIGlsa0Wad%2Bw%3D%3D",
+      "folder_id": "L-CPS-PA-6-2026",
+      "contracting_body": "Dirección del Consorcio para el Diseño, la Construcción, el Equipamiento y la Explotación de la Plataforma Oceánica de Canarias",
+      "title": "Servicio de mantenimiento preventivo y correctivo de las instalaciones eléctricas de media tensión de la sede en tierra (LOTE 1); de las instalaciones de media tensión ubicadas en piedra santa (LOTE 2); y del centro de transformación de la plataforma offshore (LOTE 3) del Consorcio PLOCAN.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Instalaciones eléctricas de media tensión de la sede en tierra.",
+          "budget_without_tax": 9106.24
+        },
+        {
+          "id": "2",
+          "name": "Instalaciones de media tensión ubicadas en Piedra Santa (IECOM).",
+          "budget_without_tax": 40457.4
+        },
+        {
+          "id": "3",
+          "name": "Centro de transformación de la plataforma offshore.",
+          "budget_without_tax": 9460.2
+        }
+      ],
+      "cpv": [
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 59023.84,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)",
+        "\\bplataformas?\\b (lot:3)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044543",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=oE%2BaFw6HpdBQFSeKCRun4Q%3D%3D",
+      "folder_id": "HUSE 113/26 PASA",
+      "contracting_body": "Servicio de Salud de las Illes Balears",
+      "title": "Adquisición de equipos informáticos y monitores clínicos para las UCIs del Hospital Universitario Son Espases",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "LOTE 1 Ordenadores Clínicos 4K",
+          "budget_without_tax": 11203.92
+        },
+        {
+          "id": "2",
+          "name": "LOTE 2 Monitores Clínicos",
+          "budget_without_tax": 7759.44
+        }
+      ],
+      "cpv": [
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:1"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 18963.36,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bequipos? informaticos?\\b (hardware)",
+        "\\bmonitores?\\b (ambiguo)",
+        "\\b(ordenadores?|computadoras?|computadores?)\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044633",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pVAQqsqthZqIzo3LHNPGcQ%3D%3D",
+      "folder_id": "4301-431-1-2026-17412",
+      "contracting_body": "Gerencia de Asistencia Sanitaria de Palencia",
+      "title": "servicio mantenimiento sais informatica",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "50532000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 13740,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bsais?\\b|\\bsistemas? de alimentacion ininterrumpida\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044636",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pM9zSD1SxKr10HRJw8TEnQ%3D%3D",
+      "folder_id": "16284/2026",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Camas",
+      "title": "Contrato Mixto de Suministros para la Adquisición de Pantallas Interactivas y Equipos Informáticos y Servicios Asociados.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Lote I: Pantallas Multimedia.",
+          "budget_without_tax": 5574
+        },
+        {
+          "id": "2",
+          "name": "Lote II: Equipos Informáticos.",
+          "budget_without_tax": 6675
+        }
+      ],
+      "cpv": [
+        {
+          "code": "32322000",
+          "label": "Equipo multimedia.",
+          "where": "project"
+        },
+        {
+          "code": "30213000",
+          "label": "Ordenadores personales.",
+          "where": "project"
+        },
+        {
+          "code": "32232000",
+          "label": "Equipo de videoconferencia.",
+          "where": "project"
+        },
+        {
+          "code": "32322000",
+          "label": "Equipo multimedia.",
+          "where": "lot:1"
+        },
+        {
+          "code": "30213000",
+          "label": "Ordenadores personales.",
+          "where": "lot:1"
+        },
+        {
+          "code": "32232000",
+          "label": "Equipo de videoconferencia.",
+          "where": "lot:1"
+        },
+        {
+          "code": "32322000",
+          "label": "Equipo multimedia.",
+          "where": "lot:2"
+        },
+        {
+          "code": "30213000",
+          "label": "Ordenadores personales.",
+          "where": "lot:2"
+        },
+        {
+          "code": "32232000",
+          "label": "Equipo de videoconferencia.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 12249,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (lot:2)"
+      ],
+      "negative_hits": [
+        "\\bequipos? informaticos?\\b (hardware)",
+        "\\bpantallas? (interactivas?|tactiles?)\\b|\\bpizarras? digitales?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044747",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7O4n8py0eJAzjChw4z%2FXvw%3D%3D",
+      "folder_id": "SE13826005032",
+      "contracting_body": "Gerencia de la Universidad de Castilla-La Mancha",
+      "title": "Mantenimiento de gestión de coleccciones digitales cran pandora mantenimiento del programa pandora",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72500000",
+          "label": "Servicios informáticos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3414,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044858",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=C59mYPF9zNeOUi78BmzhOQ%3D%3D",
+      "folder_id": "121/2026",
+      "contracting_body": "Dirección Gerencia de Unión de Mutuas, Mutua Colaboradora con la Seguridad Social Nº 267",
+      "title": "Procedimiento Abierto Simplificado Abreviado (art. 159.6 de la Ley 9/2017 de 8 de noviembre, de Contratos del Sector Público) para el suministro de una unidad de la licencia informática PRTG Network Monitor para 2.500 sensores para Unión de Mutuas, MCSS nº 267.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 10900,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044948",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7dGA0mEUaPTECtSnloz%2BZQ%3D%3D",
+      "folder_id": "02.07.01.01 2026/105-SS_REYES",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de San Sebastián de los Reyes",
+      "title": "Servicio de mantenimiento de la aplicación informática (software) de la gestión integrada del cementerio municipal",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 4312,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\baplicaci(o|on)\\w*\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21044979",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=48DO7c%2FWx7ZPpzdqOdhuWg%3D%3D",
+      "folder_id": "21290/2026",
+      "contracting_body": "Consejería Delegada de Gestión y Planeamiento Territorial y Medioambiental, S.A.",
+      "title": "Contratación mixta, por lotes, de los suministros y servicios necesarios para consolidar la implantación BIM en la Dirección de Proyectos, Servicios e Infraestructuras de Gesplan",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Adquisición de software para la ampliación, renovación, actualización y optimización del entorno tecnológico existente para diseño CAD y BIM (contrato de suministros)",
+          "budget_without_tax": 441231
+        },
+        {
+          "id": "2",
+          "name": "Adquisición de software para la ampliación, actualización y optimización del entorno tecnológico existente para mediciones y presupuestos (contrato de suministros)",
+          "budget_without_tax": 3000
+        },
+        {
+          "id": "3",
+          "name": "Consolidación de la metodología BIM existente (contrato de servicios de carácter intelectual)",
+          "budget_without_tax": 87180
+        }
+      ],
+      "cpv": [
+        {
+          "code": "48321000",
+          "label": "Paquetes de software de diseño asistido por ordenador (DAO).",
+          "where": "project"
+        },
+        {
+          "code": "48331000",
+          "label": "Paquetes de software de gestión de proyectos.",
+          "where": "project"
+        },
+        {
+          "code": "72266000",
+          "label": "Servicios de consultoría en «software».",
+          "where": "project"
+        },
+        {
+          "code": "72220000",
+          "label": "Servicios de consultoría en sistemas y consultoría técnica.",
+          "where": "project"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "72224000",
+          "label": "Servicios de consultoría en gestión de proyectos.",
+          "where": "project"
+        },
+        {
+          "code": "80531200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "48321000",
+          "label": "Paquetes de software de diseño asistido por ordenador (DAO).",
+          "where": "lot:1"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48331000",
+          "label": "Paquetes de software de gestión de proyectos.",
+          "where": "lot:2"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:2"
+        },
+        {
+          "code": "72224000",
+          "label": "Servicios de consultoría en gestión de proyectos.",
+          "where": "lot:3"
+        },
+        {
+          "code": "80531200",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "72266000",
+          "label": "Servicios de consultoría en «software».",
+          "where": "lot:3"
+        },
+        {
+          "code": "72220000",
+          "label": "Servicios de consultoría en sistemas y consultoría técnica.",
+          "where": "lot:3"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 531411,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (lot:1)",
+        "software (lot:2)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21045119",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FLABXth5mTK5HQrHoP3G5A%3D%3D",
+      "folder_id": "2026/C004/000040",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Lugo",
+      "title": "A renovación das licenzas de uso e do servizo de mantemento, asistencia técnica e actualización do Sistema Integrado de Xestión Bibliotecaria SophiA Biblioteca, con destino á Biblioteca Municipal Isidro Novo e á Biblioteca do Vello Cárcere",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48771000",
+          "label": "Paquetes de software de utilidades generales.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 6512.7,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\blicenzas?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21045171",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IAScTZ%2FUDGacTfjQf3USOg%3D%3D",
+      "folder_id": "21740/2026",
+      "contracting_body": "Alcaldía del Ayuntamiento de Siero",
+      "title": "Contratación del suministro para la renovación de las suscripciones de las licencias software de AUTOCAD para el periodo 2027",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 6611.57,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21045179",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0RQ%2BL9fwKIIl5NjlNci%2BtA%3D%3D",
+      "folder_id": "6891-2026",
+      "contracting_body": "Alcaldía del Ayuntamiento de Isla Cristina",
+      "title": "Servicio de paquetes de software para diferentes departamentos del Ayuntamiento de Isla Cristina.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "1 - Software de Gestión Operativa de Protección Civil",
+          "budget_without_tax": 5450
+        },
+        {
+          "id": "2",
+          "name": "2 - Software de Almacenamiento y seguridad.",
+          "budget_without_tax": 2850
+        },
+        {
+          "id": "3",
+          "name": "3 - Software de gestión OMIC",
+          "budget_without_tax": 9000
+        },
+        {
+          "id": "4",
+          "name": "4 - Software de Control, Movilidad y Análisis de datos de la Policía Municipal.",
+          "budget_without_tax": 2600
+        }
+      ],
+      "cpv": [
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "project"
+        },
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "project"
+        },
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "lot:1"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "lot:1"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "lot:1"
+        },
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "lot:2"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "lot:2"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:2"
+        },
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "lot:2"
+        },
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "lot:3"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:3"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "lot:3"
+        },
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "lot:3"
+        },
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "lot:4"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "lot:4"
+        },
+        {
+          "code": "72263000",
+          "label": "Servicios de implementación de «software».",
+          "where": "lot:4"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:4"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 19900,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "software (lot:1)",
+        "software (lot:2)",
+        "software (lot:3)",
+        "software (lot:4)",
+        "\\banalisis (de )?(grandes )?datos\\b (lot:4)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos",
+          "mantenimiento",
+          "saas_integraciones",
           "software"
         ],
         "subcategories": []

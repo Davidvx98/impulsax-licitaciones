@@ -1,11 +1,11 @@
 {
   "key": "placsp-643-21087762",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-12T02:16:49+01:00",
-  "changes": "Corregidas las citas de what.functionalities y what.maintenance para evitar fragmentos afectados por texto marginal del CSV extraído en technical-9c96774f8b.",
-  "fits_confirmed": "yes",
-  "exclusion_reason": null,
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T02:04:39+01:00",
+  "changes": "Corregidas las citas de what.functionalities y what.maintenance para evitar fragmentos afectados por texto marginal del CSV extraído en technical-9c96774f8b. Se añadió solvency.solo_bidder (D-032) con nivel difficult y un obstáculo (titularidad exclusiva del software COMSIR por Lafcarr Projects & Design, S.L., que apunta a D-011 por exigir ser fabricante o titular exclusivo), verificado por Sonnet 5.5 contra la memoria, el certificado de fabricante y el PCAP. Encaje cambiado a no / licencias_sin_servicios por el agente principal el 2026-12-15T02:05:17+01:00, aplicando D-011 (criterio estricto del usuario: exigir ser fabricante, titular o partner = no encaja). Negociado por exclusividad: la memoria (pág. 2) y el certificado del fabricante atribuyen la titularidad exclusiva del software COMSIR a una sola empresa, que es la única que puede mantenerlo y modificarlo.",
+  "fits_confirmed": "no",
+  "exclusion_reason": "licencias_sin_servicios",
   "categories": [
     "software",
     "saas_integraciones"
@@ -766,7 +766,41 @@
         }
       ]
     },
-    "exclusion_risks": []
+    "exclusion_risks": [],
+    "solo_bidder": {
+      "level": "difficult",
+      "origin": "ai_generated",
+      "summary": "Es un negociado sin publicidad por exclusividad: el servicio solo puede encargarse a Lafcarr Projects & Design, S.L., titular exclusiva del software COMSIR según su certificado de fabricante, sin distribuidor, colaborador ni tercero autorizado, algo que una persona sola no reúne si no es esa titular (apunta a D-011: exigencia de fabricante o titular exclusivo). La solvencia económica y técnica figura como «no procede».",
+      "obstacles": [
+        {
+          "requirement": "Ser la titular exclusiva del software COMSIR (negociado sin publicidad por exclusividad)",
+          "why": "La memoria justifica el procedimiento porque el servicio exige utilizar, mantener y actualizar el software propietario COMSIR, de titularidad exclusiva de una sola empresa, sin distribuidor, colaborador ni tercero autorizado, y el certificado de fabricante afirma que es la única empresa que puede mantenerlo y modificarlo. Una persona sola no puede cumplirlo salvo que sea esa titular (D-011).",
+          "sources": [
+            {
+              "doc_id": "general-e3840659be",
+              "doc_type": "MEMORIA",
+              "page": 2,
+              "section": "Procedimiento de contratación: negociado sin publicidad por exclusividad (art. 168.a).2º LCSP)",
+              "quote": "Dicho software es de titularidad exclusiva de la citada mercantil, sin que exista distribuidor, colaborador o tercero autorizado alguno"
+            },
+            {
+              "doc_id": "general-4b45160dc5",
+              "doc_type": "OTRO",
+              "page": 1,
+              "section": "Certificado de fabricante (Ref.: COMSIR)",
+              "quote": "Que LAFCARR es la única empresa que puede comercializar, mantener y modificar el software COMSIR y sus módulos anexos."
+            },
+            {
+              "doc_id": "legal-cb68a621ac",
+              "doc_type": "PCAP",
+              "page": 1,
+              "section": "Título del pliego",
+              "quote": "PROCEDIMIENTO ABIERTO SÚPER SIMPLIFICADO NEGOCIADO SIN PUBLICIDAD POR EXCLUSIVIDAD, CON UN ÚNICO CRITERIO DE ADJUDICACIÓN"
+            }
+          ]
+        }
+      ]
+    }
   },
   "difficulty": {
     "status": "final",
@@ -880,6 +914,7 @@
   "notes": [
     "Contrato tramitado mediante procedimiento negociado sin publicidad por exclusividad (art. 168.a).2º LCSP) dirigido a la mercantil Lafcarr Projects & Design, S.L., titular exclusivo del software COMSIR.",
     "El presupuesto base de licitación anual es de 3.239,97 € (exento de IVA) / 3.920,36 € (IVA incluido). El valor estimado asciende a 12.959,88 €.",
-    "El encabezado del criterio económico menciona 100 puntos, pero el desglose asigna 90 puntos a la fórmula de precio y 10 puntos a mejoras (suministro de motosierras a batería), sumando 100 puntos en total."
+    "El encabezado del criterio económico menciona 100 puntos, pero el desglose asigna 90 puntos a la fórmula de precio y 10 puntos a mejoras (suministro de motosierras a batería), sumando 100 puntos en total.",
+    "D-011: Negociado por exclusividad: la memoria (pág. 2) y el certificado del fabricante atribuyen la titularidad exclusiva del software COMSIR a una sola empresa, que es la única que puede mantenerlo y modificarlo."
   ]
 }

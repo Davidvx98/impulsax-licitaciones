@@ -2,7 +2,7 @@
 
 ## Objetivo vigente (D-031, 15/12/2026)
 El proyecto ya no es la prueba técnica para Impulsax: sirve para que **el usuario, como autónomo, encuentre licitaciones públicas pequeñas que pueda hacer él solo**.
-- Importe: presupuesto base **sin IVA de 2.000 € o menos** (`--max-budget=2000`, límite incluido).
+- Importe: presupuesto base **sin IVA de 15.000 € o menos** (`--max-budget=15000`, límite incluido; D-034 lo subió desde 2.000 €). La web permite filtrar importes menores.
 - Encaje: webs y CMS, aplicaciones y software a medida, IA y automatización. Contenidos, SEO, redes y diseño gráfico sin desarrollo no encajan. Sigue el criterio estricto de D-011 (licencias o exigencia de partner = no).
 - Las que piden requisitos que una persona sola difícilmente cumple no se excluyen: llevan el aviso `solvency.solo_bidder` (D-032), con la cita del pliego, y van al final del orden por defecto.
 - Donde `SPEC.md` diga otra cosa (fecha del 24/11, 70.000 €, título IMPULSAX, «la empresa»), manda este apartado. El resto de SPEC sigue valiendo.

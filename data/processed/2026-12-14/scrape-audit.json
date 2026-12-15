@@ -1,14 +1,14 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-12-14",
-  "max_budget": 2000,
+  "max_budget": 15000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-15T00:18:55.941Z",
-  "run_id": 377,
+  "generated_at": "2026-12-15T00:42:00.610Z",
+  "run_id": 421,
   "command": "scrape",
-  "started_at": "2026-12-15T00:18:51.323Z",
-  "finished_at": "2026-12-15T00:18:55.941Z",
+  "started_at": "2026-12-15T00:41:56.530Z",
+  "finished_at": "2026-12-15T00:42:00.610Z",
   "params": {
     "source": "auto",
     "use_zip": false,
@@ -36,17 +36,17 @@
     }
   },
   "totals": {
-    "candidates": 1,
+    "candidates": 3,
     "review": 4,
-    "discarded": 427,
+    "discarded": 425,
     "review_flags": {
       "rectification_on_date": 3,
       "ambiguous_amount": 1,
-      "lot_below_threshold": 2
+      "lot_below_threshold": 1
     },
     "discard_reasons": {
       "sin_senal_tic": 370,
-      "presupuesto_superior": 43,
+      "presupuesto_superior": 41,
       "solo_cpv_exclusion": 14
     }
   },
@@ -58,7 +58,7 @@
       "mode": "http",
       "status": "ok",
       "error": null,
-      "consulted_at": "2026-12-15T00:18:51.324Z",
+      "consulted_at": "2026-12-15T00:41:56.531Z",
       "zips": [],
       "pages": [
         {
@@ -203,9 +203,9 @@
         "any_cn_on_date": 432,
         "rectifications_on_date": 132,
         "profile_differs_on_date": 1,
-        "candidates": 1,
+        "candidates": 3,
         "review": 4,
-        "discarded": 427
+        "discarded": 425
       },
       "entry_errors": []
     },
@@ -216,7 +216,7 @@
       "mode": "http",
       "status": "ok",
       "error": null,
-      "consulted_at": "2026-12-15T00:18:55.042Z",
+      "consulted_at": "2026-12-15T00:42:00.351Z",
       "zips": [],
       "pages": [
         {
@@ -248,7 +248,7 @@
           "zip_url": null,
           "zip_member": null,
           "fetched_at": "2026-12-15T00:18:55.692Z",
-          "from_cache": false,
+          "from_cache": true,
           "entries": 218,
           "tombstones": 282,
           "min_updated": "2026-12-03T15:41:47.550+01:00",
@@ -284,7 +284,7 @@
       "mode": "http",
       "status": "ok",
       "error": null,
-      "consulted_at": "2026-12-15T00:18:55.813Z",
+      "consulted_at": "2026-12-15T00:42:00.496Z",
       "zips": [],
       "pages": [
         {
@@ -329,12 +329,12 @@
     }
   ],
   "http": {
-    "network": 1,
-    "cacheHits": 9,
+    "network": 0,
+    "cacheHits": 10,
     "revalidated": 0,
     "errors": 0,
     "retries": 0,
-    "bytesDownloaded": 2578889
+    "bytesDownloaded": 0
   },
   "coverage_limitations": [
     "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
@@ -343,9 +343,9 @@
     "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
     "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
     "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
-    "Feed 643: entrada más reciente leída 2026-12-14T20:09:30.324+01:00; datos hasta la consulta del 2026-12-15T00:18:51.324Z.",
-    "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-15T00:18:55.042Z.",
-    "Feed 1143: entrada más reciente leída 2026-12-14T02:18:01.693+01:00; datos hasta la consulta del 2026-12-15T00:18:55.813Z."
+    "Feed 643: entrada más reciente leída 2026-12-14T20:09:30.324+01:00; datos hasta la consulta del 2026-12-15T00:41:56.531Z.",
+    "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-15T00:42:00.351Z.",
+    "Feed 1143: entrada más reciente leída 2026-12-14T02:18:01.693+01:00; datos hasta la consulta del 2026-12-15T00:42:00.496Z."
   ],
   "errors": []
 }

@@ -1,17 +1,393 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-04",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:44.763Z",
-  "run_id": 325,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:10.789Z",
+  "run_id": 472,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 0,
-    "uncertain": 0,
+    "selected": 2,
+    "excluded": 9,
+    "uncertain": 1,
     "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
-  "items": []
+  "items": [
+    {
+      "key": "placsp-643-21061650",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061650",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el soporte y el mantenimiento de la licencia de un producto (TreeSize Professional), es decir, licencia con soporte.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Soporte técnico y mantenimiento, medioambientalmente sostenible, de la licencia de software TreeSize Professional"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061650.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061686",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061686",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un servicio bancario de recaudación voluntaria, sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio bancario de colaboración"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061686.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061688",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21061688",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "crm",
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El objeto es el mantenimiento, soporte, administración y evolución de un sistema CRM. Incluye mantenimiento evolutivo de software, que encaja en el criterio.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Prestación de los servicios de mantenimiento, soporte, administración y evolución del sistema de gestión de relaciones con usuarios y públicos (CRM)"
+          },
+          {
+            "field": "cpv:72267100",
+            "quote": "Mantenimiento de «software» de tecnología de la información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061688.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061696",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061696",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es el mantenimiento e inspección de ascensores y elevadores, sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento e inspección de los ascensores, plataformas, salvaescaleras y elevadores"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061696.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061748",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061748",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es un «servicio bancario» (único CPV del registro: 66110000, servicios bancarios): la entidad financiera presta la pasarela de pagos y los TPV virtuales, y la instalación y el mantenimiento del aplicativo forman parte de ese servicio. No es un desarrollo ni un mantenimiento de software que pueda ofrecer un autónomo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio bancario instalación y mantenimiento del aplicativo técnico de pasarela de pagos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "De «uncertain» a «no» con «no_tic», por coherencia con el juicio verificado del 14/12 para el mismo expediente (el registro es el mismo). Categorías vaciadas."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061748.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061843",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061843",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un servicio de gestión y dinamización de una red de movilidad, es decir, acciones de gestión sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de gestión e implementación de acciones de dinamización de la Red MOVE 2027"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061843.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061903",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061903",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Es un servicio de asesoría, análisis de vulnerabilidades, test de intrusión y auditoría del ENS, es decir, seguridad y auditoría sin desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de asesoría en esquema nacional de seguridad, análisis de vulnerabilidades, test de intrusión y auditoría interna ENS"
+          },
+          {
+            "field": "cpv:72810000",
+            "quote": "Servicios de auditoría informática."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061903.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21061913",
+      "section": "review",
+      "review_flags": [
+        "ambiguous_amount"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21061913",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el suministro de licencias de Microsoft, sin servicios de desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de Licencias de Microsoft, para Enwesa Operaciones"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21061913.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062134",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21062134",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Es un servicio de mantenimiento y de plataforma de gestión de puntos de recarga. No queda claro si la plataforma es un software a medida o una licencia de producto, así que habrá que decidirlo al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento y plataforma de gestión de puntos de recarga de V.E. en el ACC Madrid"
+          },
+          {
+            "field": "cpv:50324200",
+            "quote": "Servicios de mantenimiento preventivo."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21062134.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062153",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062153",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el suministro de licencias de productos de software (SQL Server y Office) con instalación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de licencias de productos software para el Ayuntamiento de Villanueva de la Cañada"
+          },
+          {
+            "field": "cpv:48611000",
+            "quote": "Paquetes de software de bases de datos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21062153.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062195",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21062195",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El objeto es la prestación de una plataforma de software como servicio para la gestión de reservas e inscripciones deportivas con consulta, reserva y pago por internet o por móvil; el CPV lo califica como proveedor de servicio de aplicaciones. Se mantiene el criterio del juicio verificado del 09/12.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "La prestación del servicio de un software de gestión de reservas, inscripciones en eventos y actividades"
+          },
+          {
+            "field": "cpv:72416000",
+            "quote": "Proveedores de servicio de aplicaciones."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "De «uncertain» a «yes», por coherencia con el juicio verificado del 09/12 para el mismo expediente (el registro no ha cambiado)."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21062195.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21062354",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21062354",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es una suscripción a Microsoft Exchange Online, es decir, una licencia de producto.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suscripción a Microsoft Exchange online para IBERMUTUA"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-04/ai/classification/placsp-643-21062354.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    }
+  ]
 }

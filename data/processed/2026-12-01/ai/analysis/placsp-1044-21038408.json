@@ -1,11 +1,11 @@
 {
   "key": "placsp-1044-21038408",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-08T21:50:32+01:00",
-  "changes": "Corregida la cita de what.main_tasks que fallaba por discrepancia de espaciado en la pág. 5 del PCAP, referenciando ahora el PPT pág. 6; ajustada la fórmula de precio a pending_review por encontrarse insertada como imagen; restablecidos points_check y los campos calculados de difficulty al formato de la plantilla para su recálculo automático por el pipeline; revisadas todas las citas para cumplir estrictamente el rango de 5 a 25 palabras literales.",
-  "fits_confirmed": "yes",
-  "exclusion_reason": null,
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T02:04:39+01:00",
+  "changes": "Corregida la cita de what.main_tasks que fallaba por discrepancia de espaciado en la pág. 5 del PCAP, referenciando ahora el PPT pág. 6; ajustada la fórmula de precio a pending_review por encontrarse insertada como imagen; restablecidos points_check y los campos calculados de difficulty al formato de la plantilla para su recálculo automático por el pipeline; revisadas todas las citas para cumplir estrictamente el rango de 5 a 25 palabras literales. Se añadió solvency.solo_bidder (D-032) con nivel difficult y seis obstáculos (equipo de 3 consultores, volumen de negocios, experiencia previa de la empresa, ISO, partner SAP y partner Galigeo), verificado por Sonnet 5.5 contra el PCAP; el partner SAP y el de Galigeo se señalan como posible D-011. Encaje cambiado a no / licencias_sin_servicios por el agente principal el 2026-12-15T02:05:17+01:00, aplicando D-011 (criterio estricto del usuario: exigir ser fabricante, titular o partner = no encaja). El pliego exige estatus de partner de Galigeo (sin equivalentes) en los dos lotes y de partner SAP Silver en el lote 1.",
+  "fits_confirmed": "no",
+  "exclusion_reason": "licencias_sin_servicios",
   "categories": [
     "datos",
     "mantenimiento",
@@ -905,7 +905,120 @@
           }
         ]
       }
-    ]
+    ],
+    "solo_bidder": {
+      "level": "difficult",
+      "origin": "ai_generated",
+      "summary": "El lote 1 exige al menos 3 consultores, 86.388 € de volumen de negocios, 2 servicios previos de SAP BO, ISO 9001/20000/27001 y partner SAP Silver; el lote 2 (sin equipo ni ISO) exige 3.600 € de volumen, 2 servicios de nivel 3 de Galigeo y partner de Galigeo sin equivalentes. El art. 159.6.b LCSP evita aportar documentos con la oferta, pero la solvencia hay que declararla y las certificaciones y la adscripción de medios se aportan antes de la adjudicación; ser partner de SAP y de Galigeo apunta a D-011 (partner autorizado).",
+      "obstacles": [
+        {
+          "requirement": "Equipo mínimo de 3 técnicos consultores con 3 años de experiencia en proyectos de BI (lote 1)",
+          "why": "El apartado 10.3 exige un mínimo de tres consultores asignados al servicio, cada uno con tres años de experiencia como consultor en proyectos de BI y vínculo laboral o profesional por cuenta propia. Una persona sola no cubre un equipo de tres.",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+              "quote": "Es requereix un mínim de 3 tècnic/s consultor/s, que hauran de tenir una experiència mínima de 3 anys com a consultors en projectes de BI."
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.3 Adscripció de mitjans materials i/o personals a l’execució del contracte",
+              "quote": "El vincle laboral del treball pot ser tan per compte aliena com de professionals que treballen per compte propi."
+            }
+          ]
+        },
+        {
+          "requirement": "Volumen anual de negocios mínimo: 86.388,00 € (lote 1) y 3.600,00 € (lote 2)",
+          "why": "Lote 1: al menos 86.388,00 € en el año de mayor volumen de los tres últimos ejercicios (1,5 veces el valor estimado del lote, 57.592,00 €), además de un seguro de riesgos profesionales de 60.000,00 € con compromiso de renovación. Lote 2: al menos 3.600,00 €. Los empresarios individuales pueden acreditarlo con una declaración del volumen de negocios, pero la cifra de facturación debe existir.",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 9,
+              "section": "10.1. Solvència econòmica i financera",
+              "quote": "ha de ser com a mínim de 86.388,00 € (1,5 vegades el valor estimat del Lot 1)."
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 10,
+              "section": "10.1. Solvència econòmica i financera",
+              "quote": "ha de ser com a mínim de 3.600,00 € (1,5 vegades el valor estimat del Lot 2)"
+            }
+          ]
+        },
+        {
+          "requirement": "Experiencia previa de la empresa: al menos 2 servicios similares en los tres últimos años (lote 1: mantenimiento de SAP BO; lote 2: mantenimiento de nivel 3 de Galigeo)",
+          "why": "El apartado 10.2 pide haber ejecutado como mínimo dos servicios de igual o similar naturaleza: mantenimiento correctivo y evolutivo de SAP BO en entornos similares al CAT112 (lote 1) y mantenimiento de nivel 3 de Galigeo (lote 2), acreditados con certificados de buena ejecución. Es experiencia específica de producto que una persona sin ese historial no puede aportar.",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 10,
+              "section": "10.2 Solvència tècnica",
+              "quote": "S’entendran com a serveis de similar naturalesa els de manteniment (correctiu i evolutiu) de SAP BO en entorns similars als del CAT112"
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 11,
+              "section": "10.2 Solvència tècnica",
+              "quote": "S’entendran com a serveis de similar naturalesa els de manteniment de nivell 3 de Galigeo."
+            }
+          ]
+        },
+        {
+          "requirement": "Certificaciones ISO 9001, ISO 20000 e ISO 27001 (lote 1)",
+          "why": "La empresa propuesta como adjudicataria debe aportar, antes de la adjudicación, las certificaciones ISO 9001, ISO 20000 e ISO 27001 (o equivalentes emitidas por organismos acreditados) vigentes durante todo el contrato. Son certificaciones de organización, no de persona.",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.4 Certificacions",
+              "quote": "ISO 9001, ISO 20000 i ISO 27001, o equivalents emesos per organismes acreditats;"
+            }
+          ]
+        },
+        {
+          "requirement": "Partner de SAP Silver o superior, o equivalente (lote 1)",
+          "why": "La empresa propuesta como adjudicataria debe aportar el estatus de partner de SAP Silver o superior (o equivalente), que es una relación comercial con el fabricante. Apunta a D-011 (partner autorizado).",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.4 Certificacions",
+              "quote": "Partner de SAP Silver o superior, o equivalent;"
+            }
+          ]
+        },
+        {
+          "requirement": "Partner de Galigeo (lotes 1 y 2), sin equivalentes",
+          "why": "Se exige estatus de partner de Galigeo (en el lote 1, de la empresa o del subcontratista) y no se admiten equivalentes porque el mantenimiento del plug-in requiere la colaboración con la ingeniería del fabricante. Apunta a D-011 (partner autorizado).",
+          "sources": [
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.4 Certificacions",
+              "quote": "i Partner de Galigeo (de l’empresa o del subcontractista)."
+            },
+            {
+              "doc_id": "legal-2bb3f643a3",
+              "doc_type": "PCAP",
+              "page": 12,
+              "section": "10.4 Certificacions",
+              "quote": "No s’admeten equivalents de Partner de Galigeo perquè el manteniment del plug-in"
+            }
+          ]
+        }
+      ]
+    }
   },
   "difficulty": {
     "status": "final",
@@ -1018,6 +1131,7 @@
   },
   "notes": [
     "Licitación dividida en 2 lotes: Lot 1 (mantenimiento niveles 1 y 2 sistema BI, SAP BusinessObjects, bolsa 400 h) y Lot 2 (mantenimiento nivel 3 plugin Galigeo).",
-    "La fórmula económica se encuentra insertada como imagen en las páginas 16 y 17 del PCAP, por lo que price_formula se califica como pending_review."
+    "La fórmula económica se encuentra insertada como imagen en las páginas 16 y 17 del PCAP, por lo que price_formula se califica como pending_review.",
+    "D-011: El pliego exige estatus de partner de Galigeo (sin equivalentes) en los dos lotes y de partner SAP Silver en el lote 1."
   ]
 }

@@ -1,13 +1,719 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-12-14",
-  "max_budget": 2000,
+  "max_budget": 15000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-15T00:18:55.941Z",
-  "run_id": 377,
-  "count": 1,
+  "generated_at": "2026-12-15T00:42:00.610Z",
+  "run_id": 421,
+  "count": 3,
   "items": [
+    {
+      "key": "placsp-643-21110933",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21110933",
+      "updated": "2026-12-14T16:46:06.566+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1SuBm5M5Zw9eKgd8LfVV9g%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-12-14"
+        ],
+        "cn_dates_any": [
+          "2026-12-14"
+        ],
+        "initial_profile": "2026-12-14",
+        "initial_any": "2026-12-14",
+        "initial": "2026-12-14",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "medium",
+        "cpv_hits": [
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label": "Servicios de mantenimiento y reparación de software.",
+            "where": "project"
+          },
+          {
+            "code": "72000000",
+            "tier": "related",
+            "label": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [],
+        "category_scores": {
+          "software": 1
+        },
+        "categories_hint": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 3262.99,
+        "tax_exclusive_raw": "3262.99",
+        "total": 3948.22,
+        "estimated": 9788.97,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "candidate",
+        "review_flags": [],
+        "discard_reason": null,
+        "notes": []
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/9d99a48b3d78_licitacionesPerfilesContratanteCompleto3.atom",
+        "page_sha256": "9d99a48b3d784cc8831e3933d6bea9755c5d70960080dd696b3126ebacf6d252",
+        "zip_url": null,
+        "zip_member": null
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21110933",
+        "entry_num": "21110933",
+        "updated": "2026-12-14T16:46:06.566+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1SuBm5M5Zw9eKgd8LfVV9g%3D%3D",
+        "title": "Contratación del desarrollo y puesta en funcionamiento de una plataforma de comunicación con el ciudadano en temas medioambientales a través de las nuevas tecnologías",
+        "summary": "Id licitación: 4719/2026; Órgano de Contratación: Junta de Gobierno Local del Ayuntamiento de Onil; Importe: 3262.99 EUR; Estado: PUB",
+        "folder_id": "4719/2026",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Junta de Gobierno Local del Ayuntamiento de Onil",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "L01030968"
+            },
+            {
+              "scheme": "NIF",
+              "value": "P0309600E"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "31042050147965"
+            }
+          ],
+          "nif": "P0309600E",
+          "dir3": "L01030968",
+          "platform_id": "31042050147965",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=M5CdhrhiXNoQK2TEfXGy%2BA%3D%3D",
+          "city": "Onil",
+          "postal_code": "03430",
+          "address_lines": [
+            "C. Barberán y Collar, 15"
+          ],
+          "parents": [
+            "Onil",
+            "Ayuntamientos",
+            "Alicante",
+            "Comunidad Valenciana",
+            "ENTIDADES LOCALES",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Contratación del desarrollo y puesta en funcionamiento de una plataforma de comunicación con el ciudadano en temas medioambientales a través de las nuevas tecnologías",
+          "type_code": "2",
+          "subtype_code": "7",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "3262.99",
+              "value": 3262.99,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "3948.22",
+              "value": 3948.22,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "9788.97",
+              "value": 9788.97,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "90714100",
+            "72267000",
+            "90714600",
+            "90714500",
+            "90700000",
+            "72000000",
+            "90710000"
+          ],
+          "nuts": {
+            "code": "ES521",
+            "name": "Alicante/Alacant"
+          },
+          "duration": {
+            "value": "1",
+            "unit": "ANN"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": "El periodo de vigencia del contrato será de un año a contar desde el día siguiente al de la formalización del mismo, pudiéndose prorrogar por dos periodos más de un año de duración cada uno de ellos, de conformidad con lo dispuesto en el artículo 29 de la LCSP. Todo ello condicionado a la correspondiente cobertura presupuestaria y hasta su importe.&#xD;\n&#xD;"
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "9",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": null,
+          "over_threshold": false,
+          "deadline_date": "2027-01-04",
+          "deadline_time": "13:00:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "01.- PRECIO OFRECIDO POR EL LICITADOR (50 puntos) - (0% A 50%)",
+              "weight_raw": "50",
+              "weight": 50,
+              "note": "La oferta se presentará referida al importe anual DE 3.262,99 euros (IVA excluido), A LA BAJA. Las ofertas que no mejoren el tipo de licitación se valorarán con cero puntos.&#xD;\nSe otorgarán 50 puntos a la oferta económica más baja, valorándose el resto de forma proporcional.&#xD;\nSe tomarán en caso de que existan como máximo dos decimales, y en caso de existir tercer decimal, se aplicará regla de redondeo."
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "05.- ESPECIALIZACIÓN DEL PERSONAL A CARGO DEL SERVICIO DE ASESORÍA MEDIOAMBIENTAL (20 puntos) -   (0% - 20%).",
+              "weight_raw": "20",
+              "weight": 20,
+              "note": "Se otorgará una puntuación máxima de 20 puntos a la empresa licitadora que acredite disponer en su plantilla de un mayor número de trabajadores con titulación universitaria oficial (Licenciatura o Grado) en Ciencias Ambientales, Biología o titulación equivalente, mediante la aportación de los correspondientes contratos laborales en vigor y titulación académica habilitante.&#xD;\nA efectos del cómputo de efectivos, cada contrato a jornada completa computará como una unidad (1,00). En el caso de contratos a tiempo parcial, el cómputo de cada trabajador se reducirá de forma directamente proporcional al porcentaje de jornada parcial que figure en su contrato laboral respecto a la jornada completa establecida en el convenio colectivo de aplicación (por ejemplo, un contrato al 50% de jornada computará como 0,50).&#xD;\nLa puntuación del resto de ofertas se calculará de forma proporcional."
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "04.- INTEGRACIONES (10 puntos) -  (0% - 10%).",
+              "weight_raw": "10",
+              "weight": 10,
+              "note": "Se otorgarán un total de 10 puntos a los licitadores cuya aplicación pueda realizar integraciones con otros sistemas, para el volcado de incidencias automáticamente a otro software, así como para que desde otras aplicaciones se puedan responder a los ciudadanos.&#xD;\nAsimismo, deberá poderse implementar la lectura de Noticias por RSS desde los feed facilitados por el Ayuntamiento de Onil para incorporarlas automáticamente al sistema, de modo desatendido. Del mismo modo, se pueden importar publicaciones desde la cuenta de Facebook del Ayuntamiento.&#xD;\nPara el inventario, debe poderse realizar la conexión a una base de datos PostgreSQL facilitada por el Ayuntamiento, de modo que se leerían los elementos en tiempo real desde la propia aplicación o desde una Intranet.&#xD;\nFinalmente, debe poderse realizar también la conexión de los mapas desde la Intranet a un WMS facilitado por el Ayuntamiento, de modo que en lugar de utilizar la API de Google Maps, se visualizarían los mapas propios del Ayuntamiento.&#xD;\nEn caso de no incluir TODAS estas integraciones se otorgarán 0 puntos."
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "02.- BASE DE DATOS DE LEGISLACIÓN (10 puntos) -  (0% - 10%).",
+              "weight_raw": "10",
+              "weight": 10,
+              "note": "Se otorgarán un total de 10 puntos a los licitadores que proporcionen un Back-Office que permita acceder a la normativa actualizada en las áreas de Medio Ambiente, Seguridad Industrial y Prevención de Riesgos Laborales en los niveles Internacional, Europeo, Estatal, Autonómico y Local, permitiendo en todo momento su consulta por el personal del Ayuntamiento.&#xD;\nEn caso de no proporcionar acceso a una base de datos de legislación se otorgarán 0 puntos."
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "03.- RECOGIDAS DOMICILIARIAS (10 puntos) -  (0% - 10%).",
+              "weight_raw": "10",
+              "weight": 10,
+              "note": "Se otorgarán un total de 10 puntos a los licitadores cuya aplicación permita coordinar un servicio de recogidas en establecimientos, domicilios particulares o puntos fijos para residuos puntuales como cartón, muebles, electrodomésticos, etc.&#xD;\nLa app para el ciudadano debe permitir solicitar cómodamente una recogida por parte de la empresa que presta el servicio de recogida. El sistema deberá permitir configurar el tipo de residuo, el número máximo de recogidas diarias, los días de la semana de recogida, así como los días sin prestación del servicio.&#xD;\nDesde el Back-Office, el Ayuntamiento podrá consultar las recogidas previstas, ver el histórico, así como exportar a Excel los datos del día, para la entrega al personal encargado de una impresión en papel de las recogidas solicitadas.&#xD;\nEn caso de no incluir la posibilidad de coordinar un servicio de recogidas se otorgarán 0 puntos."
+            }
+          ],
+          "guarantees": [],
+          "financial_criteria": [
+            {
+              "type_code": "5",
+              "description": "Declaración Responsable. Ver cláusulas 12 y 13.5 del Pliego de Cláusulas Administrativas Particulares."
+            }
+          ],
+          "technical_criteria": [
+            {
+              "type_code": "OSR-COMPTASK",
+              "description": "Declaración Responsable. Ver cláusulas 12 y 13.5 del Pliego de Cláusulas Administrativas Particulares."
+            }
+          ],
+          "specific_requirements": [
+            {
+              "type_code": "4",
+              "description": "Cumplimiento con las obligaciones con la Seguridad Social"
+            },
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            },
+            {
+              "type_code": "5",
+              "description": "Cumplimiento con las obligaciones tributarias"
+            },
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "06 Pliego de clausulas administrativas particulares.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=8aq5jX%2BQwzPR25Zjsa8Dl8PSbh2V8BEzyDoedq6WxRciNXjx2OC7r1roP9pIzfxTMNaHsqYrXXKvTocCHfM5VDOmAlkDe94cjP34R7KwBnBJOVDbGCDM%2BMigrvuVS7Rv",
+            "hash": "821ifHhjW2FW7j18oZzpI+30jXg=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "05 Pliego de prescripciones tecnicas.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=xCLyg4/vLZqOkTj6bGY9gs6gXEQvcvwvntR%2BH6XG/ShlU5x6izKGLA/IlMMgwFxgOvphSWn%2Bv3vEGnoAPrLmPQyj0n6K/2uHIz/%2BD/5aCNfDdQD9RyhUmzT4jZ2In4zL",
+            "hash": "t7Tncoc4wPXGLxk9m/FBdVWhTR8=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "07 Modelo de declaracion responsable.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=CyZJtrXu1V/dcAdThCTpG9gvgc%2Blatwkn3FnMjSq%2Bvb0Zo9IyUZ2DuPbSdlXL7U8YnQV1%2BgMC9iIAYfMzRtNaMC2nefIw2bZt2iqlsIz6iSCx2e6p7hqtlp2aFupgHMr",
+            "hash": "WMIllx67HImDgvJA3iGhMcWO1Bo=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "08 Modelo de proposicion economica.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=wnRP6UlwwlFbglhcwe7y1DRlJpACm06W5G73VX4%2B5pXwpqrwOZC9GkWLXshhTGoqquZZq0vIEV5%2BTyO3JcqGbbjvZsTXLtDkrlapgmMPqKjfdyQgZAdTm3EfcUAC7CJ6",
+            "hash": "WAIXnXvz5fGVrxedeCk0iDDK+fk=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-7cac6cff-9080-46ed-a67d-795da5eedd33",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-7cac6cff-9080-46ed-a67d-795da5eedd33",
+            "hash": null,
+            "file_name": "Memoria justificativa",
+            "type_code": "9",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-9e6e5dfd-c620-4315-83be-74e00f61318f",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-9e6e5dfd-c620-4315-83be-74e00f61318f",
+            "hash": null,
+            "file_name": "Acuerdo de iniciación del expediente",
+            "type_code": "8",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-caec0506-9480-40d1-97b4-988d70371d70",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-caec0506-9480-40d1-97b4-988d70371d70",
+            "hash": null,
+            "file_name": "Documento de aprobación del expediente",
+            "type_code": "11",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-dacc1a81-4b61-493c-8b46-72cfac1ebc07",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-dacc1a81-4b61-493c-8b46-72cfac1ebc07",
+            "hash": null,
+            "file_name": "Informe de insuficiencia de medios",
+            "type_code": "10",
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "key": "placsp-643-21111165",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111165",
+      "updated": "2026-12-14T13:18:04.717+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zDYBoWVlpO7LIx6q1oPaMg%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-12-14"
+        ],
+        "cn_dates_any": [
+          "2026-12-14"
+        ],
+        "initial_profile": "2026-12-14",
+        "initial_any": "2026-12-14",
+        "initial": "2026-12-14",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "medium",
+        "cpv_hits": [
+          {
+            "code": "72540000",
+            "tier": "related",
+            "label": "Servicios de actualización informática.",
+            "where": "project"
+          },
+          {
+            "code": "48000000",
+            "tier": "related",
+            "label": "Paquetes de software y sistemas de información.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [],
+        "negative_hits": [],
+        "category_scores": {},
+        "categories_hint": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 8100,
+        "tax_exclusive_raw": "8100",
+        "total": 9801,
+        "estimated": 8100,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "candidate",
+        "review_flags": [],
+        "discard_reason": null,
+        "notes": []
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_1.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/c80589b9a536_licitacionesPerfilesContratanteCompleto3_20261214_201815_1.atom",
+        "page_sha256": "c80589b9a536d7072b1077c4aa1836f1583033f1874e9af77acb5baf30d1baaf",
+        "zip_url": null,
+        "zip_member": null
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21111165",
+        "entry_num": "21111165",
+        "updated": "2026-12-14T13:18:04.717+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zDYBoWVlpO7LIx6q1oPaMg%3D%3D",
+        "title": "Servicio de renovación del mantenimiento durante tres años de 3 licencias de Telerik DevCraft Complete.",
+        "summary": "Id licitación: 81/2026; Órgano de Contratación: Comisión Ejecutiva de la Gerencia de Urbanismo de Sevilla; Importe: 8100 EUR; Estado: PUB",
+        "folder_id": "81/2026",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Comisión Ejecutiva de la Gerencia de Urbanismo de Sevilla",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "LA0002806"
+            },
+            {
+              "scheme": "NIF",
+              "value": "P9109105H"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "31050660148826"
+            }
+          ],
+          "nif": "P9109105H",
+          "dir3": "LA0002806",
+          "platform_id": "31050660148826",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=MazJrHw0b3wQK2TEfXGy%2BA%3D%3D",
+          "city": "Sevilla",
+          "postal_code": "41092",
+          "address_lines": [
+            "Avda. Carlos III, s/n"
+          ],
+          "parents": [
+            "Gerencia de Urbanismo de Sevilla",
+            "Sevilla",
+            "Ayuntamientos",
+            "Sevilla",
+            "Andalucía",
+            "ENTIDADES LOCALES",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Servicio de renovación del mantenimiento durante tres años de 3 licencias de Telerik DevCraft Complete.",
+          "type_code": "2",
+          "subtype_code": "1",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "8100",
+              "value": 8100,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "9801",
+              "value": 9801,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "8100",
+              "value": 8100,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "72540000",
+            "48000000"
+          ],
+          "nuts": {
+            "code": "ES618",
+            "name": "Sevilla"
+          },
+          "duration": {
+            "value": "3",
+            "unit": "ANN"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "9",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": null,
+          "over_threshold": false,
+          "deadline_date": "2026-12-30",
+          "deadline_time": "11:00:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "1. OFERTA ECONÓMICA",
+              "weight_raw": "100",
+              "weight": 100,
+              "note": "Según lo establecido en el PCAP."
+            }
+          ],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            },
+            {
+              "type_code": "3",
+              "description": "No estar incurso en incompatibilidades"
+            },
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            },
+            {
+              "type_code": "5",
+              "description": "Cumplimiento con las obligaciones tributarias"
+            },
+            {
+              "type_code": "4",
+              "description": "Cumplimiento con las obligaciones con la Seguridad Social"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "81-26 PLIEGO CLAUSULAS ADMINISTRATIVAS PARTICULARES 24-11-26.PDF",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=pLexEmxJ92uD61CilLZLCfIGn/dWJUVNFVay7xx%2BmXs57dJjwL6n4b8b/kD4SgSz9S%2BJ96UqgD2u9EKGH7ZJV0bSejt0C%2BB68Hi6X4mv5tFJOVDbGCDM%2BMigrvuVS7Rv",
+            "hash": "IkI3w4QyIFCutgzZMhOGeXZyiwU=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "81-26 PLIEGO PRESCRIPCIONES TECNICAS 18-11-26.PDF",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=2Mt6pBpGSn%2Br8HA2UbWMcXk1f0mEmeAdWUVtGVFH1QhAUuH%2BolLiqH7ptdw6hTTBOWFNpRhWPh9QQASepWNr1L2K1LywX3RaDaet8ERNY8545ClyWkoJ44mKM70IFcOu",
+            "hash": "gGGiDLQfX02oWckEPy39PUr5eQM=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-d08dd46c-71a2-4ae4-9d50-b9fe80c8906f",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-d08dd46c-71a2-4ae4-9d50-b9fe80c8906f",
+            "hash": null,
+            "file_name": "Memoria justificativa",
+            "type_code": "9",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-1e1fd0cf-a005-41cb-9473-c4ae147bbc44",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-1e1fd0cf-a005-41cb-9473-c4ae147bbc44",
+            "hash": null,
+            "file_name": "Informe de insuficiencia de medios",
+            "type_code": "10",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-01ba3139-f381-45e8-81a5-60e10d7cf28c",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-01ba3139-f381-45e8-81a5-60e10d7cf28c",
+            "hash": null,
+            "file_name": "Documento de aprobación del expediente",
+            "type_code": "11",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-5ee52042-6602-4b19-9ee1-80b16779578e",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-5ee52042-6602-4b19-9ee1-80b16779578e",
+            "hash": null,
+            "file_name": "Acuerdo de iniciación del expediente",
+            "type_code": "8",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-8cc3ba54-3636-4110-8dbb-9508dceb86ff",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-8cc3ba54-3636-4110-8dbb-9508dceb86ff",
+            "hash": null,
+            "file_name": "Edicto inicio trámites contratación",
+            "type_code": "ZZZ",
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    },
     {
       "key": "placsp-643-21111501",
       "feed": "643",

@@ -1,17 +1,49 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-06",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:52.228Z",
-  "run_id": 335,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:12.616Z",
+  "run_id": 474,
   "accept_drafts": false,
   "counts": {
     "selected": 0,
-    "excluded": 0,
+    "excluded": 1,
     "uncertain": 0,
     "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
-  "items": []
+  "items": [
+    {
+      "key": "placsp-643-21077073",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21077073",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto son licencias de AutoCAD LT, sin servicios de desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Licencias de AutoCAD LT para el Ayuntamiento de El Rosario"
+          },
+          {
+            "field": "cpv:48900000",
+            "quote": "Paquetes de software y sistemas informáticos diversos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-06/ai/classification/placsp-643-21077073.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    }
+  ]
 }

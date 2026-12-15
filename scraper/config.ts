@@ -52,9 +52,10 @@ export const TIMEZONE = 'Europe/Madrid';
 
 /**
  * Default limit (euros WITHOUT VAT, inclusive) for the commands where --max-budget is optional
- * (source-check, blocked-sources). D-031: small projects that one self-employed person can take.
+ * (source-check, blocked-sources). D-031/D-034: small projects that one self-employed person can
+ * take, up to the ceiling of a service "contrato menor" (LCSP art. 118).
  */
-export const DEFAULT_MAX_BUDGET = 2000;
+export const DEFAULT_MAX_BUDGET = 15000;
 
 /** Repository root (this file lives in <root>/scraper/). */
 export const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

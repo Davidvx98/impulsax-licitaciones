@@ -1,9 +1,9 @@
 {
   "schema": "impulsax-analysis/1",
   "analysis_date": "2026-12-14",
-  "generated_at": "2026-12-15T00:22:32.424Z",
-  "run_id": 397,
-  "count": 1,
+  "generated_at": "2026-12-15T01:49:52.917Z",
+  "run_id": 610,
+  "count": 2,
   "items": [
     {
       "key": "placsp-643-21025378",
@@ -158,6 +158,244 @@
       "template": "data/processed/2026-12-14/analysis/templates/placsp-643-21025378.json",
       "draft": "data/processed/2026-12-14/ai/analysis-draft/placsp-643-21025378.json",
       "verified": "data/processed/2026-12-14/ai/analysis/placsp-643-21025378.json"
+    },
+    {
+      "key": "placsp-643-21110933",
+      "classification": {
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "software"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "rationale": "El objeto es el desarrollo y la puesta en funcionamiento de una plataforma de comunicación ciudadana en temas medioambientales, es decir, desarrollo de software a medida."
+      },
+      "xml": {
+        "folder_id": "4719/2026",
+        "status_code": "PUB",
+        "contracting_body": "Junta de Gobierno Local del Ayuntamiento de Onil",
+        "title": "Contratación del desarrollo y puesta en funcionamiento de una plataforma de comunicación con el ciudadano en temas medioambientales a través de las nuevas tecnologías",
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1SuBm5M5Zw9eKgd8LfVV9g%3D%3D",
+        "procedure_code": "9",
+        "contract_type_code": "2",
+        "budget": {
+          "without_tax": "3262.99",
+          "with_tax": "3948.22",
+          "estimated_value": "9788.97"
+        },
+        "lots": [],
+        "duration": {
+          "value": "1",
+          "unit": "ANN"
+        },
+        "planned_period": {
+          "start": null,
+          "end": null
+        },
+        "extension": "El periodo de vigencia del contrato será de un año a contar desde el día siguiente al de la formalización del mismo, pudiéndose prorrogar por dos periodos más de un año de duración cada uno de ellos, de conformidad con lo dispuesto en el artículo 29 de la LCSP. Todo ello condicionado a la correspondiente cobertura presupuestaria y hasta su importe.&#xD;\n&#xD;",
+        "deadline": {
+          "date": "2027-01-04",
+          "time": "13:00:00",
+          "note": "Hora de España sin zona en el XML (SOURCES.md §4)"
+        },
+        "submission_endpoint": "https://contrataciondelestado.es",
+        "criteria_xml": [
+          {
+            "lot_id": null,
+            "type_code": "OBJ",
+            "subtype_code": "1",
+            "description": "01.- PRECIO OFRECIDO POR EL LICITADOR (50 puntos) - (0% A 50%)",
+            "weight_raw": "50",
+            "weight": 50,
+            "note": "La oferta se presentará referida al importe anual DE 3.262,99 euros (IVA excluido), A LA BAJA. Las ofertas que no mejoren el tipo de licitación se valorarán con cero puntos.&#xD;\nSe otorgarán 50 puntos a la oferta económica más baja, valorándose el resto de forma proporcional.&#xD;\nSe tomarán en caso de que existan como máximo dos decimales, y en caso de existir tercer decimal, se aplicará regla de redondeo."
+          },
+          {
+            "lot_id": null,
+            "type_code": "OBJ",
+            "subtype_code": "2",
+            "description": "05.- ESPECIALIZACIÓN DEL PERSONAL A CARGO DEL SERVICIO DE ASESORÍA MEDIOAMBIENTAL (20 puntos) -   (0% - 20%).",
+            "weight_raw": "20",
+            "weight": 20,
+            "note": "Se otorgará una puntuación máxima de 20 puntos a la empresa licitadora que acredite disponer en su plantilla de un mayor número de trabajadores con titulación universitaria oficial (Licenciatura o Grado) en Ciencias Ambientales, Biología o titulación equivalente, mediante la aportación de los correspondientes contratos laborales en vigor y titulación académica habilitante.&#xD;\nA efectos del cómputo de efectivos, cada contrato a jornada completa computará como una unidad (1,00). En el caso de contratos a tiempo parcial, el cómputo de cada trabajador se reducirá de forma directamente proporcional al porcentaje de jornada parcial que figure en su contrato laboral respecto a la jornada completa establecida en el convenio colectivo de aplicación (por ejemplo, un contrato al 50% de jornada computará como 0,50).&#xD;\nLa puntuación del resto de ofertas se calculará de forma proporcional."
+          },
+          {
+            "lot_id": null,
+            "type_code": "OBJ",
+            "subtype_code": "2",
+            "description": "04.- INTEGRACIONES (10 puntos) -  (0% - 10%).",
+            "weight_raw": "10",
+            "weight": 10,
+            "note": "Se otorgarán un total de 10 puntos a los licitadores cuya aplicación pueda realizar integraciones con otros sistemas, para el volcado de incidencias automáticamente a otro software, así como para que desde otras aplicaciones se puedan responder a los ciudadanos.&#xD;\nAsimismo, deberá poderse implementar la lectura de Noticias por RSS desde los feed facilitados por el Ayuntamiento de Onil para incorporarlas automáticamente al sistema, de modo desatendido. Del mismo modo, se pueden importar publicaciones desde la cuenta de Facebook del Ayuntamiento.&#xD;\nPara el inventario, debe poderse realizar la conexión a una base de datos PostgreSQL facilitada por el Ayuntamiento, de modo que se leerían los elementos en tiempo real desde la propia aplicación o desde una Intranet.&#xD;\nFinalmente, debe poderse realizar también la conexión de los mapas desde la Intranet a un WMS facilitado por el Ayuntamiento, de modo que en lugar de utilizar la API de Google Maps, se visualizarían los mapas propios del Ayuntamiento.&#xD;\nEn caso de no incluir TODAS estas integraciones se otorgarán 0 puntos."
+          },
+          {
+            "lot_id": null,
+            "type_code": "OBJ",
+            "subtype_code": "2",
+            "description": "02.- BASE DE DATOS DE LEGISLACIÓN (10 puntos) -  (0% - 10%).",
+            "weight_raw": "10",
+            "weight": 10,
+            "note": "Se otorgarán un total de 10 puntos a los licitadores que proporcionen un Back-Office que permita acceder a la normativa actualizada en las áreas de Medio Ambiente, Seguridad Industrial y Prevención de Riesgos Laborales en los niveles Internacional, Europeo, Estatal, Autonómico y Local, permitiendo en todo momento su consulta por el personal del Ayuntamiento.&#xD;\nEn caso de no proporcionar acceso a una base de datos de legislación se otorgarán 0 puntos."
+          },
+          {
+            "lot_id": null,
+            "type_code": "OBJ",
+            "subtype_code": "2",
+            "description": "03.- RECOGIDAS DOMICILIARIAS (10 puntos) -  (0% - 10%).",
+            "weight_raw": "10",
+            "weight": 10,
+            "note": "Se otorgarán un total de 10 puntos a los licitadores cuya aplicación permita coordinar un servicio de recogidas en establecimientos, domicilios particulares o puntos fijos para residuos puntuales como cartón, muebles, electrodomésticos, etc.&#xD;\nLa app para el ciudadano debe permitir solicitar cómodamente una recogida por parte de la empresa que presta el servicio de recogida. El sistema deberá permitir configurar el tipo de residuo, el número máximo de recogidas diarias, los días de la semana de recogida, así como los días sin prestación del servicio.&#xD;\nDesde el Back-Office, el Ayuntamiento podrá consultar las recogidas previstas, ver el histórico, así como exportar a Excel los datos del día, para la entrega al personal encargado de una impresión en papel de las recogidas solicitadas.&#xD;\nEn caso de no incluir la posibilidad de coordinar un servicio de recogidas se otorgarán 0 puntos."
+          }
+        ],
+        "guarantees_xml": [],
+        "solvency_xml": {
+          "financial": [
+            {
+              "type_code": "5",
+              "description": "Declaración Responsable. Ver cláusulas 12 y 13.5 del Pliego de Cláusulas Administrativas Particulares."
+            }
+          ],
+          "technical": [
+            {
+              "type_code": "OSR-COMPTASK",
+              "description": "Declaración Responsable. Ver cláusulas 12 y 13.5 del Pliego de Cláusulas Administrativas Particulares."
+            }
+          ],
+          "requirements": [
+            {
+              "type_code": "4",
+              "description": "Cumplimiento con las obligaciones con la Seguridad Social"
+            },
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            },
+            {
+              "type_code": "5",
+              "description": "Cumplimiento con las obligaciones tributarias"
+            },
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            }
+          ],
+          "classifications": []
+        },
+        "publication": {
+          "has_cn": true,
+          "cn_dates_profile": [
+            "2026-12-14"
+          ],
+          "cn_dates_any": [
+            "2026-12-14"
+          ],
+          "initial_profile": "2026-12-14",
+          "initial_any": "2026-12-14",
+          "initial": "2026-12-14",
+          "initial_source": "perfil",
+          "profile_differs": false,
+          "rectification_dates": [],
+          "media": [
+            "Perfil del contratante"
+          ]
+        },
+        "review_flags": []
+      },
+      "documents": [
+        {
+          "doc_id": "legal-e93dd63183",
+          "type": "PCAP",
+          "title": "06 Pliego de clausulas administrativas particulares.pdf",
+          "pages": 37,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/legal-e93dd63183.txt",
+          "pdf": "data/documents/placsp-643-21110933/legal-e93dd63183.pdf",
+          "note": null
+        },
+        {
+          "doc_id": "technical-82d665c2cc",
+          "type": "PPT",
+          "title": "05 Pliego de prescripciones tecnicas.pdf",
+          "pages": 13,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/technical-82d665c2cc.txt",
+          "pdf": "data/documents/placsp-643-21110933/technical-82d665c2cc.pdf",
+          "note": null
+        },
+        {
+          "doc_id": "additional-6a685c1ea9",
+          "type": "ANEXO",
+          "title": "07 Modelo de declaracion responsable.pdf",
+          "pages": 2,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/additional-6a685c1ea9.txt",
+          "pdf": "data/documents/placsp-643-21110933/additional-6a685c1ea9.pdf",
+          "note": null
+        },
+        {
+          "doc_id": "additional-1761da18c7",
+          "type": "ANEXO",
+          "title": "08 Modelo de proposicion economica.pdf",
+          "pages": 3,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/additional-1761da18c7.txt",
+          "pdf": "data/documents/placsp-643-21110933/additional-1761da18c7.pdf",
+          "note": null
+        },
+        {
+          "doc_id": "general-8dd676a9b9",
+          "type": "MEMORIA",
+          "title": "Memoria justificativa",
+          "pages": 15,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/general-8dd676a9b9.txt",
+          "pdf": "data/documents/placsp-643-21110933/general-8dd676a9b9.bin",
+          "note": null
+        },
+        {
+          "doc_id": "general-6851ecef28",
+          "type": "OTRO",
+          "title": "Acuerdo de iniciación del expediente",
+          "pages": 5,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/general-6851ecef28.txt",
+          "pdf": "data/documents/placsp-643-21110933/general-6851ecef28.bin",
+          "note": null
+        },
+        {
+          "doc_id": "general-0fa1110e3d",
+          "type": "OTRO",
+          "title": "Documento de aprobación del expediente",
+          "pages": 8,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/general-0fa1110e3d.txt",
+          "pdf": "data/documents/placsp-643-21110933/general-0fa1110e3d.bin",
+          "note": null
+        },
+        {
+          "doc_id": "general-11e983035f",
+          "type": "OTRO",
+          "title": "Informe de insuficiencia de medios",
+          "pages": 2,
+          "has_text": true,
+          "needs_ocr": false,
+          "text": "data/processed/2026-12-14/text/placsp-643-21110933/general-11e983035f.txt",
+          "pdf": "data/documents/placsp-643-21110933/general-11e983035f.bin",
+          "note": null
+        }
+      ],
+      "documents_unavailable": [],
+      "template": "data/processed/2026-12-14/analysis/templates/placsp-643-21110933.json",
+      "draft": "data/processed/2026-12-14/ai/analysis-draft/placsp-643-21110933.json",
+      "verified": "data/processed/2026-12-14/ai/analysis/placsp-643-21110933.json"
     }
   ]
 }

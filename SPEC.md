@@ -2,7 +2,7 @@
 
 > Copia literal del encargo. No editar salvo para corregir erratas evidentes. El seguimiento del avance de cada punto está en `PROGRESS.md`.
 
-> **Objetivo cambiado el 15/12/2026 (D-031).** El proyecto ya no es para Impulsax: busca licitaciones de 2.000 € o menos sin IVA (webs y CMS, software a medida, IA y automatización) que el usuario pueda hacer como autónomo. Donde este enunciado diga otra cosa, mandan `CLAUDE.md › Objetivo vigente` y las decisiones D-030 a D-033 de `PROGRESS.md`. El texto de abajo se conserva como estaba.
+> **Objetivo cambiado el 15/12/2026 (D-031).** El proyecto ya no es para Impulsax: busca licitaciones de 15.000 € o menos sin IVA (2.000 € hasta D-034) (webs y CMS, software a medida, IA y automatización) que el usuario pueda hacer como autónomo. Donde este enunciado diga otra cosa, mandan `CLAUDE.md › Objetivo vigente` y las decisiones D-030 a D-034 de `PROGRESS.md`. El texto de abajo se conserva como estaba.
 
 PROYECTO: IMPULSAX — EXPLORADOR INTELIGENTE DE LICITACIONES PÚBLICAS
 

@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-03",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:41.007Z",
-  "run_id": 320,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:09.859Z",
+  "run_id": 471,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 3,
+  "count": 18,
   "items": [
     {
       "key": "placsp-1044-20635740",
@@ -47,6 +47,40 @@
       "hints": {
         "categories": [
           "desarrollo_web"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1044-20963288",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "1044",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso764614/es_doc/index.html",
+      "folder_id": "EJIE-2026-147",
+      "contracting_body": "EJIE, S.A. - Sociedad Informática del Gobierno Vasco-Director General, Presidente, Vicepresidente del Consejo de Administración o Consejo de Administraci",
+      "title": "Mantenimiento licencias SolmicroERP_URA_2027_2029",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48440000",
+          "label": "Paquetes de software de análisis financiero y contabilidad.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 13095,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "datos"
         ],
         "subcategories": []
       }
@@ -268,6 +302,839 @@
         ],
         "subcategories": [
           "aplicaciones_moviles"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21025378",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "ambiguous_amount"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
+      "folder_id": "2026/SP03038000/00003276E",
+      "contracting_body": "Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias",
+      "title": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "34150000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "34740000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "34741500",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72212510",
+          "label": "Servicios de desarrollo de software de comunicación.",
+          "where": "project"
+        },
+        {
+          "code": "34741400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "38970000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72212514",
+          "label": "Servicios de desarrollo de software de acceso remoto.",
+          "where": "project"
+        },
+        {
+          "code": "72212500",
+          "label": "Servicios de desarrollo de software de comunicación y multimedia.",
+          "where": "project"
+        },
+        {
+          "code": "72212517",
+          "label": "Servicios de desarrollo de software de TI.",
+          "where": "project"
+        },
+        {
+          "code": "72212520",
+          "label": "Servicios de desarrollo de software multimedia.",
+          "where": "project"
+        },
+        {
+          "code": "72212700",
+          "label": "Utilidades de servicios de desarrollo de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 0,
+      "signal_strength": "strong",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062372",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FICxtozNpNAQyBAnWzHfCg%3D%3D",
+      "folder_id": "749/2026 Fuente de Cantos",
+      "contracting_body": "Alcaldía del Ayuntamiento de Fuente de Cantos",
+      "title": "Suministro de equipamiento para el espacio coworking Zurbarán 360",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Mobiliario y equipamiento de oficina",
+          "budget_without_tax": 14049.59
+        },
+        {
+          "id": "2",
+          "name": "Sistema de vidovigilancia",
+          "budget_without_tax": 826.45
+        },
+        {
+          "id": "3",
+          "name": "Equipo y material informático",
+          "budget_without_tax": 9917.35
+        }
+      ],
+      "cpv": [
+        {
+          "code": "39130000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "32323500",
+          "label": "Sistema de vigilancia por vídeo.",
+          "where": "project"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        },
+        {
+          "code": "39130000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "32323500",
+          "label": "Sistema de vigilancia por vídeo.",
+          "where": "lot:1"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:1"
+        },
+        {
+          "code": "39130000",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:2"
+        },
+        {
+          "code": "32323500",
+          "label": "Sistema de vigilancia por vídeo.",
+          "where": "lot:2"
+        },
+        {
+          "code": "39130000",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "32323500",
+          "label": "Sistema de vigilancia por vídeo.",
+          "where": "lot:3"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 24793.39,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (lot:3)"
+      ],
+      "negative_hits": [
+        "\\bmobiliario\\b|\\bmuebles?\\b|\\bsillas?\\b (no_tic)",
+        "\\bmaterial(es)? informatico(s)?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062399",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ejm7ztiSlSKFQ%2FlhRK79lA%3D%3D",
+      "folder_id": "UNED MÁLAGA PNSP 2/2026",
+      "contracting_body": "Dirección del Centro Asociado de la UNED en Málaga",
+      "title": "Servicio de consultoría y análisis de las necesidades de la aplicación contable APLINED, así como la formación a los usuarios para la correcta utilización de dicho programa.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72500000",
+          "label": "Servicios informáticos.",
+          "where": "project"
+        },
+        {
+          "code": "79211100",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 11369.33,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\baplicaci(o|on)\\w*\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062417",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=DN8Nw%2B1qWB0%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "EMG 158-26",
+      "contracting_body": "Dirección de la Empresa para la Gestión de Residuos Industriales, S.A. (EMGRISA)",
+      "title": "Contratación, por procedimiento con publicidad, de un servicio de almacenamiento externo para las copias de seguridad «Todo el sistema» que EMGRISA ejecuta mediante Hyper Backup en sus sistemas NAS Synology",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72317000",
+          "label": "Servicios de almacenamiento de datos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 1999.75,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [
+        "\\bnas\\b (hardware)",
+        "\\bpublicidad\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "datos"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062447",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UvY9NYFUnAdt5r0ngvMetA%3D%3D",
+      "folder_id": "EA26 017",
+      "contracting_body": "Dirección General de Extremadura Avante S.L.U.",
+      "title": "Contrato de suministro para el arrendamiento y mantenimiento de la aplicación del sistema de procesos de tesorería TAYA o equivalente para Extremadura Avante, S.L.U.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "72261000",
+          "label": "Servicios de apoyo al «software».",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 15000,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\baplicaci(o|on)\\w*\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062519",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jUtX%2FAyQ5uycCF8sV%2BqtYA%3D%3D",
+      "folder_id": "UNED MÁLAGA PNSP 1/2026",
+      "contracting_body": "Dirección del Centro Asociado de la UNED en Málaga",
+      "title": "Servicios de mantenimiento integral del Software de Contabilidad y Gestión Aplined.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 2768.75,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062642",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rCM4yGZ0DMd%2FP7lJ7Fu0SA%3D%3D",
+      "folder_id": "P4109200H 2026 6679",
+      "contracting_body": "Alcaldía del Ayuntamiento de Tocina",
+      "title": "Suministro e instalación de un sistema integral de control de presencia y gestión de horarios, permisos, licencias e incidencias a través de un portal del empleado para el ayuntamiento de Tocina. Inicio 2027.&#xD;",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "35125200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "51213000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72268000",
+          "label": "Servicios de suministro de «software».",
+          "where": "project"
+        },
+        {
+          "code": "48450000",
+          "label": "Paquetes de software de contabilización del tiempo o recursos humanos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 13400,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "saas_integraciones",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062658",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=LiwlTjaApu5%2BF6L2uCfUWg%3D%3D",
+      "folder_id": "26/ANT/58368",
+      "contracting_body": "Rectorado de la Universidad de Sevilla",
+      "title": "Suministro de renovación de licencia de usuario final con cobertura de servicios de mantenimiento, actualización y soporte del software de acceso remoto a puestos de trabajo ISLONLINE",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48200000",
+          "label": "Paquetes de software de conexión en red, Internet e intranet.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 8000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062660",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2BOZVP0SKVTn%2Fa9DgO%2BoYKQ%3D%3D",
+      "folder_id": "26/396",
+      "contracting_body": "Comisión de Contratación de la Sociedad Estatal Loterías y Apuestas del Estado, S.M.E., S.A.",
+      "title": "Suministro de versión 17 del software PL/SQL Developer para 10 usuarios",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48611000",
+          "label": "Paquetes de software de bases de datos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 350,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "sql (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos",
+          "software"
+        ],
+        "subcategories": [
+          "bases_datos"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21062876",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=m9wtbZyQVva5HQrHoP3G5A%3D%3D",
+      "folder_id": "54/2026",
+      "contracting_body": "Presidencia de la Autoridad Portuaria de Ceuta",
+      "title": "Suministro por lotes de: Lote 1: material de droguería; Lote 2: Material de fontanería y saneamiento; Lotee 3: Material informática; Lote 4: banderas; Lote 5: material de defensas; Lote 6: mobiliario de oficina",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Material de droguería",
+          "budget_without_tax": 15000
+        },
+        {
+          "id": "2",
+          "name": "Material de fontanería y saneamiento",
+          "budget_without_tax": 40000
+        },
+        {
+          "id": "3",
+          "name": "Material informático",
+          "budget_without_tax": 25000
+        },
+        {
+          "id": "4",
+          "name": "Banderas",
+          "budget_without_tax": 10000
+        },
+        {
+          "id": "5",
+          "name": "Material de defensa",
+          "budget_without_tax": 55000
+        },
+        {
+          "id": "6",
+          "name": "Material de oficina",
+          "budget_without_tax": 30000
+        }
+      ],
+      "cpv": [
+        {
+          "code": "39800000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "44115200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "39224300",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "18424300",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30192113",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "34516000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "32420000",
+          "label": "Equipo de red.",
+          "where": "project"
+        },
+        {
+          "code": "24452000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30125100",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "32340000",
+          "label": "Micrófonos y altavoces.",
+          "where": "project"
+        },
+        {
+          "code": "35821000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30192112",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "39100000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "19640000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        },
+        {
+          "code": "33760000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "39800000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "19640000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "33760000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "24452000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "18424300",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "39224300",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "44115200",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "lot:3"
+        },
+        {
+          "code": "30125100",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "32420000",
+          "label": "Equipo de red.",
+          "where": "lot:3"
+        },
+        {
+          "code": "30192113",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "32340000",
+          "label": "Micrófonos y altavoces.",
+          "where": "lot:3"
+        },
+        {
+          "code": "30192112",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "35821000",
+          "label": null,
+          "where": "lot:4"
+        },
+        {
+          "code": "34516000",
+          "label": null,
+          "where": "lot:5"
+        },
+        {
+          "code": "39100000",
+          "label": null,
+          "where": "lot:6"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 175000,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (lot:3)"
+      ],
+      "negative_hits": [
+        "\\bmobiliario\\b|\\bmuebles?\\b|\\bsillas?\\b (no_tic)",
+        "\\bcarpinteria\\b|\\bfontaneria\\b|\\belectricidad\\b|\\bpavimento\\b|\\basfalto\\b (no_tic)",
+        "\\bmaterial(es)? informatico(s)?\\b (hardware)",
+        "\\bpapel\\b|\\bpapeleria\\b|\\bmaterial(es)? (de )?oficina\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062894",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wVGadN%2B45pht5r0ngvMetA%3D%3D",
+      "folder_id": "E-70038-2026-000097",
+      "contracting_body": "Gerencia del Palacio de Congresos de Valencia",
+      "title": "Servicio de traducción para textos de presentaciones comerciales e institucionales, medios de comunicación, página web, publicaciones, documentos oficiales, corporativos, etc.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79530000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 6000,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\bpaginas? web\\b (title)",
+        "web (title)"
+      ],
+      "negative_hits": [
+        "\\bservicio (de )?(traduccion|interpretacion)\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "desarrollo_web"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21062955",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Wsh2vOa4F57VGIpKDxgsAQ%3D%3D",
+      "folder_id": "228/2026",
+      "contracting_body": "Alcaldía del Ayuntamiento de Cortes de la Frontera",
+      "title": "mantenimiento y explotación de los puntos de recarga de vehículos eléctricos instalados en el marco del proceso global de transformación digital impulsado por la Diputación Provincial de Málaga mediante la Estrategia Málaga Provincia Inteligente (MPI).&#xD;\n&#xD;",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "65320000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "50",
+      "budget_without_tax": 2948.4,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\btransformacion digital\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bvehiculos?\\b|\\bflota\\b|\\bautobuses?\\b|\\bautocares?\\b|\\bcamiones?\\b|\\btransporte (escolar|sanitario|de viajeros|urbano|de personas)\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21062962",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=r7qRpb4GE41rSd8H4b2soA%3D%3D",
+      "folder_id": "2026002578",
+      "contracting_body": "Alcaldía del Ayuntamiento San Sebastián de la Gomera",
+      "title": "Servicios de software de gestión policial, mantenimiento, formación y soporte para el Ayuntamiento de San Sebastián de La Gomera",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72211000",
+          "label": "Servicios de programación de sistemas y «software» de usuario.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 6300,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21063050",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=AHvY4UdG7%2Bw%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "SUM-26-0387-PA",
+      "contracting_body": "Gerencia umivale Activa, Mutua Colaboradora con la Seguridad Social número 3",
+      "title": "Soporte y mantenimiento de licencias Dbforge studio for sql server standard actualmente utilizadas por umivale Activa",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 9000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "sql (title)",
+        "sql server (title)"
+      ],
+      "negative_hits": [
+        "\\bmantenimiento de licencias\\b|\\bsoporte de licencias\\b (licencias_sin_servicios)",
+        "\\blicencias? informaticas?\\b|\\b(mantenimiento|soporte) (y soporte |y mantenimiento )?(de |del )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "datos",
+          "software"
+        ],
+        "subcategories": [
+          "bases_datos"
         ]
       }
     }

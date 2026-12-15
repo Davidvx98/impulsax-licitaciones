@@ -1,0 +1,1684 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-12-15T02:37:59+01:00",
+    "analysis_date": "2026-11-25",
+    "max_budget": 15000,
+    "budget_basis": "sin_iva",
+    "timezone": "Europe/Madrid"
+  },
+  "audit": {
+    "sources": [
+      {
+        "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "consulted_at": "2026-12-15T00:43:27.415Z",
+        "records_processed": 35727,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
+        "consulted_at": "2026-12-15T00:44:11.209Z",
+        "records_processed": 8639,
+        "status": "ok"
+      },
+      {
+        "name": "PLACSP · contratos menores (sindicación 1143)",
+        "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
+        "consulted_at": "2026-12-15T00:44:15.296Z",
+        "records_processed": 28663,
+        "status": "ok"
+      },
+      {
+        "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
+        "url": "https://contrataciondelestado.es/",
+        "consulted_at": "2026-12-15T02:37:59+01:00",
+        "records_processed": 2,
+        "status": "ok"
+      }
+    ],
+    "unique_records": 810,
+    "duplicates_removed": 9509,
+    "discarded_count": 808,
+    "discard_reasons": [
+      {
+        "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+        "count": 702
+      },
+      {
+        "reason": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+        "count": 64
+      },
+      {
+        "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+        "count": 23
+      },
+      {
+        "reason": "Revisión semántica: El objeto no es tecnológico",
+        "count": 6
+      },
+      {
+        "reason": "Revisión semántica: Licencia o suscripción de un producto, o exige ser fabricante o partner",
+        "count": 5
+      },
+      {
+        "reason": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)",
+        "count": 3
+      },
+      {
+        "reason": "Revisión semántica: Suministro de hardware o equipamiento",
+        "count": 3
+      },
+      {
+        "reason": "Revisión semántica: Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+        "count": 2
+      }
+    ],
+    "selected_count": 0,
+    "documents_downloaded": 2,
+    "documents_analyzed": 0,
+    "documents_unavailable": 0,
+    "extraction_errors": [],
+    "pending_review_count": 2,
+    "coverage_limitations": [
+      "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
+      "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
+      "La fecha de publicación es la del anuncio de licitación (DOC_CN) en el perfil del contratante (IssueDate, sin hora); si no hay perfil se usa el primer medio (SOURCES.md §12.2).",
+      "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
+      "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
+      "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
+      "Feed 643: entrada más reciente leída 2026-12-14T20:09:30.324+01:00; datos hasta la consulta del 2026-12-15T00:43:27.415Z.",
+      "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-15T00:44:11.209Z.",
+      "Feed 1143: entrada más reciente leída 2026-12-14T02:18:01.693+01:00; datos hasta la consulta del 2026-12-15T00:44:15.296Z.",
+      "Expedientes sin documentos enlazados en el XML (sus pliegos están solo en la plataforma de origen): placsp-1044-20997516.",
+      "Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1044-20820127, placsp-1044-20997516.",
+      "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
+    ]
+  },
+  "tenders": [],
+  "review": [
+    {
+      "basic": {
+        "id": "placsp-1044-20820127",
+        "expediente": "2026-01",
+        "title_full": "Contrato de servicios para el diseño, desarrollo técnico, implementación de prototipo, pilotaje y transferencia de resultados de soluciones técnicas innovadoras para dos retos de movilidad, \"Mobility Lab Challenges 2026\": mejora de la trazabilidad y análisis de uso en aparcamientos seguros de bicicleta en Vitoria-Gasteiz (Lote 1) y prevención de accidentes por presencia de fauna en carreteras rurales de Álava (Lote 2), mediante procedimiento de diálogo competitivo.",
+        "title_short": "Contrato de servicios para el diseño, desarrollo técnico, implementación de prototipo, pilotaje y…",
+        "contracting_body": {
+          "name": "Fundación Vitoria-Gasteiz Araba Mobility Lab-Director Gerente"
+        },
+        "administration_type": "Fundación Vitoria-Gasteiz Araba Mobility Lab",
+        "autonomous_community": "País Vasco",
+        "location": {
+          "nuts": "ES211"
+        },
+        "publication_date_initial": "2026-10-30",
+        "status": {
+          "code": "EV",
+          "label": "Pendiente de adjudicación"
+        },
+        "procedure": {
+          "code": "4",
+          "label": "Negociado con publicidad"
+        },
+        "contract_type": {
+          "code": "999"
+        },
+        "cpv": [
+          {
+            "code": "73000000",
+            "label": "Servicios de investigación y desarrollo y servicios de consultoría conexos."
+          }
+        ],
+        "categories": [
+          "inteligencia_artificial",
+          "automatizacion"
+        ],
+        "subcategories": [],
+        "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso743753/es_doc/index.html",
+        "platform": "PLACSP_AGREGADA",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip)",
+        "lots": [
+          {
+            "id": "667109",
+            "title": "Mejora de la trazabilidad y análisis de uso en aparcamientos seguros de bicicleta en Vitoria-Gasteiz"
+          },
+          {
+            "id": "667110",
+            "title": "Prevención de accidentes por presencia de fauna en carreteras rurales de Álava"
+          }
+        ]
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 52066.12,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "52066.12"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": 63000,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
+              "quote": "63000"
+            }
+          ]
+        },
+        "duration": {
+          "value": {
+            "text": "6 meses",
+            "months": 6
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "6 MON"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-11-18T23:59:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-11-18"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "23:59:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-11-18",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-11-18"
+            }
+          ]
+        },
+        "time": {
+          "value": "23:59:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "23:59:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en País Vasco, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": "Presentación electrónica",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+              "section": "cac:TenderingProcess/cbc:SubmissionMethodCode",
+              "quote": "1"
+            }
+          ]
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": [
+          {
+            "date": "2026-11-04",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-04"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-06",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-06"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-16",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-16"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-17",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-17"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-19",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-19"
+              }
+            ]
+          },
+          {
+            "date": "2026-11-25",
+            "description": "Nueva publicación del anuncio de licitación (DOC_CN) posterior a la inicial (2026-10-30); el detalle está en la plataforma",
+            "sources": [
+              {
+                "doc_type": "XML_PLACSP",
+                "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom",
+                "section": "cac-place-ext:ValidNoticeInfo (DOC_CN)/cbc:IssueDate",
+                "quote": "2026-11-25"
+              }
+            ]
+          }
+        ]
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [
+        {
+          "id": "legal-a417582d2e",
+          "type": "PCAP",
+          "title": "PCAP Mobility Lab Challenges.pdf",
+          "url_official": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14011107&R01HNoPortal=true",
+          "local_path": "data/documents/placsp-1044-20820127/legal-a417582d2e.pdf",
+          "sha256": "167d14dca90d1621c348cf142ac6128c1288b211e762e7c01d9b771d315c512c",
+          "pages": 32,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": false,
+          "note": "El registro oficial no publica el hash de este documento: se guarda el SHA-256 de la descarga"
+        },
+        {
+          "id": "technical-54b9670549",
+          "type": "PPT",
+          "title": "PPTP Mobility Lab Challenges.pdf",
+          "url_official": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14011110&R01HNoPortal=true",
+          "local_path": "data/documents/placsp-1044-20820127/technical-54b9670549.pdf",
+          "sha256": "c4a3099660f137604d599f1a7f847f15b5ebe8a2818661d93cae284b2ce562f3",
+          "pages": 15,
+          "has_text": true,
+          "ocr": false,
+          "status": "downloaded",
+          "analyzed": false,
+          "note": "El registro oficial no publica el hash de este documento: se guarda el SHA-256 de la descarga"
+        }
+      ],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261127_030046_1.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": false,
+            "detail": "uncertain · El contrato busca el diseño, desarrollo técnico e implementación de prototipos de soluciones técnicas innovadoras para retos de movilidad, pudiendo incluir desarrollo de software o algoritmos avanzados. Se deja en uncertain hasta revisar los pliegos y confirmar el alcance tecnológico exacto."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": true,
+            "detail": "PCAP Mobility Lab Challenges.pdf: downloaded"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": true,
+            "detail": "PPTP Mobility Lab Challenges.pdf: downloaded"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "pending: Sin análisis todavía"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); presupuesto con IVA (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T02:37:59+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "rectification_on_date",
+        "unverifiable"
+      ]
+    },
+    {
+      "basic": {
+        "id": "placsp-1044-20997516",
+        "expediente": "PcPG/2026/829653",
+        "title_full": "AMT-2027-0013: Servicio de evolución, mantenimiento y soporte técnico especializado de diversos sistemas corporativos de la Xunta de Galicia",
+        "title_short": "AMT-2027-0013: Servicio de evolución, mantenimiento y soporte técnico especializado de diversos sistemas…",
+        "contracting_body": {
+          "name": "Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)",
+          "dir3": "A12019976",
+          "profile_url": "https://www.contratosdegalicia.gal//consultaOrganismo.jsp?N=215"
+        },
+        "autonomous_community": "Galicia",
+        "location": {
+          "nuts": "ES11"
+        },
+        "publication_date_initial": "2026-11-25",
+        "status": {
+          "code": "PUB",
+          "label": "En plazo"
+        },
+        "procedure": {
+          "code": "1",
+          "label": "Abierto"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72000000",
+            "label": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "official_url": "https://www.contratosdegalicia.gal/licitacion?N=829653",
+        "platform": "PLACSP_AGREGADA",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip)",
+        "lots": [
+          {
+            "id": "1",
+            "title": "L1 - Sistema de xestión para a tramitación dos procedementos transversais de atención á cidadanía (SIACI)"
+          },
+          {
+            "id": "2",
+            "title": "L2 - Sistema de xestión, edición e publicación do Diario Oficial de Galicia (XEPDOG)"
+          }
+        ]
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 885574.8,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "885574.8"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "vat_rate": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "budget_with_tax": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "estimated_value": {
+          "value": 1756512,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
+              "quote": "1756512"
+            }
+          ]
+        },
+        "duration": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-12-28T14:00:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-28"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "14:00:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-12-28",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-12-28"
+            }
+          ]
+        },
+        "time": {
+          "value": "14:00:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "14:00:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Galicia, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": "Presentación manual y/o electrónica",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom",
+              "section": "cac:TenderingProcess/cbc:SubmissionMethodCode",
+              "quote": "3"
+            }
+          ]
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261201_030043.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": true,
+            "detail": "yes · Servicios orientados a la evolución, mantenimiento correctivo/evolutivo y soporte técnico especializado de sistemas corporativos de software."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PCAP"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PPT"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); presupuesto con IVA (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T02:37:59+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "unverifiable"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "placsp-1044-20858265",
+      "expediente": "2026093",
+      "title": "El objeto del contrato es el suministro de licencias Microsoft destinadas a la renovación tecnológica de la plataforma de correo electrónico corporativo On-Premise del Ayuntamiento y del sistema operativo servidor asociado. La contratación se divide en dos lotes",
+      "contracting_body": "Ayuntamiento de Eibar-Alcalde del Ayuntamiento de Eibar",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso759005/es_doc/index.html",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-06",
+      "budget_without_tax": 109000,
+      "estimated_value": 109000,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "El objeto principal es el suministro de licencias de software de Microsoft para la renovación tecnológica, sin constituir un encargo de desarrollo o servicios de valor añadido sobre software a medida.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso759005/es_doc/index.html",
+          "quote": "El objeto del contrato es el suministro de licencias Microsoft destinadas a la renovación tecnológica de la plataforma de correo electrónico corporativo On-Premise del Ayuntamiento y del sistema operativo servidor asociado. La contratación se divide en dos lotes",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20881484",
+      "expediente": "50/2026-8044F",
+      "title": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+      "contracting_body": "Ayuntamiento de Leioa-Alcaldia",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-10",
+      "budget_without_tax": 5418.9,
+      "estimated_value": 5418.9,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Se trata estrictamente del suministro de una licencia de software para copias de seguridad, sin que conste desarrollo ni servicios asociados en el objeto.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+          "quote": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20985127",
+      "expediente": "2026/121",
+      "title": "Renovación mantenimiento licencias Microsoft Dynamics NAV 2017",
+      "contracting_body": "Fundación Pública Andaluza Andalucía Emprende (en transición)",
+      "official_url": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=1039523",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 8000,
+      "estimated_value": 8000,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Se trata de la renovación y mantenimiento de licencias de un software comercial (Microsoft Dynamics), encajando en la exclusión estricta de licencias sin servicios de desarrollo asociados.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=1039523",
+          "quote": "Renovación mantenimiento licencias Microsoft Dynamics NAV 2017",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 48218000",
+          "url": "https://www.juntadeandalucia.es/haciendayadministracionpublica/apl/pdc_sirec/perfiles-licitaciones/detalle-licitacion.jsf?idExpediente=1039523",
+          "quote": "Paquetes de software de gestión de licencias.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20997470",
+      "expediente": "2026/02252",
+      "title": "Servicio de gestión, mantenimiento y conservación de diversas instalaciones en la OSI Debagoiena",
+      "contracting_body": "OSAKIDETZA - Servicio Vasco de Salud -Director Gerente",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/exposakisap2026002252/es_doc/index.html",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 139328.29,
+      "estimated_value": 167193.95,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El contrato abarca la gestión, mantenimiento y conservación de instalaciones físicas y de suministro eléctrico en un centro hospitalario.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/exposakisap2026002252/es_doc/index.html",
+          "quote": "Servicio de gestión, mantenimiento y conservación de diversas instalaciones en la OSI Debagoiena",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20997507",
+      "expediente": "A/SUM-034878/2026",
+      "title": "Suministro de Material Fungible para Vitrectomía Sencilla y Combinada para el Hospital Universitario de Getafe.",
+      "contracting_body": "Hospital Universitario de Getafe",
+      "official_url": "https://contratos-publicos.comunidad.madrid/contrato-publico/suministro-material-fungible-vitrectomia-sencilla-combinada-hospital-universitario",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 76296,
+      "estimated_value": 320443.2,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El objeto del contrato es el suministro de material fungible médico y quirúrgico para vitrectomía, careciendo de naturaleza TIC.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contratos-publicos.comunidad.madrid/contrato-publico/suministro-material-fungible-vitrectomia-sencilla-combinada-hospital-universitario",
+          "quote": "Suministro de Material Fungible para Vitrectomía Sencilla y Combinada para el Hospital Universitario de Getafe.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20997564",
+      "expediente": "CU-2027-26",
+      "title": "Trabajos de digitalización sobre la documentación Archivo Nacional",
+      "contracting_body": "Departament de Cultura",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/09259ccf-ff06-4dd7-9dc5-8b33cb1626c2/300948165",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 219150.82,
+      "estimated_value": 219150.82,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El contrato tiene por objeto la digitalización física o documental de fondos de archivos (documentación textual y de imagen fija), un servicio archivístico sin desarrollo software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/09259ccf-ff06-4dd7-9dc5-8b33cb1626c2/300948165",
+          "quote": "Trabajos de digitalización sobre la documentación Archivo Nacional",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1143-21040626",
+      "expediente": "2026/AR42U/00003943E",
+      "title": "SERFER.- CM. Suministro abierto de adaptadores móviles para equipos informáticos de la intendencia de Ferrol.",
+      "contracting_body": "Intendente de Ferrol",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CJEULylA5Ett5r0ngvMetA%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 3305.6,
+      "estimated_value": 3305.6,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "classify",
+      "explanation": "Es un suministro abierto de adaptadores móviles para equipos informáticos, es decir, equipamiento.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CJEULylA5Ett5r0ngvMetA%3D%3D",
+          "quote": "Suministro abierto de adaptadores móviles para equipos informáticos",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 30232000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CJEULylA5Ett5r0ngvMetA%3D%3D",
+          "quote": "Periféricos.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1143-21103157",
+      "expediente": "SLU-2026-CON-11232",
+      "title": "Contratación \"llave en mano\" para el suministro, instalación, configuración y puesta en marcha de un sistema automatizado de almacenamiento y preservación en cinta LTO-9.",
+      "contracting_body": "Gerencia de Turismo y Planificación Costa del Sol S.L.U.",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=T47y4esFiwdxseVhcqrkhw%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 14500,
+      "estimated_value": 14500,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "classify",
+      "explanation": "El objeto principal es el suministro e instalación de un sistema automatizado de almacenamiento en cinta LTO-9, es decir, hardware de infraestructura.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=T47y4esFiwdxseVhcqrkhw%3D%3D",
+          "quote": "sistema automatizado de almacenamiento y preservación en cinta LTO-9",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 30233120",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=T47y4esFiwdxseVhcqrkhw%3D%3D",
+          "quote": "Unidades de memoria de cinta magnética.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-20757743",
+      "expediente": "22551/2026",
+      "title": "Instalación, Obras y Servicios de Asistencia Técnica, Dirección facultativa y Coordinación de seguridad y salud para la mejorea de Accesibilidad en las playas (PAI)&#xD; Torremolinos, Transformando el Paraíso, cofinanciado por la Unión Europea - Fondo Europeo de Desarrollo Regional (FEDER) - en el marco del Programa Plurirregional de España FEDER 2021-2027&#xD; &#xD;",
+      "contracting_body": "Concejalía Delegada en Materia de Contratación del Ayuntamiento de Torremolinos",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=sJcnJukcSzBLAIVZdUs8KA%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-10-22",
+      "budget_without_tax": 1332115.48,
+      "estimated_value": 1332115.48,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El contrato consiste en obras, suministro de módulos, pérgolas y equipamiento, y asistencia técnica para la accesibilidad en playas, sin relación con el desarrollo web o de software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=sJcnJukcSzBLAIVZdUs8KA%3D%3D",
+          "quote": "Instalación, Obras y Servicios de Asistencia Técnica, Dirección facultativa y Coordinación de seguridad y salud para la mejorea de Accesibilidad en las playas (PAI)",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21008764",
+      "expediente": "2026/6741S",
+      "title": "Prestación del Servicio de Delegado de Protección de Datos (LOTE 1) y mantenimiento técnico, desarrollo documental y adecuación continuada al Esquema Nacional de Seguridad (LOTE 2) en del Ayuntamiento de San Pedro del Pinatar (Murcia)",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de San Pedro del Pinatar",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Sw5056CxQZEXhk1FZxEyvw%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 15410.21,
+      "estimated_value": 61640.84,
+      "reason": "servicio_tic_fuera_de_objeto",
+      "reason_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "stage": "classify",
+      "explanation": "Dos lotes: el delegado de protección de datos (asesoría legal) y el mantenimiento técnico, la documentación y la adecuación al Esquema Nacional de Seguridad (consultoría de seguridad y cumplimiento). Ninguno incluye desarrollo de software ni de webs.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 1",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Sw5056CxQZEXhk1FZxEyvw%3D%3D",
+          "quote": "Delegado de Protección de Datos (DPD)",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 2",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Sw5056CxQZEXhk1FZxEyvw%3D%3D",
+          "quote": "Mantenimiento técnico, desarrollo documental y adecuación al Esquema Nacional de Seguridad (ENS)",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 72600000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Sw5056CxQZEXhk1FZxEyvw%3D%3D",
+          "quote": "Servicios de apoyo informático y de consultoría.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21008888",
+      "expediente": "S-04551-2026",
+      "title": "Licencia TeamViewer Transformación Digital",
+      "contracting_body": "Compras de la Corporación de Radio y Televisión Española S.A.",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5vtdnCi4uUbL1rX3q%2FMAPA%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 4440,
+      "estimated_value": 4440,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Se trata de la adquisición de una licencia de software (TeamViewer) sin la prestación de servicios asociados de desarrollo o consultoría técnica.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5vtdnCi4uUbL1rX3q%2FMAPA%3D%3D",
+          "quote": "Licencia TeamViewer Transformación Digital",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 48218000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5vtdnCi4uUbL1rX3q%2FMAPA%3D%3D",
+          "quote": "Paquetes de software de gestión de licencias.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21008987",
+      "expediente": "CG-2026/2801/0127",
+      "title": "Suscripción a plataforma de creación de contenido audiovisual mediante IA",
+      "contracting_body": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FimfLQ%2FrzoJ9Zh%2FyRJgM8w%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 12640,
+      "estimated_value": 12640,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Corresponde a la contratación de una suscripción a una plataforma de software basada en inteligencia artificial, tratándose de la adquisición de un servicio SaaS/licenciamiento sin trabajos de desarrollo a medida.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FimfLQ%2FrzoJ9Zh%2FyRJgM8w%3D%3D",
+          "quote": "Suscripción a plataforma de creación de contenido audiovisual mediante IA",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009064",
+      "expediente": "CON/2026/209",
+      "title": "Procedimiento abierto para la contratación de los servicios necesarios para el correcto funcionamiento de Nevaria 2027",
+      "contracting_body": "Alcaldía del Ayuntamiento de Aller",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xyYmivmc1eF9PLkba5eRog%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 12863.16,
+      "estimated_value": 15564.42,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El registro habla de los servicios necesarios para el funcionamiento de «Nevaria 2027» y sus CPV son de publicidad, organización de eventos, vídeo, fotografía y diseño gráfico: comunicación y contenidos sin desarrollo web ni software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xyYmivmc1eF9PLkba5eRog%3D%3D",
+          "quote": "Procedimiento abierto para la contratación de los servicios necesarios para el correcto funcionamiento de Nevaria 2027",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 79822500",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xyYmivmc1eF9PLkba5eRog%3D%3D",
+          "quote": "Servicios de diseño gráfico.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009068",
+      "expediente": "15063/2026 SUMINISTRO CTT Y VIVIENDAS MODULARES",
+      "title": "Suministro, montaje e instalación de electrodomésticos, enseres, menaje, mobiliario destinado al Centro de Trabajadores Temporeros y de ocho viviendas modulares, situados en la calle Cerezo, s/n del Polígono Industrial Los Arroyos, en el término municipal de Moguer (Huelva).",
+      "contracting_body": "Alcaldía del Ayuntamiento de Moguer",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dxbeyAcjTTI%2B1TMyIiZmzw%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 195865.43,
+      "estimated_value": 195865.43,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "Suministro de electrodomésticos, menaje y mobiliario para un centro de trabajadores temporeros y viviendas modulares. Solo el lote 4 incluye equipos informáticos, que serían hardware y tampoco encajan.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dxbeyAcjTTI%2B1TMyIiZmzw%3D%3D",
+          "quote": "Suministro, montaje e instalación de electrodomésticos, enseres, menaje, mobiliario",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 4",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dxbeyAcjTTI%2B1TMyIiZmzw%3D%3D",
+          "quote": "Equipos y accesorios informáticos, impresora, pizarra móvil digital interactiva y televisor para el CTT.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009084",
+      "expediente": "19713/407",
+      "title": "Suministro de material informático en la Xerencia Municipal de Urbanismo de Vigo.",
+      "contracting_body": "Consello de Xerencia Municipal de Urbanismo del Ayuntamiento de Vigo",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5ls99Bf05lOFlFRHfEzEaw%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 24702.48,
+      "estimated_value": 24702.48,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "classify",
+      "explanation": "El objeto es el suministro de material informático inventariable y no inventariable, correspondiente puramente a hardware y accesorios.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5ls99Bf05lOFlFRHfEzEaw%3D%3D",
+          "quote": "Suministro de material informático en la Xerencia Municipal de Urbanismo de Vigo.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 30200000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5ls99Bf05lOFlFRHfEzEaw%3D%3D",
+          "quote": "Equipo y material informático.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009144",
+      "expediente": "CG-2026/2815/0129",
+      "title": "Prestación del servicio de mantenimiento preventivo y correctivo de los servidores que soportan diversas aplicaciones y servicios corporativos",
+      "contracting_body": "Dirección General de IBERMUTUA, Mutua Colaboradora con la Seguridad Social nº 274",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=v%2B3crsAGBqfECtSnloz%2BZQ%3D%3D",
+      "analysis_date": "2026-11-25",
+      "publication_date_initial": "2026-11-25",
+      "budget_without_tax": 7332.2,
+      "estimated_value": 7538.64,
+      "reason": "servicio_tic_fuera_de_objeto",
+      "reason_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "stage": "classify",
+      "explanation": "El contrato se limita al mantenimiento preventivo y correctivo de servidores físicos que soportan aplicaciones, tratándose de infraestructura y sistemas IT fuera del desarrollo de software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=v%2B3crsAGBqfECtSnloz%2BZQ%3D%3D",
+          "quote": "Prestación del servicio de mantenimiento preventivo y correctivo de los servidores que soportan diversas aplicaciones y servicios corporativos",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 50312600",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=v%2B3crsAGBqfECtSnloz%2BZQ%3D%3D",
+          "quote": "Mantenimiento y reparación de equipo de tecnología de la información.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    }
+  ],
+  "discarded_log_path": "data/processed/2026-11-25/discarded.json"
+}

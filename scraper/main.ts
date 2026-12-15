@@ -1,6 +1,6 @@
 /**
  * Pipeline entry point: `tsx scraper/main.ts <command> [--key=value ...]`
- * (package scripts: `pnpm run scrape --date=2026-12-14 --max-budget=2000`).
+ * (package scripts: `pnpm run scrape --date=2026-12-14 --max-budget=15000`).
  *
  * Exit codes: 0 ok · 1 failure · 2 command not implemented yet · 64 usage error · 130 interrupted.
  * A command that is not implemented NEVER pretends to succeed: it prints
@@ -159,11 +159,11 @@ export function helpText(): string {
     '',
     'Opciones comunes:',
     '  --date=AAAA-MM-DD     fecha de publicación inicial a analizar (Europe/Madrid)',
-    '  --max-budget=N        límite del presupuesto base SIN IVA (igual o inferior), en euros; el habitual es 2000',
+    '  --max-budget=N        límite del presupuesto base SIN IVA (igual o inferior), en euros; el habitual es 15000',
     '  --help                muestra esta ayuda (o la de un comando: pnpm run scrape --help)',
     '',
     'Códigos de salida: 0 correcto · 1 error · 2 no implementado · 64 uso incorrecto · 130 interrumpido.',
-    'Ejemplo: pnpm run pipeline --date=2026-12-14 --max-budget=2000',
+    'Ejemplo: pnpm run pipeline --date=2026-12-14 --max-budget=15000',
   );
   return lines.join('\n');
 }

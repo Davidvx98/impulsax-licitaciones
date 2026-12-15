@@ -1,13 +1,13 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-25",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:01.317Z",
-  "run_id": 296,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:02.509Z",
+  "run_id": 463,
   "accept_drafts": false,
   "counts": {
     "selected": 1,
-    "excluded": 4,
+    "excluded": 16,
     "uncertain": 1,
     "pending": 0,
     "invalid": 0
@@ -74,6 +74,66 @@
         "changes": "Sin cambios"
       },
       "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1044-20858265.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20881484",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20881484",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata estrictamente del suministro de una licencia de software para copias de seguridad, sin que conste desarrollo ni servicios asociados en el objeto.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-11-30T21:46:24+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1044-20881484.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20985127",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20985127",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la renovación y mantenimiento de licencias de un software comercial (Microsoft Dynamics), encajando en la exclusión estricta de licencias sin servicios de desarrollo asociados.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renovación mantenimiento licencias Microsoft Dynamics NAV 2017"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-11-30T21:53:35+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1044-20985127.json",
       "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
       "problems": []
     },
@@ -200,6 +260,325 @@
       },
       "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1044-20997564.json",
       "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21040626",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21040626",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Es un suministro abierto de adaptadores móviles para equipos informáticos, es decir, equipamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro abierto de adaptadores móviles para equipos informáticos"
+          },
+          {
+            "field": "cpv:30232000",
+            "quote": "Periféricos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1143-21040626.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21103157",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21103157",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El objeto principal es el suministro e instalación de un sistema automatizado de almacenamiento en cinta LTO-9, es decir, hardware de infraestructura.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "sistema automatizado de almacenamiento y preservación en cinta LTO-9"
+          },
+          {
+            "field": "cpv:30233120",
+            "quote": "Unidades de memoria de cinta magnética."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-1143-21103157.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-20757743",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-20757743",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato consiste en obras, suministro de módulos, pérgolas y equipamiento, y asistencia técnica para la accesibilidad en playas, sin relación con el desarrollo web o de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Instalación, Obras y Servicios de Asistencia Técnica, Dirección facultativa y Coordinación de seguridad y salud para la mejorea de Accesibilidad en las playas (PAI)"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-11-30T04:59:41+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-20757743.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008764",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21008764",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Dos lotes: el delegado de protección de datos (asesoría legal) y el mantenimiento técnico, la documentación y la adecuación al Esquema Nacional de Seguridad (consultoría de seguridad y cumplimiento). Ninguno incluye desarrollo de software ni de webs.",
+        "evidence": [
+          {
+            "field": "lot:1",
+            "quote": "Delegado de Protección de Datos (DPD)"
+          },
+          {
+            "field": "lot:2",
+            "quote": "Mantenimiento técnico, desarrollo documental y adecuación al Esquema Nacional de Seguridad (ENS)"
+          },
+          {
+            "field": "cpv:72600000",
+            "quote": "Servicios de apoyo informático y de consultoría."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Cambiado no_tic a servicio_tic_fuera_de_objeto: el lote 2 (CPV 72600000) es consultoría y mantenimiento TIC de cumplimiento ENS sin desarrollo, no solo asesoría legal. Citas sustituidas por citas de los lotes y del CPV."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21008764.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008888",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21008888",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Se trata de la adquisición de una licencia de software (TeamViewer) sin la prestación de servicios asociados de desarrollo o consultoría técnica.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Licencia TeamViewer Transformación Digital"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21008888.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008987",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21008987",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Corresponde a la contratación de una suscripción a una plataforma de software basada en inteligencia artificial, tratándose de la adquisición de un servicio SaaS/licenciamiento sin trabajos de desarrollo a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suscripción a plataforma de creación de contenido audiovisual mediante IA"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21008987.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009064",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009064",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El registro habla de los servicios necesarios para el funcionamiento de «Nevaria 2027» y sus CPV son de publicidad, organización de eventos, vídeo, fotografía y diseño gráfico: comunicación y contenidos sin desarrollo web ni software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Procedimiento abierto para la contratación de los servicios necesarios para el correcto funcionamiento de Nevaria 2027"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Rationale reescrita para apoyarse en los CPV del registro (el borrador daba por hecho que Nevaria es una feria). Mismo juicio."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21009064.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009068",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009068",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Suministro de electrodomésticos, menaje y mobiliario para un centro de trabajadores temporeros y viviendas modulares. Solo el lote 4 incluye equipos informáticos, que serían hardware y tampoco encajan.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro, montaje e instalación de electrodomésticos, enseres, menaje, mobiliario"
+          },
+          {
+            "field": "lot:4",
+            "quote": "Equipos y accesorios informáticos, impresora, pizarra móvil digital interactiva y televisor para el CTT."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Cambiado hardware a no_tic: es sobre todo mobiliario y electrodomésticos (misma regla que placsp-643-21111093 del 14/12); el equipo informático es un solo lote."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21009068.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009084",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009084",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "El objeto es el suministro de material informático inventariable y no inventariable, correspondiente puramente a hardware y accesorios.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de material informático en la Xerencia Municipal de Urbanismo de Vigo."
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21009084.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009144",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009144",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "El contrato se limita al mantenimiento preventivo y correctivo de servidores físicos que soportan aplicaciones, tratándose de infraestructura y sistemas IT fuera del desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Prestación del servicio de mantenimiento preventivo y correctivo de los servidores que soportan diversas aplicaciones y servicios corporativos"
+          },
+          {
+            "field": "cpv:50312600",
+            "quote": "Mantenimiento y reparación de equipo de tecnología de la información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-25/ai/classification/placsp-643-21009144.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
       "problems": []
     }
   ]

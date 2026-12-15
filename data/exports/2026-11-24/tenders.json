@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-12-15T01:16:46+01:00",
+    "generated_at": "2026-12-15T02:37:25+01:00",
     "analysis_date": "2026-11-24",
-    "max_budget": 2000,
+    "max_budget": 15000,
     "budget_basis": "sin_iva",
     "timezone": "Europe/Madrid"
   },
@@ -12,79 +12,86 @@
       {
         "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-        "consulted_at": "2026-11-29T19:14:16.869Z",
-        "records_processed": 11295,
+        "consulted_at": "2026-12-15T00:42:18.899Z",
+        "records_processed": 38221,
         "status": "ok"
       },
       {
         "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
-        "consulted_at": "2026-11-29T16:52:07.814Z",
-        "records_processed": 4840,
+        "consulted_at": "2026-12-15T00:43:07.509Z",
+        "records_processed": 9538,
         "status": "ok"
       },
       {
         "name": "PLACSP · contratos menores (sindicación 1143)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
-        "consulted_at": "2026-11-29T16:52:13.402Z",
-        "records_processed": 8090,
+        "consulted_at": "2026-12-15T00:43:12.182Z",
+        "records_processed": 30659,
         "status": "ok"
       },
       {
         "name": "Pliegos y documentos de los expedientes (PLACSP y plataformas autonómicas)",
         "url": "https://contrataciondelestado.es/",
-        "consulted_at": "2026-12-15T01:16:46+01:00",
-        "records_processed": 4,
-        "status": "ok"
+        "consulted_at": "2026-12-15T02:37:25+01:00",
+        "records_processed": 15,
+        "status": "partial",
+        "error": "1 documento(s) no disponibles o con error de descarga"
       }
     ],
-    "unique_records": 831,
-    "duplicates_removed": 1030,
-    "discarded_count": 831,
+    "unique_records": 866,
+    "duplicates_removed": 10714,
+    "discarded_count": 865,
     "discard_reasons": [
       {
         "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
-        "count": 709
+        "count": 737
       },
       {
         "reason": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
-        "count": 76
+        "count": 70
       },
       {
         "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
-        "count": 38
-      },
-      {
-        "reason": "Revisión semántica: Suministro de hardware o equipamiento",
-        "count": 3
-      },
-      {
-        "reason": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)",
-        "count": 1
+        "count": 39
       },
       {
         "reason": "Revisión semántica: El objeto no es tecnológico",
-        "count": 1
+        "count": 6
+      },
+      {
+        "reason": "Revisión semántica: Suministro de hardware o equipamiento",
+        "count": 4
+      },
+      {
+        "reason": "Expediente anulado o retirado (estado ANUL o tombstone posterior a la última versión)",
+        "count": 3
+      },
+      {
+        "reason": "Revisión semántica: Licencia o suscripción de un producto, o exige ser fabricante o partner",
+        "count": 3
+      },
+      {
+        "reason": "Revisión semántica: Telecomunicaciones, conectividad o redes",
+        "count": 2
       },
       {
         "reason": "Revisión semántica: Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
         "count": 1
-      },
-      {
-        "reason": "Revisión semántica: Licencia o suscripción de un producto, o exige ser fabricante o partner",
-        "count": 1
-      },
-      {
-        "reason": "Revisión semántica: Telecomunicaciones, conectividad o redes",
-        "count": 1
       }
     ],
     "selected_count": 0,
-    "documents_downloaded": 4,
-    "documents_analyzed": 4,
-    "documents_unavailable": 0,
-    "extraction_errors": [],
-    "pending_review_count": 0,
+    "documents_downloaded": 14,
+    "documents_analyzed": 11,
+    "documents_unavailable": 1,
+    "extraction_errors": [
+      {
+        "stage": "download-documents",
+        "id": "placsp-1143-21000568:additional-d327c65953",
+        "message": "No disponible: HTTP 500 Internal Server Error («Error 500: java.lang.NullPointerException»)"
+      }
+    ],
+    "pending_review_count": 1,
     "coverage_limitations": [
       "Fuentes consultadas: feeds 643 (perfiles del contratante alojados en PLACSP), 1044 (plataformas autonómicas agregadas: Cataluña, País Vasco, Andalucía, Madrid, Galicia, Navarra y La Rioja) y 1143 (contratos menores) de PLACSP.",
       "No se declara cobertura total: los órganos que publican solo fuera de PLACSP y de las plataformas agregadas no aparecen en estos feeds (SOURCES.md §9).",
@@ -92,16 +99,556 @@
       "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
       "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
       "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
-      "Extracción repetida en modo --offline desde la caché local: los datos corresponden a la última consulta real indicada en cada feed.",
-      "Feed 643: entrada más reciente leída 2026-11-29T20:01:32.498+01:00; datos hasta la consulta del 2026-11-29T19:14:16.869Z.",
-      "Feed 1044: entrada más reciente leída 2026-11-29T02:00:06.752+01:00; datos hasta la consulta del 2026-11-29T16:52:07.814Z.",
-      "Feed 1143: entrada más reciente leída 2026-11-29T02:05:41.914+01:00; datos hasta la consulta del 2026-11-29T16:52:13.402Z.",
-      "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-11-29T22:03:16.382Z (hecha con un límite de 70000 €).",
+      "Feed 643: entrada más reciente leída 2026-12-14T20:09:30.324+01:00; datos hasta la consulta del 2026-12-15T00:42:18.899Z.",
+      "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-15T00:43:07.509Z.",
+      "Feed 1143: entrada más reciente leída 2026-12-14T02:18:01.693+01:00; datos hasta la consulta del 2026-12-15T00:43:12.182Z.",
+      "Expedientes sin documentos enlazados en el XML (sus pliegos están solo en la plataforma de origen): placsp-1143-21031722.",
+      "Expedientes sin ningún documento descargable: placsp-1143-21000568.",
+      "Documentos no disponibles: 1, de ellos 1 con el enlace roto en la Plataforma de Contratación (el servidor falla al buscarlos; se reintentó también en el otro dominio oficial y 1 no figuran en la página oficial de su expediente): «INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf» (placsp-1143-21000568). Cada ficha explica qué pasó y qué se intentó.",
+      "Expedientes sin análisis de pliegos validado (bloques no disponibles y dificultad indeterminada): placsp-1143-21000568, placsp-1143-21031722.",
       "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
     ]
   },
   "tenders": [],
-  "review": [],
+  "review": [
+    {
+      "basic": {
+        "id": "placsp-1143-21031722",
+        "expediente": "00301-2026/434",
+        "title_full": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos",
+        "title_short": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos",
+        "contracting_body": {
+          "name": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+          "nif": "G83726968",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=6LcW2ammNFKFQ%2FlhRK79lA%3D%3D"
+        },
+        "administration_type": "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+        "autonomous_community": "Comunidad de Madrid",
+        "province": "Madrid",
+        "location": {
+          "city": "Majadahonda",
+          "postal_code": "28222",
+          "nuts": "ES3"
+        },
+        "publication_date_initial": "2026-11-24",
+        "status": {
+          "code": "RES",
+          "label": "Resuelta"
+        },
+        "procedure": {
+          "code": "6",
+          "label": "Contrato menor"
+        },
+        "contract_type": {
+          "code": "2",
+          "label": "Servicios"
+        },
+        "cpv": [
+          {
+            "code": "72320000",
+            "label": "Servicios relacionados con bases de datos."
+          }
+        ],
+        "categories": [
+          "datos"
+        ],
+        "subcategories": [
+          "bases_datos"
+        ],
+        "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pRk93XVJX%2FfCfVQHDepjGQ%3D%3D",
+        "platform": "PLACSP_MENORES",
+        "source_feed": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom (leída del ZIP https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip)",
+        "lots": []
+      },
+      "what": {
+        "summary": {
+          "value": null,
+          "status": "not_available",
+          "origin": "ai_generated",
+          "sources": []
+        },
+        "main_tasks": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "functionalities": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "mandatory_technologies": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "deliverables": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "integrations": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "maintenance": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "training": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "accessibility": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "staffing": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "money": {
+        "budget_without_tax": {
+          "value": 3700,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "3700"
+            }
+          ]
+        },
+        "vat_amount": {
+          "value": 777,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "3700"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "4477"
+            }
+          ],
+          "note": "Calculado: presupuesto con IVA − sin IVA, ambos verificados"
+        },
+        "vat_rate": {
+          "value": 21,
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TaxExclusiveAmount",
+              "quote": "3700"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "4477"
+            }
+          ],
+          "note": "Calculado a partir de los presupuestos con y sin IVA, ambos verificados"
+        },
+        "budget_with_tax": {
+          "value": 4477,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:TotalAmount",
+              "quote": "4477"
+            }
+          ]
+        },
+        "estimated_value": {
+          "value": 3700,
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:BudgetAmount/cbc:EstimatedOverallContractAmount",
+              "quote": "3700"
+            }
+          ]
+        },
+        "duration": {
+          "value": {
+            "text": "30 días"
+          },
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:ProcurementProject/cac:PlannedPeriod/cbc:DurationMeasure",
+              "quote": "30 DAY"
+            }
+          ]
+        },
+        "execution_period": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "extensions": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "payment_method": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "partial_payments": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "billing_milestones": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "criteria": {
+        "declared_total": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "items": [],
+        "points_check": {
+          "computed_sum": 0,
+          "declared_total": null,
+          "matches": null
+        },
+        "price_formula": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "abnormal_low": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        }
+      },
+      "deadline": {
+        "deadline_iso": {
+          "value": "2026-11-30T09:00:00+01:00",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-11-30"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "09:00:00"
+            }
+          ],
+          "note": "Fecha, hora y zona combinadas"
+        },
+        "date": {
+          "value": "2026-11-30",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndDate",
+              "quote": "2026-11-30"
+            }
+          ]
+        },
+        "time": {
+          "value": "09:00:00",
+          "status": "verified",
+          "origin": "official",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime",
+              "quote": "09:00:00"
+            }
+          ]
+        },
+        "timezone": {
+          "value": "Europe/Madrid",
+          "status": "verified",
+          "origin": "computed",
+          "sources": [
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac:TenderingProcess/cac:TenderSubmissionDeadlinePeriod/cbc:EndTime"
+            },
+            {
+              "doc_type": "XML_PLACSP",
+              "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+              "section": "cac-place-ext:LocatedContractingParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+              "quote": "28222"
+            }
+          ],
+          "note": "Ni el XML ni los pliegos indican la zona horaria. El órgano tiene su sede en Madrid, Comunidad de Madrid, fuera de Canarias, donde la única hora oficial es la peninsular (Europe/Madrid); lo mismo muestra el HTML de PLACSP (SOURCES.md §4)"
+        },
+        "submission_platform": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_url": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "submission_procedure": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "required_documentation": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "rectifications": []
+      },
+      "solvency": {
+        "economic": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "technical": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "prior_experience": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "certifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "min_staff": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "qualifications": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "registries": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "security_ens": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "guarantees": {
+          "value": null,
+          "status": "not_available",
+          "origin": "official",
+          "sources": []
+        },
+        "exclusion_risks": []
+      },
+      "difficulty": {
+        "status": "undetermined",
+        "technical": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "administrative": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "global": {
+          "score": null,
+          "label": "Indeterminada"
+        },
+        "factors": [
+          {
+            "key": "technical_complexity",
+            "weight": 0.3,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "solvency_admin",
+            "weight": 0.2,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "integrations",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "workload",
+            "weight": 0.15,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "timeline",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          },
+          {
+            "key": "bid_preparation",
+            "weight": 0.1,
+            "score": null,
+            "justification": "",
+            "references": []
+          }
+        ],
+        "origin": "ai_generated",
+        "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+      },
+      "documents": [],
+      "verification": {
+        "level": "unverified",
+        "checks": [
+          {
+            "name": "Datos básicos, importes y plazo leídos del XML oficial de PLACSP",
+            "passed": true,
+            "detail": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom"
+          },
+          {
+            "name": "Encaje temático decidido y verificado por el supervisor",
+            "passed": true,
+            "detail": "yes · El objeto es el diseño y la puesta en marcha de una base de datos longitudinal con integración de datos previos, que es desarrollo de datos hecho a medida."
+          },
+          {
+            "name": "PCAP descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PCAP"
+          },
+          {
+            "name": "PPT descargado",
+            "passed": false,
+            "detail": "el XML no enlaza PPT"
+          },
+          {
+            "name": "Análisis de pliegos validado (esquema, doc_id y citas literales por página)",
+            "passed": false,
+            "detail": "no_documents: Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+          },
+          {
+            "name": "Análisis revisado por el supervisor",
+            "passed": false,
+            "detail": "sin análisis"
+          },
+          {
+            "name": "Importes del XML y de los pliegos coinciden",
+            "passed": true,
+            "detail": "sin contradicciones"
+          },
+          {
+            "name": "Datos clave de los cuatro bloques disponibles, sin campos pendientes de revisión ni contradictorios",
+            "passed": false,
+            "detail": "resumen del objeto (no disponible); puntuación total del pliego (no disponible); fórmula económica (no disponible); baja temeraria (no disponible)"
+          }
+        ],
+        "audited_at": "2026-12-15T02:37:25+01:00",
+        "auditor": "pipeline (pnpm run export)"
+      },
+      "review_flags": [
+        "minor_contract"
+      ]
+    }
+  ],
   "excluded": [
     {
       "id": "placsp-1044-20635740",
@@ -131,6 +678,38 @@
           "document": "Registro oficial · CPV 79822500",
           "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso747524/es_doc/index.html",
           "quote": "Servicios de diseño gráfico",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1044-20881484",
+      "expediente": "50/2026-8044F",
+      "title": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+      "contracting_body": "Ayuntamiento de Leioa-Alcaldia",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-10",
+      "budget_without_tax": 5418.9,
+      "estimated_value": 5418.9,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "Suministro de una licencia de software de copias de seguridad: el objeto es la licencia, sin trabajos de desarrollo o integración indicados.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+          "quote": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 48218000",
+          "url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+          "quote": "Paquetes de software de gestión de licencias",
           "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
         }
       ]
@@ -200,6 +779,111 @@
           "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
         }
       ]
+    },
+    {
+      "id": "placsp-1044-20997673",
+      "expediente": "PR-2027-50",
+      "title": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals i/o identificatives de documents (resolucions i comunicacions substitutives en matèria de dret d'accés) que s'han de publicar al Portal de la transparència de la Generalitat de Catalunya",
+      "contracting_body": "Departament de la Presidència",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 14235.8,
+      "estimated_value": 51248.88,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "analyze",
+      "explanation": "Encaje: no. El objeto es un servicio de revisión y anonimización de documentos de transparencia hecho con trabajo manual (PPT p. 1: «tasca manual de supervisió o revisió») con entrega en PDF accesible; no se pide desarrollar, implantar ni mantener software. Motivo: no_tic.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "document",
+          "document": "50_PCAP_S.pdf",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302830660/6B2C90BA15F109504C0E200EBCD0DB33",
+          "page": 1,
+          "section": "A1. Objecte",
+          "quote": "L'objecte d'aquest contracte és el servei de prestació de treballs tècnics de gestió",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 1)"
+        },
+        {
+          "kind": "document",
+          "document": "50_PCAP_S.pdf",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302830660/6B2C90BA15F109504C0E200EBCD0DB33",
+          "page": 1,
+          "section": "A3. CPV",
+          "quote": "Codi / Codis CPV: 72512000-7 Serveis de gestió de documents",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 1)"
+        },
+        {
+          "kind": "document",
+          "document": "50_PPT_S.pdf",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302830661/57A93D3C8158601B092856C472D42A09",
+          "page": 1,
+          "section": "1.- Antecedents",
+          "quote": "va fer palès que cal una tasca manual de supervisió o revisió per a garantir la",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 1)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+          "quote": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 72512000",
+          "url": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+          "quote": "Servicios de gestión de documentos",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1143-21000568",
+      "expediente": "CMENOR/2026/CONSE/024",
+      "title": "Servicio de comunicación corporativa mediante la web del Consell de l'Audiovisual de la Comunitat Valenciana (CACV) y la red social X",
+      "contracting_body": "Presidencia del Consell de l'Audiovisual de la Comunitat Valenciana",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 8388.43,
+      "estimated_value": 8388.43,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "review_decision",
+      "explanation": "El acta de adjudicación fija como objeto que una empresa «administre, mantenga y actualice» la información institucional del CACV en su web corporativa y en la red social X, con CPV 79340000 (servicios de publicidad y de marketing): es comunicación y gestión de contenidos, sin desarrollo declarado. Confianza media: el informe de necesidad da error 500 en el origen y el pliego técnico no está publicado.",
+      "explanation_origin": "reviewer",
+      "evidence": [
+        {
+          "kind": "external_document",
+          "document": "Resolución de adjudicación (Resolucion adjudicacion.pdf)",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=KbEB4q2rCoxVY53nDRg3EWGECKcC4BkDT1kgjZpYgkCy0FFHPdXosjaS/8SUPglWEcC3L5p/FwLd%2BwsFwVEKQFuxY0Ok/ttD8PFhMX%2B3nWWB0nvVKRzfe4rpHcnlPhSZ",
+          "page": 1,
+          "section": "Objeto del Contrato",
+          "quote": "Constituye el objeto del contrato la contratación de una empresa que administre, mantenga y actualice en la web corporativa del CACV y en la red social X la información institucional del CACV",
+          "check": "Cita comprobada en la revisión del 30/11/2026 09:01 sobre la copia con SHA-256 a38119ee6b4d…; el documento está enlazado en el registro oficial"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 79340000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+          "quote": "79340000",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+          "quote": "Servicio de comunicación corporativa mediante la web",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ],
+      "decision": {
+        "decided_by": "Usuario (30/11/2026), sobre la propuesta de RV-S verificada por el agente principal",
+        "decided_at": "2026-11-30T09:39:00+01:00",
+        "report": "docs/agent-reports/RV-S.md"
+      }
     },
     {
       "id": "placsp-1143-21021735",
@@ -283,6 +967,136 @@
       ]
     },
     {
+      "id": "placsp-1143-21032208",
+      "expediente": "00301-2026/442",
+      "title": "Secuenciación tanda de concepto",
+      "contracting_body": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 11700,
+      "estimated_value": 11700,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "El título y el CPV describen una secuenciación de concepto, un servicio de investigación de laboratorio sin objeto tecnológico.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+          "quote": "Secuenciación tanda de concepto",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 73100000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+          "quote": "Servicios de investigación y desarrollo experimental.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-1143-21057606",
+      "expediente": "2026/AR44U/00006597E",
+      "title": "JINFRA-CECISCART-Estudio técnico para la instalación de nuevas líneas telefónicas fijas en las oficinas del ramo de Plataformas.",
+      "contracting_body": "Intendente de Cartagena",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SZDhLoBjtwHjHF5qKI4aaw%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-20",
+      "budget_without_tax": 10000,
+      "estimated_value": 10000,
+      "reason": "telecom",
+      "reason_label": "Telecomunicaciones, conectividad o redes",
+      "stage": "classify",
+      "explanation": "El objeto es un estudio técnico para instalar nuevas líneas telefónicas fijas, es decir, conectividad.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SZDhLoBjtwHjHF5qKI4aaw%3D%3D",
+          "quote": "Estudio técnico para la instalación de nuevas líneas telefónicas fijas",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21008927",
+      "expediente": "2026000129/SERV/HAC",
+      "title": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+      "contracting_body": "Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 25200,
+      "estimated_value": 42000,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "analyze",
+      "explanation": "Encaje: no (licencias_sin_servicios). Responde a lo que pedía K5: el mantenimiento es correctivo, preventivo y adaptativo con suministro de nuevas versiones (PPT apartado 2), no desarrollo evolutivo a medida. El informe de insuficiencia de medios (general-db61bc6cdc, página 1) dice que ambos sistemas son software propietario cuyo mantenimiento correctivo, evolutivo y de actualización solo puede prestarlo el fabricante o un distribuidor autorizado, y el PPT exige esa condición en el lote 1. Lo único que no es soporte del fabricante es la bolsa de 50 horas anuales del lote 2 (parametrizaciones, informes, migraciones, formación, integraciones), de importe reducido y sin peso propio en el precio. Caso fronterizo: si el criterio del proyecto admite el mantenimiento de software de terceros prestado como partner, habría que reconsiderarlo como mantenimiento de software.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "document",
+          "document": "PPT.pdf",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=8yDzkIgCD1zxpnb53qIszWxydg1XyYSqCerj1OdqslZPZ66gOw%2B798pFBRYcZqp941l92h4XYb8DS7PMw5doA5zasE8DXFjLn17kOkTX7Dxt/o8fNevwsujgRzaBbugn",
+          "page": 5,
+          "section": "Apartado 2",
+          "quote": "Constituye el objeto del presente contrato la prestación del servicio de mantenimiento, soporte",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 5)"
+        },
+        {
+          "kind": "document",
+          "document": "Informe de insuficiencia de medios",
+          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-6249ad38-243a-4f25-aeb1-0cddb054c0fa",
+          "page": 1,
+          "section": "Informe de insuficiencia de medios, punto 1",
+          "quote": "mantenimiento correctivo, evolutivo y de actualización de versiones solo puede ser prestado por el fabricante o por distribuidores autorizados",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 1)"
+        },
+        {
+          "kind": "document",
+          "document": "PPT.pdf",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=8yDzkIgCD1zxpnb53qIszWxydg1XyYSqCerj1OdqslZPZ66gOw%2B798pFBRYcZqp941l92h4XYb8DS7PMw5doA5zasE8DXFjLn17kOkTX7Dxt/o8fNevwsujgRzaBbugn",
+          "page": 7,
+          "section": "Apartado 4.2",
+          "quote": "El contratista deberá acreditar su condición de fabricante o de distribuidor o partner autorizado",
+          "check": "Cita literal comprobada por el pipeline en el texto extraído (página 7)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+          "quote": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 2",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+          "quote": "Mantenimiento de la aplicación de control de presencia Evalos 8",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 72267000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+          "quote": "Servicios de mantenimiento y reparación de software",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 1",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+          "quote": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
       "id": "placsp-643-21009380",
       "expediente": "LIC_000014/2026",
       "title": "Subministrament d´equipament informàtic i llicència d´Autocad LT.",
@@ -322,6 +1136,45 @@
       ]
     },
     {
+      "id": "placsp-643-21009444",
+      "expediente": "34/2026",
+      "title": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut&#xD; Socioeducatiu s´Estel.",
+      "contracting_body": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 31405.69,
+      "estimated_value": 31405.69,
+      "reason": "hardware",
+      "reason_label": "Suministro de hardware o equipamiento",
+      "stage": "classify",
+      "explanation": "Suministro de material informático, equipamiento electrónico y electrodomésticos para centros: hardware y electrodomésticos.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+          "quote": "Suministro de material informático, equipamiento electrónico y electrodomésticos",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · lote 1",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+          "quote": "Material informático",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 32300000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+          "quote": "Receptores de televisión y radio",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
       "id": "placsp-643-21009630",
       "expediente": "S-04790-2026",
       "title": "Londres - Linea Internet Fibra y Firewall Protección de Red",
@@ -349,6 +1202,70 @@
           "document": "Registro oficial · CPV 72411000",
           "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
           "quote": "Proveedor de servicios de Internet",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009748",
+      "expediente": "0008-26GPSU",
+      "title": "Alquiler de plataformas elevadoras en regimen alquiler sin conductor para las actividades de jardineria y limpieza en SERCOMOSA. Expediente numero 0008-26GPSU",
+      "contracting_body": "Gerencia de Servicios Comunitarios de Molina S.A. (SERCOMOSA)",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uup6qt%2FAR5Q%2Bk2oCbDosIw%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 12100,
+      "estimated_value": 24200,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "Alquiler de plataformas elevadoras sin conductor para jardinería y limpieza: maquinaria, no tecnológico.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uup6qt%2FAR5Q%2Bk2oCbDosIw%3D%3D",
+          "quote": "Alquiler de plataformas elevadoras",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 34952000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uup6qt%2FAR5Q%2Bk2oCbDosIw%3D%3D",
+          "quote": "34952000",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    },
+    {
+      "id": "placsp-643-21009758",
+      "expediente": "1218494D",
+      "title": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza: Proyecto \"Cieza florece contigo\".",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Cieza (Murcia)",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+      "analysis_date": "2026-11-24",
+      "publication_date_initial": "2026-11-24",
+      "budget_without_tax": 19934.71,
+      "estimated_value": 19934.71,
+      "reason": "no_tic",
+      "reason_label": "El objeto no es tecnológico",
+      "stage": "classify",
+      "explanation": "Campañas de promoción y reactivación del comercio de Cieza (campañas, revista y audiovisuales): servicio de marketing, no tecnológico.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+          "quote": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 79822500",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+          "quote": "Servicios de diseño gráfico",
           "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
         }
       ]

@@ -1,9 +1,9 @@
 {
   "key": "placsp-643-21035458",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-10T01:06:35+01:00",
-  "changes": "Corregido el criterio de encaje de «yes» a «no» con motivo «servicio_tic_fuera_de_objeto», ya que el objeto es exclusivamente asistencia técnica, microinformática, mantenimiento de hardware y administración de sistemas de infraestructura (bolsa de 200 horas de técnico), sin desarrollo de software, web ni IA. Eliminada la subcategoría «mantenimiento_evolutivo». Conforme a la guía metodológica para licitaciones no aptas, se completa de forma verificada y rigurosamente acotada what.summary y se pasa el resto de bloques a not_available, corrigiendo asimismo los errores de citas (citas de menos de 5 palabras en importes y fecha/hora indebidamente atribuida al PCAP).",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T02:04:39+01:00",
+  "changes": "Corregido el criterio de encaje de «yes» a «no» con motivo «servicio_tic_fuera_de_objeto», ya que el objeto es exclusivamente asistencia técnica, microinformática, mantenimiento de hardware y administración de sistemas de infraestructura (bolsa de 200 horas de técnico), sin desarrollo de software, web ni IA. Eliminada la subcategoría «mantenimiento_evolutivo». Conforme a la guía metodológica para licitaciones no aptas, se completa de forma verificada y rigurosamente acotada what.summary y se pasa el resto de bloques a not_available, corrigiendo asimismo los errores de citas (citas de menos de 5 palabras en importes y fecha/hora indebidamente atribuida al PCAP). Se añadió solvency.solo_bidder (D-032) con nivel viable (sin obstáculos), verificado por Sonnet 5.5 contra el PCAP y el PPT: el procedimiento no exige solvencia (art. 159.6 LCSP) y el Anexo IV solo pide al menos un informático, sin medios materiales marcados.",
   "fits_confirmed": "no",
   "exclusion_reason": "servicio_tic_fuera_de_objeto",
   "categories": [
@@ -305,7 +305,13 @@
       "origin": "official",
       "sources": []
     },
-    "exclusion_risks": []
+    "exclusion_risks": [],
+    "solo_bidder": {
+      "level": "viable",
+      "origin": "ai_generated",
+      "summary": "El procedimiento simplificado del art. 159.6 LCSP no exige acreditar solvencia ni garantía provisional y el Anexo IV solo pide adscribir al menos un informático; la casilla de medios materiales de ese anexo no está marcada ni detalla ningún medio, por lo que no se aprecia nada que una persona sola no pueda reunir. La inscripción en el ROLECE (o su solicitud previa) es un trámite y no cuenta como obstáculo.",
+      "obstacles": []
+    }
   },
   "difficulty": {
     "status": "undetermined",

@@ -1,13 +1,484 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-11-24",
-  "max_budget": 2000,
+  "max_budget": 15000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-15T00:13:26.644Z",
-  "run_id": 270,
-  "count": 7,
+  "generated_at": "2026-12-15T00:43:26.393Z",
+  "run_id": 422,
+  "count": 14,
   "items": [
+    {
+      "key": "placsp-643-21008927",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008927",
+      "updated": "2026-11-25T12:40:21.357+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-24",
+        "initial_any": "2026-11-24",
+        "initial": "2026-11-24",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "strong",
+        "cpv_hits": [
+          {
+            "code": "72500000",
+            "tier": "related",
+            "label": "Servicios informáticos.",
+            "where": "project"
+          },
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label": "Servicios de mantenimiento y reparación de software.",
+            "where": "project"
+          },
+          {
+            "code": "72200000",
+            "tier": "core",
+            "label": "Servicios de programación de «software» y de consultoría.",
+            "where": "project"
+          },
+          {
+            "code": "72500000",
+            "tier": "related",
+            "label": "Servicios informáticos.",
+            "where": "lot:1"
+          },
+          {
+            "code": "72200000",
+            "tier": "core",
+            "label": "Servicios de programación de «software» y de consultoría.",
+            "where": "lot:2"
+          },
+          {
+            "code": "72267000",
+            "tier": "related",
+            "label": "Servicios de mantenimiento y reparación de software.",
+            "where": "lot:2"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "\\bfirma electronica\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\bfirma electronica\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "lot:1",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "field": "lot:2",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [],
+        "category_scores": {
+          "software": 2
+        },
+        "categories_hint": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 25200,
+        "tax_exclusive_raw": "25200",
+        "total": 30492,
+        "estimated": 42000,
+        "status": "over",
+        "lots": [
+          {
+            "id": "1",
+            "name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+            "tax_exclusive": 11925
+          },
+          {
+            "id": "2",
+            "name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+            "tax_exclusive": 13275
+          }
+        ],
+        "lots_below": [
+          {
+            "id": "1",
+            "name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+            "tax_exclusive": 11925
+          },
+          {
+            "id": "2",
+            "name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+            "tax_exclusive": 13275
+          }
+        ],
+        "lots_without_amount": 0,
+        "lots_sum": 25200,
+        "lots_sum_matches": true
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "lot_below_threshold"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Lotes dentro del límite: 1 (11925 €), 2 (13275 €)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_7.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "7f014518db3c6d27f901c94fe2f08c8acf180d6615e58cc8aacfb17192eb773e",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_7.atom"
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008927",
+        "entry_num": "21008927",
+        "updated": "2026-11-25T12:40:21.357+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+        "title": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+        "summary": "Id licitación: 2026000129/SERV/HAC; Órgano de Contratación: Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos; Importe: 25200 EUR; Estado: PUB",
+        "folder_id": "2026000129/SERV/HAC",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "L01090597"
+            },
+            {
+              "scheme": "NIF",
+              "value": "P0906100C"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "31611290204889"
+            }
+          ],
+          "nif": "P0906100C",
+          "dir3": "L01090597",
+          "platform_id": "31611290204889",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=qFfsIETMr4jkY6rls5tG9A%3D%3D",
+          "city": "Burgos",
+          "postal_code": "09071",
+          "address_lines": [
+            "Plaza Mayor, 1"
+          ],
+          "parents": [
+            "Burgos",
+            "Ayuntamientos",
+            "Burgos",
+            "Castilla y León",
+            "ENTIDADES LOCALES",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+          "type_code": "2",
+          "subtype_code": "1",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "25200",
+              "value": 25200,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "30492",
+              "value": 30492,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "42000",
+              "value": 42000,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "72500000",
+            "72267000",
+            "72200000"
+          ],
+          "nuts": {
+            "code": "ES412",
+            "name": "Burgos"
+          },
+          "duration": {
+            "value": "3",
+            "unit": "ANN"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": "En ambos lotes se contempla la posibilidad de prórroga anual hasta un máximo dos (2) años (artículo 29.2 LCSP)"
+        },
+        "lots": [
+          {
+            "id": "1",
+            "name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "11925",
+                "value": 11925,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "14429.25",
+                "value": 14429.25,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "72500000"
+            ],
+            "nuts": {
+              "code": "ES412",
+              "name": "Burgos"
+            }
+          },
+          {
+            "id": "2",
+            "name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "13275",
+                "value": 13275,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "16062.75",
+                "value": 16062.75,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "72200000",
+              "72267000"
+            ],
+            "nuts": {
+              "code": "ES412",
+              "name": "Burgos"
+            }
+          }
+        ],
+        "process": {
+          "procedure_code": "14",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": "3",
+          "over_threshold": false,
+          "deadline_date": "2026-12-10",
+          "deadline_time": "23:59:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "Proposición económica",
+              "weight_raw": "100",
+              "weight": 100,
+              "note": null
+            }
+          ],
+          "guarantees": [],
+          "financial_criteria": [
+            {
+              "type_code": "5",
+              "description": "Cláusula 10.4 a)"
+            }
+          ],
+          "technical_criteria": [
+            {
+              "type_code": "OSR-COMPTASK",
+              "description": "Cláusula 10.4 b)"
+            }
+          ],
+          "specific_requirements": [
+            {
+              "type_code": "5",
+              "description": "Cumplimiento con las obligaciones tributarias"
+            },
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            },
+            {
+              "type_code": "8",
+              "description": "Estar prerregistrado en el ROLECE, y declarar que no ha habido modificaciones en los datos registrados"
+            },
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            },
+            {
+              "type_code": "4",
+              "description": "Cumplimiento con las obligaciones con la Seguridad Social"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "PCAP.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=%2BMSrXeo9FCIJhH6IctqxW3TyQovt6xMBIk9B5YS7JYAUQV0suLumzgCFNxLMoWXqJrLlt1oQC%2BtUn3EcIyyIkb1qw/DRV%2Bt%2BLPANm%2BPVCbn3GVhXrFFqN7yFncy7YfRK",
+            "hash": "FvWkfXNqOY4fH1h9QC8t6TyiurI=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "PPT.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=8yDzkIgCD1zxpnb53qIszWxydg1XyYSqCerj1OdqslZPZ66gOw%2B798pFBRYcZqp941l92h4XYb8DS7PMw5doA5zasE8DXFjLn17kOkTX7Dxt/o8fNevwsujgRzaBbugn",
+            "hash": "IZ2Zfueset8aaWssGjNzV5QqHC8=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "Dec Responsable.doc",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=qfAhUXdnZmfU3kX3pFmG/G2nU0ueqbdZQH921qoB5zmKiK5/f3p5klxJQpUBr4h%2BLW6S8zHx5LBTYEWioO/06ZTDQ%2BRzhIftlBY4IFtNEpXfdyQgZAdTm3EfcUAC7CJ6",
+            "hash": "ut5eRCFoONzdEGJEF01GNdL/O5E=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "Anexo II.doc",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=VQCBwUsben/Sh0D28rh/f%2BvYJKr10Ac0I0n9cfJe4OBVVjHZhPKi3raep3l1tYgispf06XL5CGL44%2BQ7fyMCWryLCeYxh2DvQg7UxQhPj%2Bd45ClyWkoJ44mKM70IFcOu",
+            "hash": "aZZwtoHn+T9/Ad5jBoMerS8JwHk=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "Mod Proposicion.doc",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=/XH%2BSt%2BQ%2BC5f%2BzSqLsdAr0QR3sJna0OdwTAAEHoiqxAESZHa82R5erDsRZIPFG1ezQNLJEdZmnHNHfKlPOGC3bj%2BqrmB0DzW%2B5p4tJyhObjfdyQgZAdTm3EfcUAC7CJ6",
+            "hash": "TXDd/TewOKr2vdWdeflxDrh6C00=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-a520eea5-62ab-495b-ab04-38494de8ca4b",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-a520eea5-62ab-495b-ab04-38494de8ca4b",
+            "hash": null,
+            "file_name": "Acuerdo de iniciación del expediente",
+            "type_code": "8",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-ebcae157-91b7-4b95-8dc5-9c8b93407cd7",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-ebcae157-91b7-4b95-8dc5-9c8b93407cd7",
+            "hash": null,
+            "file_name": "Documento de aprobación del expediente",
+            "type_code": "11",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-6249ad38-243a-4f25-aeb1-0cddb054c0fa",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-6249ad38-243a-4f25-aeb1-0cddb054c0fa",
+            "hash": null,
+            "file_name": "Informe de insuficiencia de medios",
+            "type_code": "10",
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    },
     {
       "key": "placsp-643-21009380",
       "feed": "643",
@@ -566,6 +1037,11 @@
         ],
         "lots_below": [
           {
+            "id": "1",
+            "name": "Lote 1 - Ordinador portàtil gamma alta.",
+            "tax_exclusive": 11570.24
+          },
+          {
             "id": "2",
             "name": "Lote 2 - Ordinador gamma mitjana.",
             "tax_exclusive": 1630
@@ -608,14 +1084,14 @@
         "discard_reason": null,
         "notes": [
           "Señales negativas registradas (no descartan por sí solas): licencias_sin_servicios, hardware",
-          "Lotes dentro del límite: 2 (1630 €), 3 (124 €), 4 (1500 €), 5 (41.32 €), 6 (100 €), 7 (220 €)"
+          "Lotes dentro del límite: 1 (11570.24 €), 2 (1630 €), 3 (124 €), 4 (1500 €), 5 (41.32 €), 6 (100 €), 7 (220 €)"
         ]
       },
       "deleted": null,
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_11.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611@20261129.zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
         "page_sha256": "911da4b091384b6d21195f4a888e2205a38eaa03c37d607cc7c9df45f515cc75",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
         "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_11.atom"
@@ -1111,12 +1587,517 @@
       }
     },
     {
-      "key": "placsp-643-21009630",
+      "key": "placsp-643-21009444",
       "feed": "643",
       "platform": "PLACSP",
-      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009630",
-      "updated": "2026-11-24T12:15:58.620+01:00",
-      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009444",
+      "updated": "2026-11-24T14:22:14.568+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-24",
+        "initial_any": "2026-11-24",
+        "initial": "2026-11-24",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "weak",
+        "cpv_hits": [
+          {
+            "code": "32300000",
+            "tier": "exclude_hint",
+            "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+            "where": "project"
+          },
+          {
+            "code": "32300000",
+            "tier": "exclude_hint",
+            "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+            "where": "lot:1"
+          },
+          {
+            "code": "32300000",
+            "tier": "exclude_hint",
+            "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+            "where": "lot:2"
+          },
+          {
+            "code": "32300000",
+            "tier": "exclude_hint",
+            "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+            "where": "lot:3"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "lot:1",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\bmaterial(es)? informatico(s)?\\b",
+            "lang": "es",
+            "reason": "hardware",
+            "weight": 3,
+            "field": "title"
+          },
+          {
+            "term": "\\bmaterial(es)? informatico(s)?\\b",
+            "lang": "es",
+            "reason": "hardware",
+            "weight": 3,
+            "field": "lot:1"
+          }
+        ],
+        "category_scores": {
+          "software": 1
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 31405.69,
+        "tax_exclusive_raw": "31405.69",
+        "total": 38000.89,
+        "estimated": 31405.69,
+        "status": "over",
+        "lots": [
+          {
+            "id": "1",
+            "name": "Material informático",
+            "tax_exclusive": 16056.89
+          },
+          {
+            "id": "2",
+            "name": "Material electrónico",
+            "tax_exclusive": 7138.82
+          },
+          {
+            "id": "3",
+            "name": "Material electrodomésticos",
+            "tax_exclusive": 6216.52
+          }
+        ],
+        "lots_below": [
+          {
+            "id": "2",
+            "name": "Material electrónico",
+            "tax_exclusive": 7138.82
+          },
+          {
+            "id": "3",
+            "name": "Material electrodomésticos",
+            "tax_exclusive": 6216.52
+          }
+        ],
+        "lots_without_amount": 0,
+        "lots_sum": 29412.23,
+        "lots_sum_matches": false
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "lot_below_threshold"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "La suma de los lotes (29412.23 €) no coincide con el presupuesto total (31405.69 €)",
+          "Señales negativas registradas (no descartan por sí solas): hardware",
+          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)",
+          "Lotes dentro del límite: 2 (7138.82 €), 3 (6216.52 €)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_11.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "911da4b091384b6d21195f4a888e2205a38eaa03c37d607cc7c9df45f515cc75",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_11.atom"
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009444",
+        "entry_num": "21009444",
+        "updated": "2026-11-24T14:22:14.568+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+        "title": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut&#xD;\nSocioeducatiu s´Estel.",
+        "summary": "Id licitación: 34/2026; Órgano de Contratación: Gerència de la Fundació Institut Socioeducatiu s'Estel; Importe: 31405.69 EUR; Estado: PUB",
+        "folder_id": "34/2026",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "A04005600"
+            },
+            {
+              "scheme": "NIF",
+              "value": "G57113474"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "21566450200405"
+            }
+          ],
+          "nif": "G57113474",
+          "dir3": "A04005600",
+          "platform_id": "21566450200405",
+          "type_code": "7",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=7j5H%2BO%2Fodecuf4aBO%2BvQlQ%3D%3D",
+          "city": "Marratxi",
+          "postal_code": "07141",
+          "address_lines": [
+            "C/ Francesc Salvà i Pizà Escultor s/n"
+          ],
+          "parents": [
+            "Fundació Institut Socioeducatiu s'Estel",
+            "Illes Balears",
+            "SOCIEDADES, FUNDACIONES Y CONSORCIOS COMUNIDADES AUTÓNOMAS",
+            "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut&#xD;\nSocioeducatiu s´Estel.",
+          "type_code": "1",
+          "subtype_code": "2",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "31405.69",
+              "value": 31405.69,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "38000.89",
+              "value": 38000.89,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "31405.69",
+              "value": 31405.69,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "30000000",
+            "32300000",
+            "39700000"
+          ],
+          "nuts": {
+            "code": "ES532",
+            "name": "Mallorca"
+          },
+          "duration": {
+            "value": "12",
+            "unit": "MON"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": "No se admite posibilidad de prórroga"
+        },
+        "lots": [
+          {
+            "id": "1",
+            "name": "Material informático",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "16056.89",
+                "value": 16056.89,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "19428.84",
+                "value": 19428.84,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "30000000",
+              "39700000",
+              "32300000"
+            ],
+            "nuts": {
+              "code": "ES532",
+              "name": "Mallorca"
+            }
+          },
+          {
+            "id": "2",
+            "name": "Material electrónico",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "7138.82",
+                "value": 7138.82,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "8637.97",
+                "value": 8637.97,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "32300000",
+              "30000000",
+              "39700000"
+            ],
+            "nuts": {
+              "code": "ES532",
+              "name": "Mallorca"
+            }
+          },
+          {
+            "id": "3",
+            "name": "Material electrodomésticos",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "6216.52",
+                "value": 6216.52,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "7522",
+                "value": 7522,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "39710000",
+              "32300000",
+              "30000000"
+            ],
+            "nuts": {
+              "code": "ES532",
+              "name": "Mallorca"
+            }
+          }
+        ],
+        "process": {
+          "procedure_code": "9",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": "3",
+          "over_threshold": false,
+          "deadline_date": "2026-12-09",
+          "deadline_time": "23:59:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "Precio",
+              "weight_raw": "70",
+              "weight": 70,
+              "note": null
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "Equipo temporal durante la reparación",
+              "weight_raw": "5",
+              "weight": 5,
+              "note": null
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "Reducción del plazo de entrega",
+              "weight_raw": "15",
+              "weight": 15,
+              "note": null
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "Respuesta técnica individualizada",
+              "weight_raw": "5",
+              "weight": 5,
+              "note": null
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "2",
+              "description": "Asistencia presencial adicional",
+              "weight_raw": "5",
+              "weight": 5,
+              "note": null
+            }
+          ],
+          "guarantees": [
+            {
+              "type_code": "2",
+              "amount_rate": "0",
+              "liability_amount": null
+            }
+          ],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "PCAP Exp 34 2026.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=QOzq4IQ8Cbzm6lfOFthGyWEi%2BjQC2qdmrlTiD9O5wCflhgt9/IDE6qZnbqFKkTIGfRLpVTtlmMbWGOm4la0XiQP7gnRs8ZoOaHft9RSsx9CCx2e6p7hqtlp2aFupgHMr",
+            "hash": "Xtldny5cCzovHTWhzmVZCE+Xn4g=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "PPT Exp 34 2026.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=79wiNDW6aMxon6FenrGzxmKM1NVoL/sUcQNe0friEBXNNxebqmIMVPrnqY/zTv0GXDisr7GQ0Pwz/RYwe4rukFX8d9vEQHjOCAgjB1AacTKB0nvVKRzfe4rpHcnlPhSZ",
+            "hash": "XCb/5je2g4fVfFVpzPaRlyZJqvY=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-e113889a-434e-4712-b935-b25606c23d9b",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-e113889a-434e-4712-b935-b25606c23d9b",
+            "hash": null,
+            "file_name": "Resolución aprobación Inicio",
+            "type_code": "ZZZ",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-d45923b4-54e2-4b68-a34d-f6b3a626b33a",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-d45923b4-54e2-4b68-a34d-f6b3a626b33a",
+            "hash": null,
+            "file_name": "Memoria justificativa",
+            "type_code": "9",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-dd1cecf1-7e67-4e08-b4f4-294a2f2056fd",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-dd1cecf1-7e67-4e08-b4f4-294a2f2056fd",
+            "hash": null,
+            "file_name": "Certificado existencia crédito",
+            "type_code": "ZZZ",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-18fbf712-fd46-4b9b-aeb4-2694ffa8acd2",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-18fbf712-fd46-4b9b-aeb4-2694ffa8acd2",
+            "hash": null,
+            "file_name": "Informe jurídico",
+            "type_code": "ZZZ",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-13894134-b7e5-4027-856d-83534047bbab",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-13894134-b7e5-4027-856d-83534047bbab",
+            "hash": null,
+            "file_name": "Resolución inicio",
+            "type_code": "ZZZ",
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "key": "placsp-643-21009758",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009758",
+      "updated": "2026-11-24T10:49:43.775+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
       "relation": "initial",
       "publication": {
         "has_cn": true,
@@ -1140,72 +2121,80 @@
         "strength": "medium",
         "cpv_hits": [
           {
-            "code": "72411000",
-            "tier": "exclude_hint",
-            "label": "Proveedor de servicios de Internet (PSI).",
+            "code": "79822500",
+            "tier": "related",
+            "label": "Servicios de diseño gráfico.",
             "where": "project"
           },
           {
-            "code": "48732000",
+            "code": "79822500",
             "tier": "related",
-            "label": "Paquetes de software de seguridad de datos.",
+            "label": "Servicios de diseño gráfico.",
             "where": "lot:1"
           },
           {
-            "code": "72411000",
-            "tier": "exclude_hint",
-            "label": "Proveedor de servicios de Internet (PSI).",
+            "code": "79822500",
+            "tier": "related",
+            "label": "Servicios de diseño gráfico.",
             "where": "lot:2"
+          },
+          {
+            "code": "79822500",
+            "tier": "related",
+            "label": "Servicios de diseño gráfico.",
+            "where": "lot:3"
           }
         ],
         "keyword_hits": [],
-        "negative_hits": [
-          {
-            "term": "\\bfirewalls?\\b|\\bcortafuegos\\b",
-            "lang": "en",
-            "reason": "hardware",
-            "weight": 2,
-            "field": "title"
-          }
-        ],
+        "negative_hits": [],
         "category_scores": {},
         "categories_hint": [
-          "datos"
+          "desarrollo_web"
         ],
         "subcategories_hint": []
       },
       "budget": {
-        "tax_exclusive": 2434.3,
-        "tax_exclusive_raw": "2434.3",
-        "total": 2434.3,
-        "estimated": 2434.3,
+        "tax_exclusive": 19934.71,
+        "tax_exclusive_raw": "19934.71",
+        "total": 24121,
+        "estimated": 19934.71,
         "status": "over",
         "lots": [
           {
             "id": "1",
-            "name": "Lote 1",
-            "tax_exclusive": 797.44
+            "name": "Campañas de reactivación del comercio.",
+            "tax_exclusive": 9586.78
           },
           {
             "id": "2",
-            "name": "Lote 2",
-            "tax_exclusive": 1636.86
+            "name": "Campaña revista.",
+            "tax_exclusive": 4480.16
+          },
+          {
+            "id": "3",
+            "name": "Campañas audiovisuales.",
+            "tax_exclusive": 5867.77
           }
         ],
         "lots_below": [
           {
             "id": "1",
-            "name": "Lote 1",
-            "tax_exclusive": 797.44
+            "name": "Campañas de reactivación del comercio.",
+            "tax_exclusive": 9586.78
           },
           {
             "id": "2",
-            "name": "Lote 2",
-            "tax_exclusive": 1636.86
+            "name": "Campaña revista.",
+            "tax_exclusive": 4480.16
+          },
+          {
+            "id": "3",
+            "name": "Campañas audiovisuales.",
+            "tax_exclusive": 5867.77
           }
         ],
         "lots_without_amount": 0,
-        "lots_sum": 2434.3,
+        "lots_sum": 19934.71,
         "lots_sum_matches": true
       },
       "decision": {
@@ -1215,95 +2204,98 @@
         ],
         "discard_reason": null,
         "notes": [
-          "Señales negativas registradas (no descartan por sí solas): hardware",
-          "Lotes dentro del límite: 1 (797.44 €), 2 (1636.86 €)"
+          "Lotes dentro del límite: 1 (9586.78 €), 2 (4480.16 €), 3 (5867.77 €)"
         ]
       },
       "deleted": null,
       "provenance": {
-        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_12.atom",
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261126_205008_13.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611@20261129.zip",
-        "page_sha256": "d044d15f5b8ae3fafe93833bcb9af6e056ce5a327ebcce5d3ac1f730a4a0ebf8",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
+        "page_sha256": "eee83170c6c8e04cebed9ac154a384c6fa880283505af2ac63e8021839668757",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
-        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_12.atom"
+        "zip_member": "licitacionesPerfilesContratanteCompleto3_20261126_205008_13.atom"
       },
       "record": {
         "feed": "643",
-        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009630",
-        "entry_num": "21009630",
-        "updated": "2026-11-24T12:15:58.620+01:00",
-        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
-        "title": "Londres - Linea Internet Fibra y Firewall Protección de Red",
-        "summary": "Id licitación: S-04790-2026; Órgano de Contratación: Compras de la Corporación de Radio y Televisión Española S.A.; Importe: 2434.3 EUR; Estado: PUB",
-        "folder_id": "S-04790-2026",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009758",
+        "entry_num": "21009758",
+        "updated": "2026-11-24T10:49:43.775+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+        "title": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza: Proyecto \"Cieza florece contigo\".",
+        "summary": "Id licitación: 1218494D; Órgano de Contratación: Junta de Gobierno del Ayuntamiento de Cieza (Murcia); Importe: 19934.71 EUR; Estado: PUB",
+        "folder_id": "1218494D",
         "status_code": "PUB",
         "ted_uuid": null,
         "party": {
-          "name": "Compras de la Corporación de Radio y Televisión Española S.A.",
+          "name": "Junta de Gobierno del Ayuntamiento de Cieza (Murcia)",
           "identifiers": [
             {
               "scheme": "DIR3",
-              "value": "EA0008275"
+              "value": "L01300196"
             },
             {
               "scheme": "NIF",
-              "value": "A84818558"
+              "value": "P3001900D"
             },
             {
               "scheme": "ID_PLATAFORMA",
-              "value": "50485810086581"
+              "value": "30744410118201"
             }
           ],
-          "nif": "A84818558",
-          "dir3": "EA0008275",
-          "platform_id": "50485810086581",
-          "type_code": "6",
-          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=EPANNYb%2BoGQQK2TEfXGy%2BA%3D%3D",
-          "city": "Pozuelo de Alarcón",
-          "postal_code": "28223",
+          "nif": "P3001900D",
+          "dir3": "L01300196",
+          "platform_id": "30744410118201",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=wVTchuhBzXAQK2TEfXGy%2BA%3D%3D",
+          "city": "Cieza",
+          "postal_code": "30530",
           "address_lines": [
-            "Avda. Radiotelevisión, 4"
+            "Plaza Mayor, 1"
           ],
           "parents": [
-            "RTVE",
-            "SEPI",
-            "Ministerio de Hacienda",
-            "SOCIEDADES, FUNDACIONES y CONSORCIOS ESTATALES",
-            "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+            "Cieza",
+            "Ayuntamientos",
+            "Región de Murcia",
+            "ENTIDADES LOCALES",
             "Sector Público"
           ],
           "agent": null
         },
         "project": {
-          "name": "Londres - Linea Internet Fibra y Firewall Protección de Red",
+          "name": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza: Proyecto \"Cieza florece contigo\".",
           "type_code": "2",
-          "subtype_code": "5",
+          "subtype_code": "13",
           "mix_contract": false,
           "budget": {
             "tax_exclusive": {
-              "raw": "2434.3",
-              "value": 2434.3,
+              "raw": "19934.71",
+              "value": 19934.71,
               "currency": "EUR"
             },
             "total": {
-              "raw": "2434.3",
-              "value": 2434.3,
+              "raw": "24121",
+              "value": 24121,
               "currency": "EUR"
             },
             "estimated": {
-              "raw": "2434.3",
-              "value": 2434.3,
+              "raw": "19934.71",
+              "value": 19934.71,
               "currency": "EUR"
             }
           },
           "cpv": [
-            "72411000"
+            "79341400",
+            "79822500",
+            "79342200"
           ],
-          "nuts": null,
+          "nuts": {
+            "code": "ES620",
+            "name": "Murcia"
+          },
           "duration": {
-            "value": "360",
-            "unit": "DAY"
+            "value": "6",
+            "unit": "MON"
           },
           "start_date": null,
           "end_date": null,
@@ -1312,92 +2304,123 @@
         "lots": [
           {
             "id": "1",
-            "name": "Lote 1",
+            "name": "Campañas de reactivación del comercio.",
             "budget": {
               "tax_exclusive": {
-                "raw": "797.44",
-                "value": 797.44,
+                "raw": "9586.78",
+                "value": 9586.78,
                 "currency": "EUR"
               },
               "total": {
-                "raw": "797.44",
-                "value": 797.44,
+                "raw": "11600",
+                "value": 11600,
                 "currency": "EUR"
               },
               "estimated": null
             },
             "cpv": [
-              "48732000"
+              "79341400",
+              "79822500",
+              "79342200"
             ],
-            "nuts": null
+            "nuts": {
+              "code": "ES620",
+              "name": "Murcia"
+            }
           },
           {
             "id": "2",
-            "name": "Lote 2",
+            "name": "Campaña revista.",
             "budget": {
               "tax_exclusive": {
-                "raw": "1636.86",
-                "value": 1636.86,
+                "raw": "4480.16",
+                "value": 4480.16,
                 "currency": "EUR"
               },
               "total": {
-                "raw": "1636.86",
-                "value": 1636.86,
+                "raw": "5421",
+                "value": 5421,
                 "currency": "EUR"
               },
               "estimated": null
             },
             "cpv": [
-              "72411000"
+              "79822500",
+              "79341400",
+              "79342200"
             ],
-            "nuts": null
+            "nuts": {
+              "code": "ES620",
+              "name": "Murcia"
+            }
+          },
+          {
+            "id": "3",
+            "name": "Campañas audiovisuales.",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "5867.77",
+                "value": 5867.77,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "7100",
+                "value": 7100,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "79342200",
+              "79341400",
+              "79822500"
+            ],
+            "nuts": {
+              "code": "ES620",
+              "name": "Murcia"
+            }
           }
         ],
         "process": {
-          "procedure_code": "4",
+          "procedure_code": "9",
           "urgency_code": "1",
           "submission_method_code": "1",
           "part_presentation_code": "3",
           "over_threshold": false,
-          "deadline_date": "2026-12-11",
-          "deadline_time": "14:00:00"
+          "deadline_date": "2026-12-10",
+          "deadline_time": "23:59:00"
         },
         "terms": {
-          "submission_endpoint": null,
+          "submission_endpoint": "https://contrataciondelestado.es",
           "criteria": [
             {
-              "lot_id": "1",
+              "lot_id": null,
               "type_code": "OBJ",
-              "subtype_code": "1",
-              "description": "Precio",
-              "weight_raw": "100",
-              "weight": 100,
-              "note": null
+              "subtype_code": "2",
+              "description": "Experiencia del licitador en la prestación del servicio objeto del contrato.",
+              "weight_raw": "60",
+              "weight": 60,
+              "note": "Los licitadores deberán acreditar este criterio con arreglo a lo dispuesto para cada uno de los lotes en la Cláusula 20.5 B) del PCAP."
             },
             {
-              "lot_id": "2",
+              "lot_id": null,
               "type_code": "OBJ",
               "subtype_code": "1",
-              "description": "Precio",
-              "weight_raw": "100",
-              "weight": 100,
-              "note": null
+              "description": "Oferta económica",
+              "weight_raw": "40",
+              "weight": 40,
+              "note": "Los licitadores deberán presenta sus ofertas económicas con arreglo a los modelos detallados en la Cláusula 20.5 B) del PCAP para cada uno de los lotes, firmados digitalmente."
             }
           ],
           "guarantees": [],
-          "financial_criteria": [
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [
             {
-              "type_code": "ZZZ",
-              "description": "Desarrollada en el punto 8) del PCG"
+              "type_code": "1",
+              "description": "Capacidad de obrar"
             }
           ],
-          "technical_criteria": [
-            {
-              "type_code": "ZZZ",
-              "description": "Desarrollada en el punto 8) del PCG"
-            }
-          ],
-          "specific_requirements": [],
           "required_classifications": [],
           "funding_program": {
             "code": "NO-EU",
@@ -1408,9 +2431,9 @@
         "documents": [
           {
             "kind": "legal",
-            "id": "PLIEGOCONDGENERALES.pdf",
-            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=aKOU3WH6VbDOtXftsSSqXJp/mPeDrk1TYPF5QWxXCy5gXdBYIrzOW7yIsICsYkwg5tHt13oZz08HGw0vNBR%2BS0/bCTSaJbSfRfqMRngB5SLDdQD9RyhUmzT4jZ2In4zL",
-            "hash": "2jbt9vpHy5tF+ydW6BxecQhxdRA=",
+            "id": "PCAP.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=Nq1oQ8S/6ER7u3AFIJM1xDGInzNqeUA3%2BgSghf3q1lWJiQlyVm23U5a3Ak/2mw9dLc%2Bbu/0nQF9Dy6%2BYr%2B3E3shhrXMfMsy9dFVmMM9L583VTD3T98KC0nSgQFM0q%2B5s",
+            "hash": "e9m/o1agm4/3M5f9QwlS9OSLic0=",
             "file_name": null,
             "type_code": null,
             "type_name": null,
@@ -1418,9 +2441,9 @@
           },
           {
             "kind": "technical",
-            "id": "PLIEGOTECNICO.pdf",
-            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=REzdDAHhlvzeKZliL4xk4YOa2oJnRRZdtMQIZvQlLx09FeLBZ9f4H2i6Lcv81oMmYHauD9RikSIS6EIucJL7eKFCqt1F/4oUnfyJ3S0zz1qHAj0WEJrB5sP7amrh2jBD",
-            "hash": "auvC7gOie+pbuww/gJUNz76Cv0Q=",
+            "id": "PPT.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=DL2prXYSyFWDOTwjyI%2B2nE6d37vxOshg5SXOv295KqOpe09H0kPqq10gFGF10O5iqzI0CgScSR55qcFgRJhI/UUxq%2BUgvKWpVoxSJdDVqTDfdyQgZAdTm3EfcUAC7CJ6",
+            "hash": "tR1qcEVzSaNlHOho6dXp67XZqYQ=",
             "file_name": null,
             "type_code": null,
             "type_name": null,
@@ -1573,7 +2596,7 @@
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261127_201859_1.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611@20261129.zip",
+        "raw_path": "data/raw/placsp/643/zip/licitacionesPerfilesContratanteCompleto3_202611.zip",
         "page_sha256": "ceaf067ad373ad48b602bdb798d05c3d7430ab92e96875d7799704c83aa3d98a",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202611.zip",
         "zip_member": "licitacionesPerfilesContratanteCompleto3_20261127_201859_1.atom"
@@ -1823,7 +2846,7 @@
       "feed": "1044",
       "platform": "PLACSP_AGREGADA",
       "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20635740",
-      "updated": "2026-11-27T15:12:53.147+01:00",
+      "updated": "2026-12-03T11:12:00.573+01:00",
       "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso747524/es_doc/index.html",
       "relation": "rectification",
       "publication": {
@@ -1839,7 +2862,8 @@
           "2026-11-12",
           "2026-11-16",
           "2026-11-24",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-12-03"
         ],
         "cn_dates_any": [
           "2026-10-06",
@@ -1852,7 +2876,8 @@
           "2026-11-12",
           "2026-11-16",
           "2026-11-24",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-12-03"
         ],
         "initial_profile": "2026-10-06",
         "initial_any": "2026-10-06",
@@ -1869,7 +2894,8 @@
           "2026-11-12",
           "2026-11-16",
           "2026-11-24",
-          "2026-11-27"
+          "2026-11-27",
+          "2026-12-03"
         ],
         "media": [
           "Perfil del contratante"
@@ -1901,12 +2927,12 @@
         "status": "over",
         "lots": [
           {
-            "id": "667718",
+            "id": "668913",
             "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
             "tax_exclusive": null
           },
           {
-            "id": "667719",
+            "id": "668914",
             "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
             "tax_exclusive": null
           }
@@ -1929,18 +2955,18 @@
       },
       "deleted": null,
       "provenance": {
-        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261128_030105.atom",
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261204_030036_1.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611@20261129.zip",
-        "page_sha256": "465e5112c0816bfd21c51e97b0464f536f8d44a2ba31c6b8411ad236b2a90e90",
-        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
-        "zip_member": "PlataformasAgregadasSinMenores_20261128_030105.atom"
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202612@20261215.zip",
+        "page_sha256": "3c4ff309f4fd8fb671f65a5a3d4f0bd5cdcf956b989cb063ca06bc6547e04d83",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261204_030036_1.atom"
       },
       "record": {
         "feed": "1044",
         "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20635740",
         "entry_num": "20635740",
-        "updated": "2026-11-27T15:12:53.147+01:00",
+        "updated": "2026-12-03T11:12:00.573+01:00",
         "link": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso747524/es_doc/index.html",
         "title": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
         "summary": "Id licitación: 2026ZZER0006; Órgano de Contratación: Ayuntamiento de Urnieta-Junta de Gobierno Local; Importe: 53732.5EUR; Estado: EV",
@@ -2004,7 +3030,7 @@
         },
         "lots": [
           {
-            "id": "667718",
+            "id": "668913",
             "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
             "budget": {
               "tax_exclusive": null,
@@ -2015,7 +3041,7 @@
             "nuts": null
           },
           {
-            "id": "667719",
+            "id": "668914",
             "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
             "budget": {
               "tax_exclusive": null,
@@ -2053,7 +3079,7 @@
           {
             "kind": "legal",
             "id": "Argitalpenak Pleguadmeusk.pdf",
-            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14032330&R01HNoPortal=true",
+            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14077005&R01HNoPortal=true",
             "hash": null,
             "file_name": null,
             "type_code": null,
@@ -2063,7 +3089,7 @@
           {
             "kind": "technical",
             "id": "Argitalpenak PTeknikoak.pdf",
-            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14032333&R01HNoPortal=true",
+            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14077008&R01HNoPortal=true",
             "hash": null,
             "file_name": null,
             "type_code": null,
@@ -2192,9 +3218,308 @@
                 ]
               }
             ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-03"
+                ]
+              }
+            ]
           }
         ],
         "results": []
+      }
+    },
+    {
+      "key": "placsp-1044-20881484",
+      "feed": "1044",
+      "platform": "PLACSP_AGREGADA",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20881484",
+      "updated": "2026-12-03T09:12:17.644+01:00",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+      "relation": "rectification",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-10",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "cn_dates_any": [
+          "2026-11-10",
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "initial_profile": "2026-11-10",
+        "initial_any": "2026-11-10",
+        "initial": "2026-11-10",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [
+          "2026-11-24",
+          "2026-11-25"
+        ],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "strong",
+        "cpv_hits": [
+          {
+            "code": "48218000",
+            "tier": "related",
+            "label": "Paquetes de software de gestión de licencias.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "software",
+            "lang": "en",
+            "weight": 3,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\bservidores?\\b",
+            "lang": "es",
+            "reason": "ambiguo",
+            "weight": 1,
+            "field": "title"
+          }
+        ],
+        "category_scores": {
+          "software": 3
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 5418.9,
+        "tax_exclusive_raw": "5418.9",
+        "total": null,
+        "estimated": 5418.9,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "rectification_on_date"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): ambiguo"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261204_030036_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202612@20261215.zip",
+        "page_sha256": "3c4ff309f4fd8fb671f65a5a3d4f0bd5cdcf956b989cb063ca06bc6547e04d83",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202612.zip",
+        "zip_member": "PlataformasAgregadasSinMenores_20261204_030036_1.atom"
+      },
+      "record": {
+        "feed": "1044",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20881484",
+        "entry_num": "20881484",
+        "updated": "2026-12-03T09:12:17.644+01:00",
+        "link": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+        "title": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+        "summary": "Id licitación: 50/2026-8044F; Órgano de Contratación: Ayuntamiento de Leioa-Alcaldia; Importe: 5418.9EUR; Estado: RES",
+        "folder_id": "50/2026-8044F",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Ayuntamiento de Leioa-Alcaldia",
+          "identifiers": [
+            {
+              "scheme": "ID_OC_PLAT",
+              "value": "18705_18706_18708"
+            }
+          ],
+          "nif": null,
+          "dir3": null,
+          "platform_id": null,
+          "type_code": null,
+          "profile_url": null,
+          "city": null,
+          "postal_code": null,
+          "address_lines": [],
+          "parents": [
+            "Ayuntamiento de Leioa",
+            "Ayuntamiento de Leioa"
+          ],
+          "agent": "Gobierno Vasco"
+        },
+        "project": {
+          "name": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+          "type_code": "1",
+          "subtype_code": null,
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "5418.9",
+              "value": 5418.9,
+              "currency": "EUR"
+            },
+            "total": null,
+            "estimated": {
+              "raw": "5418.9",
+              "value": 5418.9,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "48218000"
+          ],
+          "nuts": {
+            "code": "ES213",
+            "name": null
+          },
+          "duration": {
+            "value": "3",
+            "unit": "ANN"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "999",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": null,
+          "over_threshold": false,
+          "deadline_date": "2026-11-24",
+          "deadline_time": "17:00:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "02 PCAP.pdf",
+            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14074088&R01HNoPortal=true",
+            "hash": null,
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "01 PPT.pdf",
+            "uri": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14074089&R01HNoPortal=true",
+            "hash": null,
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-10"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-25"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-25"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_FORM",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-03"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "8",
+            "award_date": null,
+            "winner": "OVERANT INTERNET S L",
+            "amount_tax_exclusive": {
+              "raw": "5219.78",
+              "value": 5219.78,
+              "currency": "EUR"
+            },
+            "received_tenders": "1",
+            "lot_ids": []
+          }
+        ]
       }
     },
     {
@@ -2321,7 +3646,7 @@
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261126_030048_2.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611@20261129.zip",
+        "raw_path": "data/raw/placsp/1044/zip/PlataformasAgregadasSinMenores_202611.zip",
         "page_sha256": "b82f4a40895207ee1c2ada6b10a02800d67f6df58f26ae7178dd634496299048",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_202611.zip",
         "zip_member": "PlataformasAgregadasSinMenores_20261126_030048_2.atom"
@@ -2500,6 +3825,264 @@
       }
     },
     {
+      "key": "placsp-1143-21000568",
+      "feed": "1143",
+      "platform": "PLACSP_MENORES",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21000568",
+      "updated": "2026-11-24T13:02:08.601+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-24",
+        "initial_any": "2026-11-24",
+        "initial": "2026-11-24",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "weak",
+        "cpv_hits": [],
+        "keyword_hits": [
+          {
+            "term": "web",
+            "lang": "en",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "desarrollo_web"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\bservicios? de (comunicacion|publicidad|marketing)\\b",
+            "lang": "es",
+            "reason": "no_tic",
+            "weight": 2,
+            "field": "title"
+          }
+        ],
+        "category_scores": {
+          "desarrollo_web": 1
+        },
+        "categories_hint": [
+          "desarrollo_web"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 8388.43,
+        "tax_exclusive_raw": "8388.43",
+        "total": 10150,
+        "estimated": 8388.43,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "minor_contract"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): no_tic",
+          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261126_031606_4.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611.zip",
+        "page_sha256": "c7442dfac60a73ed32ce19874dc504a74f4d2c4c36e279ac3f64c3d4f079eaaa",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202611.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261126_031606_4.atom"
+      },
+      "record": {
+        "feed": "1143",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21000568",
+        "entry_num": "21000568",
+        "updated": "2026-11-24T13:02:08.601+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+        "title": "Servicio de comunicación corporativa mediante la web del Consell de l'Audiovisual de la Comunitat Valenciana (CACV) y la red social X",
+        "summary": "Id licitación: CMENOR/2026/CONSE/024; Órgano de Contratación: Presidencia del Consell de l'Audiovisual de la Comunitat Valenciana; Importe: 8388.43 EUR; Estado: RES",
+        "folder_id": "CMENOR/2026/CONSE/024",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Presidencia del Consell de l'Audiovisual de la Comunitat Valenciana",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "A10039052"
+            },
+            {
+              "scheme": "NIF",
+              "value": "Q1200471I"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "21496740193434"
+            }
+          ],
+          "nif": "Q1200471I",
+          "dir3": "A10039052",
+          "platform_id": "21496740193434",
+          "type_code": "2",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=Qm0XeVm3diHnSoTX3z%2F7wA%3D%3D",
+          "city": "Castelló de la Plana",
+          "postal_code": "12003",
+          "address_lines": [
+            "Plaza Maria Agustina, 1"
+          ],
+          "parents": [
+            "Consell de l'Audiovisual de la Comunitat valenciana",
+            "Comunidad Valenciana",
+            "COMUNIDADES Y CIUDADES AUTÓNOMAS",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Servicio de comunicación corporativa mediante la web del Consell de l'Audiovisual de la Comunitat Valenciana (CACV) y la red social X",
+          "type_code": "2",
+          "subtype_code": "13",
+          "mix_contract": null,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "8388.43",
+              "value": 8388.43,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "10150",
+              "value": 10150,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "8388.43",
+              "value": 8388.43,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "79340000"
+          ],
+          "nuts": {
+            "code": "ES522",
+            "name": "Castellón/Castelló"
+          },
+          "duration": {
+            "value": "12",
+            "unit": "MON"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "6",
+          "urgency_code": "1",
+          "submission_method_code": null,
+          "part_presentation_code": null,
+          "over_threshold": null,
+          "deadline_date": "2026-10-27",
+          "deadline_time": "12:59:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [
+          {
+            "kind": "additional",
+            "id": "INFORME NECESIDAD CMENOR 2026-CONSE-024.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ZQ/VHP7Tptmpc2My/UY41ATqjVP%2BDh%2BHJCKPa2NvayG4zD8k7uXv9FBjx%2Brg7pGp4%2BOVLvlp5FTy5HjYnxG30sIyuM9Vvla6v3BGB8VeRV6Cx2e6p7hqtlp2aFupgHMr",
+            "hash": "mV/W9uxqjpbysXXBUt0ekMuv2bU=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "notice",
+            "id": null,
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=KbEB4q2rCoxVY53nDRg3EWGECKcC4BkDT1kgjZpYgkCy0FFHPdXosjaS/8SUPglWEcC3L5p/FwLd%2BwsFwVEKQFuxY0Ok/ttD8PFhMX%2B3nWWB0nvVKRzfe4rpHcnlPhSZ",
+            "hash": null,
+            "file_name": "Resolucion adjudicacion.pdf",
+            "type_code": "ACTA_ADJ",
+            "type_name": "Documento de Acta de Adjudicación",
+            "notice_type": "DOC_CAN_ADJ"
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CAN_ADJ",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "8",
+            "award_date": "2026-11-20",
+            "winner": "NEXORA SOLUTIONS, S.L.",
+            "amount_tax_exclusive": {
+              "raw": "8388.43",
+              "value": 8388.43,
+              "currency": "EUR"
+            },
+            "received_tenders": "1",
+            "lot_ids": []
+          }
+        ]
+      }
+    },
+    {
       "key": "placsp-1143-21021735",
       "feed": "1143",
       "platform": "PLACSP_MENORES",
@@ -2572,7 +4155,7 @@
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261128_031124.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611@20261129.zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611.zip",
         "page_sha256": "d28a39afbfb8e3e1799cab88fbcba009db7e115c3f59db6a2816c992699750be",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202611.zip",
         "zip_member": "contratosMenoresPerfilesContratantes_20261128_031124.atom"
@@ -2857,7 +4440,7 @@
       "provenance": {
         "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261128_031124_1.atom",
         "origin": "zip",
-        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611@20261129.zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202611.zip",
         "page_sha256": "4aa43fedd6159ea334aa62c441de0969cc208817556a8aa10048da9ee9984345",
         "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202611.zip",
         "zip_member": "contratosMenoresPerfilesContratantes_20261128_031124_1.atom"
@@ -3020,6 +4603,798 @@
             "amount_tax_exclusive": {
               "raw": "1207",
               "value": 1207,
+              "currency": "EUR"
+            },
+            "received_tenders": "2",
+            "lot_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "placsp-1143-21031722",
+      "feed": "1143",
+      "platform": "PLACSP_MENORES",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21031722",
+      "updated": "2026-11-30T12:32:54.438+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pRk93XVJX%2FfCfVQHDepjGQ%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-24",
+        "initial_any": "2026-11-24",
+        "initial": "2026-11-24",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "strong",
+        "cpv_hits": [
+          {
+            "code": "72320000",
+            "tier": "core",
+            "label": "Servicios relacionados con bases de datos.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "\\bbases? de datos\\b",
+            "lang": "es",
+            "weight": 3,
+            "field": "title",
+            "categories": [
+              "datos"
+            ],
+            "subcategories": [
+              "bases_datos"
+            ]
+          }
+        ],
+        "negative_hits": [],
+        "category_scores": {
+          "datos": 3
+        },
+        "categories_hint": [
+          "datos"
+        ],
+        "subcategories_hint": [
+          "bases_datos"
+        ]
+      },
+      "budget": {
+        "tax_exclusive": 3700,
+        "tax_exclusive_raw": "3700",
+        "total": 4477,
+        "estimated": 3700,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "minor_contract"
+        ],
+        "discard_reason": null,
+        "notes": []
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_1.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202612@20261215.zip",
+        "page_sha256": "a5532e8882be12eaa7811812caf103f75e7446f0b71453e88a140fa1ebd16989",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261201_030929_1.atom"
+      },
+      "record": {
+        "feed": "1143",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21031722",
+        "entry_num": "21031722",
+        "updated": "2026-11-30T12:32:54.438+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pRk93XVJX%2FfCfVQHDepjGQ%3D%3D",
+        "title": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos",
+        "summary": "Id licitación: 00301-2026/434; Órgano de Contratación: Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda; Importe: 3700 EUR; Estado: RES",
+        "folder_id": "00301-2026/434",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+          "identifiers": [
+            {
+              "scheme": "NIF",
+              "value": "G83726968"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "71700810213841"
+            }
+          ],
+          "nif": "G83726968",
+          "dir3": null,
+          "platform_id": "71700810213841",
+          "type_code": "7",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=6LcW2ammNFKFQ%2FlhRK79lA%3D%3D",
+          "city": "Majadahonda",
+          "postal_code": "28222",
+          "address_lines": [
+            "Joaquín Rodrigo, 2"
+          ],
+          "parents": [
+            "Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+            "Comunidad de Madrid",
+            "SOCIEDADES, FUNDACIONES Y CONSORCIOS COMUNIDADES AUTÓNOMAS",
+            "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos",
+          "type_code": "2",
+          "subtype_code": "7",
+          "mix_contract": null,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "3700",
+              "value": 3700,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "4477",
+              "value": 4477,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "3700",
+              "value": 3700,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "72320000"
+          ],
+          "nuts": {
+            "code": "ES3",
+            "name": null
+          },
+          "duration": {
+            "value": "30",
+            "unit": "DAY"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "6",
+          "urgency_code": "1",
+          "submission_method_code": null,
+          "part_presentation_code": null,
+          "over_threshold": null,
+          "deadline_date": "2026-11-30",
+          "deadline_time": "09:00:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "EU",
+            "name": "Financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [
+          {
+            "kind": "notice",
+            "id": null,
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=5E5YzDK0ufkVHsEX1navCahERFHgupViyIMPmW0UupyRPI5E53z7mq%2BRrnYpKl47aUNxZGaHjJr5bnyLmqbCeAiS9HVe/RhyCwa1do9h6EeCx2e6p7hqtlp2aFupgHMr",
+            "hash": null,
+            "file_name": "Adjudicacion _30-11-2026_12_18.Pdf",
+            "type_code": "ACTA_ADJ",
+            "type_name": "Documento de Acta de Adjudicación",
+            "notice_type": "DOC_CAN_ADJ"
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CAN_ADJ",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-30"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "8",
+            "award_date": "2026-11-30",
+            "winner": "CARMEN PAULA LOPEZ SANCHEZ",
+            "amount_tax_exclusive": {
+              "raw": "3200",
+              "value": 3200,
+              "currency": "EUR"
+            },
+            "received_tenders": "1",
+            "lot_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "placsp-1143-21032208",
+      "feed": "1143",
+      "platform": "PLACSP_MENORES",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21032208",
+      "updated": "2026-11-30T10:08:20.819+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-24",
+        "initial_any": "2026-11-24",
+        "initial": "2026-11-24",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "medium",
+        "cpv_hits": [
+          {
+            "code": "73100000",
+            "tier": "related",
+            "label": "Servicios de investigación y desarrollo experimental.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [],
+        "negative_hits": [],
+        "category_scores": {},
+        "categories_hint": [
+          "inteligencia_artificial"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 11700,
+        "tax_exclusive_raw": "11700",
+        "total": 14157,
+        "estimated": 11700,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "minor_contract"
+        ],
+        "discard_reason": null,
+        "notes": []
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261201_030929_2.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202612@20261215.zip",
+        "page_sha256": "d68dfa52555f00907117e4c2cfc23bdc156f5dc8d0309a13ff8f3b82beb958f7",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261201_030929_2.atom"
+      },
+      "record": {
+        "feed": "1143",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21032208",
+        "entry_num": "21032208",
+        "updated": "2026-11-30T10:08:20.819+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+        "title": "Secuenciación tanda de concepto",
+        "summary": "Id licitación: 00301-2026/442; Órgano de Contratación: Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda; Importe: 11700 EUR; Estado: RES",
+        "folder_id": "00301-2026/442",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+          "identifiers": [
+            {
+              "scheme": "NIF",
+              "value": "G83726968"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "71700810213841"
+            }
+          ],
+          "nif": "G83726968",
+          "dir3": null,
+          "platform_id": "71700810213841",
+          "type_code": "7",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=6LcW2ammNFKFQ%2FlhRK79lA%3D%3D",
+          "city": "Majadahonda",
+          "postal_code": "28222",
+          "address_lines": [
+            "Joaquín Rodrigo, 2"
+          ],
+          "parents": [
+            "Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+            "Comunidad de Madrid",
+            "SOCIEDADES, FUNDACIONES Y CONSORCIOS COMUNIDADES AUTÓNOMAS",
+            "OTRAS ENTIDADES DEL SECTOR PÚBLICO",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Secuenciación tanda de concepto",
+          "type_code": "2",
+          "subtype_code": "8",
+          "mix_contract": null,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "11700",
+              "value": 11700,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "14157",
+              "value": 14157,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "11700",
+              "value": 11700,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "73100000"
+          ],
+          "nuts": {
+            "code": "ES3",
+            "name": null
+          },
+          "duration": {
+            "value": "30",
+            "unit": "DAY"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "6",
+          "urgency_code": "1",
+          "submission_method_code": null,
+          "part_presentation_code": null,
+          "over_threshold": null,
+          "deadline_date": "2026-11-30",
+          "deadline_time": "09:00:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-24"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "RENUNCIA",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-30"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "5",
+            "award_date": "2026-11-30",
+            "winner": null,
+            "amount_tax_exclusive": null,
+            "received_tenders": "0",
+            "lot_ids": []
+          }
+        ]
+      }
+    },
+    {
+      "key": "placsp-1143-21057606",
+      "feed": "1143",
+      "platform": "PLACSP_MENORES",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21057606",
+      "updated": "2026-12-03T10:10:35.934+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SZDhLoBjtwHjHF5qKI4aaw%3D%3D",
+      "relation": "rectification",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-20",
+          "2026-11-24"
+        ],
+        "cn_dates_any": [
+          "2026-11-20",
+          "2026-11-24"
+        ],
+        "initial_profile": "2026-11-20",
+        "initial_any": "2026-11-20",
+        "initial": "2026-11-20",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [
+          "2026-11-24"
+        ],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "weak",
+        "cpv_hits": [],
+        "keyword_hits": [
+          {
+            "term": "\\bplataformas?\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\btelefon(ia|ias|o|os|ica|icas|ico|icos)\\b",
+            "lang": "es",
+            "reason": "telecom",
+            "weight": 2,
+            "field": "title"
+          },
+          {
+            "term": "\\blineas? (telefonicas?|moviles?|de datos|de voz)\\b",
+            "lang": "es",
+            "reason": "telecom",
+            "weight": 3,
+            "field": "title"
+          }
+        ],
+        "category_scores": {
+          "software": 1
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 10000,
+        "tax_exclusive_raw": "10000",
+        "total": 12100,
+        "estimated": 10000,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "minor_contract",
+          "rectification_on_date"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): telecom",
+          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261204_030929_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202612@20261215.zip",
+        "page_sha256": "6aaceeca466f4a3cd7bbafffc1e6f31bee9ce853b10a484f75b5ec3c2af26ffd",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261204_030929_3.atom"
+      },
+      "record": {
+        "feed": "1143",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21057606",
+        "entry_num": "21057606",
+        "updated": "2026-12-03T10:10:35.934+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SZDhLoBjtwHjHF5qKI4aaw%3D%3D",
+        "title": "JINFRA-CECISCART-Estudio técnico para la instalación de nuevas líneas telefónicas fijas en las oficinas del ramo de Plataformas.",
+        "summary": "Id licitación: 2026/AR44U/00006597E; Órgano de Contratación: Intendente de Cartagena; Importe: 10000 EUR; Estado: RES",
+        "folder_id": "2026/AR44U/00006597E",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Intendente de Cartagena",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "EA0002986"
+            },
+            {
+              "scheme": "NIF",
+              "value": "S3015002C"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "10000140000585"
+            }
+          ],
+          "nif": "S3015002C",
+          "dir3": "EA0002986",
+          "platform_id": "10000140000585",
+          "type_code": "1",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=Tj7XBE0VRcE%3D",
+          "city": "Cartagena (Murcia)",
+          "postal_code": "30201",
+          "address_lines": [
+            "Muralla del Mar, 18"
+          ],
+          "parents": [
+            "Intendencia de Cartagena",
+            "Armada",
+            "Ministerio de Defensa",
+            "ADMINISTRACIÓN GENERAL DEL ESTADO",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "JINFRA-CECISCART-Estudio técnico para la instalación de nuevas líneas telefónicas fijas en las oficinas del ramo de Plataformas.",
+          "type_code": "2",
+          "subtype_code": "27",
+          "mix_contract": null,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "10000",
+              "value": 10000,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "12100",
+              "value": 12100,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "10000",
+              "value": 10000,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "50000000"
+          ],
+          "nuts": {
+            "code": "ES62",
+            "name": "Región de Murcia"
+          },
+          "duration": null,
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-15",
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "6",
+          "urgency_code": "1",
+          "submission_method_code": null,
+          "part_presentation_code": null,
+          "over_threshold": null,
+          "deadline_date": "2026-11-27",
+          "deadline_time": "12:00:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "NO PCAP.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=mHwP9Zju4q%2BO1W2XL9GVq9B1nrKgNK9bRuPzop4RJ35nq%2B6A3Jcepm68THXWV8BNGi10j%2BUDdbmlmlRFUWbSe/itHvmzt6ttAu6d571e2gyHAj0WEJrB5sP7amrh2jBD",
+            "hash": "lIMq6/sWlGrM25nvSnOh5BwLdTw=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "102_PPT_6597_2026.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=DlvsTWsXotGbCRagNNwzzj1uGHjZVdeAxZFqkV95dGTv9VjD%2BEeBNqhgQYve%2B6fXi0KW2TswGzq2Q%2BHVqSjkpfN7CvNpyeH5uZin1cZqcSHDdQD9RyhUmzT4jZ2In4zL",
+            "hash": "hfIYdnq9sepXqEEGFyB2UK51lSU=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "NORMAS PRESENTACION OFERTAS.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=/7MIDU/htOuJjTJr/weagrKYXzyDod/rgzzbxJYsDedZKWdilJ%2BGMjrJDMKMfTeBWJjCGuYRlViJeseRVh4ZCCxfp0%2BP5pCC88cy7O408sSB0nvVKRzfe4rpHcnlPhSZ",
+            "hash": "EHEZ556HPu7MCm7uOBr5HXTpwdw=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "PROCEDIMIENTO CAE.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=XVJlwm//LEAdKG06DfrJwzN6C9mnipgYuHJVhUT2efqc7GJ2mKss6wKzWFd%2Bnck8YTUO0cddvV%2BdnGVoaBx3Bct4E0JXevJ5oTBSwABQDEN7QB3HKyQaFUExmUVQCerk",
+            "hash": "JLuI5L3ygx9Jr1RJZtvNTbjx1xk=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "notice",
+            "id": null,
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=YuiStfGPWGjx27RiNo7AJp5vHYnrGQTzu3lJlYulOZFZPGvc8wQWvbQ110mDbJ3sPHHd4gVLIjin5mdxm6r3dKfX/hzXcW4jiPWE2idB/Bg//q7NB2iMZvNyf0xrJmjt",
+            "hash": null,
+            "file_name": "318_ADJ_6597_F.pdf",
+            "type_code": "ACTA_ADJ",
+            "type_name": "Documento de Acta de Adjudicación",
+            "notice_type": "DOC_CAN_ADJ"
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CAN_ADJ",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-03"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-20",
+                  "2026-11-24",
+                  "2026-11-27"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-20",
+                  "2026-11-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "8",
+            "award_date": "2026-11-30",
+            "winner": "INNOVATERRA INGENIERIA, S.L.",
+            "amount_tax_exclusive": {
+              "raw": "7450",
+              "value": 7450,
               "currency": "EUR"
             },
             "received_tenders": "2",

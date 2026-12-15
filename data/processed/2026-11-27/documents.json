@@ -1,75 +1,294 @@
 {
   "schema": "impulsax-documents/1",
   "analysis_date": "2026-11-27",
-  "generated_at": "2026-11-30T01:06:11.261Z",
-  "run_id": 204,
-  "include_pending": true,
+  "generated_at": "2026-12-15T01:17:27.232Z",
+  "run_id": 501,
+  "include_pending": false,
   "counts": {
-    "items": 1,
-    "documents": 2,
-    "downloaded": 2,
+    "items": 5,
+    "documents": 7,
+    "downloaded": 7,
     "unavailable": 0,
     "error": 0,
-    "hash_match": 0,
+    "hash_match": 5,
     "hash_mismatch": 0,
-    "items_without_pcap": [],
-    "items_without_ppt": []
+    "items_without_pcap": [
+      "placsp-1143-21022426",
+      "placsp-1143-21022491",
+      "placsp-1143-21022892"
+    ],
+    "items_without_ppt": [
+      "placsp-1143-21022426",
+      "placsp-1143-21022491",
+      "placsp-1143-21022892"
+    ]
   },
   "http": {
-    "network": 2,
+    "network": 7,
     "cacheHits": 0,
     "revalidated": 0,
     "errors": 0,
     "retries": 0,
-    "bytesDownloaded": 3147698
+    "bytesDownloaded": 1278644
   },
-  "skipped": [],
+  "skipped": [
+    {
+      "key": "placsp-1044-20581009",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1044-20635740",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1044-20849787",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1044-20972129",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1044-21021380",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1044-21021423",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1143-21021552",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-20757743",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-20767794",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017465",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017563",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017596",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017599",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017752",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017813",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017840",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017852",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017897",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21017922",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21018029",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21018117",
+      "status": "excluded"
+    }
+  ],
   "failures": [],
   "items": [
     {
-      "key": "placsp-1044-20849698",
-      "classification_status": "pending",
+      "key": "placsp-1143-21022426",
+      "classification_status": "uncertain",
+      "documents": []
+    },
+    {
+      "key": "placsp-1143-21022491",
+      "classification_status": "uncertain",
+      "documents": []
+    },
+    {
+      "key": "placsp-1143-21022892",
+      "classification_status": "selected",
+      "documents": []
+    },
+    {
+      "key": "placsp-643-20957454",
+      "classification_status": "uncertain",
       "documents": [
         {
-          "id": "legal-68ad206270",
+          "id": "legal-02c8dd9221",
           "type": "PCAP",
           "kind": "legal",
-          "title": "3- PCP AMS AVPD 2026 (Base SaraNoSara v7)_v2.pdf",
-          "url_official": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14028954&R01HNoPortal=true",
-          "xml_hash": null,
+          "title": "PCAP_Registro Horario_Modificado.pdf",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ArZLwTY/NQ69IWLdnuAnpu13cj1AeuIJ7fXWNLAsB9mmY%2BH56VEZqiwJY%2BRBMDFEBpXZ0tyYKzkTpJ0xoMdgSD5Jwcnn45PDE3sYAKuiHviCx2e6p7hqtlp2aFupgHMr",
+          "xml_hash": "dI2frwjICEh1vVFsY+a0eNQ7bh0=",
           "notice_type": null,
-          "local_path": "data/documents/placsp-1044-20849698/legal-68ad206270.pdf",
-          "sha256": "a9963286082649c98fade930612db8355091dffe737b93874938865b3111822d",
-          "bytes": 2156046,
+          "local_path": "data/documents/placsp-643-20957454/legal-02c8dd9221.pdf",
+          "sha256": "ccdad331ced2b85a49c48ecfca3afacd939222ff7991288a769b1f5737b4dec7",
+          "bytes": 231083,
           "format": "pdf",
-          "content_type": null,
+          "content_type": "application/pdf",
           "http_status": 200,
           "from_cache": false,
-          "fetched_at": "2026-11-30T01:06:11.204Z",
+          "fetched_at": "2026-12-15T01:17:24.911Z",
           "status": "downloaded",
-          "sha1_base64": "27IYVFDB03prv/LqXDtCwcdGwX8=",
+          "sha1_base64": "dI2frwjICEh1vVFsY+a0eNQ7bh0=",
+          "hash_check": "match",
+          "note": null
+        },
+        {
+          "id": "technical-8193417496",
+          "type": "PPT",
+          "kind": "technical",
+          "title": "PPT_Registro Horario_PDF.pdf",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=5n5QZwxMZkm6qS/PmYCTL%2BiwDQfNQMr7imorvXWcUi8n8nAusSt42sPXF8lCf1ehWWUknp1xr3ZHGEnbe1DS%2BjcZDOqzJTTsKWWeutGHW9p45ClyWkoJ44mKM70IFcOu",
+          "xml_hash": "Pot5eg4q6SNUxvYooIgse83RFfc=",
+          "notice_type": null,
+          "local_path": "data/documents/placsp-643-20957454/technical-8193417496.pdf",
+          "sha256": "110fc5323aa33b964c97f0df4970daa38aa3b1e010a7eb47eeedd32545e51c01",
+          "bytes": 261742,
+          "format": "pdf",
+          "content_type": "application/pdf",
+          "http_status": 200,
+          "from_cache": false,
+          "fetched_at": "2026-12-15T01:17:25.224Z",
+          "status": "downloaded",
+          "sha1_base64": "Pot5eg4q6SNUxvYooIgse83RFfc=",
+          "hash_check": "match",
+          "note": null
+        },
+        {
+          "id": "additional-e749051adc",
+          "type": "ANEXO",
+          "kind": "additional",
+          "title": "AXI.pdf",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=Z3OfEY6PKAiyE3PdSn5gKkwR%2Bukzn%2BimadH3NE7nEfT6iaclivLU7OOY6Lu/T9vt1n9od74U5XXMWp8bYKwNifU66UZcdV3jaGv5zkvff3fVTD3T98KC0nSgQFM0q%2B5s",
+          "xml_hash": "SwjJivb5HguAFyE9ELdBB6Gp8IE=",
+          "notice_type": null,
+          "local_path": "data/documents/placsp-643-20957454/additional-e749051adc.pdf",
+          "sha256": "9290b2e4780046fff105df6af8b12447cd11b686120076e10037a8dd17f02ab2",
+          "bytes": 125490,
+          "format": "pdf",
+          "content_type": "application/pdf",
+          "http_status": 200,
+          "from_cache": false,
+          "fetched_at": "2026-12-15T01:17:25.647Z",
+          "status": "downloaded",
+          "sha1_base64": "SwjJivb5HguAFyE9ELdBB6Gp8IE=",
+          "hash_check": "match",
+          "note": null
+        },
+        {
+          "id": "general-2dbd27d181",
+          "type": "OTRO",
+          "kind": "general",
+          "title": "Acuerdo modificación pliegos",
+          "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-efdc5903-c98a-4e7c-b429-5d2ef957629c",
+          "xml_hash": null,
+          "notice_type": null,
+          "local_path": "data/documents/placsp-643-20957454/general-2dbd27d181.bin",
+          "sha256": "b1dd50d1357f368e6e042104189366a3df1f74290a380d424f19327738eea8e8",
+          "bytes": 286960,
+          "format": "pdf",
+          "content_type": "application/pdf",
+          "http_status": 200,
+          "from_cache": false,
+          "fetched_at": "2026-12-15T01:17:26.122Z",
+          "status": "downloaded",
+          "sha1_base64": "KczZZN75+VamwfeAZpXPm6taT2A=",
           "hash_check": "absent",
           "note": null
         },
         {
-          "id": "technical-e96e704586",
-          "type": "PPT",
-          "kind": "technical",
-          "title": "2- PCT AMS AVPD 2026_v2.pdf",
-          "url_official": "https://www.contratacion.euskadi.eus/ac70cPublicidadWar/downloadDokusiREST/descargaFicheroPublicadoPorIdFichero?idFichero=14028955&R01HNoPortal=true",
+          "id": "general-2a3ef5b4dd",
+          "type": "OTRO",
+          "kind": "general",
+          "title": "Informe jurídico modificación pliegos",
+          "url_official": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-f87b699d-b9b4-4695-a52e-e6a59aff64f0",
           "xml_hash": null,
           "notice_type": null,
-          "local_path": "data/documents/placsp-1044-20849698/technical-e96e704586.pdf",
-          "sha256": "2a41a685c27d8db434328d3e8ffbfa7ab637f9ce748c7ffbb7c69e47c945d1df",
-          "bytes": 991652,
+          "local_path": "data/documents/placsp-643-20957454/general-2a3ef5b4dd.bin",
+          "sha256": "29b2dcf28d54eba7f1046eb79d44c29ebbacce1d0895297a73bd48b6e3edc750",
+          "bytes": 186916,
           "format": "pdf",
-          "content_type": null,
+          "content_type": "application/pdf",
           "http_status": 200,
           "from_cache": false,
-          "fetched_at": "2026-11-30T01:06:11.259Z",
+          "fetched_at": "2026-12-15T01:17:26.477Z",
           "status": "downloaded",
-          "sha1_base64": "9JDt4YFFNDhRVRcyYsCtMkrSJ/g=",
+          "sha1_base64": "n3egCujQFgf+lQTT3Pvf2tdkHX8=",
           "hash_check": "absent",
+          "note": null
+        }
+      ]
+    },
+    {
+      "key": "placsp-643-21017881",
+      "classification_status": "selected",
+      "documents": [
+        {
+          "id": "legal-3074450947",
+          "type": "PCAP",
+          "kind": "legal",
+          "title": "Pliego de clausulas administrativas citas.docx",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=UvY8GDwZwEsFi5JWaFIsjRJtE5/mkv2Ml9RTO1mm88ruGZVbRv8DumL2g/X7zHSLfAIa85k0qXxv7kPRa4gCHtJfFYyjgI675V7sAiob5BOB0nvVKRzfe4rpHcnlPhSZ",
+          "xml_hash": "NzXZMZMPpW4/4qGZKOwMnE3ILuc=",
+          "notice_type": null,
+          "local_path": "data/documents/placsp-643-21017881/legal-3074450947.docx",
+          "sha256": "4f0f9c62e1a59a080870f797ed45e180f76ed89dad682680ef4f7dfa3b88808f",
+          "bytes": 112283,
+          "format": "zip_or_office",
+          "content_type": "application/vnd.openxmlformatsofficedocument.wordprocessingml.document",
+          "http_status": 200,
+          "from_cache": false,
+          "fetched_at": "2026-12-15T01:17:26.851Z",
+          "status": "downloaded",
+          "sha1_base64": "NzXZMZMPpW4/4qGZKOwMnE3ILuc=",
+          "hash_check": "match",
+          "note": null
+        },
+        {
+          "id": "technical-ccf9a11405",
+          "type": "PPT",
+          "kind": "technical",
+          "title": "PPT gestion de esperas y cita previa.docx",
+          "url_official": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=7iAXcsnnjLc%2BIBnHRgPuXSp4//qTqNqOKEWWtcPZfP8jo9wlRKshI2dlVQyrQhNawJILpN7s/KGOoZJ2SGJDm2Fbm%2B8ZwnEhwSZB9tw0QWr3GVhXrFFqN7yFncy7YfRK",
+          "xml_hash": "S11pkIooUoEiW2mwI3B3Lh+Sn9A=",
+          "notice_type": null,
+          "local_path": "data/documents/placsp-643-21017881/technical-ccf9a11405.docx",
+          "sha256": "e98c06c51877e33ff4874e9efe6a621f734d133c1ef382043aec587aaf7afdb4",
+          "bytes": 74170,
+          "format": "zip_or_office",
+          "content_type": "application/vnd.openxmlformatsofficedocument.wordprocessingml.document",
+          "http_status": 200,
+          "from_cache": false,
+          "fetched_at": "2026-12-15T01:17:27.230Z",
+          "status": "downloaded",
+          "sha1_base64": "S11pkIooUoEiW2mwI3B3Lh+Sn9A=",
+          "hash_check": "match",
           "note": null
         }
       ]

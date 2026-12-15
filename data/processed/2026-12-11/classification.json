@@ -1,13 +1,13 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-11",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:19:25.777Z",
-  "run_id": 378,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:17.795Z",
+  "run_id": 479,
   "accept_drafts": false,
   "counts": {
-    "selected": 1,
-    "excluded": 1,
+    "selected": 2,
+    "excluded": 5,
     "uncertain": 0,
     "pending": 0,
     "invalid": 0
@@ -48,6 +48,158 @@
       },
       "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21097786.json",
       "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21097890",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21097890",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "servicio_tic_fuera_de_objeto",
+        "rationale": "Se trata de un contrato de mantenimiento de equipos informáticos genéricos (hardware y soporte técnico general de sistemas físicos).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento y reparación de los equipos y sistemas informáticos instalados en la Fundación Helga de Alvear"
+          },
+          {
+            "field": "cpv:50312000",
+            "quote": "Mantenimiento y reparación de equipo informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T00:11:07+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21097890.json",
+      "exclusion_label": "Servicio informático que no es desarrollo web, software ni IA (soporte de puesto, infraestructura, etc.)",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21097998",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21097998",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto la impartición de talleres de intervención grupal y social, sin constituir un servicio tecnológico o de desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "contratación anticipada, por lotes, del servicio de impartición de talleres de intervención grupal del Área de Bienestar Social, Igualdad y Familia de la Diputación Provincial de Almería"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Lote 1: Digitalización para personas mayores"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T00:11:54+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21097998.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21098153",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21098153",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato tiene por objeto el suministro de licencias SaaS para la solución Salesforce existente, sin contemplar el desarrollo o implantación inicial de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "El objeto del contrato es el suministro, mediante suscripción en modalidad Software as a Service (SaaS), de las licencias necesarias para garantizar la continuidad operativa de la solución Salesforce actualmente implantada en la Fundación para las Relaciones Laborales de Cantabria."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T00:11:54+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21098153.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21098155",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21098155",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo",
+          "aplicaciones_web"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El contrato incluye el soporte, mantenimiento y mejora continua de un sitio web, correspondiendo a servicios evolutivos y correctivos sobre una plataforma web.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de soporte, mantenimiento y mejora de la web del Instituto Insular de Deportes de Gran Canaria"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T00:11:54+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21098155.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21098447",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21098447",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto el suministro de papel, material de oficina y soportes de almacenamiento de datos o consumibles informáticos, sin constituir un desarrollo o servicio de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "EXPTE 46-2026 Contrato suministro de papel y material de oficina (L-1), y de soportes de almacenamiento de datos y consumibles informáticos (L-2) para la Gerencia Municipal de Urbanismo y Vivienda."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-13T00:13:15+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-11/ai/classification/placsp-643-21098447.json",
+      "exclusion_label": "El objeto no es tecnológico",
       "problems": []
     },
     {

@@ -1,8 +1,8 @@
 {
   "schema": "impulsax-documents/1",
   "analysis_date": "2026-11-29",
-  "generated_at": "2026-12-15T00:14:12.352Z",
-  "run_id": 307,
+  "generated_at": "2026-12-15T01:15:54.034Z",
+  "run_id": 500,
   "include_pending": false,
   "counts": {
     "items": 1,
@@ -16,14 +16,27 @@
     "items_without_ppt": []
   },
   "http": {
-    "network": 2,
-    "cacheHits": 0,
+    "network": 0,
+    "cacheHits": 2,
     "revalidated": 0,
     "errors": 0,
     "retries": 0,
-    "bytesDownloaded": 2895364
+    "bytesDownloaded": 0
   },
-  "skipped": [],
+  "skipped": [
+    {
+      "key": "placsp-1044-21025722",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-1143-21055698",
+      "status": "excluded"
+    },
+    {
+      "key": "placsp-643-21027505",
+      "status": "excluded"
+    }
+  ],
   "failures": [],
   "items": [
     {
@@ -44,7 +57,7 @@
           "format": "pdf",
           "content_type": "application/pdf",
           "http_status": 200,
-          "from_cache": false,
+          "from_cache": true,
           "fetched_at": "2026-12-15T00:14:12.265Z",
           "status": "downloaded",
           "sha1_base64": "5WuNFtq6nwI4tcV6Og/aDlAtsa8=",
@@ -65,7 +78,7 @@
           "format": "pdf",
           "content_type": "application/pdf",
           "http_status": 200,
-          "from_cache": false,
+          "from_cache": true,
           "fetched_at": "2026-12-15T00:14:12.349Z",
           "status": "downloaded",
           "sha1_base64": "yUx2u804CYoua2tSCgRVWLUrV+0=",

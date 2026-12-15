@@ -1,9 +1,9 @@
 {
   "key": "placsp-643-21087818",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-12T02:30:10+01:00",
-  "changes": "Se corrige la cita en money.execution_period para ajustarla exactamente al texto extraído de la página 8 del Anexo 1 (additional-72ab75d4d2), evitando la intercalación del texto desalineado en el salto de línea.",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T02:54:11+01:00",
+  "changes": "Se corrige la cita en money.execution_period para ajustarla exactamente al texto extraído de la página 8 del Anexo 1 (additional-72ab75d4d2), evitando la intercalación del texto desalineado en el salto de línea. Se añade solvency.solo_bidder (D-032): nivel difficult con un único obstáculo, el software propietario cerrado WCRONOS cuyas herramientas, conocimiento y nuevas versiones controla el titular (informe de insuficiencia de medios pág. 1, memoria pág. 2 y PPT pág. 4); se descarta como obstáculo la «organización propia con coordinador técnico», porque sale del informe de insuficiencia de medios (pág. 2) y no es un requisito para el licitador (Anexo 1 pág. 18: adscripción de medios NO); y la solvencia queda exenta por el art. 159.6.b LCSP (Anexo 1 págs. 11 y 13; PCAP 7.1, pág. 15), con el volumen de 5.600 € de la pág. 12 anotado como contradicción.",
   "fits_confirmed": "yes",
   "exclusion_reason": null,
   "categories": [
@@ -794,7 +794,55 @@
         }
       ]
     },
-    "exclusion_risks": []
+    "exclusion_risks": [],
+    "solo_bidder": {
+      "level": "difficult",
+      "origin": "ai_generated",
+      "summary": "La solvencia económica y técnica está exenta por el art. 159.6.b LCSP (Anexo 1, págs. 11 y 13; PCAP 7.1), aunque el Anexo 1 marca a la vez un volumen de negocios de 5.600 € (pág. 12), y no hay clasificación ni adscripción de medios. El obstáculo es que el servicio es el soporte de un software propietario cerrado (WCRONOS) cuyas herramientas de desarrollo y conocimiento el órgano atribuye en exclusiva al titular, y el PPT exige dar acceso a sus nuevas versiones: los pliegos no piden expresamente ser fabricante, pero en la práctica solo lo puede prestar el titular o quien tenga acceso del fabricante.",
+      "obstacles": [
+        {
+          "requirement": "Soporte y actualización de un software propietario cerrado (WCRONOS) cuyas herramientas, código y nuevas versiones controla el fabricante o titular",
+          "why": "Ningún pliego exige expresamente ser fabricante, titular o servicio técnico autorizado. Pero el PPT obliga al adjudicatario a dar acceso a las últimas actualizaciones y a las nuevas versiones comercializadas del software, y el informe de insuficiencia de medios dice que las herramientas de desarrollo son exclusivas del fabricante y que el conocimiento del producto solo lo tiene el equipo del titular de los derechos de explotación; la memoria añade que el contrato es indivisible respecto del soporte técnico directo del fabricante. Es una valoración de IA: sin el respaldo del titular, una persona autónoma no puede cumplir esas prestaciones.",
+          "sources": [
+            {
+              "doc_id": "technical-f2506193e8",
+              "doc_type": "PPT",
+              "page": 4,
+              "section": "DISPONIBILIDAD DEL SERVICIO",
+              "quote": "Acceso a las últimas actualizaciones del software de los productos contratados."
+            },
+            {
+              "doc_id": "technical-f2506193e8",
+              "doc_type": "PPT",
+              "page": 4,
+              "section": "DISPONIBILIDAD DEL SERVICIO",
+              "quote": "Disponibilidad de las nuevas versiones comercializadas."
+            },
+            {
+              "doc_id": "general-b8612fd860",
+              "doc_type": "OTRO",
+              "page": 1,
+              "section": "1. Medios personales para la ejecución del contrato (informe de insuficiencia de medios)",
+              "quote": "ni a las herramientas de desarrollo exclusivas del fabricante que son imprescindibles para"
+            },
+            {
+              "doc_id": "general-b8612fd860",
+              "doc_type": "OTRO",
+              "page": 1,
+              "section": "1. Medios personales para la ejecución del contrato (informe de insuficiencia de medios)",
+              "quote": "del producto que solo posee el equipo técnico del titular de los derechos de explotación."
+            },
+            {
+              "doc_id": "general-ac55b51dd0",
+              "doc_type": "MEMORIA",
+              "page": 2,
+              "section": "2.- Existen lotes",
+              "quote": "y el soporte técnico directo del fabricante."
+            }
+          ]
+        }
+      ]
+    }
   },
   "difficulty": {
     "status": "final",

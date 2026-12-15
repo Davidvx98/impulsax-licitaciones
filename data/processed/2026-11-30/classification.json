@@ -1,15 +1,15 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-30",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:19.842Z",
-  "run_id": 309,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:07.092Z",
+  "run_id": 468,
   "accept_drafts": false,
   "counts": {
     "selected": 0,
-    "excluded": 0,
-    "uncertain": 0,
-    "pending": 10,
+    "excluded": 17,
+    "uncertain": 5,
+    "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
@@ -21,13 +21,28 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20346850",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Renting de vehículos eléctricos para el parque móvil del Gobierno Vasco: un objeto no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Renting vehículos para el Parque Móvil del Gobierno Vasco"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Cambiado hardware a no_tic: son vehículos, no equipos informáticos (misma lógica que la maquinaria)."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1044-20346850.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20761856",
@@ -36,13 +51,28 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20761856",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto es la revisión y evaluación de análisis de riesgos ambientales para fijar garantías financieras, un servicio técnico y medioambiental sin componente tecnológico o de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Revisión y evaluación de los análisis de riesgos ambientales presentados por los operadores de la CAPV para fijar la garantía financiera obligatoria derivada de la aplicación de la Ley 26/2007, de 23 de octubre, de Responsabilidad Medioambiental"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1044-20761856.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-20997470",
@@ -51,13 +81,28 @@
         "rectification_on_date",
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20997470",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato cubre la gestión, mantenimiento y conservación de diversas instalaciones físicas (grupos electrógenos, centros de transformación, sistemas de saneamiento, etc.) en una OSI.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de gestión, mantenimiento y conservación de diversas instalaciones en la OSI Debagoiena"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1044-20997470.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21025912",
@@ -65,13 +110,28 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21025912",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "«SAP para consultores y usuarios» con CPV 80530000 (formación profesional): el objeto es formación sobre SAP en cuatro lotes, no la licencia ni el desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "SAP para consultores y usuarios"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Cambiado licencias_sin_servicios a no_tic: el CPV del registro es de formación profesional (80530000) y el propio borrador hablaba de formación. No hay etiqueta de CPV que citar; la cita es el título."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1044-21025912.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1044-21030530",
@@ -79,13 +139,28 @@
       "review_flags": [
         "unverifiable"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21030530",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto obras de infraestructura y construcción en centros educativos, sin relación con el desarrollo web, software o inteligencia artificial.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Crecimiento de la red de infraestructuras educativas de la Comunidad de Madrid mediante 3 lotes. lote 1: “ampliación del CEIPSO Nuestra Señora del Rosario en Valdemoro”. lote 2: “construcción de gimnasio y edificio destinado a nuevas aulas en el IES Cortes de Cádiz en El Molar”. lote 3: “construcción de CEIP (linea 4) en el sector “AR Nuevo Tres Cantos”"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1044-21030530.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-1143-21031116",
@@ -93,13 +168,65 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21031116",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título es demasiado genérico ('sistema informático') y no detalla si se trata de suministro de hardware, licencias o desarrollo de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "sistema informatico"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21031116.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21031675",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21031675",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Servicio de consultoría y soporte técnico para gestión administrativa que requiere verificar en los pliegos si engloba desarrollo de software o soporte genérico de sistemas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de consultoría y soporte técnico para gestión administrativa"
+          },
+          {
+            "field": "cpv:72590000",
+            "quote": "Servicios profesionales relacionados con la informática."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21031675.json",
+      "exclusion_label": null,
+      "problems": []
     },
     {
       "key": "placsp-1143-21031902",
@@ -107,13 +234,30 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21031902",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El título 'Sistema informático' es ambiguo y requiere consultar los pliegos para determinar si comprende servicios de software o infraestructuras.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21031902.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
       "key": "placsp-1143-21031960",
@@ -121,13 +265,125 @@
       "review_flags": [
         "minor_contract"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21031960",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Bajo el título genérico 'Sistema informático' no es posible determinar con certeza si el objeto corresponde a software o a otro tipo de suministro o servicio TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Sistema informático"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21031960.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21066526",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21066526",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El título y el CPV describen una secuenciación de concepto, un servicio de investigación sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Secuenciación tanda de concepto"
+          },
+          {
+            "field": "cpv:73110000",
+            "quote": "Servicios de investigación."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21066526.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21066602",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21066602",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto son la actualización y el soporte de licencias perpetuas de una plataforma de identidad, es decir, licencias con soporte.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Actualización y soporte de las licencias en entorno virtualizado y perpetuo"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-1143-21066602.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-19534512",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-19534512",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto principal del contrato corresponde a la prestación de servicios postales y telegráficos, ajeno al ámbito del desarrollo web, software o IA.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Expte. 31-2026. Contrato de los servicios postales y telegráficos del Ayuntamiento de Albacete,  Gerencia Municipal de Urbanismo, Sociedad de Gestión Urbanística S.L.U y el Instituto Municipal de Deportes."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-19534512.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
     },
     {
       "key": "placsp-643-21025378",
@@ -136,27 +392,291 @@
         "rectification_on_date",
         "ambiguous_amount"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21025378",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Acuerdo marco de suministro de sistemas de simulación para instrucción y adiestramiento táctico, con CPV de simuladores físicos y de servicios de desarrollo de software. El registro no precisa el peso del equipamiento y del desarrollo; habrá que decidirlo al leer los pliegos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME"
+          },
+          {
+            "field": "cpv:72212520",
+            "quote": "Servicios de desarrollo de software multimedia."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Cambiado yes a uncertain: coherente con los juicios verificados del mismo expediente en otras fechas (29/11, 02/12 y 14/12)."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21025378.json",
       "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "problems": []
     },
     {
-      "key": "placsp-643-21027174",
+      "key": "placsp-643-21026804",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21026804",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El contrato tiene por objeto exclusivo el suministro de licencias de software, sin incluir servicios de desarrollo, implantación o mantenimiento asociado.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de 17 licencias de software de análisis de datos científicos y representación gráfica financiados por MCIN/AEI/10.13039/501100011033/ FEDER, UE para el Instituto de Biología Molecular de Barcelona (IBMB)"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21026804.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21026894",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21026894",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El registro lo describe como el suministro de una plataforma online de ofertas de empleo, con el CPV 48450000 de paquetes de software: es la provisión de un producto, no un encargo de desarrollo (D-011). El registro no detalla si incluye implantación.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro plataforma online de publicación y difusión ofertas empleo, para Enwesa Operaciones, S.A., S.M.E."
+          },
+          {
+            "field": "cpv:48450000",
+            "quote": "Paquetes de software de contabilización del tiempo o recursos humanos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje. Justificación corregida por el agente principal el 15/12 a las 01:52: la anterior afirmaba «estándar en modalidad SaaS sin servicios de desarrollo», que el registro no dice."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21026894.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21026899",
       "section": "review",
       "review_flags": [
         "lot_below_threshold"
       ],
-      "status": "pending",
-      "judgment": null,
-      "judgment_file": null,
-      "exclusion_label": null,
-      "problems": [
-        "Solo hay borrador (falta la verificación del supervisor)"
-      ]
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21026899",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Se trata de un suministro de equipamiento técnico especializado físico (sistemas de alimentación, cámaras, memorias, drones y equipos auxiliares).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro en régimen de adquisición y entrega de equipamiento técnico especializado para actividades de investigación, vigilancia, seguimiento, observación, captura y tratamiento de información"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21026899.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21026984",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21026984",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro global de equipamiento informático físico, servidores, portátiles y almacenamiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de equipamiento informático."
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21026984.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027134",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027134",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato corresponde al alquiler de plataformas elevadoras móviles de personal y grupos electrógenos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contrato de suministro en régimen de alquiler sin operador de plataformas elevadoras móviles de personal (pemp) y grupos electrógenos para las instalaciones de Sadeco"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo; coherente con el juicio verificado del 01/12."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21027134.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027172",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027172",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Adquisición de licencias de software de presupuestos PRESTO en modalidad de red junto con su mantenimiento asociado de fabricante.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Adquisición de hasta 5 licencias de PRESTO en modalidad en red con mantenimiento"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21027172.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027174",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027174",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto la asistencia técnica para el desarrollo de talleres de educación para la salud y prevención de conductas aditivas, un servicio social y formativo sin relación con el desarrollo tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Asistencia técnica para o desenvolvemento d eobradoiros de educación para a saúde e prevención de condutas aditivas do Concello de Vilalba"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21027174.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027394",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027394",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato consiste en el servicio de impresión y encuadernación de materiales gráficos, tratándose de un suministro y servicio editorial convencional.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de impresión y encuadernación de materiales gráficos de la Concejalía de Cooperación y Voluntariado del Ayuntamiento de l'Alfàs del Pi"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21027394.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027408",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027408",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el suministro de licencias de software para la corrección de exámenes, tratándose de la adquisición de un producto cerrado sin servicios asociados de desarrollo o mantenimiento evolutivo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de licencias de software para la gestión y corrección automatizada de exámenes tipo test en procesos selectivos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:03+01:00",
+        "changes": "Sin cambios de fondo: citas literales comprobadas contra el registro de esa fecha y juicio confirmado con el criterio de encaje."
+      },
+      "judgment_file": "data/processed/2026-11-30/ai/classification/placsp-643-21027408.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
     }
   ]
 }

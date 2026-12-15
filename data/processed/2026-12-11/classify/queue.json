@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-11",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:19:25.777Z",
-  "run_id": 378,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:17.795Z",
+  "run_id": 479,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 2,
+  "count": 7,
   "items": [
     {
       "key": "placsp-643-21097786",
@@ -43,6 +43,349 @@
         "subcategories": [
           "mantenimiento_evolutivo"
         ]
+      }
+    },
+    {
+      "key": "placsp-643-21097890",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=X3ovBbYIw3d6nTs9LZ9RhQ%3D%3D",
+      "folder_id": "202639_MEI",
+      "contracting_body": "Comisión Ejecutiva de la Fundación Helga de Alvear",
+      "title": "Servicio de mantenimiento y reparación de los equipos y sistemas informáticos instalados en la Fundación Helga de Alvear",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "50312000",
+          "label": "Mantenimiento y reparación de equipo informático.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3000,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\bsistemas? informaticos?\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21097998",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GxNKrvq0KkOOUi78BmzhOQ%3D%3D",
+      "folder_id": "2026/D22200/006-302/00012",
+      "contracting_body": "Junta de Gobierno de la Diputación Provincial de Almería",
+      "title": "contratación anticipada, por lotes, del servicio de impartición de talleres de intervención grupal del Área de Bienestar Social, Igualdad y Familia de la Diputación Provincial de Almería",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Lote 1: Digitalización para personas mayores",
+          "budget_without_tax": 27768.6
+        },
+        {
+          "id": "2",
+          "name": "Lote 2: Concienciación y sensibilización en discapacidad",
+          "budget_without_tax": 7933.88
+        },
+        {
+          "id": "3",
+          "name": "Lote 3: Enfoque emocional y bienestar para personas cuidadoras no profesionales",
+          "budget_without_tax": 16528.93
+        },
+        {
+          "id": "4",
+          "name": "Lote 4: Taller de reciclaje creativo y expresión socioemocional para adolescentes: Transformando Mi Entorno",
+          "budget_without_tax": 7933.88
+        },
+        {
+          "id": "5",
+          "name": "Lote 5: Solidaridad intergeneracional",
+          "budget_without_tax": 7871.9
+        },
+        {
+          "id": "6",
+          "name": "Lote 6: Tradición rural",
+          "budget_without_tax": 10909.09
+        },
+        {
+          "id": "7",
+          "name": "Lote 7: Gymkanas",
+          "budget_without_tax": 4830.05
+        },
+        {
+          "id": "8",
+          "name": "Lote 8: Cocina",
+          "budget_without_tax": 8545.45
+        },
+        {
+          "id": "9",
+          "name": "Lote 9: Cometas",
+          "budget_without_tax": 4462.81
+        }
+      ],
+      "cpv": [
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "92000000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "lot:4"
+        },
+        {
+          "code": "85300000",
+          "label": null,
+          "where": "lot:5"
+        },
+        {
+          "code": "92000000",
+          "label": null,
+          "where": "lot:6"
+        },
+        {
+          "code": "92000000",
+          "label": null,
+          "where": "lot:7"
+        },
+        {
+          "code": "92000000",
+          "label": null,
+          "where": "lot:8"
+        },
+        {
+          "code": "92000000",
+          "label": null,
+          "where": "lot:9"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 96784.59,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bdigitalizacion\\b (lot:1)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21098153",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9DFWt6rVdNCqb7rCcv76BA%3D%3D",
+      "folder_id": "LIC 003-2026 Licencias SaaS",
+      "contracting_body": "Gerencia de la Fundación para las Relaciones Laborales de Cantabria",
+      "title": "El objeto del contrato es el suministro, mediante suscripción en modalidad Software as a Service (SaaS), de las licencias necesarias para garantizar la continuidad operativa de la solución Salesforce actualmente implantada en la Fundación para las Relaciones Laborales de Cantabria.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Suministro de licencias Salesforce",
+          "budget_without_tax": 11088
+        },
+        {
+          "id": "2",
+          "name": "Suministro de licencias Unifyles de Unified Comms. Conector Salesforce SharePoint",
+          "budget_without_tax": 2516.88
+        }
+      ],
+      "cpv": [
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "project"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:1"
+        },
+        {
+          "code": "48000000",
+          "label": "Paquetes de software y sistemas de información.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 13064.88,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)",
+        "saas (title)",
+        "software as a service (title)",
+        "salesforce (title)",
+        "salesforce (lot:1)",
+        "salesforce (lot:2)"
+      ],
+      "negative_hits": [
+        "\\b(renovacion|suministro|adquisicion|compra|actualizacion|licenciamiento)( anual)? (de )?(las )?licencias?\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "saas_integraciones",
+          "software"
+        ],
+        "subcategories": [
+          "crm"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21098155",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Zcugv5QUviAIYE3ZiZ%2BxmQ%3D%3D",
+      "folder_id": "825/2026",
+      "contracting_body": "Presidencia del Instituto Insular de Deportes de Gran Canaria",
+      "title": "Servicio de soporte, mantenimiento y mejora de la web del Instituto Insular de Deportes de Gran Canaria",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267100",
+          "label": "Mantenimiento de «software» de tecnología de la información.",
+          "where": "project"
+        },
+        {
+          "code": "72500000",
+          "label": "Servicios informáticos.",
+          "where": "project"
+        },
+        {
+          "code": "72413000",
+          "label": "Servicios de diseño de sitios web WWW.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 10036.95,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "web (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21098447",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Jb81Vy8LTfGKeVWTb9Scog%3D%3D",
+      "folder_id": "1591236A",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Albacete",
+      "title": "EXPTE 46-2026 Contrato suministro de papel y material de oficina (L-1), y de soportes de almacenamiento de datos y consumibles informáticos (L-2) para la Gerencia Municipal de Urbanismo y Vivienda.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "LOTE 1 Suministro de papel y material de oficina",
+          "budget_without_tax": 8985.32
+        },
+        {
+          "id": "2",
+          "name": "LOTE 2 Suministro de soportes de almacenamiento de datos y consumibles informáticos",
+          "budget_without_tax": 4377.12
+        }
+      ],
+      "cpv": [
+        {
+          "code": "30192000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30234000",
+          "label": "Soportes de almacenamiento.",
+          "where": "project"
+        },
+        {
+          "code": "30125100",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30192000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "30125100",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "30192000",
+          "label": null,
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 13362.44,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (lot:2)"
+      ],
+      "negative_hits": [
+        "\\bpapel\\b|\\bpapeleria\\b|\\bmaterial(es)? (de )?oficina\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
       }
     },
     {

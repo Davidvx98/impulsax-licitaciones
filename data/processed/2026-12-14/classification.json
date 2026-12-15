@@ -1,13 +1,13 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-14",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:22:08.357Z",
-  "run_id": 395,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:20.660Z",
+  "run_id": 482,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 4,
+    "selected": 1,
+    "excluded": 5,
     "uncertain": 1,
     "pending": 0,
     "invalid": 0
@@ -54,8 +54,7 @@
       "key": "placsp-643-21061686",
       "section": "review",
       "review_flags": [
-        "rectification_on_date",
-        "lot_below_threshold"
+        "rectification_on_date"
       ],
       "status": "excluded",
       "judgment": {
@@ -114,6 +113,42 @@
       "problems": []
     },
     {
+      "key": "placsp-643-21110933",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21110933",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "software"
+        ],
+        "subcategories": [
+          "aplicaciones_web"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El objeto es el desarrollo y la puesta en funcionamiento de una plataforma de comunicación ciudadana en temas medioambientales, es decir, desarrollo de software a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Contratación del desarrollo y puesta en funcionamiento de una plataforma de comunicación con el ciudadano"
+          },
+          {
+            "field": "cpv:72000000",
+            "quote": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21110933.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
       "key": "placsp-643-21111093",
       "section": "review",
       "review_flags": [
@@ -148,6 +183,37 @@
       },
       "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21111093.json",
       "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21111165",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21111165",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es la renovación del mantenimiento de tres licencias de un producto de desarrollo (Telerik DevCraft), es decir, licencia con mantenimiento.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de renovación del mantenimiento durante tres años de 3 licencias de Telerik DevCraft Complete."
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-14/ai/classification/placsp-643-21111165.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
       "problems": []
     },
     {

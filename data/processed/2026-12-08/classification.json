@@ -1,17 +1,51 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-08",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:59.759Z",
-  "run_id": 345,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:14.628Z",
+  "run_id": 476,
   "accept_drafts": false,
   "counts": {
     "selected": 0,
-    "excluded": 0,
+    "excluded": 1,
     "uncertain": 0,
     "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
-  "items": []
+  "items": [
+    {
+      "key": "placsp-643-21088983",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088983",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es la adquisición de licencias de Windows Server, RDS CAL y Office, sin servicios de desarrollo.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Adquisición de licencias de Windows Server 2025 Datacenter, licencias RDS CAL y licencias Office 2024"
+          },
+          {
+            "field": "cpv:48000000",
+            "quote": "Paquetes de software y sistemas de información."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-12-08/ai/classification/placsp-643-21088983.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    }
+  ]
 }

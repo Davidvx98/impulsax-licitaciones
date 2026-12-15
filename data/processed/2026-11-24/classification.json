@@ -1,14 +1,14 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-24",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:13:58.224Z",
-  "run_id": 292,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:01.602Z",
+  "run_id": 462,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 5,
-    "uncertain": 2,
+    "selected": 1,
+    "excluded": 11,
+    "uncertain": 5,
     "pending": 0,
     "invalid": 0
   },
@@ -49,6 +49,39 @@
       "problems": []
     },
     {
+      "key": "placsp-1044-20881484",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-20881484",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Suministro de una licencia de software de copias de seguridad: el objeto es la licencia, sin trabajos de desarrollo o integración indicados.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad"
+          },
+          {
+            "field": "cpv:48218000",
+            "quote": "Paquetes de software de gestión de licencias"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20881484.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
       "key": "placsp-1044-20997611",
       "section": "review",
       "review_flags": [
@@ -84,6 +117,70 @@
         "changes": "Sin cambios"
       },
       "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997611.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1044-20997673",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1044-20997673",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Trabajos técnicos de gestión documental para anonimizar datos personales en documentos de transparencia: el título no dice si se usa o se desarrolla software. Comprobar en el pliego si hay herramienta informática (si no, sería no_tic).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals"
+          },
+          {
+            "field": "cpv:72512000",
+            "quote": "Servicios de gestión de documentos"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1044-20997673.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21000568",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-1143-21000568",
+        "fits": "uncertain",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Servicio de comunicación corporativa a través de la web del CACV y de la red social X: es comunicación, pero la web podría incluir mantenimiento o desarrollo técnico. Comprobar en el pliego si hay trabajos técnicos sobre la web (si no, sería no_tic).",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de comunicación corporativa mediante la web"
+          },
+          {
+            "field": "cpv:79340000",
+            "quote": "79340000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21000568.json",
       "exclusion_label": null,
       "problems": []
     },
@@ -157,6 +254,150 @@
       "problems": []
     },
     {
+      "key": "placsp-1143-21031722",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-1143-21031722",
+        "fits": "yes",
+        "categories": [
+          "datos"
+        ],
+        "subcategories": [
+          "bases_datos"
+        ],
+        "exclusion_reason": null,
+        "rationale": "El objeto es el diseño y la puesta en marcha de una base de datos longitudinal con integración de datos previos, que es desarrollo de datos hecho a medida.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos"
+          },
+          {
+            "field": "cpv:72320000",
+            "quote": "Servicios relacionados con bases de datos."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21031722.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21032208",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21032208",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El título y el CPV describen una secuenciación de concepto, un servicio de investigación de laboratorio sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Secuenciación tanda de concepto"
+          },
+          {
+            "field": "cpv:73100000",
+            "quote": "Servicios de investigación y desarrollo experimental."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21032208.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21057606",
+      "section": "review",
+      "review_flags": [
+        "minor_contract",
+        "rectification_on_date"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21057606",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "telecom",
+        "rationale": "El objeto es un estudio técnico para instalar nuevas líneas telefónicas fijas, es decir, conectividad.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Estudio técnico para la instalación de nuevas líneas telefónicas fijas"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-1143-21057606.json",
+      "exclusion_label": "Telecomunicaciones, conectividad o redes",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21008927",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21008927",
+        "fits": "uncertain",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Mantenimiento de dos sistemas de software: el lote 1 es el sistema de firma electrónica biométrica VIDsigner y el lote 2 la aplicación de control de presencia Evalos 8 (CPV 72267000, mantenimiento de software). El título añade las tabletas de firma, que serían hardware. Comprobar en el pliego si el mantenimiento incluye corrección y actualización de la aplicación o solo soporte del fabricante, y el peso de las tabletas.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica"
+          },
+          {
+            "field": "lot:2",
+            "quote": "Mantenimiento de la aplicación de control de presencia Evalos 8"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Rationale corregido: el borrador hablaba de mezcla de software y hardware, pero los dos lotes oficiales son mantenimiento de sistemas de software (lote 1 VIDsigner, lote 2 Evalos 8); solo el título menciona las tabletas. Añadida evidencia del lote 1. Sigue uncertain: no consta si es mantenimiento correctivo/evolutivo o solo soporte del fabricante."
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21008927.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
       "key": "placsp-643-21009380",
       "section": "review",
       "review_flags": [
@@ -194,11 +435,46 @@
       "problems": []
     },
     {
-      "key": "placsp-643-21009630",
+      "key": "placsp-643-21009444",
       "section": "review",
       "review_flags": [
         "lot_below_threshold"
       ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009444",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Suministro de material informático, equipamiento electrónico y electrodomésticos para centros: hardware y electrodomésticos.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de material informático, equipamiento electrónico y electrodomésticos"
+          },
+          {
+            "field": "lot:1",
+            "quote": "Material informático"
+          },
+          {
+            "field": "cpv:32300000",
+            "quote": "Receptores de televisión y radio"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009444.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009630",
+      "section": "candidate",
+      "review_flags": [],
       "status": "excluded",
       "judgment": {
         "key": "placsp-643-21009630",
@@ -224,6 +500,70 @@
       },
       "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009630.json",
       "exclusion_label": "Telecomunicaciones, conectividad o redes",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009748",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009748",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Alquiler de plataformas elevadoras sin conductor para jardinería y limpieza: maquinaria, no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Alquiler de plataformas elevadoras"
+          },
+          {
+            "field": "cpv:34952000",
+            "quote": "34952000"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009748.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21009758",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21009758",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Campañas de promoción y reactivación del comercio de Cieza (campañas, revista y audiovisuales): servicio de marketing, no tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza"
+          },
+          {
+            "field": "cpv:79822500",
+            "quote": "Servicios de diseño gráfico"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-11-29T18:04:13+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-11-24/ai/classification/placsp-643-21009758.json",
+      "exclusion_label": "El objeto no es tecnológico",
       "problems": []
     },
     {

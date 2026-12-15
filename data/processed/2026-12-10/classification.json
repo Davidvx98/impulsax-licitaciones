@@ -1,17 +1,277 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-10",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:15:07.273Z",
-  "run_id": 355,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:16.843Z",
+  "run_id": 478,
   "accept_drafts": false,
   "counts": {
-    "selected": 0,
-    "excluded": 0,
-    "uncertain": 0,
+    "selected": 3,
+    "excluded": 4,
+    "uncertain": 1,
     "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
-  "items": []
+  "items": [
+    {
+      "key": "placsp-643-21008025",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21008025",
+        "fits": "yes",
+        "categories": [
+          "desarrollo_web",
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "aplicaciones_web",
+          "aplicaciones_moviles",
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Incluye el servicio de hosting, mantenimiento y actualización de una plataforma web y una aplicación móvil.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Hosting, mantenimiento y actualización de la Plataforma Web Observatorio Camino de Santiago Vía de la Plata Camino Mozárabe y APP."
+          },
+          {
+            "field": "cpv:72415000",
+            "quote": "Servicios de hospedaje de operación de sitios web WWW."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:37:44+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21008025.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21044531",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21044531",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El objeto del contrato es el mantenimiento de instalaciones eléctricas de media tensión y de centros de transformación, completamente ajeno al ámbito TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio de mantenimiento preventivo y correctivo de las instalaciones eléctricas de media tensión de la sede en tierra (LOTE 1); de las instalaciones de media tensión ubicadas en piedra santa (LOTE 2); y del centro de transformación de la plataforma offshore (LOTE 3) del Consorcio PLOCAN."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:37:44+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21044531.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21087563",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21087563",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Consiste en la prestación de servicios de auditoría externa para la certificación de un sistema de gestión de calidad conforme a normas ISO, sin relación con el desarrollo o mantenimiento de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "El objeto del contrato es la prestación del servicio de auditoría externa para la renovación (2027) y dos seguimientos (2028 y 2029) de la certificación del Sistema de Gestión de la Calidad, inicialmente conforme a UNE-EN ISO 9001:2015, incluyendo la transición obligatoria a la edición ISO 9001:2026, que se realizará junto con una de las auditorías de seguimiento durante el contrato."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:37:44+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21087563.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21087762",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "uncertain",
+      "judgment": {
+        "key": "placsp-643-21087762",
+        "fits": "uncertain",
+        "categories": [
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "Incluye el uso y mantenimiento asociado del software COMSIR dentro de un sistema de alerta de tsunamis, pendiente de revisar si predomina la conectividad de comunicaciones.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "el uso del software COMSIR y el mantenimiento y soporte técnico asociado."
+          },
+          {
+            "field": "cpv:72212517",
+            "quote": "Servicios de desarrollo de software de TI."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:38:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21087762.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21087818",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21087818",
+        "fits": "yes",
+        "categories": [
+          "software",
+          "mantenimiento"
+        ],
+        "subcategories": [
+          "mantenimiento_evolutivo"
+        ],
+        "exclusion_reason": null,
+        "rationale": "Contrato centrado específicamente en el soporte técnico y mantenimiento de un software de control horario.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Soporte técnico y mantenimiento, medioambientalmente sostenible, del software de control horario del Ayuntamiento de Málaga."
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:38:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21087818.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21087844",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21087844",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "Consiste exclusivamente en el arrendamiento de una licencia de software para composición documental.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Arrendamiento de la licencia de software de composición documental FreeFlow VI eCompose"
+          },
+          {
+            "field": "cpv:48970000",
+            "quote": "Paquetes de software para imprenta."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:38:38+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21087844.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088069",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "selected",
+      "judgment": {
+        "key": "placsp-643-21088069",
+        "fits": "yes",
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [],
+        "exclusion_reason": null,
+        "rationale": "El contrato corresponde al servicio de mantenimiento del software asociado al sistema de control de accesos, lo cual encaja directamente en mantenimiento de software.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Servicio De Mto Del Sw Asociado Al Sistema De Control De Accesos Basados En Cilindros De Apertura Mecatrónica En El Aeropuerto De Pmi"
+          },
+          {
+            "field": "cpv:72267000",
+            "quote": "Servicios de mantenimiento y reparación de software."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:39:15+01:00",
+        "changes": "Se retira la subcategoría mantenimiento_evolutivo al no precisarse en el título si el mantenimiento contempla alcance evolutivo."
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21088069.json",
+      "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21088202",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21088202",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "El contrato tiene por objeto un estudio de satisfacción de partes interesadas en el marco de la norma ISO 9001 y EMAS, tratándose de consultoría de calidad y medio ambiente sin componente TIC.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Estudio de satisfacción de las partes interesadas en el marco del sistema de gestión de la calidad ISO 9001 y el reglamento europeo de gestión y auditoría medioambiental (EMAS)."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "gemini-3.8-flash",
+        "reviewed_at": "2026-12-12T01:39:15+01:00",
+        "changes": "Sin cambios"
+      },
+      "judgment_file": "data/processed/2026-12-10/ai/classification/placsp-643-21088202.json",
+      "exclusion_label": "El objeto no es tecnológico",
+      "problems": []
+    }
+  ]
 }

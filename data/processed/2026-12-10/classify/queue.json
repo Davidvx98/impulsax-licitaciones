@@ -1,10 +1,359 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-12-10",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:15:07.273Z",
-  "run_id": 355,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:16.843Z",
+  "run_id": 478,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 0,
-  "items": []
+  "count": 8,
+  "items": [
+    {
+      "key": "placsp-643-21008025",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jA%2F67sCULAkeIBJRHQiPkQ%3D%3D",
+      "folder_id": "149/2026",
+      "contracting_body": "Presidencia del Centro de Desarrollo Rural La Serena",
+      "title": "Hosting, mantenimiento y actualización de la Plataforma Web Observatorio Camino de Santiago Vía de la Plata Camino Mozárabe y APP.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72000000",
+          "label": "Servicios TI: consultoría, desarrollo de software, Internet y apoyo.",
+          "where": "project"
+        },
+        {
+          "code": "72415000",
+          "label": "Servicios de hospedaje de operación de sitios web WWW.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 6000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bplataformas? web\\b (title)",
+        "web (title)",
+        "\\bapps?\\b (title)",
+        "\\bplataformas?\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web",
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": [
+          "aplicaciones_moviles"
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21044531",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date",
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qplAGg037b%2FIGlsa0Wad%2Bw%3D%3D",
+      "folder_id": "L-CPS-PA-6-2026",
+      "contracting_body": "Dirección del Consorcio para el Diseño, la Construcción, el Equipamiento y la Explotación de la Plataforma Oceánica de Canarias",
+      "title": "Servicio de mantenimiento preventivo y correctivo de las instalaciones eléctricas de media tensión de la sede en tierra (LOTE 1); de las instalaciones de media tensión ubicadas en piedra santa (LOTE 2); y del centro de transformación de la plataforma offshore (LOTE 3) del Consorcio PLOCAN.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Instalaciones eléctricas de media tensión de la sede en tierra.",
+          "budget_without_tax": 9106.24
+        },
+        {
+          "id": "2",
+          "name": "Instalaciones de media tensión ubicadas en Piedra Santa (IECOM).",
+          "budget_without_tax": 40457.4
+        },
+        {
+          "id": "3",
+          "name": "Centro de transformación de la plataforma offshore.",
+          "budget_without_tax": 9460.2
+        }
+      ],
+      "cpv": [
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "50532200",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "50532400",
+          "label": null,
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 59023.84,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)",
+        "\\bplataformas?\\b (lot:3)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087563",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=1wBSCS%2Flknc%2B1TMyIiZmzw%3D%3D",
+      "folder_id": "C/221/2026",
+      "contracting_body": "Direccion General de la Sociedad de Promoción Exterior del Principado de Asturias, S.A. (ASTUREX)",
+      "title": "El objeto del contrato es la prestación del servicio de auditoría externa para la renovación (2027) y dos seguimientos (2028 y 2029) de la certificación del Sistema de Gestión de la Calidad, inicialmente conforme a UNE-EN ISO 9001:2015, incluyendo la transición obligatoria a la edición ISO 9001:2026, que se realizará junto con una de las auditorías de seguimiento durante el contrato.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79000000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79210000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 4800,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bsistemas? de gestion\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087762",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2F8siIPfS5XUIYE3ZiZ%2BxmQ%3D%3D",
+      "folder_id": "01-26 909 Serv Com Sistema Temprana Alerta Tsunami",
+      "contracting_body": "Alcaldía del Ayuntamiento de Chipiona",
+      "title": "Renovación del servicio de comunicación del Sistema de Alerta Temprana por riesgo de Tsunami del municipio de Chipiona, incluyendo el mantenimiento de la conexión de comunicaciones entre las sirenas de alerta y el centro de control, el uso del software COMSIR y el mantenimiento y soporte técnico asociado.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72212517",
+          "label": "Servicios de desarrollo de software de TI.",
+          "where": "project"
+        },
+        {
+          "code": "31620000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "35121700",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3239.97,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\bservicios? de (comunicacion|publicidad|marketing)\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087818",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2Fiadb8rGORXzAq95uGTrDQ%3D%3D",
+      "folder_id": "2026000388/AYTO/SERV/ABR_SP_SMPL",
+      "contracting_body": "Concejalía Delegada del Área Específica de Innovación, Digitalización Urbana, Promoción de la Inversión Tecnológica y Empresarial y Captación de Inversiones del Ayuntamiento de Málaga",
+      "title": "Soporte técnico y mantenimiento, medioambientalmente sostenible, del software de control horario del Ayuntamiento de Málaga.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 11200,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21087844",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=l3HWRhysUQ3jHF5qKI4aaw%3D%3D",
+      "folder_id": "2026000407/AYTO/SUMIN/ABR_SP_SMPL",
+      "contracting_body": "Concejalía Delegada del Área Específica de Innovación, Digitalización Urbana, Promoción de la Inversión Tecnológica y Empresarial y Captación de Inversiones del Ayuntamiento de Málaga",
+      "title": "Arrendamiento de la licencia de software de composición documental FreeFlow VI eCompose",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48970000",
+          "label": "Paquetes de software para imprenta.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 10000,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\blicencias? (de )?(uso|perpetuas?|anuales?|software|sistemas? operativos?)\\b (licencias_sin_servicios)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088069",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OIj%2FqnbOY8AeC9GJQOEBkQ%3D%3D",
+      "folder_id": "PMI-130/2026",
+      "contracting_body": "Aena. Dirección del Aeropuerto de Palma de Mallorca",
+      "title": "Servicio De Mto Del Sw Asociado Al Sistema De Control De Accesos Basados En Cilindros De Apertura Mecatrónica En El Aeropuerto De Pmi",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 14005.98,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21088202",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=IciZg56G7vOqb7rCcv76BA%3D%3D",
+      "folder_id": "GE. 48/2026",
+      "contracting_body": "Gerencia de Limpieza Pública y Protección Ambiental Sociedad Anónima Municipal (LIPASAM)",
+      "title": "Estudio de satisfacción de las partes interesadas en el marco del sistema de gestión de la calidad ISO 9001 y el reglamento europeo de gestión y auditoría medioambiental (EMAS).",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79342310",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79342311",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 8250,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bsistemas? de gestion\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    }
+  ]
 }

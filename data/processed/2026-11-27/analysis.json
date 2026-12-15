@@ -1,0 +1,1118 @@
+{
+  "schema": "impulsax-analysis/1",
+  "analysis_date": "2026-11-27",
+  "generated_at": "2026-12-15T01:47:55.798Z",
+  "run_id": 601,
+  "accept_drafts": false,
+  "counts": {
+    "valid": 1,
+    "invalid": 0,
+    "pending": 1,
+    "no_documents": 3
+  },
+  "text": {
+    "documents_with_text": 7,
+    "needs_ocr": 0,
+    "without_extraction": 0
+  },
+  "items": [
+    {
+      "key": "placsp-1143-21022426",
+      "status": "no_documents",
+      "file": null,
+      "problems": [
+        "Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-1143-21022491",
+      "status": "no_documents",
+      "file": null,
+      "problems": [
+        "Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-1143-21022892",
+      "status": "no_documents",
+      "file": null,
+      "problems": [
+        "Sin documentos descargados (el XML no enlaza ningún documento): no hay pliegos que analizar"
+      ],
+      "warnings": [],
+      "analysis": null
+    },
+    {
+      "key": "placsp-643-20957454",
+      "status": "valid",
+      "file": "data/processed/2026-11-27/ai/analysis/placsp-643-20957454.json",
+      "problems": [],
+      "warnings": [],
+      "analysis": {
+        "key": "placsp-643-20957454",
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T02:40:18+01:00",
+        "changes": "Verificado contra los pliegos (PCAP completo, PPT completo, Anexo I y el acuerdo de modificación e informe jurídico del 26/11/2026). Caso límite decidido: fits_confirmed=no con licencias_sin_servicios (D-011). El PPT pide una plataforma SaaS ya existente, que cumpla los requisitos «sin necesidad de desarrollos futuros o contrataciones adicionales» (pág. 5), con implantación, parametrización, formación y soporte; el Anexo I desglosa el precio en implantación y «licencias / suscripción y soporte técnico». No hay desarrollo a medida; no se exige ser fabricante ni partner, pero sí el ENS categoría ALTA de la organización. Importe sin IVA: el borrador lo dejó en pending_review con valor nulo, lo que haría que el pipeline diera por verificado el 4.889,25 € del XML. Ahora se anota el único importe derivable de los pliegos (7.099,19 € con IVA al 21 % entre 1,21 = 5.867,10 €), como computed y pending_review, para que la contrastación con el XML lo deje contradictory. Cierre: confirmado 21/12/2026 a las 18:00 por el punto QUINTO del acuerdo de modificación (pág. 5); el PCAP conserva el plazo relativo de 15 días hábiles. Baja temeraria: la cita completa de los cuatro supuestos y el plazo de justificación (el borrador solo copiaba la última frase). Criterio 2 reclasificado de automatic a judgment (se valora sobre la memoria técnica sin escala objetiva; el XML lo marca SUBJ). Fórmula del precio con sus variables. Rectificación con la fuente de la nueva fecha. Notas reescritas.",
+        "fits_confirmed": "no",
+        "exclusion_reason": "licencias_sin_servicios",
+        "categories": [
+          "software",
+          "saas_integraciones"
+        ],
+        "subcategories": [],
+        "documents_read": [
+          "legal-02c8dd9221",
+          "technical-8193417496",
+          "additional-e749051adc",
+          "general-2dbd27d181",
+          "general-2a3ef5b4dd"
+        ],
+        "what": {
+          "summary": {
+            "value": "Suministro de una plataforma en modalidad SaaS para el registro y control horario del personal de Emfesa, con implantación, formación y soporte. Valoración de IA: es la suscripción de un producto con servicios, no un desarrollo a medida.",
+            "status": "verified",
+            "origin": "ai_generated",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "2. ALCANCE DEL SERVICIO",
+                "quote": "Plataforma software en modalidad SaaS"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3. REQUISITOS FUNCIONALES",
+                "quote": "sin necesidad de desarrollos futuros o contrataciones adicionales"
+              }
+            ]
+          },
+          "main_tasks": {
+            "value": [
+              "Plataforma SaaS de registro horario",
+              "Implantación, parametrización y migración inicial",
+              "Soporte técnico y mantenimiento"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 4,
+                "section": "2. ALCANCE DEL SERVICIO",
+                "quote": "Implantación y configuración inicial del sistema"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "10. SOPORTE TÉCNICO",
+                "quote": "El adjudicatario deberá disponer de un servicio de soporte técnico que deberá cubrir."
+              }
+            ]
+          },
+          "functionalities": {
+            "value": [
+              "Registro de jornada con geolocalización en el fichaje móvil",
+              "Gestión de horarios, incidencias, bolsa horaria y permisos",
+              "Portal de la persona trabajadora con firma electrónica y gestión documental"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 5,
+                "section": "3.1 Registro de jornada",
+                "quote": "La solución deberá incorporar funcionalidad de geolocalización asociada al fichaje móvil."
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 6,
+                "section": "3.2 Gestión de horarios",
+                "quote": "La aplicación deberá permitir configurar de forma independiente para distintos grupos de"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 7,
+                "section": "3.5 Portal de la persona trabajadora",
+                "quote": "El acceso al portal deberá realizarse mediante credenciales personales e intransferibles."
+              }
+            ]
+          },
+          "mandatory_technologies": {
+            "value": [
+              "Aplicación para dispositivos Android e iOS",
+              "Esquema Nacional de Seguridad en categoría ALTA"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 8,
+                "section": "3.7 Medios de fichaje",
+                "quote": "Dispositivo móvil tanto para dispositivos Android como iOS."
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+              }
+            ]
+          },
+          "deliverables": {
+            "value": [
+              "Plan de implantación",
+              "Documentación de configuración",
+              "Manual de administración y manual de usuario",
+              "Procedimiento de exportación de datos"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 17,
+                "section": "26. ENTREGABLES",
+                "quote": "El adjudicatario deberá entregar, como mínimo:"
+              }
+            ]
+          },
+          "integrations": {
+            "value": [
+              "Integración con SAGE, Business Central, Google, Teams y Microsoft Outlook (valorada)",
+              "Integración con Active Directory / Azure AD / Entra ID (valorada)"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 13,
+                "section": "14. INTEGRACIONES",
+                "quote": "Integración con los sistemas existentes, SAGE, BC, GOOGLE, TEAMS, MICROSOFT"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 13,
+                "section": "15. AUTENTICACIÓN",
+                "quote": "Integración con Active Directory/Azure AD/Entra ID"
+              }
+            ]
+          },
+          "maintenance": {
+            "value": [
+              "Soporte técnico en horario laboral de 8:00 a 18:00",
+              "Disponibilidad mensual mínima del 99 %",
+              "Actualizaciones y correcciones incluidas en el precio"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 12,
+                "section": "10. SOPORTE TÉCNICO",
+                "quote": "Soporte técnico en horario laboral de 8:00 a 18:00 horas"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 11,
+                "section": "9. DISPONIBILIDAD DEL SERVICIO",
+                "quote": "El adjudicatario deberá garantizar un nivel mínimo de disponibilidad del [99 %] mensual,"
+              }
+            ]
+          },
+          "training": {
+            "value": [
+              "Formación inicial para administradores, gerentes y personal designado por EMFESA",
+              "Manuales de usuario y guías rápidas"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 13,
+                "section": "13. FORMACIÓN",
+                "quote": "Formación inicial para administradores, gerentes y personal designado por EMFESA"
+              }
+            ]
+          },
+          "accessibility": {
+            "value": [
+              "Accesible principalmente desde dispositivo móvil, con interfaz adaptada a escritorio"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 14,
+                "section": "18. REQUISITOS DE ACCESIBILIDAD Y USABILIDAD",
+                "quote": "La aplicación deberá ser accesible principalmente a través de dispositivo móvil no"
+              }
+            ]
+          },
+          "security": {
+            "value": [
+              "Comunicaciones cifradas, control de acceso y registro de accesos y operaciones",
+              "Notificación de brechas de seguridad en 24 horas"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 11,
+                "section": "7. SEGURIDAD DE LA INFORMACIÓN",
+                "quote": "El adjudicatario deberá garantizar la seguridad, confidencialidad, disponibilidad e integridad"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 10,
+                "section": "5. PROTECCIÓN DE DATOS PERSONALES",
+                "quote": "En caso de existir una brecha de seguridad se deberá comunicar en el plazo de 24h al"
+              }
+            ]
+          },
+          "staffing": {
+            "value": [
+              "El adjudicatario aporta el equipo y los medios técnicos y humanos necesarios"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 16,
+                "section": "23. CONDICIONES DE PRESTACIÓN DEL SERVICIO",
+                "quote": "El adjudicatario será responsable de proporcionar todos los medios técnicos y humanos"
+              }
+            ]
+          }
+        },
+        "money": {
+          "budget_without_tax": {
+            "value": 5867.1,
+            "status": "pending_review",
+            "origin": "computed",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 4,
+                "section": "4. PRESUPUESTOS DEL CONTRATO",
+                "quote": "El presupuesto base de la licitación asciende a la cantidad de 7.099,19 €, IVA incluido."
+              },
+              {
+                "doc_id": "additional-e749051adc",
+                "doc_type": "ANEXO",
+                "page": 1,
+                "section": "Anexo I (modelo de oferta)",
+                "quote": "Impuesto sobre el Valor Añadido (IVA al 21%)"
+              }
+            ],
+            "note": "El PCAP no da el presupuesto base sin IVA, solo 7.099,19 € con IVA. Derivado: 7.099,19 / 1,21 = 5.867,10 €. El XML indica 4.889,25 € sin IVA, que con IVA al 21 % serían 5.916,00 €, no 7.099,19 €. Los documentos no explican la diferencia (7.099,19 coincide con 4.889,25 x 1,20 x 1,21, pero el pliego no lo dice). Pendiente de revisión."
+          },
+          "vat_amount": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "additional-e749051adc",
+                "doc_type": "ANEXO"
+              }
+            ],
+            "note": "Los pliegos no indican la cuota de IVA del presupuesto base, solo el tipo del 21 %."
+          },
+          "vat_rate": {
+            "value": 21,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "additional-e749051adc",
+                "doc_type": "ANEXO",
+                "page": 1,
+                "section": "Anexo I (modelo de oferta)",
+                "quote": "Impuesto sobre el Valor Añadido (IVA al 21%)"
+              }
+            ]
+          },
+          "budget_with_tax": {
+            "value": 7099.19,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 4,
+                "section": "4. PRESUPUESTOS DEL CONTRATO",
+                "quote": "El presupuesto base de la licitación asciende a la cantidad de 7.099,19 €, IVA incluido."
+              }
+            ]
+          },
+          "estimated_value": {
+            "value": 11411.1,
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 4,
+                "section": "4. PRESUPUESTOS DEL CONTRATO",
+                "quote": "El valor estimado del contrato incluyendo posibles prórrogas del contrato asciende a la"
+              }
+            ],
+            "note": "El valor estimado del PCAP (11.411,10 € sin impuestos, con prórroga) coincide con el XML, pero no cuadra con 2 x 5.867,10 € ni con 2 x 4.889,25 €; no se explica en los pliegos."
+          },
+          "duration": {
+            "value": {
+              "text": "un (1) año, prorrogable por periodo de doce (12) meses",
+              "months": 12
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "6. DURACIÓN DEL CONTRATO",
+                "quote": "La duración del contrato será de un (1) año prorrogable por periodo de doce (12) meses"
+              }
+            ],
+            "note": "El XML trae «90 DAY», que corresponde al plazo de implantación (PPT, apartado 12), no a la duración del contrato."
+          },
+          "execution_period": {
+            "value": {
+              "text": "90 días naturales desde la formalización del contrato (plazo de implantación)"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT",
+                "page": 13,
+                "section": "12. PLAZO EJECUCIÓN",
+                "quote": "El plazo máximo para la implantación será de 90 días naturales desde la formalización del"
+              }
+            ]
+          },
+          "extensions": {
+            "value": {
+              "text": "prórroga de doce (12) meses",
+              "allowed": true,
+              "months": 12
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 5,
+                "section": "6. DURACIÓN DEL CONTRATO",
+                "quote": "prorrogable por periodo de doce (12) meses"
+              }
+            ]
+          },
+          "payment_method": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT"
+              }
+            ]
+          },
+          "partial_payments": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT"
+              }
+            ]
+          },
+          "billing_milestones": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT"
+              }
+            ]
+          },
+          "guarantees": {
+            "value": {
+              "text": "No se exige garantía provisional ni definitiva.",
+              "provisional": "No se exige",
+              "definitive": "No se exige"
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "12. GARANTÍAS",
+                "quote": "No se exige garantía provisional ni definitiva."
+              }
+            ]
+          }
+        },
+        "criteria": {
+          "declared_total": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "items": [
+            {
+              "name": "Mejor precio de licitación anual",
+              "max_points": 85,
+              "kind": "price",
+              "how_calculated": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
+              "subcriteria": [],
+              "sources": [
+                {
+                  "doc_id": "legal-02c8dd9221",
+                  "doc_type": "PCAP",
+                  "page": 8,
+                  "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "Criterio 1. Mejor precio de licitación anual. La puntuación será otorgada de la siguiente"
+                }
+              ]
+            },
+            {
+              "name": "Funcionalidad del aplicativo e integración",
+              "max_points": 15,
+              "kind": "judgment",
+              "how_calculated": "Hasta 3,75 puntos por cada uno de los cuatro apartados, según las funcionalidades disponibles y acreditadas en la memoria técnica; el PCAP no fija una escala. El ENS no puntúa tras el acuerdo de modificación.",
+              "subcriteria": [
+                {
+                  "name": "Integración con los sistemas existentes en Emfesa (SAGE, Business Central, Google, Teams, Microsoft Outlook)",
+                  "max_points": 3.75,
+                  "kind": "judgment",
+                  "how_calculated": "Hasta 3,75 puntos según las funcionalidades efectivamente disponibles y acreditadas en la memoria técnica, sin escala en el pliego.",
+                  "subcriteria": [],
+                  "sources": [
+                    {
+                      "doc_id": "legal-02c8dd9221",
+                      "doc_type": "PCAP",
+                      "page": 8,
+                      "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                      "quote": "Integración del aplicativo con los sistemas existentes en Emfesa, tales como"
+                    }
+                  ]
+                },
+                {
+                  "name": "Portal del empleado",
+                  "max_points": 3.75,
+                  "kind": "judgment",
+                  "how_calculated": "Hasta 3,75 puntos según las funcionalidades efectivamente disponibles y acreditadas en la memoria técnica, sin escala en el pliego.",
+                  "subcriteria": [],
+                  "sources": [
+                    {
+                      "doc_id": "legal-02c8dd9221",
+                      "doc_type": "PCAP",
+                      "page": 8,
+                      "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                      "quote": "Portal del empleado. Hasta 3,75 puntos."
+                    }
+                  ]
+                },
+                {
+                  "name": "Firma electrónica propia del aplicativo",
+                  "max_points": 3.75,
+                  "kind": "judgment",
+                  "how_calculated": "Hasta 3,75 puntos según las funcionalidades efectivamente disponibles y acreditadas en la memoria técnica, sin escala en el pliego.",
+                  "subcriteria": [],
+                  "sources": [
+                    {
+                      "doc_id": "legal-02c8dd9221",
+                      "doc_type": "PCAP",
+                      "page": 8,
+                      "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                      "quote": "Firma electrónica propia del aplicativo. Hasta 3,75 puntos."
+                    }
+                  ]
+                },
+                {
+                  "name": "Gestión documental",
+                  "max_points": 3.75,
+                  "kind": "judgment",
+                  "how_calculated": "Hasta 3,75 puntos según las funcionalidades efectivamente disponibles y acreditadas en la memoria técnica, sin escala en el pliego.",
+                  "subcriteria": [],
+                  "sources": [
+                    {
+                      "doc_id": "legal-02c8dd9221",
+                      "doc_type": "PCAP",
+                      "page": 8,
+                      "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                      "quote": "Gestión documental. Hasta 3,75 puntos."
+                    }
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "doc_id": "legal-02c8dd9221",
+                  "doc_type": "PCAP",
+                  "page": 8,
+                  "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "Criterio 2. Funcionalidad del aplicativo e integración."
+                }
+              ]
+            }
+          ],
+          "points_check": {
+            "computed_sum": 100,
+            "declared_total": null,
+            "matches": null
+          },
+          "price_formula": {
+            "value": {
+              "formula_original": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de licitación. Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado.",
+              "variables": [
+                {
+                  "symbol": "Porcentaje de baja",
+                  "meaning": "(Presupuesto de licitación – Precio ofertado) / Presupuesto base de licitación"
+                },
+                {
+                  "symbol": "Puntos de cada oferta",
+                  "meaning": "85 x Porcentaje de baja / Máximo porcentaje de baja presentado"
+                }
+              ]
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "Puntos de cada oferta: 85 x Porcentaje de baja/Máximo porcentaje de baja presentado."
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "Porcentaje de baja: Presupuesto de licitación – Precio ofertado/Presupuesto base de"
+              }
+            ],
+            "note": "La fórmula se copia tal cual; la expresión del porcentaje de baja no lleva paréntesis en el pliego."
+          },
+          "abnormal_low": {
+            "value": {
+              "pliego_text": "Se considerarán desproporcionadas o temerarias las ofertas que se encuentren en los siguientes supuestos: 1. Cuando, concurriendo un solo licitador, sea inferior al presupuesto máximo de licitación en más de 30 unidades porcentuales. 2.Cuando concurran dos licitadores, la que sea inferior en más de 25 unidades porcentuales sobre la baja de la otra oferta. 3.Cuando concurran tres o más licitadores, las que sean inferiores en más de 10 unidades porcentuales a la media aritmética de la baja de las ofertas presentadas sobre el presupuesto máximo de licitación. No obstante, se excluirá para el cómputo de dicha media la oferta de cuantía más elevada cuando sea superior en más de 10 unidades porcentuales a dicha media. En cualquier caso, se considerará desproporcionada la baja superior a 30 unidades porcentuales.",
+              "procedure": "El licitador dispone de un plazo máximo de tres días hábiles desde el día siguiente a la solicitud para justificar por escrito; si no lo hace queda excluido, y si lo hace la Mesa remite la documentación al órgano de contratación."
+            },
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 9,
+                "section": "15. OFERTAS ANORMALMENTE BAJAS",
+                "quote": "Se considerarán desproporcionadas o temerarias las ofertas que se encuentren en los"
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "15. OFERTAS ANORMALMENTE BAJAS",
+                "quote": "En cualquier caso, se considerará desproporcionada la baja superior a 30 unidades porcentuales."
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 10,
+                "section": "15. OFERTAS ANORMALMENTE BAJAS",
+                "quote": "El licitador dispondrá de un plazo máximo de tres (3) días hábiles, a contar desde el día"
+              }
+            ]
+          }
+        },
+        "deadline": {
+          "deadline_iso": {
+            "value": null,
+            "status": "not_available",
+            "origin": "official",
+            "sources": []
+          },
+          "date": {
+            "value": "2026-12-21",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-2dbd27d181",
+                "doc_type": "OTRO",
+                "page": 5,
+                "section": "PARTE DISPOSITIVA, QUINTO",
+                "quote": "que se extenderá hasta el día 21 de diciembre a"
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "11.1 Lugar y plazo de presentación de ofertas",
+                "quote": "plazo de 15 días hábiles contados a partir del día siguiente al de publicación"
+              }
+            ],
+            "note": "El PCAP conserva el plazo relativo inicial (15 días hábiles desde la publicación, que vencía el 10/12/2026); el acuerdo del 26/11/2026 retrotrae las actuaciones y fija como nuevo cierre el 21/12/2026 a las 18:00 (el fundamento cuarto habla de 15 días hábiles desde la publicación de la modificación, el 27/11/2026, que da la misma fecha si el 08/12 es festivo). El XML coincide."
+          },
+          "time": {
+            "value": "18:00",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "general-2dbd27d181",
+                "doc_type": "OTRO",
+                "page": 5,
+                "section": "PARTE DISPOSITIVA, QUINTO",
+                "quote": "las 18:00, garantizando un periodo suficiente para que"
+              }
+            ]
+          },
+          "timezone": {
+            "value": null,
+            "status": "not_available",
+            "origin": "official",
+            "sources": []
+          },
+          "submission_platform": {
+            "value": "Plataforma de Contratación del Sector Público",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "11.1 Lugar y plazo de presentación de ofertas",
+                "quote": "Contratación del Sector Público pone a disposición de candidatos y entidades licitadoras"
+              }
+            ]
+          },
+          "submission_url": {
+            "value": null,
+            "status": "not_available",
+            "origin": "official",
+            "sources": []
+          },
+          "submission_procedure": {
+            "value": "Presentación electrónica obligatoria con la herramienta de la Plataforma, con firma electrónica; dos sobres electrónicos (A: documentación administrativa; B: oferta económica).",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 6,
+                "section": "11.1 Lugar y plazo de presentación de ofertas",
+                "quote": "La presente licitación tiene carácter electrónico."
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "11.3 Contenido de las proposiciones",
+                "quote": "Los licitadores presentarán dos sobres electrónicos, nombrados como Sobre A y Sobre"
+              }
+            ]
+          },
+          "required_documentation": {
+            "value": [
+              "Sobre A: DEUC, personalidad jurídica, DNI del representante y declaración de PYME",
+              "Sobre B: oferta económica según el Anexo I"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "11.3 Contenido de las proposiciones",
+                "quote": "Declaración responsable que se ajustará al formulario de documento europeo único"
+              },
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "11.3 Contenido de las proposiciones",
+                "quote": "Oferta económica ajustada al modelo del ANEXO I."
+              }
+            ]
+          },
+          "rectifications": [
+            {
+              "date": "2026-11-27",
+              "description": "Acuerdo del órgano de contratación del 26/11/2026 (publicado el 27/11/2026 según el XML): el ENS categoría ALTA deja de puntuar en el criterio 2, se mantiene como requisito mínimo del PPT y el plazo de presentación pasa a vencer el 21/12/2026 a las 18:00 (antes, el 10/12/2026).",
+              "sources": [
+                {
+                  "doc_id": "general-2dbd27d181",
+                  "doc_type": "OTRO",
+                  "page": 4,
+                  "section": "PARTE DISPOSITIVA, PRIMERO",
+                  "quote": "APROBAR la modificación del criterio de adjudicación n.º 2 del"
+                },
+                {
+                  "doc_id": "general-2dbd27d181",
+                  "doc_type": "OTRO",
+                  "page": 5,
+                  "section": "PARTE DISPOSITIVA, QUINTO",
+                  "quote": "que se extenderá hasta el día 21 de diciembre a"
+                }
+              ]
+            }
+          ]
+        },
+        "solvency": {
+          "economic": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "technical": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "prior_experience": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "certifications": {
+            "value": [
+              "Esquema Nacional de Seguridad (ENS) en categoría ALTA"
+            ],
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+              }
+            ]
+          },
+          "min_staff": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              },
+              {
+                "doc_id": "technical-8193417496",
+                "doc_type": "PPT"
+              }
+            ]
+          },
+          "qualifications": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "registries": {
+            "value": null,
+            "status": "not_specified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP"
+              }
+            ]
+          },
+          "security_ens": {
+            "value": "ENS en categoría ALTA como requisito técnico mínimo obligatorio, sin puntuación (PCAP §13, PPT §7)",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 8,
+                "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+              }
+            ]
+          },
+          "guarantees": {
+            "value": "No se exige garantía provisional ni definitiva.",
+            "status": "verified",
+            "origin": "official",
+            "sources": [
+              {
+                "doc_id": "legal-02c8dd9221",
+                "doc_type": "PCAP",
+                "page": 7,
+                "section": "12. GARANTÍAS",
+                "quote": "No se exige garantía provisional ni definitiva."
+              }
+            ]
+          },
+          "exclusion_risks": [
+            {
+              "requirement": "ENS en categoría ALTA",
+              "why": "Exigencia técnica mínima obligatoria desde el inicio, con documentación acreditativa; es una certificación de sistema de la organización.",
+              "sources": [
+                {
+                  "doc_id": "legal-02c8dd9221",
+                  "doc_type": "PCAP",
+                  "page": 8,
+                  "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+                }
+              ]
+            }
+          ],
+          "solo_bidder": {
+            "level": "difficult",
+            "origin": "ai_generated",
+            "summary": "Una persona autónoma podría ofrecer una plataforma SaaS y su implantación, pero el ENS en categoría ALTA es obligatorio desde el inicio, hay que aportar la documentación que lo acredite y es una certificación de sistema de la organización; el PCAP no exige solvencia económica ni técnica. Valoración de IA sobre los documentos.",
+            "obstacles": [
+              {
+                "requirement": "ENS en categoría ALTA de la organización",
+                "why": "Certificación de seguridad de sistemas de la organización, obligatoria desde el inicio del contrato.",
+                "sources": [
+                  {
+                    "doc_id": "legal-02c8dd9221",
+                    "doc_type": "PCAP",
+                    "page": 8,
+                    "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                    "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "difficulty": {
+          "status": "final",
+          "technical": {
+            "score": 5.4,
+            "label": "Dificultad media"
+          },
+          "administrative": {
+            "score": 6,
+            "label": "Dificultad media"
+          },
+          "global": {
+            "score": 5.6,
+            "label": "Dificultad media"
+          },
+          "factors": [
+            {
+              "key": "technical_complexity",
+              "weight": 0.3,
+              "score": 6,
+              "justification": "Plataforma SaaS con aplicación Android e iOS, geolocalización en el fichaje, SSO, disponibilidad 24 h y migración de datos.",
+              "references": [
+                {
+                  "doc_id": "technical-8193417496",
+                  "doc_type": "PPT",
+                  "page": 4,
+                  "section": "2. ALCANCE DEL SERVICIO",
+                  "quote": "Plataforma software en modalidad SaaS"
+                }
+              ]
+            },
+            {
+              "key": "solvency_admin",
+              "weight": 0.2,
+              "score": 7,
+              "justification": "Sin solvencia económica ni técnica exigida, pero el ENS en categoría ALTA es obligatorio desde el inicio.",
+              "references": [
+                {
+                  "doc_id": "legal-02c8dd9221",
+                  "doc_type": "PCAP",
+                  "page": 8,
+                  "section": "13. CRITERIOS DE ADJUDICACIÓN",
+                  "quote": "incluido disponer del Esquema Nacional de Seguridad (ENS)"
+                }
+              ]
+            },
+            {
+              "key": "integrations",
+              "weight": 0.15,
+              "score": 6,
+              "justification": "Integración con SAGE, Business Central, Google, Teams, Outlook y Active Directory o Entra ID, en parte valorada.",
+              "references": [
+                {
+                  "doc_id": "technical-8193417496",
+                  "doc_type": "PPT",
+                  "page": 13,
+                  "section": "14. INTEGRACIONES",
+                  "quote": "Integración con los sistemas existentes, SAGE, BC, GOOGLE, TEAMS, MICROSOFT"
+                }
+              ]
+            },
+            {
+              "key": "workload",
+              "weight": 0.15,
+              "score": 4,
+              "justification": "Entre 100 y 150 personas usuarias, formación inicial y soporte en horario laboral de 8 a 18 h.",
+              "references": [
+                {
+                  "doc_id": "technical-8193417496",
+                  "doc_type": "PPT",
+                  "page": 4,
+                  "section": "2. ALCANCE DEL SERVICIO",
+                  "quote": "destinado inicialmente a una plantilla aproximada de entre 100 - 150"
+                }
+              ]
+            },
+            {
+              "key": "timeline",
+              "weight": 0.1,
+              "score": 5,
+              "justification": "Implantación completa en 90 días naturales desde la formalización del contrato.",
+              "references": [
+                {
+                  "doc_id": "technical-8193417496",
+                  "doc_type": "PPT",
+                  "page": 13,
+                  "section": "12. PLAZO EJECUCIÓN",
+                  "quote": "El plazo máximo para la implantación será de 90 días naturales desde la formalización del"
+                }
+              ]
+            },
+            {
+              "key": "bid_preparation",
+              "weight": 0.1,
+              "score": 4,
+              "justification": "Dos sobres electrónicos y memoria técnica; el plazo de 15 días hábiles se reabre con el acuerdo de modificación.",
+              "references": [
+                {
+                  "doc_id": "legal-02c8dd9221",
+                  "doc_type": "PCAP",
+                  "page": 6,
+                  "section": "11.1 Lugar y plazo de presentación de ofertas",
+                  "quote": "plazo de 15 días hábiles contados a partir del día siguiente al de publicación del anuncio"
+                }
+              ]
+            }
+          ],
+          "origin": "ai_generated",
+          "disclaimer": "Estimación propia del sistema a partir de los pliegos; no es un dato oficial de la licitación."
+        },
+        "notes": [
+          "Encaje: no, con «licencias_sin_servicios» (D-011), caso límite resuelto. El PPT pide una plataforma SaaS ya existente («sin necesidad de desarrollos futuros o contrataciones adicionales», p. 5), con implantación, parametrización, formación y soporte técnico; el Anexo I desglosa la oferta en implantación y «licencias / suscripción y soporte». No hay desarrollo a medida y no se exige ser fabricante ni partner. Los servicios (implantación y soporte) son accesorios del producto.",
+          "Importe sin IVA: no figura en el PCAP, que solo da 7.099,19 € con IVA (cláusula 4). El XML indica 4.889,25 € sin IVA, que no cuadra con 7.099,19 € (5.867,10 € sin IVA al 21 %). Se deja el valor derivado de los pliegos como computed y pending_review; la contrastación con el XML lo dejará contradictory. El valor estimado, 11.411,10 € sin impuestos, coincide con el XML. En cualquier caso el presupuesto base queda por debajo de 15.000 €.",
+          "Cierre: 2026-12-21 18:00 (hora de España), fijado por el punto QUINTO del acuerdo de modificación del 26/11/2026 y coincidente con el XML. El PCAP actualizado conserva el plazo relativo de 15 días hábiles; antes el cierre era el 10/12/2026.",
+          "Modificación del 26/11/2026: el ENS categoría ALTA deja de puntuar en el criterio 2, pero sigue siendo requisito técnico mínimo obligatorio (PPT apartado 7). El criterio 2 sigue valiendo 15 puntos (4 apartados de 3,75). El XML conserva la redacción anterior del criterio, con el ENS como elemento valorado (flag rectification_on_date).",
+          "Puntos: 85 (precio) + 15 (criterio 2). El PCAP no fija un total declarado, así que points_check no se puede confirmar contra un total del pliego. No se especifican la forma de pago ni la facturación en los documentos.",
+          "Duración: PCAP cláusula 6 y PPT apartado 12 dicen 12 meses prorrogables otros 12; el «90 DAY» del XML es el plazo de implantación."
+        ]
+      }
+    },
+    {
+      "key": "placsp-643-21017881",
+      "status": "pending",
+      "file": null,
+      "problems": [
+        "Sin análisis todavía"
+      ],
+      "warnings": [],
+      "analysis": null
+    }
+  ]
+}

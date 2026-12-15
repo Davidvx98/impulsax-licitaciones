@@ -1,11 +1,11 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-24",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:13:58.224Z",
-  "run_id": 292,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:01.602Z",
+  "run_id": 462,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 7,
+  "count": 17,
   "items": [
     {
       "key": "placsp-1044-20635740",
@@ -22,12 +22,12 @@
       "project": null,
       "lots": [
         {
-          "id": "667718",
+          "id": "668913",
           "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
           "budget_without_tax": null
         },
         {
-          "id": "667719",
+          "id": "668914",
           "name": "Contrato de servicios de diseño, maquetación e impresión del Ayuntamiento de Urnieta\nLote 1: Revista municipal (Berrittu).\nLote 2: Materiales de comunicación",
           "budget_without_tax": null
         }
@@ -47,6 +47,42 @@
       "hints": {
         "categories": [
           "desarrollo_web"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1044-20881484",
+      "section": "review",
+      "review_flags": [
+        "rectification_on_date"
+      ],
+      "feed": "1044",
+      "official_url": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso758222/es_doc/index.html",
+      "folder_id": "50/2026-8044F",
+      "contracting_body": "Ayuntamiento de Leioa-Alcaldia",
+      "title": "Suministro de la licencia del software para la realización y gestión de las copias de seguridad de los servidores municipales.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "48218000",
+          "label": "Paquetes de software de gestión de licencias.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 5418.9,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "software (title)"
+      ],
+      "negative_hits": [
+        "\\bservidores?\\b (ambiguo)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
         ],
         "subcategories": []
       }
@@ -104,6 +140,77 @@
       "hints": {
         "categories": [
           "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1044-20997673",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "1044",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+      "folder_id": "PR-2027-50",
+      "contracting_body": "Departament de la Presidència",
+      "title": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals i/o identificatives de documents (resolucions i comunicacions substitutives en matèria de dret d'accés) que s'han de publicar al Portal de la transparència de la Generalitat de Catalunya",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72512000",
+          "label": "Servicios de gestión de documentos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 14235.8,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\bgestio documental\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos",
+          "software"
+        ],
+        "subcategories": [
+          "digitalizacion"
+        ]
+      }
+    },
+    {
+      "key": "placsp-1143-21000568",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=UxrTkkicklnN3k3tjedSGw%3D%3D",
+      "folder_id": "CMENOR/2026/CONSE/024",
+      "contracting_body": "Presidencia del Consell de l'Audiovisual de la Comunitat Valenciana",
+      "title": "Servicio de comunicación corporativa mediante la web del Consell de l'Audiovisual de la Comunitat Valenciana (CACV) y la red social X",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "79340000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 8388.43,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "web (title)"
+      ],
+      "negative_hits": [
+        "\\bservicios? de (comunicacion|publicidad|marketing)\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "desarrollo_web"
         ],
         "subcategories": []
       }
@@ -172,6 +279,185 @@
       ],
       "hints": {
         "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21031722",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pRk93XVJX%2FfCfVQHDepjGQ%3D%3D",
+      "folder_id": "00301-2026/434",
+      "contracting_body": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+      "title": "Diseño y puesta en marcha de base de datos longitudinal e integración con datos previos",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "72320000",
+          "label": "Servicios relacionados con bases de datos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 3700,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bbases? de datos\\b (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "datos"
+        ],
+        "subcategories": [
+          "bases_datos"
+        ]
+      }
+    },
+    {
+      "key": "placsp-1143-21032208",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=64Gv4vHs73bECtSnloz%2BZQ%3D%3D",
+      "folder_id": "00301-2026/442",
+      "contracting_body": "Comisión Delegada de la Fundación para la Investigación Biomédica del Hospital Universitario Puerta de Hierro - Majadahonda",
+      "title": "Secuenciación tanda de concepto",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "73100000",
+          "label": "Servicios de investigación y desarrollo experimental.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 11700,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "inteligencia_artificial"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21057606",
+      "section": "review",
+      "review_flags": [
+        "minor_contract",
+        "rectification_on_date"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=SZDhLoBjtwHjHF5qKI4aaw%3D%3D",
+      "folder_id": "2026/AR44U/00006597E",
+      "contracting_body": "Intendente de Cartagena",
+      "title": "JINFRA-CECISCART-Estudio técnico para la instalación de nuevas líneas telefónicas fijas en las oficinas del ramo de Plataformas.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "50000000",
+          "label": null,
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 10000,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)"
+      ],
+      "negative_hits": [
+        "\\btelefon(ia|ias|o|os|ica|icas|ico|icos)\\b (telecom)",
+        "\\blineas? (telefonicas?|moviles?|de datos|de voz)\\b (telecom)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21008927",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+      "folder_id": "2026000129/SERV/HAC",
+      "contracting_body": "Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos",
+      "title": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Mantenimiento del sistema de firma electrónica biométrica VIDsigner",
+          "budget_without_tax": 11925
+        },
+        {
+          "id": "2",
+          "name": "Mantenimiento de la aplicación de control de presencia Evalos 8 (Primion-Digitek)",
+          "budget_without_tax": 13275
+        }
+      ],
+      "cpv": [
+        {
+          "code": "72500000",
+          "label": "Servicios informáticos.",
+          "where": "project"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "project"
+        },
+        {
+          "code": "72200000",
+          "label": "Servicios de programación de «software» y de consultoría.",
+          "where": "project"
+        },
+        {
+          "code": "72500000",
+          "label": "Servicios informáticos.",
+          "where": "lot:1"
+        },
+        {
+          "code": "72200000",
+          "label": "Servicios de programación de «software» y de consultoría.",
+          "where": "lot:2"
+        },
+        {
+          "code": "72267000",
+          "label": "Servicios de mantenimiento y reparación de software.",
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 25200,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "\\bfirma electronica\\b (title)",
+        "\\bfirma electronica\\b (lot:1)",
+        "\\baplicaci(o|on)\\w*\\b (lot:2)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "mantenimiento",
           "software"
         ],
         "subcategories": []
@@ -607,11 +893,117 @@
       }
     },
     {
-      "key": "placsp-643-21009630",
+      "key": "placsp-643-21009444",
       "section": "review",
       "review_flags": [
         "lot_below_threshold"
       ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0XE4t91T%2BrpWhbmkna2nXQ%3D%3D",
+      "folder_id": "34/2026",
+      "contracting_body": "Gerència de la Fundació Institut Socioeducatiu s'Estel",
+      "title": "Suministro de material informático, equipamiento electrónico y electrodomésticos destinados a los centros gestionados por la Fundació Institut&#xD;\nSocioeducatiu s´Estel.",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Material informático",
+          "budget_without_tax": 16056.89
+        },
+        {
+          "id": "2",
+          "name": "Material electrónico",
+          "budget_without_tax": 7138.82
+        },
+        {
+          "id": "3",
+          "name": "Material electrodomésticos",
+          "budget_without_tax": 6216.52
+        }
+      ],
+      "cpv": [
+        {
+          "code": "30000000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "32300000",
+          "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+          "where": "project"
+        },
+        {
+          "code": "39700000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "30000000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "39700000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "32300000",
+          "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+          "where": "lot:1"
+        },
+        {
+          "code": "32300000",
+          "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+          "where": "lot:2"
+        },
+        {
+          "code": "30000000",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "39700000",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "39710000",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "32300000",
+          "label": "Receptores de televisión y radio, y aparatos de grabación o reproducción de sonido o imagen.",
+          "where": "lot:3"
+        },
+        {
+          "code": "30000000",
+          "label": null,
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 31405.69,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)",
+        "\\binformatic(a|o|os|as)\\b (lot:1)"
+      ],
+      "negative_hits": [
+        "\\bmaterial(es)? informatico(s)?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21009630",
+      "section": "candidate",
+      "review_flags": [],
       "feed": "643",
       "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
       "folder_id": "S-04790-2026",
@@ -657,6 +1049,168 @@
       "hints": {
         "categories": [
           "datos"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21009748",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Uup6qt%2FAR5Q%2Bk2oCbDosIw%3D%3D",
+      "folder_id": "0008-26GPSU",
+      "contracting_body": "Gerencia de Servicios Comunitarios de Molina S.A. (SERCOMOSA)",
+      "title": "Alquiler de plataformas elevadoras en regimen alquiler sin conductor para las actividades de jardineria y limpieza en SERCOMOSA. Expediente numero 0008-26GPSU",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "LOTE I. Plataformas elevadoras diferentes modelos",
+          "budget_without_tax": 10000
+        },
+        {
+          "id": "2",
+          "name": "LOTE II. Plataforma con ruedas brazo articulo/telescópico eléctrica de 24mts.",
+          "budget_without_tax": 2100
+        }
+      ],
+      "cpv": [
+        {
+          "code": "34952000",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "34952000",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "34952000",
+          "label": null,
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 12100,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\bplataformas?\\b (title)",
+        "\\bplataformas?\\b (lot:1)",
+        "\\bplataformas?\\b (lot:2)"
+      ],
+      "negative_hits": [
+        "\\bplataformas? elevadoras?\\b (no_tic)",
+        "\\blimpieza\\b(?! (de )?(los )?datos)|\\bneteja\\b (no_tic)",
+        "\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b (no_tic)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21009758",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jU1oQ%2B6TR9LI8aL3PRS10Q%3D%3D",
+      "folder_id": "1218494D",
+      "contracting_body": "Junta de Gobierno del Ayuntamiento de Cieza (Murcia)",
+      "title": "Servicio de promoción, dinamización y reactivación de los comercios de Cieza: Proyecto \"Cieza florece contigo\".",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Campañas de reactivación del comercio.",
+          "budget_without_tax": 9586.78
+        },
+        {
+          "id": "2",
+          "name": "Campaña revista.",
+          "budget_without_tax": 4480.16
+        },
+        {
+          "id": "3",
+          "name": "Campañas audiovisuales.",
+          "budget_without_tax": 5867.77
+        }
+      ],
+      "cpv": [
+        {
+          "code": "79341400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "project"
+        },
+        {
+          "code": "79342200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "79341400",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "lot:1"
+        },
+        {
+          "code": "79342200",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "lot:2"
+        },
+        {
+          "code": "79341400",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "79342200",
+          "label": null,
+          "where": "lot:2"
+        },
+        {
+          "code": "79342200",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "79341400",
+          "label": null,
+          "where": "lot:3"
+        },
+        {
+          "code": "79822500",
+          "label": "Servicios de diseño gráfico.",
+          "where": "lot:3"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 19934.71,
+      "signal_strength": "medium",
+      "keyword_hits": [],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "desarrollo_web"
         ],
         "subcategories": []
       }

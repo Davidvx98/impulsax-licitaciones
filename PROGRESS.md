@@ -24,10 +24,30 @@ FASE_ACTUAL: 11
   - Verificado: typecheck 0/0/0, 341/341 tests y build OK. En Chrome emulado por CDP no hay desbordamiento horizontal a 320, 390, 768 ni 1440 px. Audit sin errores en las 15 fechas publicadas.
   - Subido a `master` en 754e4eb tras la confirmación del usuario. Cloudflare Pages lo despliega.
 
+**15/12/2026 · Segunda petición:** «Sube el límite, pero para mi primera vez no creo que me la den a un autónomo un contrato de 15k, ¿no?».
+- [x] **D-034 · Límite de 15.000 €.** El nuevo límite es el tope del contrato menor de servicios. En la web se puede filtrar por un importe máximo menor.
+  - Extracción nueva de las 21 fechas, del 24/11 al 14/12. Ya no servían ni `--rescope` (solo baja el límite) ni `--offline` (la cabecera en caché es de hoy).
+  - Juicios de IA, siempre con borrador de Haiku y verificación de Sonnet:
+    - 93 clasificaciones: Sonnet verificó 43 borradores de Haiku y 50 antiguos de Gemini.
+    - 8 análisis nuevos de licitaciones con plazo abierto.
+    - 7 avisos para una persona sola en análisis que ya existían.
+  - El principal aplicó D-011 a dos expedientes (21087762 y 21038408): exclusividad del fabricante y exigencia de partner. La decisión de la UME se aplicó también al 30/11, al 02/12 y al 03/12, con el registro idéntico.
+  - Detalle en el [informe de juicios de IA](docs/agent-reports/D034-2026-12-15.md).
+  - `merge` publica las 21 fechas: **7 seleccionadas (5 abiertas), 25 en revisión y 168 excluidas**. Las 21 pasan `audit` sin errores y todos los enlaces responden.
+  - **Abiertas:**
+    - **Instituto Insular de Deportes de Gran Canaria**: soporte, mantenimiento y mejora de la web. 10.036,95 € sin IGIC; cierre el 28/12 a las 12:00, con la zona pendiente (órgano en Canarias). **Viable para una persona sola** (IA).
+    - **CAAM (Las Palmas)**: CRM, 3.000 € sin IGIC; cierre el 21/12 a las 23:59, hora peninsular. Difícil: volumen de negocios de 3.000 € sin otro medio de acreditarlo.
+    - **Onil**: plataforma de comunicación ciudadana, 3.262,99 € al año; cierre el 04/01 a las 13:00. Difícil: volumen de negocios de 9.788,97 €.
+    - **Enwesa**: mantenimiento web, 1.750 €; cierre el 21/12 a las 11:00. Difícil: ISO 15504.
+    - **Málaga**: soporte técnico del software de control horario WCRONOS, 11.200 €; cierre el 28/12 a las 13:00. Difícil: el software es propietario y las actualizaciones solo las da su titular. El pliego no exige ser fabricante, así que D-011 no se aplica y se mantiene `yes` con el aviso.
+  - Las que cerraron antes del 15/12 se publican con los datos del XML y los análisis que ya existían. No se hicieron análisis nuevos para ellas, y su aviso sale como «sin valorar».
+  - **WAF:** entre las 01:55 y ~02:10 PLACSP bloqueó nuestra IP, también en el feed. Se paró y se comprobó cada 5 minutos con una única petición. Las descargas se reanudaron con pausas y terminaron sin errores, salvo un documento que no está disponible en origen (24/11).
+
 **Siguiente, en este orden:**
-1. Revisar cada día con `pnpm run daily --max-budget=2000 --ai-provider=claude` (o `gemini` con `GEMINI_API_KEY` en el entorno) y, después, `pnpm run build`.
-2. P-009: el feed 1044 no publica nada desde el 09/12. Vigilarlo y usar `source-check` y `blocked-sources` para las plataformas autonómicas.
-3. Opcional: completar el 25, 26, 27 y 30/11 y el 01 y 02/12 (ver P-010). A 2.000 € solo tienen contratos menores ya resueltos y licencias, así que no hay ninguna oportunidad abierta.
+1. Preguntar al usuario si sube D-034 a GitHub, lo que despliega la web.
+2. Revisar cada día con `pnpm run daily --max-budget=15000 --ai-provider=claude` (o `gemini` con `GEMINI_API_KEY` en el entorno), seguido de `pnpm run build`. El análisis de las nuevas que encajen incluye el aviso para una persona sola.
+3. P-009: el feed 1044 no publica nada desde el 09/12. Vigilarlo y usar `source-check` y `blocked-sources` para las plataformas autonómicas.
+4. Opcional: analizar las seleccionadas o en revisión ya cerradas (P-010), solo si interesa como histórico.
 
 ---
 
@@ -497,6 +517,12 @@ Historial de la sesión 4:
     - El 11/12 se volvió a extraer, porque la página original de Enwesa ya no estaba en disco y PLACSP sirve ahora otros bytes con ese nombre (el sha256 no coincide). También se extrajeron por primera vez el 13 y el 14/12.
     - La decisión de revisión de la UME (`21025378`, tomada por el usuario el 30/11) se aplicó también a su rectificación del 14/12. El valor estimado, el CPV principal y el título son los mismos, y el hash de la copia del PCAP coincide.
     - Los juicios de IA nuevos (aviso de Enwesa y clasificación del 14/12) los redactó Haiku y los verificó Sonnet: [informe](docs/agent-reports/D031-2026-12-15.md).
+- D-034 (2026-12-15, petición del usuario: «sube el límite, pero para mi primera vez no creo que me la den a un autónomo un contrato de 15k, ¿no?») **Límite de 15.000 € sin IVA, el tope del contrato menor de servicios.**
+  - Con 2.000 € solo salía una licitación en tres semanas.
+  - El importe no impide que un autónomo resulte adjudicatario. Lo que puede impedírselo son los requisitos del pliego, y eso ya lo señala el aviso de D-032.
+  - La web permite fijar un importe máximo menor en el filtro.
+  - `DEFAULT_MAX_BUDGET = 15000`. Las 21 fechas se extrajeron de nuevo.
+  - Para las licitaciones ya cerradas no se hacen análisis nuevos: se publican con los datos del XML y los análisis que ya existían.
 - D-010 (2026-11-29) PyMuPDF 1.28.2 en un entorno virtual del proyecto (`.venv`, en `.gitignore`; `requirements.txt`), porque `python -I` ignora el site-packages del usuario. Exportación a Excel no hecha: JSON y CSV UTF-8 con BOM; Excel abre el CSV.
 
 ## Hallazgos técnicos verificados
@@ -527,13 +553,14 @@ Historial de la sesión 4:
     - reducir al mínimo las visitas a las páginas `deeplink`. Ya se ha hecho con los enlaces de las excluidas.
   - Mientras tanto no se abre el portal con navegador para el pliego del FIIBAP ni para el informe del CACV.
 - P-009 (abierto el 15/12) **El feed 1044 de PLACSP no tiene entradas posteriores al 09/12 a las 15:14.** Agrega las plataformas de Cataluña, Euskadi, Andalucía, Madrid, Galicia, Navarra y La Rioja. Su página de cabecera está vacía, y lo mismo registró el cron el 9, 10, 11 y 12/12. Desde el 09/12, las licitaciones de esas plataformas no entran en la extracción principal; los recuentos del 1044 aparecen en `scrape-audit.json` de cada fecha. `source-check` del 12, 13 y 14/12 encontró 0, 8 y 7 anuncios, ninguno con señal TIC. Andalucía falló el 13/12 por un error de red.
-- P-010 (abierto el 15/12) **Fechas sin publicar a 2.000 €.**
+- P-010 (abierto el 15/12; **resuelto en parte con D-034**: las 21 fechas ya están publicadas a 15.000 €, y las cerradas quedan con los datos del XML y sin análisis nuevo) **Fechas sin publicar a 2.000 €.**
   - El 25, 26, 27 y 30/11 siguen con juicios de IA pendientes desde antes del cambio: borradores sin verificar y análisis sin hacer.
   - El 01 y el 02/12 no pasan `audit`, porque sus páginas originales estaban en el runner de GitHub y no aquí. Dos páginas HTTP del 01/12 se recuperaron con su sha256 exacto; el resto venía de ZIP mensuales que ya no son los mismos.
   - A 2.000 €, ninguna de esas fechas tiene oportunidades: solo contratos menores ya resueltos («Sistema informático» de 0,01 € a 172 €) y licencias.
 - P-003 (informativo) Las ejecuciones headless de las 14:44, 15:44 y 16:44 fallaron al instante por el límite de 5 h de la cuenta. No es un fallo del script de reanudación.
 
 ## Registro de sesiones
+- 2026-12-15 03:10 · Opus 5.5, VSCode · D-034: límite de 15.000 €, extracción nueva de 21 fechas, 93 clasificaciones, 8 análisis y 7 avisos para una persona sola (Haiku redacta, Sonnet verifica). WAF de PLACSP: bloqueo temporal respetado. 7 seleccionadas (5 abiertas).
 - 2026-12-15 01:30 · Opus 5.5, VSCode · D-031 a D-033: objetivo de 2.000 € para una persona autónoma, aviso `solo_bidder`, `scrape --rescope`, límite incluido y nombre nuevo. Datos reconstruidos (15 fechas publicadas, 1 seleccionada: Enwesa). Agentes: Haiku (2 borradores) y Sonnet (2 verificaciones). typecheck 0/0/0, 341/341 tests, build OK y sin desbordamiento a 320–1440 px. Subido a `master` (754e4eb) a petición del usuario.
 - 2026-12-15 01:05 · Opus 5.5, VSCode · D-030: GitHub Actions desactivado y borrado, panel de la cabecera retirado, `daily` como comando local y `DailyStatusSchema` v2. typecheck 0/0/0, 333/333 tests y build OK.
 - 2026-11-30 16:40 · Opus 5.5, app de escritorio · Montaje del vídeo, en `C:\Users\lPent\Videos\Impulsax\montaje\`:

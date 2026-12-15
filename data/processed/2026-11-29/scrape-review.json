@@ -1,36 +1,48 @@
 {
   "schema": "impulsax-scrape/1",
   "analysis_date": "2026-11-29",
-  "max_budget": 2000,
+  "max_budget": 15000,
   "budget_basis": "sin_iva",
   "timezone": "Europe/Madrid",
-  "generated_at": "2026-12-15T00:13:30.249Z",
-  "run_id": 275,
-  "count": 1,
+  "generated_at": "2026-12-15T00:47:54.125Z",
+  "run_id": 439,
+  "count": 3,
   "items": [
     {
       "key": "placsp-643-21025378",
       "feed": "643",
       "platform": "PLACSP",
       "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21025378",
-      "updated": "2026-11-29T12:41:46.084+01:00",
+      "updated": "2026-12-14T08:05:34.568+01:00",
       "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
       "relation": "initial",
       "publication": {
         "has_cn": true,
         "cn_dates_profile": [
-          "2026-11-29"
+          "2026-11-29",
+          "2026-12-02"
         ],
         "cn_dates_any": [
-          "2026-11-29"
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-14"
         ],
         "initial_profile": "2026-11-29",
         "initial_any": "2026-11-29",
         "initial": "2026-11-29",
         "initial_source": "perfil",
         "profile_differs": false,
-        "rectification_dates": [],
+        "rectification_dates": [
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-14"
+        ],
         "media": [
+          "BOE",
+          "DOUE",
           "Perfil del contratante"
         ]
       },
@@ -38,15 +50,9 @@
         "strength": "strong",
         "cpv_hits": [
           {
-            "code": "72212517",
+            "code": "72212510",
             "tier": "core",
-            "label": "Servicios de desarrollo de software de TI.",
-            "where": "project"
-          },
-          {
-            "code": "72212700",
-            "tier": "core",
-            "label": "Utilidades de servicios de desarrollo de software.",
+            "label": "Servicios de desarrollo de software de comunicación.",
             "where": "project"
           },
           {
@@ -62,15 +68,21 @@
             "where": "project"
           },
           {
+            "code": "72212517",
+            "tier": "core",
+            "label": "Servicios de desarrollo de software de TI.",
+            "where": "project"
+          },
+          {
             "code": "72212520",
             "tier": "core",
             "label": "Servicios de desarrollo de software multimedia.",
             "where": "project"
           },
           {
-            "code": "72212510",
+            "code": "72212700",
             "tier": "core",
-            "label": "Servicios de desarrollo de software de comunicación.",
+            "label": "Utilidades de servicios de desarrollo de software.",
             "where": "project"
           }
         ],
@@ -106,10 +118,10 @@
       },
       "deleted": null,
       "provenance": {
-        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
         "origin": "http",
-        "raw_path": "data/raw/placsp/643/pages/d45745e9e4ce_licitacionesPerfilesContratanteCompleto3.atom",
-        "page_sha256": "d45745e9e4ce3f7644909dfa8c125240ff7f7c02363f94d10227cd90db37e586",
+        "raw_path": "data/raw/placsp/643/pages/9df6b01a2719_licitacionesPerfilesContratanteCompleto3_20261214_201815_5.atom",
+        "page_sha256": "9df6b01a2719dc811eb0f4ea67753a7ea7db8bdab231a7ccb2fa97641e458907",
         "zip_url": null,
         "zip_member": null
       },
@@ -117,7 +129,7 @@
         "feed": "643",
         "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21025378",
         "entry_num": "21025378",
-        "updated": "2026-11-29T12:41:46.084+01:00",
+        "updated": "2026-12-14T08:05:34.568+01:00",
         "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nvy5Rq5xChq8ebB%2FXTwy0A%3D%3D",
         "title": "Acuerdo Marco para el suministro de sistemas de simulación para la instrucción y el adiestramiento táctico de la UME",
         "summary": "Id licitación: 2026/SP03038000/00003276E; Órgano de Contratación: Jefatura de la Sección de Asuntos Económicos de la Unidad Militar de Emergencias; Importe: 0 EUR; Estado: PUB",
@@ -183,16 +195,16 @@
           },
           "cpv": [
             "34150000",
-            "38970000",
-            "72212517",
-            "72212700",
-            "72212514",
             "34740000",
-            "72212500",
-            "72212520",
+            "34741500",
             "72212510",
             "34741400",
-            "34741500"
+            "38970000",
+            "72212514",
+            "72212500",
+            "72212517",
+            "72212520",
+            "72212700"
           ],
           "nuts": {
             "code": "ES30",
@@ -213,7 +225,7 @@
           "submission_method_code": "1",
           "part_presentation_code": null,
           "over_threshold": true,
-          "deadline_date": "2026-12-28",
+          "deadline_date": "2027-01-14",
           "deadline_time": "10:00:00"
         },
         "terms": {
@@ -222,20 +234,20 @@
             {
               "lot_id": null,
               "type_code": "OBJ",
-              "subtype_code": "1",
-              "description": "CRITERIO C2. PRECIO UNITARIO.",
-              "weight_raw": "50",
-              "weight": 50,
-              "note": "Se ofertará un precio unitario para el suministro unitario de todos y cada uno de los ítems definidos en el catálogo del AM."
-            },
-            {
-              "lot_id": null,
-              "type_code": "OBJ",
               "subtype_code": "2",
               "description": "CRITERIO C3. AUMENTO AÑOS DE GARANTÍA.",
               "weight_raw": "10",
               "weight": 10,
               "note": "Criterio de oferta voluntaria. El licitador deberá seleccionar exclusivamente una de las opciones tasadas previstas en el presente criterio."
+            },
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "CRITERIO C2. PRECIO UNITARIO.",
+              "weight_raw": "50",
+              "weight": 50,
+              "note": "Se ofertará un precio unitario para el suministro unitario de todos y cada uno de los ítems definidos en el catálogo del AM."
             },
             {
               "lot_id": null,
@@ -300,6 +312,443 @@
             "type_code": "DOC_CN",
             "medias": [
               {
+                "name": "BOE",
+                "issue_dates": [
+                  "2026-12-14"
+                ]
+              },
+              {
+                "name": "DOUE",
+                "issue_dates": [
+                  "2026-11-30",
+                  "2026-12-03"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-30",
+                  "2026-12-02"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-29",
+                  "2026-12-02"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": []
+      }
+    },
+    {
+      "key": "placsp-643-21027505",
+      "feed": "643",
+      "platform": "PLACSP",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027505",
+      "updated": "2026-11-29T20:20:07.333+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WAnnZdDusXsl5NjlNci%2BtA%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-29"
+        ],
+        "cn_dates_any": [
+          "2026-11-29"
+        ],
+        "initial_profile": "2026-11-29",
+        "initial_any": "2026-11-29",
+        "initial": "2026-11-29",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "medium",
+        "cpv_hits": [],
+        "keyword_hits": [
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          },
+          {
+            "term": "\\baplicaci(o|on)\\w*\\b",
+            "lang": "es",
+            "weight": 2,
+            "field": "lot:2",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\baplicacion (de |del |de la |de los |de las )?(pinturas?|fitosanitarios?|productos fitosanitarios|tratamientos?|herbicidas?|pesticidas?|plaguicidas?|biocidas?|asfalto|morteros?|revestimientos?|abonos?|fertilizantes?|insecticidas?|fungicidas?|riego|hormigon|resinas?|mastics?|productos quimicos|vacunas?|inyecciones?|medicamentos?)\\b",
+            "lang": "es",
+            "reason": "no_tic",
+            "weight": 3,
+            "field": "title"
+          },
+          {
+            "term": "\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b",
+            "lang": "es",
+            "reason": "no_tic",
+            "weight": 3,
+            "field": "title"
+          },
+          {
+            "term": "\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b",
+            "lang": "es",
+            "reason": "no_tic",
+            "weight": 3,
+            "field": "lot:1"
+          },
+          {
+            "term": "\\baplicacion (de |del |de la |de los |de las )?(pinturas?|fitosanitarios?|productos fitosanitarios|tratamientos?|herbicidas?|pesticidas?|plaguicidas?|biocidas?|asfalto|morteros?|revestimientos?|abonos?|fertilizantes?|insecticidas?|fungicidas?|riego|hormigon|resinas?|mastics?|productos quimicos|vacunas?|inyecciones?|medicamentos?)\\b",
+            "lang": "es",
+            "reason": "no_tic",
+            "weight": 3,
+            "field": "lot:2"
+          }
+        ],
+        "category_scores": {
+          "software": 2
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 38755.6,
+        "tax_exclusive_raw": "38755.6",
+        "total": 46894.28,
+        "estimated": 38755.6,
+        "status": "over",
+        "lots": [
+          {
+            "id": "1",
+            "name": "Poda, tala y aclarado de árboles arbustos",
+            "tax_exclusive": 8400
+          },
+          {
+            "id": "2",
+            "name": "Aplicación de herbicidas para eliminación de plantas herbáceas",
+            "tax_exclusive": 30355.6
+          }
+        ],
+        "lots_below": [
+          {
+            "id": "1",
+            "name": "Poda, tala y aclarado de árboles arbustos",
+            "tax_exclusive": 8400
+          }
+        ],
+        "lots_without_amount": 0,
+        "lots_sum": 38755.6,
+        "lots_sum_matches": true
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "lot_below_threshold"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): no_tic",
+          "Lotes dentro del límite: 1 (8400 €)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261130_201526_5.atom",
+        "origin": "http",
+        "raw_path": "data/raw/placsp/643/pages/4719a8ee9844_licitacionesPerfilesContratanteCompleto3_20261130_201526_5.atom",
+        "page_sha256": "4719a8ee984408452552347fb3a2fd8085023fcca9556acf4a3ead6ea5cb4c13",
+        "zip_url": null,
+        "zip_member": null
+      },
+      "record": {
+        "feed": "643",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21027505",
+        "entry_num": "21027505",
+        "updated": "2026-11-29T20:20:07.333+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WAnnZdDusXsl5NjlNci%2BtA%3D%3D",
+        "title": "Es objeto de este contrato  prestación del servicio de poda de árboles y de aplicación de herbicidas para el mantenimiento de viarios, parques y zonas verdes del excelentísimo ayuntamiento de Fuente Obejuna y aldeas subvencionado    por la Excelentísima Diputación de Córdoba a través del Plan Provincial Diputación Invierte , de Reactivación Económica 2026",
+        "summary": "Id licitación: 8501/2026; Órgano de Contratación: Alcaldia del Ayuntamiento de Fuente Obejuna; Importe: 38755.6 EUR; Estado: PUB",
+        "folder_id": "8501/2026",
+        "status_code": "PUB",
+        "ted_uuid": null,
+        "party": {
+          "name": "Alcaldia del Ayuntamiento de Fuente Obejuna",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "L01140291"
+            },
+            {
+              "scheme": "NIF",
+              "value": "P1402900C"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "31056250149385"
+            }
+          ],
+          "nif": "P1402900C",
+          "dir3": "L01140291",
+          "platform_id": "31056250149385",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=VasueuAp5oYQK2TEfXGy%2BA%3D%3D",
+          "city": "Fuente Obejuna",
+          "postal_code": "14290",
+          "address_lines": [
+            "Plaza Lope de Vega, s/n"
+          ],
+          "parents": [
+            "Fuente Obejuna",
+            "Ayuntamientos",
+            "Córdoba",
+            "Andalucía",
+            "ENTIDADES LOCALES",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Es objeto de este contrato  prestación del servicio de poda de árboles y de aplicación de herbicidas para el mantenimiento de viarios, parques y zonas verdes del excelentísimo ayuntamiento de Fuente Obejuna y aldeas subvencionado    por la Excelentísima Diputación de Córdoba a través del Plan Provincial Diputación Invierte , de Reactivación Económica 2026",
+          "type_code": "2",
+          "subtype_code": "27",
+          "mix_contract": false,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "38755.6",
+              "value": 38755.6,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "46894.28",
+              "value": 46894.28,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "38755.6",
+              "value": 38755.6,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "77231200",
+            "77211400"
+          ],
+          "nuts": {
+            "code": "ES613",
+            "name": "Córdoba"
+          },
+          "duration": {
+            "value": "6",
+            "unit": "MON"
+          },
+          "start_date": null,
+          "end_date": null,
+          "extension": null
+        },
+        "lots": [
+          {
+            "id": "1",
+            "name": "Poda, tala y aclarado de árboles arbustos",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "8400",
+                "value": 8400,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "10164",
+                "value": 10164,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "77211400"
+            ],
+            "nuts": {
+              "code": "ES613",
+              "name": "Córdoba"
+            }
+          },
+          {
+            "id": "2",
+            "name": "Aplicación de herbicidas para eliminación de plantas herbáceas",
+            "budget": {
+              "tax_exclusive": {
+                "raw": "30355.6",
+                "value": 30355.6,
+                "currency": "EUR"
+              },
+              "total": {
+                "raw": "36730.28",
+                "value": 36730.28,
+                "currency": "EUR"
+              },
+              "estimated": null
+            },
+            "cpv": [
+              "77231200"
+            ],
+            "nuts": {
+              "code": "ES613",
+              "name": "Córdoba"
+            }
+          }
+        ],
+        "process": {
+          "procedure_code": "9",
+          "urgency_code": "1",
+          "submission_method_code": "1",
+          "part_presentation_code": "3",
+          "over_threshold": false,
+          "deadline_date": "2026-12-15",
+          "deadline_time": "23:59:00"
+        },
+        "terms": {
+          "submission_endpoint": "https://contrataciondelestado.es",
+          "criteria": [
+            {
+              "lot_id": null,
+              "type_code": "OBJ",
+              "subtype_code": "1",
+              "description": "Oferta económica respecto al presupuesto base de licitación",
+              "weight_raw": "100",
+              "weight": 100,
+              "note": "El criterio de la oferta económica tiene carácter obligatorio y todos los licitadores deberán presentar oferta económica, ajustada al modelo oficial que figura como Anexo 6.1 A de este PCAP. Se valorará la oferta económica conforme al Anexo nº 3  del pliego."
+            }
+          ],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [
+            {
+              "type_code": "4",
+              "description": "Cumplimiento con las obligaciones con la Seguridad Social"
+            },
+            {
+              "type_code": "3",
+              "description": "No estar incurso en incompatibilidades"
+            },
+            {
+              "type_code": "1",
+              "description": "Capacidad de obrar"
+            },
+            {
+              "type_code": "5",
+              "description": "Cumplimiento con las obligaciones tributarias"
+            },
+            {
+              "type_code": "2",
+              "description": "No prohibición para contratar"
+            }
+          ],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": "es"
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "PCAP.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=9cU22ncgomrYAqohbNfr9efVT09eg/UiV4dRJ2thydhPic%2BRnuG1Crtd5KXxDxcnveI1j1NU5a/GrWzNgNuUsD3AlkAqZUwB/8z6vcZA8Mk//q7NB2iMZvNyf0xrJmjt",
+            "hash": "oOJ4tDMsu8L3KzfGdLpyc2nx0wE=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "PPT.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=XRA27PlKmc70D%2BFDPTkM/jIRDkJ7ho3/XXYVdKu%2BaRH1vqhVEqBevIYTD/iWRxJXgtYCnJh1hChYEaMm9Zx4jo9fL9Kk8glwXlDl%2BgWkNpCHAj0WEJrB5sP7amrh2jBD",
+            "hash": "T65PdfHRfaYnb/2RXCyjSQQ9THM=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-2550d129-d53e-4e63-a056-0f5f2d070d3a",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-2550d129-d53e-4e63-a056-0f5f2d070d3a",
+            "hash": null,
+            "file_name": "Documento de aprobación del expediente",
+            "type_code": "11",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-1c52720d-06ec-491e-bf04-101af5ab42ff",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-1c52720d-06ec-491e-bf04-101af5ab42ff",
+            "hash": null,
+            "file_name": "Acuerdo de iniciación del expediente",
+            "type_code": "8",
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "general",
+            "id": "2026-461ffe41-9071-4cd7-b03e-611ae3354428",
+            "uri": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?srv=cmpnt&cmpntname=GetDocumentsById&source=library&DocumentIdParam=2026-461ffe41-9071-4cd7-b03e-611ae3354428",
+            "hash": null,
+            "file_name": "Informe de insuficiencia de medios",
+            "type_code": "10",
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-29"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
                 "name": "Perfil del contratante",
                 "issue_dates": [
                   "2026-11-29"
@@ -309,6 +758,310 @@
           }
         ],
         "results": []
+      }
+    },
+    {
+      "key": "placsp-1143-21055698",
+      "feed": "1143",
+      "platform": "PLACSP_MENORES",
+      "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21055698",
+      "updated": "2026-12-04T00:16:04.611+01:00",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0cA76DwJrkmzz8fXU2i3eQ%3D%3D",
+      "relation": "initial",
+      "publication": {
+        "has_cn": true,
+        "cn_dates_profile": [
+          "2026-11-29"
+        ],
+        "cn_dates_any": [
+          "2026-11-29"
+        ],
+        "initial_profile": "2026-11-29",
+        "initial_any": "2026-11-29",
+        "initial": "2026-11-29",
+        "initial_source": "perfil",
+        "profile_differs": false,
+        "rectification_dates": [],
+        "media": [
+          "Perfil del contratante"
+        ]
+      },
+      "relevance": {
+        "strength": "weak",
+        "cpv_hits": [
+          {
+            "code": "30200000",
+            "tier": "exclude_hint",
+            "label": "Equipo y material informático.",
+            "where": "project"
+          }
+        ],
+        "keyword_hits": [
+          {
+            "term": "\\binformatic(a|o|os|as)\\b",
+            "lang": "es",
+            "weight": 1,
+            "field": "title",
+            "categories": [
+              "software"
+            ],
+            "subcategories": []
+          }
+        ],
+        "negative_hits": [
+          {
+            "term": "\\bmaterial(es)? informatico(s)?\\b",
+            "lang": "es",
+            "reason": "hardware",
+            "weight": 3,
+            "field": "title"
+          }
+        ],
+        "category_scores": {
+          "software": 1
+        },
+        "categories_hint": [
+          "software"
+        ],
+        "subcategories_hint": []
+      },
+      "budget": {
+        "tax_exclusive": 6600,
+        "tax_exclusive_raw": "6600",
+        "total": 7986,
+        "estimated": 6600,
+        "status": "below",
+        "lots": [],
+        "lots_below": [],
+        "lots_without_amount": 0,
+        "lots_sum": null,
+        "lots_sum_matches": null
+      },
+      "decision": {
+        "section": "review",
+        "review_flags": [
+          "minor_contract"
+        ],
+        "discard_reason": null,
+        "notes": [
+          "Señales negativas registradas (no descartan por sí solas): hardware",
+          "Señal débil: solo palabras clave de peso 1 (revisión semántica obligatoria)"
+        ]
+      },
+      "deleted": null,
+      "provenance": {
+        "page_url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_20261205_030705_3.atom",
+        "origin": "zip",
+        "raw_path": "data/raw/placsp/1143/zip/contratosMenoresPerfilesContratantes_202612@20261215.zip",
+        "page_sha256": "a4f7ec73fa5b279d1ba3f4cf45f60463f23a751cff9c1bd36948d0fd2cdd2cca",
+        "zip_url": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes_202612.zip",
+        "zip_member": "contratosMenoresPerfilesContratantes_20261205_030705_3.atom"
+      },
+      "record": {
+        "feed": "1143",
+        "entry_id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21055698",
+        "entry_num": "21055698",
+        "updated": "2026-12-04T00:16:04.611+01:00",
+        "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0cA76DwJrkmzz8fXU2i3eQ%3D%3D",
+        "title": "Suministro de equipos y material informático para las unidades de policía. Modificación de Crédito junio 2026.",
+        "summary": "Id licitación: CM_Policia-165/2026 (Id_127633); Órgano de Contratación: Alcaldía del Ayuntamiento de Villaviciosa de Odón; Importe: 6600 EUR; Estado: RES",
+        "folder_id": "CM_Policia-165/2026 (Id_127633)",
+        "status_code": "RES",
+        "ted_uuid": null,
+        "party": {
+          "name": "Alcaldía del Ayuntamiento de Villaviciosa de Odón",
+          "identifiers": [
+            {
+              "scheme": "DIR3",
+              "value": "L01281816"
+            },
+            {
+              "scheme": "NIF",
+              "value": "P2818100F"
+            },
+            {
+              "scheme": "ID_PLATAFORMA",
+              "value": "30943620138122"
+            }
+          ],
+          "nif": "P2818100F",
+          "dir3": "L01281816",
+          "platform_id": "30943620138122",
+          "type_code": "3",
+          "profile_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=dq%2FG5etToykQK2TEfXGy%2BA%3D%3D",
+          "city": "Villaviciosa de Odón",
+          "postal_code": "28670",
+          "address_lines": [
+            "Calle Torrelaguna, s/n"
+          ],
+          "parents": [
+            "Villaviciosa de Odón",
+            "Ayuntamientos",
+            "Comunidad de Madrid",
+            "ENTIDADES LOCALES",
+            "Sector Público"
+          ],
+          "agent": null
+        },
+        "project": {
+          "name": "Suministro de equipos y material informático para las unidades de policía. Modificación de Crédito junio 2026.",
+          "type_code": "1",
+          "subtype_code": "2",
+          "mix_contract": null,
+          "budget": {
+            "tax_exclusive": {
+              "raw": "6600",
+              "value": 6600,
+              "currency": "EUR"
+            },
+            "total": {
+              "raw": "7986",
+              "value": 7986,
+              "currency": "EUR"
+            },
+            "estimated": {
+              "raw": "6600",
+              "value": 6600,
+              "currency": "EUR"
+            }
+          },
+          "cpv": [
+            "30200000"
+          ],
+          "nuts": {
+            "code": "ES300",
+            "name": "Madrid"
+          },
+          "duration": null,
+          "start_date": "2026-12-02",
+          "end_date": "2026-12-07",
+          "extension": null
+        },
+        "lots": [],
+        "process": {
+          "procedure_code": "6",
+          "urgency_code": "1",
+          "submission_method_code": null,
+          "part_presentation_code": null,
+          "over_threshold": null,
+          "deadline_date": "2026-12-01",
+          "deadline_time": "23:59:00"
+        },
+        "terms": {
+          "submission_endpoint": null,
+          "criteria": [],
+          "guarantees": [],
+          "financial_criteria": [],
+          "technical_criteria": [],
+          "specific_requirements": [],
+          "required_classifications": [],
+          "funding_program": {
+            "code": "NO-EU",
+            "name": "No hay financiación con fondos de la UE"
+          },
+          "language": null
+        },
+        "documents": [
+          {
+            "kind": "legal",
+            "id": "02 MEMORIA DE CM SUMINISTRO Equipos y Material Informatico Unidades Policia.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=YqK2J7K%2BxUB0jfuyl3iwpGd8dndYi66i%2BLKtQiOZM2Ga2nTGU0BIQ2NgESK0HpRR1nZxbO4kEvO5iFXzS9AD6QDx3OvErrk8m8Rmw4WOdgF7QB3HKyQaFUExmUVQCerk",
+            "hash": "40Pp8sVjmEDdc8/ZCnibRvt5BUM=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "technical",
+            "id": "03 SUMINISTRO DE MATERIAL INFORMATICO PARA POLICIA Descripcion.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=YT6JPBSl4vzEdmckXX0fDDc9OxxC14Q7p7rm/ydBhQiz2cZOv2dFjptBZewbliZRkVABRBaov/vWEwZ0KEjYsNXRU/wSy76CCji3hbo6GfXVTD3T98KC0nSgQFM0q%2B5s",
+            "hash": "nKRGwpHOM4yK+tPKqWIb0i59Biw=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "04 Declaracion _Responsable_y_Oferta_economica.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=FXChfKfhAdpgu/MgBJ6Gb1L8fP2UDdtsJru1VbcjN5dfS8yZeKSAbQhKX8cWy8YNJfid2B23Dax6xgjJH9UyMvYoL8awtSqRIS09icSSpfOHAj0WEJrB5sP7amrh2jBD",
+            "hash": "3CoQUzk7xK1bYLVqrs1wGbS4mzE=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "04 Declaracion _Responsable_y_Oferta_economica.docx",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=JLizzkajVeHtZUgLljKu1X/ycpO/c3v4YpIC/1gv6aekJwm/jWY/ovnHjFMOr595gvK0G31B6rw6PyUzUia0qKy54IBLxDenrzpY9J7xOhB45ClyWkoJ44mKM70IFcOu",
+            "hash": "b11HSiFlxMMts00j57i3uIZqK54=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          },
+          {
+            "kind": "additional",
+            "id": "03 SUMINISTRO DE MATERIAL INFORMATICO PARA POLICIA Descripcion.pdf",
+            "uri": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=RR3l8PqZ3868FEoVrlBs9hdPAMgW0sBVFbzMDc7vACvQ1%2BVVatKb5nlDtpi2JIV15roLO9L4KZF/Wd5/4alGQW9kqAVBpJhLWqbahDc6TYWCx2e6p7hqtlp2aFupgHMr",
+            "hash": "nKRGwpHOM4yK+tPKqWIb0i59Biw=",
+            "file_name": null,
+            "type_code": null,
+            "type_name": null,
+            "notice_type": null
+          }
+        ],
+        "notices": [
+          {
+            "type_code": "DOC_CAN_ADJ",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-12-04"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CD",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-29"
+                ]
+              }
+            ]
+          },
+          {
+            "type_code": "DOC_CN",
+            "medias": [
+              {
+                "name": "Perfil del contratante",
+                "issue_dates": [
+                  "2026-11-29"
+                ]
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "result_code": "8",
+            "award_date": "2026-12-03",
+            "winner": "KUIPER INFORMATICA SL",
+            "amount_tax_exclusive": {
+              "raw": "6569.38",
+              "value": 6569.38,
+              "currency": "EUR"
+            },
+            "received_tenders": "1",
+            "lot_ids": []
+          }
+        ]
       }
     }
   ]

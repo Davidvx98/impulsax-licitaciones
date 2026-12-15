@@ -1,14 +1,14 @@
 {
   "analysis_date": "2026-12-10",
-  "generated_at": "2026-12-15T00:15:10.275Z",
-  "run_id": 359,
+  "generated_at": "2026-12-15T01:55:08.921Z",
+  "run_id": 617,
   "dataset": "data/processed/2026-12-10/tenders.json",
-  "dataset_sha256": "0bbcbcb38578f4eb8d41bd05f23d41e1698e8d9e0d4bb9ff2d795fa38976f4c5",
+  "dataset_sha256": "99a0e27d375a7ca9c3cbf9afcc6a1148e194eb71e0056f01e94a217575d67db9",
   "summary": {
     "checks": 14,
-    "passed": 13,
+    "passed": 12,
     "failed_errors": 0,
-    "failed_warnings": 1
+    "failed_warnings": 2
   },
   "checks": [
     {
@@ -27,7 +27,7 @@
       "id": "regla_seleccion",
       "level": "error",
       "passed": true,
-      "detail": "0 seleccionadas: publicación inicial = 2026-12-10 y presupuesto sin IVA verificado ≤ 2000",
+      "detail": "1 seleccionadas: publicación inicial = 2026-12-10 y presupuesto sin IVA verificado ≤ 15000",
       "items": []
     },
     {
@@ -41,14 +41,14 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "0 de 0 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "2 de 2 expedientes releídos de la página original guardada en disco y comparados campo a campo",
       "items": []
     },
     {
       "id": "trazabilidad_excluidas",
       "level": "error",
       "passed": true,
-      "detail": "0 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "detail": "6 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
@@ -61,9 +61,11 @@
     {
       "id": "formula_precio",
       "level": "warning",
-      "passed": true,
-      "detail": "0 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
-      "items": []
+      "passed": false,
+      "detail": "2 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "items": [
+        "placsp-643-21087818: criterio de precio sin fórmula verificada (pending_review)"
+      ]
     },
     {
       "id": "baja_temeraria",
@@ -90,7 +92,7 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "0 de 0 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "11 de 11 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
       "items": []
     },
     {

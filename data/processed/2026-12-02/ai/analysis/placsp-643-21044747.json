@@ -1,9 +1,9 @@
 {
   "key": "placsp-643-21044747",
   "reviewer": "verified",
-  "model": "gemini-3.8-flash",
-  "reviewed_at": "2026-12-10T01:41:13+01:00",
-  "changes": "Corregido fits_confirmed a 'no' con exclusion_reason 'licencias_sin_servicios' debido a la exigencia estricta de exclusividad como fabricante/desarrollador titular de los derechos de explotación. Corregido criteria.declared_total a not_specified y criteria.items a vacío, pues los pliegos no fijan baremo de puntos al ser un negociado sin publicidad por exclusividad sin negociación. Añadido el certificado de exclusividad en solvency.exclusion_risks. Acortadas y ajustadas todas las citas que superaban las 25 palabras o tenían menos de 5 palabras para cumplir estrictamente la regla de longitud.",
+  "model": "claude-sonnet-5-5",
+  "reviewed_at": "2026-12-15T02:04:39+01:00",
+  "changes": "Corregido fits_confirmed a 'no' con exclusion_reason 'licencias_sin_servicios' debido a la exigencia estricta de exclusividad como fabricante/desarrollador titular de los derechos de explotación. Corregido criteria.declared_total a not_specified y criteria.items a vacío, pues los pliegos no fijan baremo de puntos al ser un negociado sin publicidad por exclusividad sin negociación. Añadido el certificado de exclusividad en solvency.exclusion_risks. Acortadas y ajustadas todas las citas que superaban las 25 palabras o tenían menos de 5 palabras para cumplir estrictamente la regla de longitud. Se añadió solvency.solo_bidder (D-032) con nivel difficult y dos obstáculos (certificado de exclusividad de la empresa, que apunta a D-011 por exigir ser fabricante o titular exclusivo, y volumen anual de negocios mínimo), verificado por Sonnet 5.5 contra los pliegos.",
   "fits_confirmed": "no",
   "exclusion_reason": "licencias_sin_servicios",
   "categories": [
@@ -746,7 +746,54 @@
           }
         ]
       }
-    ]
+    ],
+    "solo_bidder": {
+      "level": "difficult",
+      "origin": "ai_generated",
+      "summary": "Es un negociado sin publicidad por exclusividad: el apartado 14 pide como solvencia técnica el «certificado de exclusividad de la empresa» y los documentos justifican que solo puede prestar el servicio Cran Consulting, S.L.U., desarrolladora y titular exclusiva de la aplicación y «representante exclusivo de la compañía fabricante», algo que una persona sola no reúne si no es esa titular (apunta a D-011: exigencia de fabricante o titular exclusivo). Además se pide un volumen anual de negocios mínimo.",
+      "obstacles": [
+        {
+          "requirement": "Certificado de exclusividad de la empresa (solvencia técnica): ser la empresa desarrolladora y titular exclusiva de Cran Pandora",
+          "why": "El PCAP exige como solvencia técnica el certificado de exclusividad de la empresa, y la memoria y las prescripciones técnicas justifican el negociado por exclusividad porque Cran Consulting, S.L.U. es la desarrolladora y titular de los derechos de explotación y representante exclusivo del fabricante. Una persona sola solo puede cumplirlo si es esa titular; el pliego no ofrece otra vía en esa cláusula (exigencia de fabricante o titular exclusivo, D-011).",
+          "sources": [
+            {
+              "doc_id": "technical-49118b9167",
+              "doc_type": "PPT",
+              "page": 10,
+              "section": "Apartado 14. Solvencia económica, financiera y técnica",
+              "quote": "Requisitos mínimos de solvencia y acreditación documental: Certificado de exclusividad de la empresa."
+            },
+            {
+              "doc_id": "legal-290fe17aa3",
+              "doc_type": "PCAP",
+              "page": 1,
+              "section": "1. Contexto",
+              "quote": "Cran Consulting, S.L.U. es la empresa desarrolladora y titular de los derechos de explotación del programa."
+            },
+            {
+              "doc_id": "general-e140bb8b57",
+              "doc_type": "MEMORIA",
+              "page": 2,
+              "section": "4. Justificación del procedimiento de licitación elegido",
+              "quote": "puede ser servido en exclusividad por la empresa CRAN consulting, S.L.U, representante exclusivo de la compañía fabricante"
+            }
+          ]
+        },
+        {
+          "requirement": "Volumen anual de negocios igual o superior al valor estimado anualizado del contrato en uno de los tres últimos ejercicios",
+          "why": "El régimen ordinario del apartado 14 exige acreditar con las cuentas o liquidaciones fiscales un volumen anual de negocios, en al menos uno de los tres últimos ejercicios, igual o superior al valor estimado anualizado (el valor estimado total es 5.690 €, IVA excluido). Es una cifra baja, pero quien no haya facturado esa cantidad no puede acreditarla; el pliego no indica otro medio.",
+          "sources": [
+            {
+              "doc_id": "technical-49118b9167",
+              "doc_type": "PPT",
+              "page": 9,
+              "section": "Apartado 14. Solvencia económica, financiera y técnica",
+              "quote": "El volumen anual de negocios debe ser, en al menos uno de los tres últimos ejercicios fiscales disponibles, de importe igual o superior"
+            }
+          ]
+        }
+      ]
+    }
   },
   "difficulty": {
     "status": "final",

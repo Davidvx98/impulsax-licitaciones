@@ -1,19 +1,83 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-29",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:10.988Z",
-  "run_id": 306,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:06.222Z",
+  "run_id": 467,
   "accept_drafts": false,
   "counts": {
     "selected": 0,
-    "excluded": 0,
+    "excluded": 3,
     "uncertain": 1,
     "pending": 0,
     "invalid": 0
   },
   "duplicates_removed": [],
   "items": [
+    {
+      "key": "placsp-1044-21025722",
+      "section": "candidate",
+      "review_flags": [],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1044-21025722",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "licencias_sin_servicios",
+        "rationale": "El objeto es el suministro de un programa (software) de control de acceso a instalaciones deportivas junto con sus equipos y su mantenimiento: un producto con licencia y soporte, no un desarrollo a medida. La revisión manual del 30/11 de los pliegos (PPT págs. 1-2: solución SaaS con implantación, integración y hardware; PCAP pág. 31: cuota anual de licencia y mantenimiento) confirma que el núcleo es la licencia, y se excluye por D-011.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "subministrament del programari i maquinari d’accés a les instal·lacions esportives"
+          },
+          {
+            "field": "cpv:50312000",
+            "quote": "Mantenimiento y reparación de equipo informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "La cita de «project» no era literal (el texto está en title, project es nulo): corregida a field title. Motivo cambiado de «hardware» a «licencias_sin_servicios» por la revisión manual del 30/11 (PPT págs. 1-2 y PCAP pág. 31) y D-011: el registro habla de software y maquinaria, y los pliegos muestran un SaaS con cuota anual de licencia."
+      },
+      "judgment_file": "data/processed/2026-11-29/ai/classification/placsp-1044-21025722.json",
+      "exclusion_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "problems": []
+    },
+    {
+      "key": "placsp-1143-21055698",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-1143-21055698",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "hardware",
+        "rationale": "Es un suministro de equipos y material informático para unidades de policía.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "Suministro de equipos y material informático para las unidades de policía"
+          },
+          {
+            "field": "cpv:30200000",
+            "quote": "Equipo y material informático."
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-29/ai/classification/placsp-1143-21055698.json",
+      "exclusion_label": "Suministro de hardware o equipamiento",
+      "problems": []
+    },
     {
       "key": "placsp-643-21025378",
       "section": "review",
@@ -49,6 +113,35 @@
       },
       "judgment_file": "data/processed/2026-11-29/ai/classification/placsp-643-21025378.json",
       "exclusion_label": null,
+      "problems": []
+    },
+    {
+      "key": "placsp-643-21027505",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "status": "excluded",
+      "judgment": {
+        "key": "placsp-643-21027505",
+        "fits": "no",
+        "categories": [],
+        "subcategories": [],
+        "exclusion_reason": "no_tic",
+        "rationale": "Es un servicio de poda de árboles y aplicación de herbicidas en zonas verdes, sin objeto tecnológico.",
+        "evidence": [
+          {
+            "field": "title",
+            "quote": "prestación del servicio de poda de árboles y de aplicación de herbicidas"
+          }
+        ],
+        "reviewer": "verified",
+        "model": "claude-sonnet-5-5",
+        "reviewed_at": "2026-12-15T01:52:45+01:00",
+        "changes": "Sin cambios: citas comprobadas como literales contra el registro; fits, motivo y categorías conformes al criterio."
+      },
+      "judgment_file": "data/processed/2026-11-29/ai/classification/placsp-643-21027505.json",
+      "exclusion_label": "El objeto no es tecnológico",
       "problems": []
     }
   ]

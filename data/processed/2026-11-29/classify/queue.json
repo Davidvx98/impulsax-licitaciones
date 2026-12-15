@@ -1,12 +1,85 @@
 {
   "schema": "impulsax-classify/1",
   "analysis_date": "2026-11-29",
-  "max_budget": 2000,
-  "generated_at": "2026-12-15T00:14:10.988Z",
-  "run_id": 306,
+  "max_budget": 15000,
+  "generated_at": "2026-12-15T00:53:06.222Z",
+  "run_id": 467,
   "instructions": "Cola de revisión semántica (SPEC §6 y §9). Un juicio por expediente en ai/classification-draft/<key>.json (ejecutor) y ai/classification/<key>.json (supervisor), con el formato de analyzer/schemas.ts › ClassificationJudgmentSchema. Las citas de evidence deben ser literales del título, objeto, lote o etiqueta CPV.",
-  "count": 1,
+  "count": 4,
   "items": [
+    {
+      "key": "placsp-1044-21025722",
+      "section": "candidate",
+      "review_flags": [],
+      "feed": "1044",
+      "official_url": "https://contractaciopublica.cat/ca/detall-publicacio/e8620849-3f50-42af-a284-02f8ad3c728e/300954669",
+      "folder_id": "1403-217-2024.v2",
+      "contracting_body": "Ajuntament de Mollerussa",
+      "title": "L'objecte del contracte és el subministrament del programari i maquinari d’accés a les instal·lacions esportives de l’Ajuntament de Mollerussa i del seu manteniment.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "50312000",
+          "label": "Mantenimiento y reparación de equipo informático.",
+          "where": "project"
+        },
+        {
+          "code": "50323000",
+          "label": "Mantenimiento y reparación de periféricos informáticos.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 9375,
+      "signal_strength": "strong",
+      "keyword_hits": [
+        "programari (title)"
+      ],
+      "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-1143-21055698",
+      "section": "review",
+      "review_flags": [
+        "minor_contract"
+      ],
+      "feed": "1143",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=0cA76DwJrkmzz8fXU2i3eQ%3D%3D",
+      "folder_id": "CM_Policia-165/2026 (Id_127633)",
+      "contracting_body": "Alcaldía del Ayuntamiento de Villaviciosa de Odón",
+      "title": "Suministro de equipos y material informático para las unidades de policía. Modificación de Crédito junio 2026.",
+      "project": null,
+      "lots": [],
+      "cpv": [
+        {
+          "code": "30200000",
+          "label": "Equipo y material informático.",
+          "where": "project"
+        }
+      ],
+      "contract_type_code": "1",
+      "budget_without_tax": 6600,
+      "signal_strength": "weak",
+      "keyword_hits": [
+        "\\binformatic(a|o|os|as)\\b (title)"
+      ],
+      "negative_hits": [
+        "\\bmaterial(es)? informatico(s)?\\b (hardware)"
+      ],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
     {
       "key": "placsp-643-21025378",
       "section": "review",
@@ -27,38 +100,13 @@
           "where": "project"
         },
         {
-          "code": "38970000",
-          "label": null,
-          "where": "project"
-        },
-        {
-          "code": "72212517",
-          "label": "Servicios de desarrollo de software de TI.",
-          "where": "project"
-        },
-        {
-          "code": "72212700",
-          "label": "Utilidades de servicios de desarrollo de software.",
-          "where": "project"
-        },
-        {
-          "code": "72212514",
-          "label": "Servicios de desarrollo de software de acceso remoto.",
-          "where": "project"
-        },
-        {
           "code": "34740000",
           "label": null,
           "where": "project"
         },
         {
-          "code": "72212500",
-          "label": "Servicios de desarrollo de software de comunicación y multimedia.",
-          "where": "project"
-        },
-        {
-          "code": "72212520",
-          "label": "Servicios de desarrollo de software multimedia.",
+          "code": "34741500",
+          "label": null,
           "where": "project"
         },
         {
@@ -72,8 +120,33 @@
           "where": "project"
         },
         {
-          "code": "34741500",
+          "code": "38970000",
           "label": null,
+          "where": "project"
+        },
+        {
+          "code": "72212514",
+          "label": "Servicios de desarrollo de software de acceso remoto.",
+          "where": "project"
+        },
+        {
+          "code": "72212500",
+          "label": "Servicios de desarrollo de software de comunicación y multimedia.",
+          "where": "project"
+        },
+        {
+          "code": "72212517",
+          "label": "Servicios de desarrollo de software de TI.",
+          "where": "project"
+        },
+        {
+          "code": "72212520",
+          "label": "Servicios de desarrollo de software multimedia.",
+          "where": "project"
+        },
+        {
+          "code": "72212700",
+          "label": "Utilidades de servicios de desarrollo de software.",
           "where": "project"
         }
       ],
@@ -82,6 +155,70 @@
       "signal_strength": "strong",
       "keyword_hits": [],
       "negative_hits": [],
+      "hints": {
+        "categories": [
+          "software"
+        ],
+        "subcategories": []
+      }
+    },
+    {
+      "key": "placsp-643-21027505",
+      "section": "review",
+      "review_flags": [
+        "lot_below_threshold"
+      ],
+      "feed": "643",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WAnnZdDusXsl5NjlNci%2BtA%3D%3D",
+      "folder_id": "8501/2026",
+      "contracting_body": "Alcaldia del Ayuntamiento de Fuente Obejuna",
+      "title": "Es objeto de este contrato  prestación del servicio de poda de árboles y de aplicación de herbicidas para el mantenimiento de viarios, parques y zonas verdes del excelentísimo ayuntamiento de Fuente Obejuna y aldeas subvencionado    por la Excelentísima Diputación de Córdoba a través del Plan Provincial Diputación Invierte , de Reactivación Económica 2026",
+      "project": null,
+      "lots": [
+        {
+          "id": "1",
+          "name": "Poda, tala y aclarado de árboles arbustos",
+          "budget_without_tax": 8400
+        },
+        {
+          "id": "2",
+          "name": "Aplicación de herbicidas para eliminación de plantas herbáceas",
+          "budget_without_tax": 30355.6
+        }
+      ],
+      "cpv": [
+        {
+          "code": "77231200",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "77211400",
+          "label": null,
+          "where": "project"
+        },
+        {
+          "code": "77211400",
+          "label": null,
+          "where": "lot:1"
+        },
+        {
+          "code": "77231200",
+          "label": null,
+          "where": "lot:2"
+        }
+      ],
+      "contract_type_code": "2",
+      "budget_without_tax": 38755.6,
+      "signal_strength": "medium",
+      "keyword_hits": [
+        "\\baplicaci(o|on)\\w*\\b (title)",
+        "\\baplicaci(o|on)\\w*\\b (lot:2)"
+      ],
+      "negative_hits": [
+        "\\baplicacion (de |del |de la |de los |de las )?(pinturas?|fitosanitarios?|productos fitosanitarios|tratamientos?|herbicidas?|pesticidas?|plaguicidas?|biocidas?|asfalto|morteros?|revestimientos?|abonos?|fertilizantes?|insecticidas?|fungicidas?|riego|hormigon|resinas?|mastics?|productos quimicos|vacunas?|inyecciones?|medicamentos?)\\b (no_tic)",
+        "\\bjardineria\\b|\\bjardines?\\b|\\bzonas? verdes?\\b|\\bpoda\\b (no_tic)"
+      ],
       "hints": {
         "categories": [
           "software"

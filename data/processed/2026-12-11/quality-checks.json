@@ -1,9 +1,9 @@
 {
   "analysis_date": "2026-12-11",
-  "generated_at": "2026-12-15T00:21:30.391Z",
-  "run_id": 389,
+  "generated_at": "2026-12-15T01:49:31.812Z",
+  "run_id": 609,
   "dataset": "data/processed/2026-12-11/tenders.json",
-  "dataset_sha256": "f3068788b85592503f77857a1a90b5cb74beaa5c91f999aecec514938666f98f",
+  "dataset_sha256": "b2c6bf6438613439e2758cfb152c94ac59e2dbbf51b918a8147b9681b78f10fa",
   "summary": {
     "checks": 14,
     "passed": 12,
@@ -27,7 +27,7 @@
       "id": "regla_seleccion",
       "level": "error",
       "passed": true,
-      "detail": "1 seleccionadas: publicación inicial = 2026-12-11 y presupuesto sin IVA verificado ≤ 2000",
+      "detail": "2 seleccionadas: publicación inicial = 2026-12-11 y presupuesto sin IVA verificado ≤ 15000",
       "items": []
     },
     {
@@ -41,14 +41,14 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "1 de 1 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "2 de 2 expedientes releídos de la página original guardada en disco y comparados campo a campo",
       "items": []
     },
     {
       "id": "trazabilidad_excluidas",
       "level": "error",
       "passed": true,
-      "detail": "1 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "detail": "5 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
@@ -62,7 +62,7 @@
       "id": "formula_precio",
       "level": "warning",
       "passed": false,
-      "detail": "1 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
+      "detail": "2 expedientes con baremo; los que tienen criterio de precio llevan la fórmula literal",
       "items": [
         "placsp-643-21097786: criterio de precio sin fórmula verificada (pending_review)"
       ]
@@ -92,7 +92,7 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "3 de 3 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "9 de 9 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
       "items": []
     },
     {

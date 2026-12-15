@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "generated_at": "2026-12-15T01:15:01+01:00",
+    "generated_at": "2026-12-15T02:45:12+01:00",
     "analysis_date": "2026-12-08",
-    "max_budget": 2000,
+    "max_budget": 15000,
     "budget_basis": "sin_iva",
     "timezone": "Europe/Madrid"
   },
@@ -12,29 +12,46 @@
       {
         "name": "PLACSP · licitaciones de perfiles del contratante (sindicación 643)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
-        "consulted_at": "2026-12-10T00:58:00.914Z",
-        "records_processed": 194,
+        "consulted_at": "2026-12-15T00:40:38.192Z",
+        "records_processed": 12274,
         "status": "ok"
       },
       {
         "name": "PLACSP · plataformas autonómicas agregadas, sin menores (sindicación 1044)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores.atom",
-        "consulted_at": "2026-12-10T00:58:02.396Z",
-        "records_processed": 216,
+        "consulted_at": "2026-12-15T00:40:53.137Z",
+        "records_processed": 218,
         "status": "ok"
       },
       {
         "name": "PLACSP · contratos menores (sindicación 1143)",
         "url": "https://contrataciondelestado.es/sindicacion/sindicacion_1143/contratosMenoresPerfilesContratantes.atom",
-        "consulted_at": "2026-12-10T00:58:02.820Z",
-        "records_processed": 446,
+        "consulted_at": "2026-12-15T00:40:53.264Z",
+        "records_processed": 7746,
         "status": "ok"
       }
     ],
-    "unique_records": 0,
-    "duplicates_removed": 0,
-    "discarded_count": 0,
-    "discard_reasons": [],
+    "unique_records": 46,
+    "duplicates_removed": 1205,
+    "discarded_count": 46,
+    "discard_reasons": [
+      {
+        "reason": "Sin señal TIC: ni CPV de la lista ni palabras clave en el título, el objeto o los lotes",
+        "count": 36
+      },
+      {
+        "reason": "Presupuesto sin IVA superior al límite y ningún lote dentro de él",
+        "count": 7
+      },
+      {
+        "reason": "Solo CPV de hardware, redes o telecomunicaciones (exclude_hint), sin palabras clave positivas",
+        "count": 2
+      },
+      {
+        "reason": "Revisión semántica: Licencia o suscripción de un producto, o exige ser fabricante o partner",
+        "count": 1
+      }
+    ],
     "selected_count": 0,
     "documents_downloaded": 0,
     "documents_analyzed": 0,
@@ -48,15 +65,47 @@
       "Feed 1044: sin importe con IVA, sin importes ni CPV por lote, sin criterios ni solvencia en el XML; los lotes inferiores al límite solo se pueden detectar leyendo el pliego.",
       "Feed 1143: solo publica contratos menores ya resueltos; un menor abierto a ofertas que aún no se haya resuelto puede no aparecer.",
       "Filtro amplio por CPV y palabras clave: es una preselección; la decisión de si el objeto encaja corresponde a la revisión semántica (Fase 4).",
-      "Feed 643: entrada más reciente leída 2026-12-07T19:57:06.908+01:00; datos hasta la consulta del 2026-12-10T00:58:00.914Z.",
-      "Feed 1044: entrada más reciente leída 2026-12-07T19:12:53.055+01:00; datos hasta la consulta del 2026-12-10T00:58:02.396Z.",
-      "Feed 1143: entrada más reciente leída 2026-12-08T23:03:18.501+01:00; datos hasta la consulta del 2026-12-10T00:58:02.820Z.",
-      "Selección recalculada con --rescope sin ninguna petición: límite de 2000 € sin IVA aplicado a la extracción del 2026-12-10T00:58:03.375Z (hecha con un límite de 70000 €).",
+      "Feed 643: entrada más reciente leída 2026-12-14T20:09:30.324+01:00; datos hasta la consulta del 2026-12-15T00:40:38.192Z.",
+      "Feed 1044: entrada más reciente leída 2026-12-09T15:14:31.562+01:00; datos hasta la consulta del 2026-12-15T00:40:53.137Z.",
+      "Feed 1143: entrada más reciente leída 2026-12-14T02:18:01.693+01:00; datos hasta la consulta del 2026-12-15T00:40:53.264Z.",
       "Las categorías, los resúmenes y la dificultad son valoraciones generadas con IA a partir de los documentos; no son datos oficiales."
     ]
   },
   "tenders": [],
   "review": [],
-  "excluded": [],
+  "excluded": [
+    {
+      "id": "placsp-643-21088983",
+      "expediente": "1860835T/2026",
+      "title": "Adquisición de licencias de Windows Server 2025 Datacenter, licencias RDS CAL y licencias Office 2024",
+      "contracting_body": "Alcaldía del Ayuntamiento de Crevillent",
+      "official_url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FNaH6VJ5rE2FlFRHfEzEaw%3D%3D",
+      "analysis_date": "2026-12-08",
+      "publication_date_initial": "2026-12-08",
+      "budget_without_tax": 49526.31,
+      "estimated_value": 49526.31,
+      "reason": "licencias_sin_servicios",
+      "reason_label": "Licencia o suscripción de un producto, o exige ser fabricante o partner",
+      "stage": "classify",
+      "explanation": "El objeto es la adquisición de licencias de Windows Server, RDS CAL y Office, sin servicios de desarrollo.",
+      "explanation_origin": "ai_generated",
+      "evidence": [
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · título",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FNaH6VJ5rE2FlFRHfEzEaw%3D%3D",
+          "quote": "Adquisición de licencias de Windows Server 2025 Datacenter, licencias RDS CAL y licencias Office 2024",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        },
+        {
+          "kind": "official_record",
+          "document": "Registro oficial · CPV 48000000",
+          "url": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FNaH6VJ5rE2FlFRHfEzEaw%3D%3D",
+          "quote": "Paquetes de software y sistemas de información.",
+          "check": "Cita literal comprobada por el pipeline en el registro oficial (XML de la Plataforma de Contratación)"
+        }
+      ]
+    }
+  ],
   "discarded_log_path": "data/processed/2026-12-08/discarded.json"
 }

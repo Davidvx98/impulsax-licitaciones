@@ -1,12 +1,12 @@
 {
   "analysis_date": "2026-12-03",
-  "generated_at": "2026-12-15T00:14:44.020Z",
-  "run_id": 324,
+  "generated_at": "2026-12-15T01:48:51.578Z",
+  "run_id": 606,
   "dataset": "data/processed/2026-12-03/tenders.json",
-  "dataset_sha256": "299107324664baad6f20411a29da11e4e1bd7d7c0b96a00f606cb6e4cf773f40",
+  "dataset_sha256": "20bf3e7cdb667212d23aa3bb7cbe93b329009db0a31f015857c34c965747839b",
   "summary": {
-    "checks": 14,
-    "passed": 13,
+    "checks": 15,
+    "passed": 14,
     "failed_errors": 0,
     "failed_warnings": 1
   },
@@ -27,7 +27,7 @@
       "id": "regla_seleccion",
       "level": "error",
       "passed": true,
-      "detail": "0 seleccionadas: publicación inicial = 2026-12-03 y presupuesto sin IVA verificado ≤ 2000",
+      "detail": "0 seleccionadas: publicación inicial = 2026-12-03 y presupuesto sin IVA verificado ≤ 15000",
       "items": []
     },
     {
@@ -41,14 +41,14 @@
       "id": "contraste_xml_original",
       "level": "error",
       "passed": true,
-      "detail": "0 de 0 expedientes releídos de la página original guardada en disco y comparados campo a campo",
+      "detail": "1 de 1 expedientes releídos de la página original guardada en disco y comparados campo a campo",
       "items": []
     },
     {
       "id": "trazabilidad_excluidas",
       "level": "error",
       "passed": true,
-      "detail": "3 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
+      "detail": "17 excluidas con motivo, paso y pruebas: cada una coincide con su clasificación, su análisis o su decisión de revisión",
       "items": []
     },
     {
@@ -90,7 +90,14 @@
       "id": "enlaces",
       "level": "warning",
       "passed": true,
-      "detail": "0 de 0 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "detail": "8 de 8 enlaces de seleccionadas y pendientes de revisión responden (GET de los primeros bytes); 0 rotos; 0 sin comprobar por el WAF",
+      "items": []
+    },
+    {
+      "id": "enlaces_excluidas",
+      "level": "warning",
+      "passed": true,
+      "detail": "2 de 2 enlaces de las excluidas por decisión de revisión responden; 0 rotos; 0 sin comprobar (rechazados por el WAF)",
       "items": []
     },
     {
